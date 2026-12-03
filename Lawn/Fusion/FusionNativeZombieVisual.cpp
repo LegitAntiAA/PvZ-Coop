@@ -3377,7 +3377,7 @@ bool NativeZombieVisuals::Draw(Sexy::Graphics* graphics,Zombie* zombie) const
         if(!pose.visible)return true;
         found->second->animation.DrawPose(graphics,pose.rootX-zombie->mX,pose.rootY-zombie->mY,pose.pixels/100,
             pose.state,pose.seconds,nullptr,-1,1,&pose.options);
-        if(data->kind==63)
+        if(data->kind==63||data->kind==45)
         {
             const auto* carrier=GetNativeHeavyZombie313B(zombie);
             if(carrier&&carrier->bungee.setZombie&&!carrier->bungee.deliveryPlaced41)

@@ -1,6 +1,7 @@
 #include "FusionNativeUltimateSword24441.h"
 #include "FusionNativeWaterPlants267.h"
 #include "FusionNativeGlove.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeFireActionBatch.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionGloveRules.h"
@@ -219,7 +220,7 @@ bool HandleNativeGloveCommand(Board* board, int slot, const FusionCommand& comma
     if (!TryPlaceNativeFusionPlant(board,command.column,command.row,incoming,destination.plantId,slot,
         destination.instanceToken,moving)) return false;
     if(!moving->mDead)NativeCompanions269PlantMoved(moving);
-    context->gloveCooldownTicks = HasNativeTravelAdvanced369(board,16) ? 0 : FusionGloveSuccessCooldown(incoming.kind);
+    context->gloveCooldownTicks = (NativeSourceCampaignFastGlove41(board)||HasNativeTravelAdvanced369(board,16)) ? 0 : FusionGloveSuccessCooldown(incoming.kind);
     context->gloveTick = board->mMainCounter;
     CancelNativeGlove(board, slot);
     NativeLaserConnections269PlantMoved(moving,previousColumn);

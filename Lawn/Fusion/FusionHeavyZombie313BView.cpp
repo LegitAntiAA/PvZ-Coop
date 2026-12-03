@@ -22,7 +22,8 @@ bool ValidateFusionHeavyZombie313BView(uint16_t k,const FusionHeavyZombie313BVie
  }
  else if(FusionBungeeShared41Kind(k)){auto checked=s.bungee;if(external2)checked.status=0;
   if(s.status!=s.bungee.status||!FusionBungee313BViewValid(checked,10,6))return false;
-  if(s.bungee.setZombie){if(k!=63||s.deliveryKind!=121||s.bungee.markerVisible||s.bungee.bossId366)return false;}
+  if(s.bungee.setZombie){const bool actualChild=k==63?s.deliveryKind==121:k==45&&FusionUsesSource41Zombie(45)&&(s.deliveryKind==0||s.deliveryKind==2||s.deliveryKind==4||s.deliveryKind==33||s.deliveryKind==9||s.deliveryKind==32);
+   if(!actualChild||s.bungee.markerVisible||s.bungee.bossId366)return false;}
   else if(s.deliveryKind||s.bungee.deliveryPlaced41)return false;
   canonical.status=s.status;canonical.bungee=s.bungee;canonical.deliveryKind=s.deliveryKind;}
  // Actual Source41 Scared writes the existing facing receiver for every heavy kind.

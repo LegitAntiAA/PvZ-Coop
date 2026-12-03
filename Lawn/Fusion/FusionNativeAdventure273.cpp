@@ -142,6 +142,14 @@ bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&
   c->sourceCampaign41Enabled&&c->sourceCampaign41Key==FusionCampaign41Key{c->adventure.sourceMode41,c->adventure.run.level}&&
   FusionCampaign41InitialSettings(c->sourceCampaign41Key,out);
 }
+bool NativeSourceCampaignFastGlove41(const Board*b)
+{
+ FusionCampaign41Settings settings;const auto*c=GetNativeContext(b);
+ // SnowSub1Strategy.SetupBoard846670 -> GetNormalBuff1000. The ordinary
+ // GetNormalBuff branch only records this normal buff; GetGloveCD884880
+ // tests that exact value through TravelAdvanced and returns zero.
+ return c&&c->sourceCampaign41Key==FusionCampaign41Key{10,67}&&QueryNativeSourceCampaignSettings41(b,settings);
+}
 void ApplyNativeSourceCampaignSunMultiplier41(Board*b,int&value)
 {
  FusionCampaign41Settings settings;

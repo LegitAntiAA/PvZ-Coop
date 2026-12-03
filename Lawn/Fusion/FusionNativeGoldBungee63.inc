@@ -11,8 +11,9 @@ struct Bungee63Ref
 };
 bool Bungee63DeliveryReady(Zombie*z,uint16_t child,std::string*error)
 {
- if(!Host(z)||Kind(z)!=63||!FusionUsesSource41Zombie(63)||child!=121)return false;
- const uint16_t children[]={121};return EnsureNativeSourceZombieClosure280(z->mBoard,children,error);
+ const auto kind=Kind(z);const bool ordinary=kind==45&&(child==0||child==2||child==4||child==33||child==9||child==32);
+ if(!Host(z)||!FusionUsesSource41Zombie(kind)||!(ordinary||(kind==63&&child==121)))return false;
+ const uint16_t children[]={child};return EnsureNativeSourceZombieClosure280(z->mBoard,children,error);
 }
 bool Bungee63StartDelivery(Zombie*z,NativeHeavyZombie313BState&s)
 {
@@ -44,7 +45,7 @@ bool Bungee63PutZombie(Zombie*z,NativeHeavyZombie313BState&s)
  s.bungee.deliveryPlaced41=true;
  NativeSourceZombieSpawnRequest request;request.kind=child;request.row=row;request.positioned=true;
  request.shadowX=float(z->mBoard->GetCellCenterX(0,row)+(x+4.8f)*kFusionBasePixelsX);
- // Source factory has no team argument here: it creates a hostile real121.
+ // Source factory has no team argument here: it creates the actual hostile child kind.
  auto*born=SpawnNativeSourceZombie(owner.b,request);
  if(!owner.Same())return true;
  return born!=nullptr;

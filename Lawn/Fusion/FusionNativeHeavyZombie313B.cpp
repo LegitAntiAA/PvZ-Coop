@@ -304,8 +304,8 @@ bool ApplyNativeCatapult313BBodyDamage(Zombie* z,int damage,const NativeHeavyZom
  if(FusionCatapult313BBroken(d->health,z->mBodyMaxHealth))if(auto* c=GetNativeContext(z->mBoard)){const auto uid=z->mBoard->mZombies.DataArrayGetID(z);const auto it=c->heavyZombies313B.find(uid);if(it!=c->heavyZombies313B.end())it->second.armorStage=1;}
  if(d->health<=0)h.sourceDie(z,2);return true;}
 bool ConfigureNativeBungee313BDelivery(Zombie* z,NativeHeavyZombie313BState& s,uint16_t child)
-{if(!Authority(z)||Kind(z)!=63||child!=121||!s.initialized||s.failed||s.worldTick>=0||s.bungee.setZombie||
-    !PrepareNativeBungee63Delivery41(z,child))return false;
+{if(!Authority(z)||!s.initialized||s.failed||s.worldTick>=0||s.bungee.setZombie||
+    !(Kind(z)==63?child==121&&PrepareNativeBungee63Delivery41(z,child):Kind(z)==45&&PrepareNativeBungee45Delivery41(z,child)))return false;
  s.bungee.setZombie=true;s.deliveryKind=child;s.bungee.markerVisible=false;s.bungee.deliveryPlaced41=false;return true;}
 bool MoveNativeHeavyZombie313B(Zombie* z){return NativeHeavyZombie313BKind(Kind(z));}
 }

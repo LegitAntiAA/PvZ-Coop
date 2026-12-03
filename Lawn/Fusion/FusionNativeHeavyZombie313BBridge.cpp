@@ -259,7 +259,18 @@ NativeHeavyZombie313BState* EditNativeHeavyZombie313B(Zombie* z,bool create)
 }
 const NativeHeavyZombie313BState* GetNativeHeavyZombie313B(const Zombie* z){return EditNativeHeavyZombie313B(const_cast<Zombie*>(z));}
 bool PlanNativeGoldBungee63Death41(Zombie*z,FusionSourceDeathBudget319&out,std::string*error){return GoldBungee63Plan(z,out,error);}
-bool PrepareNativeBungee63Delivery41(Zombie*z,uint16_t child,std::string*error){return Bungee63DeliveryReady(z,child,error);}
+bool PrepareNativeBungee45Delivery41(Zombie*z,uint16_t child,std::string*error){return Kind(z)==45&&Bungee63DeliveryReady(z,child,error);}
+bool PrepareNativeBungee63Delivery41(Zombie*z,uint16_t child,std::string*error){return Kind(z)==63&&Bungee63DeliveryReady(z,child,error);}
+bool ConfigureNativeCampaignBungee55_41(Zombie*z)
+{
+ if(!Host(z)||Kind(z)!=45||!FusionUsesSource41Zombie(45))return false;
+ // BoardSpawner.ApplyZombieTypeSpecificEffects: the 1/10 ordinary steal
+ // branch keeps Start untouched. The other nine values call actual SetZombie.
+ constexpr uint16_t pool[]={0,2,4,33,9,32};
+ if(!EnsureNativeSourceZombieClosure280(z->mBoard,pool,nullptr))return false;
+ if(RandRangeInt(0,9)==1)return true;
+ auto*s=EditNativeHeavyZombie313B(z);return s&&ConfigureNativeBungee313BDelivery(z,*s,pool[RandRangeInt(0,5)]);
+}
 const NativeHeavyZombie313BHooks& GetNativeHeavyZombie313BHooks()
 {
  static const NativeHeavyZombie313BHooks h{GraphState,PlantTraits,Node,NativeSourcePoint313,SetNativeSourceAxis313,NativeSourceBounds313,NativeSourceRowLandY313,

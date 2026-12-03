@@ -205,6 +205,9 @@ Result UpdateFusionAdventureScheduler273(FusionAdventureScheduler273State& state
         return Fail(state,Result::SpawnFailed);
     next.wave=wave;next.hugeWarning=false;next.latestWaveHealth=initialHealth;
     next.currentHealth+=initialHealth;next.countdown=state.preparedSource41?state.interval41:30.f;
+    // BoardSpawner resets zombieCurrentWaveHealth=1 and zombieSpawnHealth=0
+    // after each bungiBattle actor. The threshold consumes the latter field.
+    if(state.preparedSource41&&state.sourceMode41==10&&state.level==55)next.latestWaveHealth=0;
     if(!std::isfinite(next.currentHealth))return Fail(state,Result::HealthFailed);
     events.firstWave=wave==1;events.finalWave=wave==state.maximumWaves;
     events.spawnedWave=wave;events.spawnedCount=uint32_t(batch.size());

@@ -60,6 +60,7 @@ Result PreparePool41(const FusionCampaign41WaveInput& in,Prepared41& out,std::st
     auto& dependencies=out.dependencies;dependencies=roster;
     const auto addDependency=[&](uint16_t k){if(!Contains(dependencies,k))dependencies.push_back(k);};
     if(maximum>=10&&descriptor->scene!=40)addDependency(1);
+    if(FusionCampaign41HasTag(in.settings,FusionCampaign41Field::bungiBattle))for(uint16_t child:{uint16_t(0),uint16_t(2),uint16_t(4),uint16_t(33),uint16_t(9),uint16_t(32)})addDependency(child);
     for(const auto kind:roster)
     {
         if(!Find(kind))return fail(Result::Invalid,"missing source ZombieDataAsset "+std::to_string(kind));

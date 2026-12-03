@@ -16,6 +16,8 @@ const NativeHeavyZombie313BState* GetNativeHeavyZombie313B(const Zombie*);
 const NativeHeavyZombie313BHooks& GetNativeHeavyZombie313BHooks();
 const NativeSourceGraph313Hooks& GetNativeHeavyZombie313BGraphHooks();
 bool PlanNativeGoldBungee63Death41(Zombie*,FusionSourceDeathBudget319&,std::string* error=nullptr);
+bool ConfigureNativeCampaignBungee55_41(Zombie*);
+bool PrepareNativeBungee45Delivery41(Zombie*,uint16_t,std::string* error=nullptr);
 bool PrepareNativeBungee63Delivery41(Zombie*,uint16_t,std::string* error=nullptr);
 bool EnsureNativeHeavyZombie313BResources(Board*,uint16_t,std::string* error=nullptr);
 bool CanSpawnNativeHeavyZombie313B(Board*,uint16_t,std::string* error=nullptr);
