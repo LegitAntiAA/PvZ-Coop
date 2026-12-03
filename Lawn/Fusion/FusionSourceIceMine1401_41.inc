@@ -63,7 +63,7 @@ bool IceMine1401Attribute41(const NativePlant41Key&owner)
 {
  auto*p=ResolveNativeAttributePlant41(owner);if(!p)return true;auto*d=GetNativePlantData(p);
  d->batchMode=30;d->sourcePotathisom41.invincible=true;
- if(!PlayNativeSourcePlantGraph41(owner,SourceIceMine1401Graph41::profile,SourceAttackPhase41::GatlingShooting,IceMine1401Event41))return false;
+ d->sourceAttack41.timeline.shootQueued=true; // Actual Animator.SetTrigger("rise").
  IceMine1401Queue41(owner,0,0,.5f);LawnNet::NetPlaySourceSound284(owner.app,48,.5f,1.f);
  // Source GameAPP.particle[9] is only a presentation effect.
  return true;

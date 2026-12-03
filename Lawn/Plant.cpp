@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeTemporalWallNut41.h"
+#include "Fusion/FusionNativePlantwalker41.h"
 #include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeWallNutWeapons41.h"
 #include "Fusion/FusionNativeCornUmbrella41.h"
@@ -6825,6 +6826,7 @@ int Plant::DistanceToClosestZombie()
 //0x4679B0
 void Plant::Die(int theFusionRemovalReason)
 {
+    if(LawnFusion::TryNativeSourceLegionDie4000_41(this,theFusionRemovalReason))return;
     if(LawnFusion::TryNativeSourcePortalNutDie1215_41(this,theFusionRemovalReason))return;
     if(const auto* d=LawnFusion::GetNativePlantData(this);d&&(d->crushFlags366&2)){mDead=true;RemoveEffects();return;}
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this,theFusionRemovalReason))return;
@@ -7085,6 +7087,7 @@ bool Plant::IsUpgrade(SeedType theSeedtype)
 //0x467EF0
 Rect Plant::GetPlantRect()
 {
+    if(const auto*d=LawnFusion::GetNativePlantData(this);d&&d->kind==4000&&LawnFusion::FusionUsesSource41Plant(4000)&&d->sourcePlantwalker41.dying)return Rect(mX,mY,0,0);
     if(!LawnFusion::NativeSourceSquashNut1250CollidersEnabled41(this))return Rect(mX,mY,0,0);
     Rect rolling;if(LawnFusion::GetNativeRollingActor269Rect(this,rolling))return rolling;
     Rect aRect;

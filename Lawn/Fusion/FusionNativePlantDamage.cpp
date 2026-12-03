@@ -400,6 +400,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
     if(IsNativeRollingActor269(p))return p&&!p->mDead&&p->mIsOnBoard;
     const auto* data=GetNativePlantData(p);
     if(!data||p->mDead||p->mSquished||!p->mIsOnBoard||p->mPlantHealth<=0)return false;
+    if(data->kind==4000&&FusionUsesSource41Plant(4000)&&data->sourcePlantwalker41.dying)return false;
     if(data->kind==250&&FusionUsesSource41Plant(250))return false; // Own prefab has no Collider2D.
     if(data->kind==367&&FusionUsesSource41Plant(367)&&!NativeSourceTowerNut367ColliderEnabled41(p))return false;
     if(data->kind==12)return !NativeLily267Covered(p);

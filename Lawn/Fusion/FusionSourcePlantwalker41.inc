@@ -1,7 +1,7 @@
 // Genuine Plantwalker/TumbleSnow inheritance, shared by its five own prefabs.
 namespace {
 bool Tumble41Owned(const Plant*p)
-{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceTumble41Kind(d->kind);}
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceTumble41Kind(d->kind)||d->kind==4000);}
 Plant*Tumble41Resolve(const NativePlant41Key&key,bool live=true)
 {NativePlant41Facts f;if(!TryReadNativePlant41(key,f)||(live&&f.dead))return nullptr;return key.board->mPlants.DataArrayTryToGet(key.fullUid);}
 bool Tumble41Land(int s)
@@ -172,7 +172,8 @@ bool NativeSourcePlantwalker41Ground(const Plant*p,float&x,float&y)
 {const auto*d=GetNativePlantData(p);if(!Tumble41Owned(p)||!d->sourcePlantwalker41.ready)return false;x=d->sourcePlantwalker41.worldX;y=d->sourcePlantwalker41.worldY;return true;}
 bool GetNativeSourcePlantwalker41Pose(const Plant*p,const char*&state,float&seconds,const char*&outgoing,float&outSeconds,float&weight)
 {
- const auto*d=GetNativePlantData(p);if(!Tumble41Owned(p)||!SourcePlantwalker41AttackValid(d->sourceAttack41,d->batchShotCount))return false;
+ const auto*d=GetNativePlantData(p);if(d&&d->kind==4000)return GetNativeSourceNightWalker41Pose(p,state,seconds,outgoing,outSeconds,weight);
+ if(!Tumble41Owned(p)||!SourcePlantwalker41AttackValid(d->sourceAttack41,d->batchShotCount))return false;
  const auto&profile=SourcePlantwalker41Profile();const auto&t=d->sourceAttack41.timeline;FusionSourceGraph313Parameters input;
  if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
  const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float clock,const char*&name,float&time){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=s.nativeTrack;
@@ -194,7 +195,8 @@ void InfluenceNativeSourcePlantwalker41ByIce(Plant*p)
  p->mPlantMaxHealth=std::bit_cast<int32_t>(uint32_t(p->mPlantMaxHealth)+500u);s.iceFrozen=true;(void)RecoverNativeSourcePlant41(p,500);
 }
 bool NativeSourcePlantwalker41Crashed(Plant*p,Zombie*maker)
-{if(!Tumble41Owned(p)||GetNativePlantData(p)->kind!=1466)return false;ApplyNativeSourcePlantDamage(p,500,0,maker);return true;}
+{if(Tumble41Owned(p)&&GetNativePlantData(p)->kind==4000){if(!GetNativePlantData(p)->sourcePlantwalker41.dying)ApplyNativeSourcePlantDamage(p,20,0);return true;} // Optional Talent10 crush protection is off in the ordinary empty profile.
+ if(!Tumble41Owned(p)||GetNativePlantData(p)->kind!=1466)return false;ApplyNativeSourcePlantDamage(p,500,0,maker);return true;}
 bool NativeSourcePlantwalker41DamageMaker(Plant*p,Zombie*maker)
 {
  if(!Tumble41Owned(p)||GetNativePlantData(p)->kind!=1466||!maker)return true;
@@ -206,7 +208,7 @@ bool NativeSourcePlantwalker41DamageMaker(Plant*p,Zombie*maker)
 }
 void ProjectNativeSourcePlantwalker41Frame(NativeSnapshotFrame&frame)
 {
- for(auto&record:frame.plants){auto&d=record.data;if(!FusionUsesSource41Plant(d.kind)||!SourceTumble41Kind(d.kind)||!d.waterTargetId)continue;
+ for(auto&record:frame.plants){auto&d=record.data;if(!FusionUsesSource41Plant(d.kind)||(!SourceTumble41Kind(d.kind)&&d.kind!=4000)||!d.waterTargetId)continue;
   const bool present=std::any_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto&z){return z.id==d.waterTargetId&&z.data==d.waterTargetToken;});
   if(!present){d.waterTargetId=0;d.waterTargetToken=0;}}
 }

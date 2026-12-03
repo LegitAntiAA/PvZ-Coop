@@ -4973,6 +4973,14 @@
       "sourceFieldsSha256": "9005292fcf85f4fcc0108e9d31be0fe0946e7d72cfff351d1404f0e92b43db0b"
     },
     {
+      "id": 4000,
+      "name": "Alpha Legionnaire",
+      "introduce": "<align=left><color=black>They are trapped in a battle whose ending was already decided, in a memory that cannot be escaped. Blizzard after blizzard erases every trace that they were ever here, while layer upon layer of ice seals away their unfinished vows. This place is the anchor of the story, and their eternal prison, like the endless blizzard and the ice that never melts.</color>",
+      "info": "An echo of the past that haunts the quiet camp.\n\n<color=black>Toughness: </color><color=#8B0000>500</color>\n<color=black>Damage: </color><color=#8B0000>50×2/1.67s</color>\n<color=black>Special: </color><color=#8B0000>Pursues the enemy closest to the camp (left edge of the map) in his lane. Leaves the battlefield to rest after reaching the rightmost edge or when near death, then returns to battle after 30s</color>",
+      "cost": "",
+      "sourceFieldsSha256": "41dc3f98c464883c36dc30168f946b3bea16c62a79ad83a674dbaab393df14f9"
+    },
+    {
       "id": 5000,
       "name": "SP Phoenix Drone",
       "introduce": "<align=left><color=black>Perhaps... conquering the skies was never the limit. After becoming a legend, could there still be another transformation waiting? Once again, the phoenix passes through the flames. Its new feathers shimmer brilliantly, carrying a piercing gaze within. \"It is time... to find the paulownia that belongs to me.\"</color>",

@@ -1,17 +1,20 @@
 #pragma once
 #include "FusionSourcePlantGraph41.h"
+#include "FusionSourceNightWalker41Rules.h"
 namespace LawnFusion {
 inline bool SourceTumble41Kind(uint16_t k){return k==41||k==1465||k==1466||k==1468||k==1475;}
 struct SourcePlantwalker41State {
  bool ready=false,startMove=false,signalUsed=false,iceFrozen=false;
  uint8_t towards=1;float rollSpeed=1,worldX=0,worldY=0;
+ bool dying=false;int32_t column=0; // Actual NightWalker isDying636 and dynamic Column268.
 };
 inline bool SourcePlantwalker41Fresh(const SourcePlantwalker41State&s)
-{return !s.ready&&!s.startMove&&!s.signalUsed&&!s.iceFrozen&&s.towards==1&&s.rollSpeed==1&&!s.worldX&&!s.worldY;}
+{return !s.ready&&!s.startMove&&!s.signalUsed&&!s.iceFrozen&&s.towards==1&&s.rollSpeed==1&&!s.worldX&&!s.worldY&&!s.dying&&!s.column;}
 inline bool SourcePlantwalker41Valid(uint16_t k,const SourcePlantwalker41State&s)
-{return SourceTumble41Kind(k)&&s.ready&&s.towards<=1&&(s.rollSpeed==1.f||s.rollSpeed==.2f)&&
+{return (SourceTumble41Kind(k)||k==4000)&&s.ready&&s.towards<=1&&(s.rollSpeed==1.f||s.rollSpeed==.2f)&&
  std::isfinite(s.worldX)&&std::isfinite(s.worldY)&&std::abs(s.worldX)<16384&&std::abs(s.worldY)<16384&&
- ((k==1465||k==1466)||!s.signalUsed)&&(k==1468||!s.iceFrozen);}
+ ((k==1465||k==1466)||!s.signalUsed)&&(k==1468||!s.iceFrozen)&&
+ (k==4000?(s.rollSpeed==1&&s.column>=-1024&&s.column<=1024):!s.dying&&!s.column);}
 bool ReadNativeSourcePlantwalker41Graph(const Plant*,FusionSourceGraph313Parameters&);
 bool MoveNativeSourcePlantwalker41Root(Plant*,const SourceAttackTimeline41&,const SourceAttackTimeline41&,float);
 inline bool SourcePlantwalker41ExternalFade(SourceAttackPhase41 from,SourceAttackPhase41 to,float seconds)
