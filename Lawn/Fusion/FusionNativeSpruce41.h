@@ -14,6 +14,8 @@ bool IsNativeSourceSpruce41Projectile(const Projectile*);
 // Real source101 factory, used by SnowShield50 and later source NPC callers.
 bool CanCreateNativeSourceSnowBall41(Board*,int row,int raw,uint8_t way,bool enemy,std::string*error=nullptr,bool shootByZombie=false);
 Projectile* CreateNativeSourceSnowBall41(Board*,int row,float x,float y,int raw,uint8_t way,bool enemy,bool shootByZombie=false);
+// Same actual101/224 class, parent-free SetBullet defaults; explicit real report.
+Projectile* CreateNativeSourceSnowBallClass41(Board*,int row,float x,float y,uint16_t kind,int raw,bool enemy,int report=-1);
 bool IsNativeSourceSnowBall41Projectile(const Projectile*);
 bool ApplyNativeSourceSnowBall41Impact(Projectile*,Zombie*);
 bool ApplyNativeSourceSnowBall41PlantImpact(Projectile*,Plant*);

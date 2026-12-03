@@ -1,3 +1,4 @@
+#include "FusionNativeThornsAloes1409_41.h"
 #include "FusionNativePuffSquash1370_41.h"
 #include "FusionSourcePuffSquash1370_41Rules.h"
 #include "FusionNativeSunStar1307_41.h"
@@ -813,6 +814,7 @@ bool ChargeNativeSnowBasic41(Plant*p)
     if(ChargeNativeSourceWaterShield1470_41(p))return true;
     if(ChargeNativeSourceSword1469_41(p))return true;
     if(ChargeNativeLichen41(p))return true;
+    if(ChargeNativeSourceThornsAloes1409_41(p))return true;
     if(ChargeNativeSourceLotusAloes1227_41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);
     d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+1u);
@@ -821,6 +823,7 @@ bool ChargeNativeSnowBasic41(Plant*p)
 }
 void InfluenceNativeSnowBasic41ByIce(Plant*p)
 {
+    InfluenceNativeSourceThornsAloes1409ByIce41(p);
     InfluenceNativeSourceLotusAloes1227ByIce41(p);
     if(!SnowBasic41Host(p)||GetNativePlantData(p)->kind!=38)return;
     auto*d=GetNativePlantData(p);d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+14u);

@@ -77,6 +77,17 @@ Projectile* CreateNativeSourceSnowBall41(Board*b,int row,float x,float y,int raw
  p->mVelX=way==8?0.f:float((way==6?-.06:.06)*kFusionBasePixelsX);if(way==8)p->mAccZ=.000981f*float(GetNativeFusionPixelsY(b));p->mRotation=p->mRotationSpeed=0;
  p->mShadowY=y+float(.7*GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
 }
+Projectile* CreateNativeSourceSnowBallClass41(Board*b,int row,float x,float y,uint16_t kind,int raw,bool enemy,int report)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||row<0||row>=GetNativeFusionRowCount(b)||
+  !std::isfinite(x)||!std::isfinite(y)||raw<0||(kind!=101&&kind!=224)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
+ NativeProjectileData d;d.kind=kind;d.damage=raw;d.isZombieBullet=enemy;if(!PrepareNativeProjectileSource41(d,report,8)||
+  !NativeProjectileMetadataValid(d,PROJECTILE_PEA,MOTION_LOBBED)||!EnsureNativeSnowBall363Resources(b)||!EnsureNativeProjectileVisuals(b,kind))return nullptr;
+ auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;p->ProjectileInitialize(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_PEA);
+ p->mMotionType=MOTION_LOBBED;if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}
+ p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelX=p->mVelY=p->mVelZ=0;p->mAccZ=.0014715f*float(GetNativeFusionPixelsY(b));
+ p->mProjectileAge=p->mNumPierced=0;p->mRotation=p->mRotationSpeed=0;p->mShadowY=y+.7f*float(GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);return p;
+}
 bool ApplyNativeSourceSnowBall41Impact(Projectile*p,Zombie*z)
 {
  if(!IsNativeSourceSnowBall41Projectile(p))return false;

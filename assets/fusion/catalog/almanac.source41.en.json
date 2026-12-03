@@ -4677,6 +4677,14 @@
       "sourceFieldsSha256": "60e7240c54c9fc9287e634073dce008dcd7b8535424e96679569a9f78ab6a6b2"
     },
     {
+      "id": 1409,
+      "name": "Aloe Nivea",
+      "introduce": "<align=left><color=black>In snowball throwing, Aloe Nivea is a genius. With just a single leaf, he can accurately throw snowballs the size of fists, even juggling multiple at once. The only problem is his catching skills: snowballs often end up hitting his own head.</color>",
+      "info": "Aloe Nivea continuously throws snowballs, keeping plants refreshed and chilled.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s (black snowballs)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Immune to freeze and glaciation.\n<color=black>•</color> Gains 1/15 ice charge when affected by freeze or Ice-shroom effects.\n<color=black>•</color> Continuously throws snowballs at itself if no zombie is in range; if it has a target, there is a 25% chance to switch to throwing black snowballs at zombies.\n<color=black>•</color> When throwing white snowballs, can consume 3 ice charges to additionally throw white snowballs to each plant in front as far as 3 tiles ahead.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Hoarfrost Lichen</color>\n",
+      "sourceFieldsSha256": "cb173499c86fa01059085a739035b4978f76aef02d4c2c40c25c569de5d954e1"
+    },
+    {
       "id": 1411,
       "name": "Debris-pult",
       "introduce": "<align=left><color=black>Debris-pult is especially skilled at attaching other projectiles behind butter, launching surprise attacks against zombies who underestimate butter-based strikes. He also uses this technique to \"borrow\" teammates' lunches.</color>",

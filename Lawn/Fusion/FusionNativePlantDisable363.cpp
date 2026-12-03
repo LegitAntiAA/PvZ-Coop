@@ -1,3 +1,4 @@
+#include "FusionNativeThornsAloes1409_41.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
@@ -36,6 +37,7 @@ void RestoreIntervals(Plant* p)
   auto next=d->sourceAttack41;if(TrySourceMutableAttackReenabled41(next))d->sourceAttack41=std::move(next);return;
  }
  if(auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::Shooter){
+  if(IsNativeSourceThornsAloes1409_41(p))(void)RestoreNativeSourceThornsAloes1409Clock41(p);
   if(IsNativeSourceSolarLunar41(p))(void)RestoreNativeSourceSolarLunarClock41(p);
   if(IsNativeSourceCabbageCannon41(p))(void)RestoreNativeSourceCabbageCannonClock41(p);
   else if(IsNativeSourceHamburger243Plant41(p))(void)RestoreNativeSourceHamburger243Clock41(p);
@@ -111,13 +113,13 @@ bool ActivateNativeManualPlant363(Plant*p)
 bool CanDisableNativePlant363(const Plant* p)
 {
  if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;const auto* d=GetNativePlantData(p);
- if(FusionSourcePlantDisable363Immune(d->kind))return true;
+ if(IsNativeSourceThornsAloes1409_41(p)||FusionSourcePlantDisable363Immune(d->kind))return true;
  return FusionPlantDisable363ViewValid(d->disable363)&&d->disable363.size()<65535&&p->mApp->ReanimationTryToGet(p->mBodyReanimID)!=nullptr;
 }
 bool DisableNativePlant363(Plant* p,uint16_t ticks)
 {
  NativeSource41DefenderTryDisabled(p); // Pot virtual TryBeDisable always resets AttributeCountdown after the base attempt.
- if(!ticks||ticks>kFusionSnowBallDisable363Ticks||!CanDisableNativePlant363(p))return false;auto* d=GetNativePlantData(p);if(FusionSourcePlantDisable363Immune(d->kind))return true;
+ if(!ticks||ticks>kFusionSnowBallDisable363Ticks||!CanDisableNativePlant363(p))return false;(void)ChargeNativeSourceThornsAloes1409_41(p);auto* d=GetNativePlantData(p);if(IsNativeSourceThornsAloes1409_41(p)||FusionSourcePlantDisable363Immune(d->kind))return true;
  std::vector<uint16_t> next;if(!TryAddFusionPlantDisable363(d->disable363,next,ticks))return false;
  auto* c=GetNativeContext(p->mBoard);if(!c)return false;auto& state=c->plantDisables363[UID(p)];state.epoch=c->epoch;state.lastTick=p->mBoard->mMainCounter;state.clocks=Clocks(p);d->disable363=std::move(next);ApplyNativePlantDisable363Color(p);return true;
 }

@@ -282,6 +282,8 @@ inline bool NativeSourceSnowBall41Metadata(const NativeProjectileData&d,Projecti
   !NativeNew268ProjectileExtrasClear(d)||d.hitLatched||d.umbrellaed||d.goldAttracted||d.sourceCapturedAttack41||
   d.sourceUnmodifiedDamage369||d.sourceSteelAttack370||d.sourceSteelFactor370||d.sourceSteelHits370||
   ((d.sourceParentId41==0)!=(d.sourceParentToken41==0)))return false;
+ if(!d.sourceParentId41&&d.kind==224&&!d.isZombieBullet&&!d.sourceShootByZombie41&&!d.specialType&&d.sourceMovingWay41==8&&motion==MOTION_LOBBED&&
+    ((d.sourceFromType41==1409&&FusionUsesSource41Plant(1409))||(d.sourceFromType41==1369&&FusionUsesSource41Plant(1369))))return true;
  if(d.sourceParentId41){
    if(d.sourceShootByZombie41||!(FusionUsesSource41Plant(1406)||(d.sourceFromType41==1416&&FusionUsesSource41Plant(1416)))||(d.sourceFromType41!=-1&&!FusionFindPlant(d.sourceFromType41)))return false;
   return (d.sourceMovingWay41==5&&d.specialType==2&&motion==MOTION_STAR&&d.isZombieBullet==(d.kind==101))||
