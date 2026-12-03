@@ -485,7 +485,7 @@ bool CherryLand41(int status) {
  if(status<0)return false;switch(status){case 1:case 7:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:return false;default:return true;}
 }
 bool GatherCherryArea41(CherryArea41& a,const NativeSourceBlastAfter41* after=nullptr) {
- if(after&&(!after->ready||!after->apply))return false;
+ if(after&&(!after->ready||(!after->apply&&!after->beforeDamage)))return false;
  if(!a.Same()||a.app->NetIsClient()||!NativeSourceDamage41WorldSupported(a.board)||
     a.report< -1||a.report>=65535||(a.report!=-1&&(!FusionUsesSource41Plant(uint16_t(a.report))||!FusionFindPlant(a.report)))||
     !std::isfinite(a.x)||!std::isfinite(a.y)||a.row<0||a.row>=GetNativeFusionRowCount(a.board)+(a.board->StageHasRoof()?1:0)||
@@ -561,6 +561,7 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
             // Exact BombCherry: onZombie callback, then TimeBomb.Charge,
             // then damage dispatch. IceCherry's callback is virtual SetFreeze10.
             if(variant==3){(void)ApplyNativeColdFreeze(z,1000,0);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
+            if(after&&after->beforeDamage){after->beforeDamage(z,after->context);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(GetNativeSourceZombieData(z)->sourceTimeBomb41.present){(void)ChargeNativeSourceTimeBomb41(z,damage);if(!area.Same())return true;z=area.Resolve(ref);if(!z)continue;}
             if(variant==1){
                 // Actual449D3D creates one ordinary Sun at the blast position BEFORE Charred, even when the target survives.
@@ -571,7 +572,7 @@ bool ApplyNativeSourceCherry269ExplosionAt(Board* b,float x,float y,int row,int 
             if(variant==0||variant==1||variant==3)ApplyNativeSourceCharred315(z,damage,sourceFromType);
             else ApplyNativeSourceTypedDamage41(z,10,damage,sourceFromType,false);
             if(!area.Same())return true;
-            if(after){z=b->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.id)after->apply(z,after->context);if(!area.Same())return true;}
+            if(after&&after->apply){z=b->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId==ref.id)after->apply(z,after->context);if(!area.Same())return true;}
         }
         if(!area.Same())return true;
         for(auto key:area.plants){

@@ -16,9 +16,9 @@ struct SourceShooterGroup41State {
  SourceShooterParent41State parent;
  std::vector<float> delayedFumes; // Each real ThreeFume async invocation owns its .2s continuation.
 };
-struct SourceTimeBomb41State {bool present=false;float seconds=0,offsetX=0,offsetY=0;int32_t damage=0,report=-1;};
+struct SourceTimeBomb41State {bool present=false;float seconds=0,offsetX=0,offsetY=0;int32_t damage=0,report=-1;float chargeSeconds=-1;float basis0=1,basis1=0,basis2=0,basis3=1;};
 inline bool SourceTimeBomb41Valid(const SourceTimeBomb41State&s)
-{return std::isfinite(s.seconds)&&std::isfinite(s.offsetX)&&std::isfinite(s.offsetY)&&s.seconds>=0&&s.seconds<=6.02f&&s.damage>=0&&(s.present||(!s.seconds&&!s.offsetX&&!s.offsetY&&!s.damage&&s.report==-1));}
+{return std::isfinite(s.seconds)&&std::isfinite(s.offsetX)&&std::isfinite(s.offsetY)&&s.seconds>=0&&s.seconds<=6.02f&&s.damage>=0&&std::isfinite(s.chargeSeconds)&&s.chargeSeconds>=-1&&s.chargeSeconds<=6.02f&&std::isfinite(s.basis0)&&std::isfinite(s.basis1)&&std::isfinite(s.basis2)&&std::isfinite(s.basis3)&&(s.present||(!s.seconds&&!s.offsetX&&!s.offsetY&&!s.damage&&s.report==-1&&s.chargeSeconds==-1&&s.basis0==1&&!s.basis1&&!s.basis2&&s.basis3==1));}
 inline bool SourceShooterGroup41StateValid(uint16_t kind,bool source,const SourceShooterGroup41State&s)
 {
  if(!SourceShooterParent41StateValid(s.parent)||!std::isfinite(s.seconds)||!std::isfinite(s.countdown)||!std::isfinite(s.shootSpeed)||!std::isfinite(s.selfSpeed)||!std::isfinite(s.burstWait)||!std::isfinite(s.burstX)||!std::isfinite(s.burstY)||!std::isfinite(s.edgeWait))return false;

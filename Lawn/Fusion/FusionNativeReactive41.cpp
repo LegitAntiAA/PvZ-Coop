@@ -222,7 +222,7 @@ bool ExplodeMine(Plant* p) {
 bool ContactTarget41(Plant* p,Zombie* z) {
  const auto* zd=GetNativeSourceZombieData(z);if(!zd||!z||z->mDead||z->mRow!=p->mRow||z->mMindControlled||zd->beforeDying)return false;
  const int s=GetNativeFusionZombieStatus(z),kind=GetNativePlantData(p)->kind;
- if(kind==1044)return s!=1&&s!=10;
+ if(kind==1044||kind==1451)return s!=1&&s!=10;
  // SmallIce575110 invokes base Plant.SearchUniqueZombie4D2790 after its
  // explicit BeforeDying/MC/HasBuff(Freeze2) tests.
  return z->mIceTrapCounter==0&&s!=1&&s!=3&&s!=7&&s!=9&&s!=10&&s!=12&&s!=16&&!(s>=20&&s<=24)&&s!=44;
@@ -238,7 +238,9 @@ bool ContactTouches41(Plant* p,Zombie* z) {
  }
  return false;
 }
+#include "FusionSourceCherryPuff1451_41.inc"
 bool DoomPuff41Explode(Plant* p) {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==1451)return CherryPuff1451Explode41(p);
  auto* d=GetNativePlantData(p);if(!d||d->kind!=1044||!FusionUsesSource41Plant(d->kind))return false;
  if(d->deathEventFlags&1)return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly)return true;
@@ -321,7 +323,7 @@ bool UpdateContactReactive41(Plant* p) {
  World world(p->mBoard);const auto uid=p->mBoard->mPlants.DataArrayGetID(p);const auto token=d->instanceToken;const auto id=p->mNetId;
  Zombie* z=nullptr;while(world.b->IterateZombies(z))if((SourceContactMine41Kind(d->kind)?ContactMine41Target(p,z):ContactTarget41(p,z))&&ContactTouches41(p,z)) {
   if(SourceContactMine41Kind(d->kind)){p->mState=STATE_DOINGSPECIAL;p->Die(0);return true;}
-  if(d->kind==1044){DoomPuff41Explode(p);}
+  if(d->kind==1044||d->kind==1451){DoomPuff41Explode(p);}
   else {
    float x=0,y=0;if(!RootPoint(p,x,y))return true;const int order=p->mRenderOrder;
    // Return value is deliberately ignored: source consumes this plant after
@@ -622,6 +624,7 @@ bool UpdateNativeReactive41(Plant* p) {
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
  if(d->kind==1303){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomSea1303Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
+ if(d->kind==1451){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(d->kind==1198){SourceAttackTimelinePose41 pose;if(!GetNativeSourceJalaStar1198Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1043){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomFume1043Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1173){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
@@ -651,7 +654,7 @@ void NativeReactive41Removing(Plant* p,int reason) {
  if(d->kind==977){UltimateJalapenoDeath41(p);return;}
  if(!SourceContactReactive41Kind(d->kind))return;
  if(SourceContactMine41Kind(d->kind)){if(reason==0&&p->mState==STATE_DOINGSPECIAL)ExplodeContactMine41(p);return;}
- if(d->kind==1044)DoomPuff41Explode(p);
+ if(d->kind==1044||d->kind==1451)DoomPuff41Explode(p);
 }
 
 void InitializeNativeSourceCrater41(GridItem*g,float x,float y){

@@ -3657,9 +3657,27 @@ bool NativeZombieVisuals::MiasmaRootCore41(const Zombie* zombie,std::array<Miasm
 }
 bool NativeZombieVisuals::Matrix313(const Zombie* zombie,const char* path,std::array<float,6>& result) const
 {
-    const auto* data=GetNativeSourceZombieData(zombie);if(!data||!path||!SharedKind316(data->kind)||zombie->mApp!=mImpl->app)return false;
+    const auto* data=GetNativeSourceZombieData(zombie);if(!data||!path||zombie->mApp!=mImpl->app)return false;
     const auto found=mImpl->models.find(data->kind);if(found==mImpl->models.end())return false;
-    const auto& model=*found->second;Pose316 pose;if(!SharedPose316(zombie,model,pose,true))return false;
+    const auto& model=*found->second;Pose316 pose;
+    if(SharedKind316(data->kind))
+    {if(!SharedPose316(zombie,model,pose,true))return false;}
+    else
+    {
+        const char* state=nullptr;float phase=0,sx=0,sy=0;
+        if(!SourcePose273(zombie,state,phase)||!state||!const_cast<Zombie*>(zombie)->GetShadowCenter(sx,sy))return false;
+        if(data->kind==8&&zombie->mShieldHealth<=0&&!const_cast<Zombie*>(zombie)->IsDeadOrDying())
+            state=zombie->mIsEating?"attack_":data->originSpeed>kFusionZombieWalk2Threshold?"walk1_":"walk_";
+        state=PresentationState(model,state);if(!state)return false;
+        const auto duration=model.durations.find(state);if(duration==model.durations.end())return false;
+        pose.state=state;pose.seconds=phase*duration->second;pose.options=model.options;
+        SpecialPose(zombie,model,pose.options);if(!DayPose273(zombie,model,pose.options))return false;
+        pose.options.rootFlipX=const_cast<Zombie*>(zombie)->IsWalkingBackwards();
+        if(!JacksonPose292(zombie,model,pose.options)||!JackboxPose300(zombie,model,pose.options))return false;
+        pose.pixels=kPixelsPerSourceUnit*zombie->mScaleZombie;
+        pose.rootX=sx-(pose.options.rootFlipX?-model.shadowX:model.shadowX)*pose.pixels;
+        pose.rootY=sy+model.shadowY*pose.pixels;
+    }
     std::array<float,6> value;
     if(!model.animation.TryGetNodeTransform(path,value,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
     const std::array<float,6> pending{pose.pixels*value[0],-pose.pixels*value[1],pose.pixels*value[2],-pose.pixels*value[3],

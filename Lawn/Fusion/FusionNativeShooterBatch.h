@@ -2,6 +2,7 @@
 #define LAWN_FUSION_NATIVE_SHOOTER_BATCH_H
 
 #include "FusionShooterBatchRules.h"
+#include <array>
 #include "FusionSourceGatling41Rules.h"
 #include "FusionSourceThreeGatling1271_41Rules.h"
 #include "FusionSourceNutGatling1423_41Rules.h"
@@ -89,6 +90,8 @@ void InitializeNativeSourceScaredyPot41(Plant*);
 void UpdateNativeSourceScaredyPot41(Plant*);
 void RemoveNativeSourceScaredyPot41(Plant*);
 bool ApplyNativeSourceLaserModifiers41(Plant*,int row,float x,float y,float length);
+bool GetNativeSourceTimeBombTransform41(const Zombie*,std::array<float,6>&);
+bool CanSetNativeSourceTimeBomb41(Zombie*,int raw,int report);
 bool SetNativeSourceTimeBomb41(Zombie*,int raw,int report);
 bool ChargeNativeSourceTimeBomb41(Zombie*,int raw);
 bool UpdateNativeSourceTimeBomb41(Zombie*);

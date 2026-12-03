@@ -33,7 +33,7 @@ inline bool SourceBombExtra41Kind(uint16_t k){return k==1002||k==1252||k==1308||
 inline bool SourceReactive41ClockKind(uint16_t k) {return k==1198||k==1227||k==211||k==4000||k==4001||k==1426||k==1353||k==1043||k==1173||k==41||k==1465||k==1466||k==1468||k==1475||SourceLichen41Kind(k)||SourceSeedEffect41Kind(k)||k==228||k==364||k==1277||k==981||k==305||k==990||k==995||k==992||k==1249||SourceMine41Kind(k)||SourceIceInstant41Kind(k);}
 inline bool SourceReactive41BlastKind(uint16_t k) {return SourceDoomLeaf41Kind(k)||k==2||k==11||k==16||k==40||k==1040||k==1336||k==1384||SourceBombExtra41Kind(k)||SourceSeedEffect41Kind(k);}
 inline bool SourceContactMine41Kind(uint16_t k) {return k==1162||k==1163;}
-inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||SourceContactMine41Kind(k);}
+inline bool SourceContactReactive41Kind(uint16_t k) {return k==1036||k==1044||k==1451||SourceContactMine41Kind(k);}
 // Source typed ancestry, not an admission list: property setter requires a
 // real canonical PotatoMine clock for these possible world-factory results.
 inline bool SourceContactMine41FuturePotato(uint16_t k) {

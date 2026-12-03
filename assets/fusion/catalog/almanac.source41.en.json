@@ -4765,6 +4765,14 @@
       "sourceFieldsSha256": "7f42bf8b5b37172cdc1deff0c14a7c593ec35afcb7cd8a5756c16494a3cf39a1"
     },
     {
+      "id": 1451,
+      "name": "Cherry Pop",
+      "introduce": "<align=left><color=black>Cherry Pops are mischievous and cheerful. They love parties and games, and whenever someone has a birthday, they jump onto the birthday cake to give the birthday boy or girl a fright. They're very confident in their own flavor and texture: definitely crispier and juicier than the cherries that normally go on cakes.</color>",
+      "info": "Cherry Pop attaches a half-ripe cherry to zombies, which produces a stronger explosion after a delay.\n\n<color=black>Damage: </color><color=#8B0000>900 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant, can be stacked.\n<color=black>•</color> Upon contact with a non-flying Zombie or dying, attaches a half-ripe cherry with base damage equal to its own attack power to a random Zombie within 1.5 tiles, then deals Cherry explosion damage in a 1.5-tile radius (same effect as Cherry Bomb explosion).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cherry Bomb > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "6c4f3b418a58b197dfb758c0070be05aae178ada61a38d82a28136b5fd647422"
+    },
+    {
       "id": 1452,
       "name": "Hungry-shroom",
       "info": "When scared, Hungry-shroom swallows nearby Zombies and spits out chunks of corpses to attack once the threat has passed.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When scared, swallows up to 3 Zombies within a 3×3 area. This effect then enters a 40s CD, during which it fires ground-rolling chunks of corpses with infinite pierce.</color>",

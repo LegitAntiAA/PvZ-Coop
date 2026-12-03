@@ -682,6 +682,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==964){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);

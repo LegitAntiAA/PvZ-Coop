@@ -13,7 +13,7 @@ class Board;
 class Coin;class GridItem;
 class LawnApp;
 class Plant;
-class Projectile;
+class Projectile;class Zombie;
 namespace Sexy { class Graphics; }
 
 namespace LawnFusion
@@ -52,6 +52,8 @@ public:
     bool EnsurePortrait(uint16_t kind, std::string& error);
     bool EnsureEquipment(uint8_t factoryType,std::string& error);
     bool DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const;
+    bool EnsureSourceTimeBomb41(std::string& error);
+    bool DrawSourceTimeBomb41(Sexy::Graphics*,Zombie*) const;
     bool EnsureFertilize269(std::string& error);
     bool DrawFertilize269(Sexy::Graphics*,Coin*) const;
     bool EnsureCompanion(FusionCompanion269Family family,bool smallVariant,std::string& error);

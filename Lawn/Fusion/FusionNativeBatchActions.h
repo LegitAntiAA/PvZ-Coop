@@ -1,4 +1,4 @@
-﻿#ifndef LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
+#ifndef LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
 #define LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
 #include "FusionBatchActionRules.h"
 #include "../../SexyAppFramework/Rect.h"
@@ -45,7 +45,7 @@ void ApplyNativeBatchDoomAt(Board* board,float nativeShadowX,float nativeShadowY
 // Source41 synchronous ordinary-world continuation; callers preflight before
 // retiring their source actor. Explicit reportType is never inferred from UID.
 // Ephemeral source Action<Zombie> continuation. No world state/clock/VM.
-struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;bool receiveDestroyed=false;};
+struct NativeSourceBlastAfter41 {bool (*ready)(Zombie*,void*)=nullptr;void (*apply)(Zombie*,void*)=nullptr;void* context=nullptr;bool receiveDestroyed=false;void (*beforeDamage)(Zombie*,void*)=nullptr;};
 bool CanApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr,bool fix=false);
 bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr,bool fix=false);
 // BoardAction.SetSmallDoom48B270: opposite team, radius1.5, typed10/plant18, report-1.

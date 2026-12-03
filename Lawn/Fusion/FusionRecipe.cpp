@@ -157,6 +157,7 @@ const FusionRecipe kRecipes[] =
     {5, 1109, 1424}, // Fusion4.1 source acquisition
     {6, 0, 1018}, // SmallPuff + Peashooter -> PeaPuff
     {6, 1, 1031}, // SmallPuff + SunFlower -> SunShroom
+    {6, 2, 1451}, // Fusion4.1 source acquisition
     {6, 3, 1021}, // SmallPuff + WallNut -> PuffNut
     {6, 4, 1170}, // SmallPuff + PotatoMine -> PotatoPuff
     {6, 7, 6}, // SmallPuff + FumeShroom -> SmallPuff

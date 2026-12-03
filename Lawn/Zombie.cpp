@@ -69,6 +69,7 @@
 #include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativeFireActionBatch.h"
 #include "Fusion/FusionNativeShooterBatch.h"
+#include "Fusion/FusionNativeVisual.h"
 #include "Fusion/FusionNativeGarlic.h"
 #include "Fusion/FusionNativeEatEffect41.h"
 #include "Fusion/FusionNativeCold.h"
@@ -5418,6 +5419,9 @@ void Zombie::Update()
 
     mZombieAge++;
     {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+     LawnFusion::UpdateNativeSourceTimeBomb41(this);
+     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
      LawnFusion::UpdateNativeSourceSuperHypnoTransform41(this);
      if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
     {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
@@ -5805,7 +5809,6 @@ void Zombie::UpdatePlaying()
     LawnFusion::Perf377::Scope sample377(LawnFusion::Perf377::Counter::ZombieSamplePlaying,SampleZombiePerf377(this));
     LawnFusion::UpdateNativeSpecialZombie269VehiclePendingDeath(this,LawnFusion::EmitNativeSpecialZombie269VehicleFx);
     if(mDead)return;
-    if(LawnFusion::UpdateNativeSourceTimeBomb41(this))return;
     LawnFusion::TickNativeWater268ZombieState(this);
     if (LawnFusion::UpdateNativeSourceZombieHealth(this)) return;
     if (LawnFusion::UpdateNativeSourceProjectile60(this)) return;
@@ -7903,6 +7906,7 @@ void Zombie::Draw(Graphics* g)
     {
         DrawIceTrap(g, aDrawPos, true);
     }
+    if(const auto*c=LawnFusion::GetNativeContext(mBoard);c&&c->visuals)c->visuals->DrawSourceTimeBomb41(g,this);
     if (mButteredCounter > 0 && LawnFusion::ShouldDrawNativeButter(this))
     {
         DrawButter(g, aDrawPos);

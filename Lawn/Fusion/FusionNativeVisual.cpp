@@ -800,6 +800,7 @@ PlantPackage{1038, "batch-1038", "portrait-batch-1038"},
 PlantPackage{1040,"plant-source41-1040","portrait-source41-1040",false},
 PlantPackage{1042, "batch-1042", "portrait-batch-1042"},
 PlantPackage{1043,"plant-source41-1043","portrait-source41-1043"},
+PlantPackage{1451,"plant-source41-1451","portrait-source41-1451"},
 PlantPackage{1044,"plant-source41-1044","portrait-source41-1044",false},
 PlantPackage{1045,"plant-source41-1045","portrait-source41-1045",false},
 PlantPackage{1046, "batch-1046", "portrait-batch-1046"},
@@ -1427,7 +1428,7 @@ struct NativeVisuals::Impl
     std::unique_ptr<FusionAnimation> fertilize269,sourceRedLine41;
     std::array<std::unique_ptr<FusionAnimation>,10> sourceGraves41;
     std::map<int,std::unique_ptr<FusionAnimation>> companions;
-    std::unique_ptr<FusionAnimation> laserBall269;
+    std::unique_ptr<FusionAnimation> laserBall269,sourceTimeBomb41;
     std::map<int,std::unique_ptr<FusionAnimation>> worldAux; // Asset cache only; no actor/clock domain.
     std::map<uint16_t, std::unique_ptr<ProjectileVisual>> projectiles;
     DWORD resourceThread = 0;
@@ -2080,6 +2081,29 @@ bool NativeVisuals::Load(LawnApp* app, std::string& error)
     }
     catch (const std::exception& exception)
     { if (app) app->CleanSharedImages(); error = stage+exception.what(); return false; }
+}
+
+bool NativeVisuals::EnsureSourceTimeBomb41(std::string& error) {
+ if(!mImpl){error="source TimeBomb visual context unavailable";return false;}if(mImpl->sourceTimeBomb41){error.clear();return true;}
+ try {
+  const auto path=mImpl->root/"aux-source41-time-bomb"/"animation.json";const auto source=ReadPackage(path);
+  if(source.at("sourcePrefab")!="Resources/items/timebomb/TimeBomb.prefab")throw std::runtime_error("source TimeBomb prefab differs");
+  auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,{},&source);
+  if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("charge")!=0||model->GetStateSpeed("idle",0)!=1||model->GetStateSpeed("charge",0)!=1||
+   std::abs(model->GetStateDurationSeconds("idle",1)-1.f)>1e-5f||std::abs(model->GetStateDurationSeconds("charge",1)-.16666667f)>1e-5f)throw std::runtime_error("source TimeBomb controller differs");
+  mImpl->sourceTimeBomb41=std::move(model);error.clear();return true;
+ }catch(const std::exception&ex){error=ex.what();return false;}
+}
+bool NativeVisuals::DrawSourceTimeBomb41(Sexy::Graphics*g,Zombie*z) const {
+ const auto*d=GetNativeSourceZombieData(z);if(!d||!d->sourceTimeBomb41.present)return false;if(!g||!mImpl||!mImpl->sourceTimeBomb41||z->mDead)return true;
+ std::array<float,6> m;if(!GetNativeSourceTimeBombTransform41(z,m))return true;FusionAnimationDrawOptions options;options.useBoardBasis=true;options.boardBasis={m[0],m[1],m[2],m[3]};
+ const auto&s=d->sourceTimeBomb41;const char*state="idle";float seconds=s.seconds;
+ // Exact TimeBomb controller: charge self-restart through Any at fade0,
+ // then idle at exit.75 with fixed fade.25; neither state has Speed.
+ constexpr float exit=.16666667f*.75f;
+ if(s.chargeSeconds>=0){if(s.chargeSeconds<exit){state="charge";seconds=s.chargeSeconds;}
+  else{seconds=s.chargeSeconds-exit;if(seconds<.25f)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{"charge",s.chargeSeconds,seconds/.25f};}}
+ mImpl->sourceTimeBomb41->DrawPose(g,m[4]-z->mX,m[5]-z->mY,1,state,seconds,nullptr,-1,1,&options);return true;
 }
 
 bool NativeVisuals::EnsureEquipment(uint8_t factory,std::string& error)
@@ -2777,6 +2801,8 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         {for(uint16_t sound:{0,1,2,3,4,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("source1208 portal shot sound unavailable");}
         if(needs.plants.contains(1355)&&FusionUsesSource41Plant(1355))
         {stage="source1355 death explosion: ";if(!EnsureNativeSourceEffect269(mImpl->app->mBoard,105,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,70))throw std::runtime_error(error.empty()?"source1355 effect/audio unavailable":error);}
+        if((needs.plants.contains(1451)&&FusionUsesSource41Plant(1451))||(needs.plants.contains(1330)&&FusionUsesSource41Plant(1330))||(needs.plants.contains(1331)&&FusionUsesSource41Plant(1331)))
+        {if(!EnsureSourceTimeBomb41(error)||!EnsureNativeSourceEffect269(mImpl->app->mBoard,127,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40))throw std::runtime_error(error.empty()?"source TimeBomb resources unavailable":error);}
         if(needs.plants.contains(305)&&FusionUsesSource41Plant(305))
         {stage="source305 summon closure: ";const uint16_t choices[]={212,223,220};if(!EnsureNativeSourceZombieClosure280(mImpl->app->mBoard,choices,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,41))throw std::runtime_error(error.empty()?"source305 summon resource unavailable":error);}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&(kind==364||kind==1277))

@@ -44,33 +44,64 @@ bool ApplyNativeSourceLaserModifiers41(Plant*source,int row,float x,float y,floa
  }
  if(hitType==2&&ResolveNativeAttributePlant41(key))LawnNet::NetPlaySourceSound284(key.app,70,.5f,1.f);return true;
 }
-bool SetNativeSourceTimeBomb41(Zombie*z,int raw,int report)
-{
- auto*d=GetNativeSourceZombieData(z);if(!d||!Host(z)||z->mDead||raw<0||(report!=-1&&!FusionFindPlant(report)))return false;
- if(d->sourceTimeBomb41.present)return false;
- std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false;float x=0,y=0;
- if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active||!n||!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;
- float left=polygon[0].x,right=left,top=polygon[0].y,bottom=top;for(unsigned i=1;i<n;++i){left=(std::min)(left,polygon[i].x);right=(std::max)(right,polygon[i].x);top=(std::min)(top,polygon[i].y);bottom=(std::max)(bottom,polygon[i].y);}
- SourceTimeBomb41State state;state.present=true;state.damage=raw;state.report=report;state.offsetX=((left+right)*.5f-x)/float(kFusionBasePixelsX);state.offsetY=((top+bottom)*.5f-y)/float(GetNativeFusionPixelsY(z->mBoard));d->sourceTimeBomb41=state;return true;
+namespace {
+bool TimeBomb41InitialState(Zombie*z,int raw,int report,SourceTimeBomb41State&state) {
+ auto*d=GetNativeSourceZombieData(z);if(!d||!Host(z)||z->mDead||raw<0||(report!=-1&&!FusionFindPlant(report))||d->sourceTimeBomb41.present)return false;
+ auto*c=GetNativeContext(z->mBoard);std::string error;if(!c||!c->visuals||!c->visuals->EnsureSourceTimeBomb41(error))return false;
+ std::array<MiasmaPoint41,8> poly{};uint8_t n=0;bool active=false;std::array<float,6> m;
+ if(!QueryNativeSourceRawRootCollider41(z,poly,n,active)||!n||!GetNativeSourceZombieMatrix313(z,"",m))return false;
+ float l=poly[0].x,r=l,t=poly[0].y,b=t;for(unsigned i=1;i<n;++i){l=(std::min)(l,poly[i].x);r=(std::max)(r,poly[i].x);t=(std::min)(t,poly[i].y);b=(std::max)(b,poly[i].y);}
+ const float det=m[0]*m[3]-m[1]*m[2];if(!std::isfinite(det)||std::abs(det)<1e-8f)return false;
+ const float x=(l+r)*.5f-m[4],y=(t+b)*.5f-m[5],px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(z->mBoard));
+ state={};state.present=true;state.damage=raw;state.report=report;
+ state.offsetX=(m[3]*x-m[2]*y)/det;state.offsetY=(-m[1]*x+m[0]*y)/det;
+ // SetParent(zombie.transform,true): preserve initial world scale/rotation.
+ // The .3 prefab root scale remains in its exact model, once.
+ state.basis0=m[3]*px/det;state.basis1=-m[1]*px/det;state.basis2=m[2]*py/det;state.basis3=-m[0]*py/det;
+ return SourceTimeBomb41Valid(state);
 }
-bool ChargeNativeSourceTimeBomb41(Zombie*z,int raw)
-{
+bool TimeBomb41World(Board*b,LawnApp*app,uint64_t serial,uint32_t epoch) {
+ const auto*c=app&&app->mBoard==b?GetNativeContext(b):nullptr;return c&&!c->adventureTeardown&&c->epoch==epoch&&GetNativeContextLifetimeSerial41(b)==serial;
+}
+}
+bool GetNativeSourceTimeBombTransform41(const Zombie*z,std::array<float,6>&out) {
+ const auto*d=GetNativeSourceZombieData(z);std::array<float,6> p;if(!d||!d->sourceTimeBomb41.present||!GetNativeSourceZombieMatrix313(z,"",p))return false;const auto&s=d->sourceTimeBomb41;
+ out={p[0]*s.basis0+p[2]*s.basis1,p[1]*s.basis0+p[3]*s.basis1,p[0]*s.basis2+p[2]*s.basis3,p[1]*s.basis2+p[3]*s.basis3,
+ p[0]*s.offsetX+p[2]*s.offsetY+p[4],p[1]*s.offsetX+p[3]*s.offsetY+p[5]};
+ return std::all_of(out.begin(),out.end(),[](float v){return std::isfinite(v);});
+}
+bool CanSetNativeSourceTimeBomb41(Zombie*z,int raw,int report) {SourceTimeBomb41State state;return TimeBomb41InitialState(z,raw,report,state);}
+bool SetNativeSourceTimeBomb41(Zombie*z,int raw,int report) {
+ SourceTimeBomb41State state;if(!TimeBomb41InitialState(z,raw,report,state))return false;GetNativeSourceZombieData(z)->sourceTimeBomb41=state;return true;
+}
+bool ChargeNativeSourceTimeBomb41(Zombie*z,int raw) {
  auto*d=GetNativeSourceZombieData(z);if(!d||!Host(z)||z->mDead||!d->sourceTimeBomb41.present||raw<0)return false;
- const int64_t next=int64_t(d->sourceTimeBomb41.damage)+raw/4;if(next>(std::numeric_limits<int>::max)())return false;d->sourceTimeBomb41.damage=int(next);return true;
+ const int64_t next=int64_t(d->sourceTimeBomb41.damage)+raw/4;if(next>(std::numeric_limits<int>::max)())return false;
+ d->sourceTimeBomb41.damage=int(next);d->sourceTimeBomb41.chargeSeconds=0;return true; // Actual Charge4DBA40 trigger, no timer reset.
 }
-bool UpdateNativeSourceTimeBomb41(Zombie*z)
-{
+bool UpdateNativeSourceTimeBomb41(Zombie*z) {
  auto*d=GetNativeSourceZombieData(z);if(!d||!d->sourceTimeBomb41.present||!Host(z)||z->mDead)return false;
  if(GetNativeFusionZombieStatus(z)==1){d->sourceTimeBomb41={};return false;}
- d->sourceTimeBomb41.seconds+=.01f;if(d->sourceTimeBomb41.seconds<=6)return false;
- const auto captured=d->sourceTimeBomb41;d->sourceTimeBomb41={};auto*b=z->mBoard;auto*app=z->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const uint32_t self=b->mZombies.DataArrayGetID(z);
- float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;x+=captured.offsetX*float(kFusionBasePixelsX);y+=captured.offsetY*float(GetNativeFusionPixelsY(b));
- const int row=z->mRow;const bool air=GetNativeFusionZombieStatus(z)==10;std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(b,order))return false;
- for(auto uid:order){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return true;auto*q=b->mZombies.DataArrayTryToGet(uid);const auto*qd=GetNativeSourceZombieData(q);
-  if(!q||q->mDead||!qd||qd->collisionLayer41!=MiasmaSourceLayer41::Zombie||q->mMindControlled||std::abs(q->mRow-row)>1||(air?GetNativeFusionZombieStatus(q)!=10:!ShooterGroup41Land(GetNativeFusionZombieStatus(q)))||!ShooterGroup41Circle(q,x,y,1.5))continue;
-  (void)ApplyNativeSourceTypedDamage41(q,1,captured.damage,captured.report,false);
+ d->sourceTimeBomb41.seconds+=.01f;if(d->sourceTimeBomb41.chargeSeconds>=0)d->sourceTimeBomb41.chargeSeconds+=.01f;
+ if(d->sourceTimeBomb41.seconds<=6)return false;
+ auto*b=z->mBoard;auto*app=z->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
+ const auto self=b->mZombies.DataArrayGetID(z),token=d->instanceToken;const auto net=z->mNetId;std::array<float,6> transform;
+ if(!GetNativeSourceTimeBombTransform41(z,transform))return false;const auto captured=d->sourceTimeBomb41;const float x=transform[4],y=transform[5];
+ const int row=z->mRow;const bool air=GetNativeFusionZombieStatus(z)==10;
+ struct Target{uint32_t uid,token;uint16_t net;};std::vector<Target> targets;std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(b,order))return false;
+ for(auto uid:order){auto*q=b->mZombies.DataArrayTryToGet(uid);const auto*qd=GetNativeSourceZombieData(q);
+  if(!q||q->mDead||!qd||qd->collisionLayer41!=MiasmaSourceLayer41::Zombie||q->mMindControlled||std::abs(q->mRow-row)>1||(air?GetNativeFusionZombieStatus(q)!=10:!ShooterGroup41Land(GetNativeFusionZombieStatus(q))))continue;
+  std::array<MiasmaPoint41,8> poly{};uint8_t n=0;bool active=false,touch=false;
+  if(!QueryNativeSourceRawRootCollider41(q,poly,n,active)||!active||n<3)continue;
+  for(unsigned i=0;i<n;++i){poly[i].x=float((poly[i].x-x)/kFusionBasePixelsX);poly[i].y=float((poly[i].y-y)/GetNativeFusionPixelsY(b));}
+  if(TryMiasmaCirclePolygon41(0,0,1.5,{poly.data(),n},touch)&&touch){if(!CanApplyNativeSourceTypedDamage41(q,1,captured.damage,captured.report,false))return false;targets.push_back({uid,qd->instanceToken,q->mNetId});}
  }
- if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return true;
- app->AddTodParticle(x,y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1),PARTICLE_POWIE);LawnNet::NetBroadcastParticle(app,x,y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1),PARTICLE_POWIE);LawnNet::NetPlaySourceSound284(app,40,.2f,1.f);
- z=b->mZombies.DataArrayTryToGet(self);return !z||z->mDead;
+ for(auto ref:targets){if(!TimeBomb41World(b,app,serial,epoch))return true;auto*q=b->mZombies.DataArrayTryToGet(ref.uid);const auto*qd=GetNativeSourceZombieData(q);
+  if(q&&!q->mDead&&qd&&qd->instanceToken==ref.token&&q->mNetId==ref.net)(void)ApplyNativeSourceTypedDamage41(q,1,captured.damage,captured.report,false);
+ }
+ if(!TimeBomb41World(b,app,serial,epoch))return true;
+ (void)SpawnNativeSourceEffect269(b,127,x,y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,1),true);
+ if(!TimeBomb41World(b,app,serial,epoch))return true;LawnNet::NetPlaySourceSound284(app,40,.2f,1.f);
+ if(!TimeBomb41World(b,app,serial,epoch))return true;z=b->mZombies.DataArrayTryToGet(self);d=GetNativeSourceZombieData(z);
+ if(!z||!d||d->instanceToken!=token||z->mNetId!=net)return true;d->sourceTimeBomb41={};return z->mDead;
 }

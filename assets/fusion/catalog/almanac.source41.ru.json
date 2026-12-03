@@ -4765,6 +4765,15 @@
       "sourceFieldsSha256": "7f42bf8b5b37172cdc1deff0c14a7c593ec35afcb7cd8a5756c16494a3cf39a1"
     },
     {
+      "id": 1451,
+      "name": "Вишнёк",
+      "introduce": "Вишнёк — весёлый проказник. Он обожает праздники и игры, а на днях рождения запрыгивает на торт, чтобы напугать именинника. В своём вкусе и сочности он уверен: обычные вишенки на торте ему не соперники.",
+      "info": "При соприкосновении с наземным зомби или гибели прикрепляет к одному зомби в радиусе 1,5 клетки полуспелую вишню, затем наносит 900 урона вишнёвым взрывом.\n\nПолуспелая вишня взрывается через 6 секунд. Попадания вишнёвых взрывов увеличивают её урон на четверть полученного взрывного урона. Невысокое растение, допускает посадку поверх него.",
+      "cost": "Слияние: Вишнёвая бомба + Гриб-пыхтун.\nСтоимость: 50 солнц. Перезарядка: 30 с.",
+      "sourceFieldsSha256": "6c4f3b418a58b197dfb758c0070be05aae178ada61a38d82a28136b5fd647422",
+      "mappingId": 1451
+    },
+    {
       "id": 1452,
       "name": "Hungry-shroom",
       "info": "When scared, Hungry-shroom swallows nearby Zombies and spits out chunks of corpses to attack once the threat has passed.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When scared, swallows up to 3 Zombies within a 3×3 area. This effect then enters a 40s CD, during which it fires ground-rolling chunks of corpses with infinite pierce.</color>",
