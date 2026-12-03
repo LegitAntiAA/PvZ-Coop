@@ -400,6 +400,7 @@ const FusionRecipe kRecipes[] =
     {18, 23, 1197}, // Fusion4.1 source acquisition
     {18, 29, 1391}, // Fusion4.1 source acquisition
     {19, 1, 1077}, // SeaShroom + SunFlower -> SeaSunShroom
+    {19, 3, 1293}, // Fusion4.1 source acquisition
     {19, 4, 1340}, // Fusion4.1 source acquisition
     {19, 5, 1456}, // Fusion4.1 source acquisition
     {19, 6, 1302}, // Fusion4.1 source acquisition
@@ -938,6 +939,7 @@ const FusionRecipe kRecipes[] =
     {1221, 1220, 947}, // Fusion4.1 source acquisition
     {1235, 1027, 1073}, // Reviewed source4.1 shared passive-family acquisition
     {1247, 38, 1254}, // Fusion4.1 source acquisition
+    {1266, 1173, 997}, // Fusion4.1 source acquisition
     {1267, 0, 1268}, // Fusion4.1 source acquisition
     {1267, 1030, 1269}, // Fusion4.1 source acquisition
     {1267, 1090, 1270}, // Fusion4.1 source acquisition

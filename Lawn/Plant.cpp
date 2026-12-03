@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTemporalWallNut41.h"
 #include "Fusion/FusionNativePlantwalker41.h"
 #include "Fusion/FusionNativeWallNut41.h"
@@ -3230,6 +3231,7 @@ void Plant::UpdateAbilities()
         LawnFusion::UpdateNativePlant(this);
         return;
     }
+    if(LawnFusion::IsNativeSourceElementWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
@@ -7088,7 +7090,12 @@ bool Plant::IsUpgrade(SeedType theSeedtype)
 Rect Plant::GetPlantRect()
 {
     if(const auto*d=LawnFusion::GetNativePlantData(this);d&&d->kind==4000&&LawnFusion::FusionUsesSource41Plant(4000)&&d->sourcePlantwalker41.dying)return Rect(mX,mY,0,0);
-    if(!LawnFusion::NativeSourceSquashNut1250CollidersEnabled41(this))return Rect(mX,mY,0,0);
+    if(LawnFusion::NativeSourceSeaNut1293Rolling41(this)||!LawnFusion::NativeSourceSquashNut1250CollidersEnabled41(this))return Rect(mX,mY,0,0);
+    float sourceLeft=0,sourceTop=0,sourceRight=0,sourceBottom=0;
+    if(LawnFusion::NativeSourceSeaNut1293ContactBounds41(this,sourceLeft,sourceTop,sourceRight,sourceBottom)){
+        const int left=int(std::floor(sourceLeft)),top=int(std::floor(sourceTop));
+        return Rect(left,top,int(std::ceil(sourceRight))-left,int(std::ceil(sourceBottom))-top);
+    }
     Rect rolling;if(LawnFusion::GetNativeRollingActor269Rect(this,rolling))return rolling;
     Rect aRect;
     if (LawnFusion::GetNativeBatchContactPlantRect(this,aRect)) return aRect;

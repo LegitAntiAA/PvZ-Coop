@@ -271,6 +271,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(SourceTower41Kind(v.kind)){auto&t=v.sourceTower41;io.U8(t.towards);io.U8(t.upgradeType);io.F32(t.basicDamage);io.F32(t.attackSpeed);io.F32(t.attackTimer);}
     if(v.kind==353||(FusionUsesSource41Plant(v.kind)&&SourceWallNut41SpeedKind(v.kind)))io.F32(v.sourceTowerNutSpeed41);
     if(v.kind==969&&FusionUsesSource41Plant(969))io.F32(v.sourceNutCooldown969_41);
+    if(v.kind==997&&FusionUsesSource41Plant(997)){io.F32(v.sourceHugeNutCooldown997_41);io.F32(v.sourceHugeNutTemper997_41);}
+    if(v.kind==1293&&FusionUsesSource41Plant(1293)){auto&s=v.sourceSeaNut1293_41;io.F32(s.scaleRatio);io.F32(s.axisX);io.F32(s.axisY);}
     if(v.kind==1215&&FusionUsesSource41Plant(1215)){io.Bool(v.sourcePortalNutRevived1215_41);io.F32(v.sourcePortalNutInvuln1215_41);}
     if(v.kind==354){io.Bool(v.sourceTowerMineReady41);io.Bool(v.sourceTowerMineExploded41);}
     if(v.kind==354||v.kind==368)io.Bool(v.sourceTowerMineInvincible41);
@@ -379,7 +381,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourceSteelAttack370);io.F32(v.sourceSteelFactor370);io.U8(v.sourceSteelHits370);
     io.Bool(v.sourceShootByZombie41); // FNS proposal: one canonical byte; Root bumps identity jointly.
     io.I32(v.sourcePeaFumeBaseDamage41);io.U32(v.sourcePeaFumeBoosts41);
-    io.Bool(v.sourceRevision41);if(v.sourceRevision41&&v.kind==268){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
+    io.Bool(v.sourceRevision41);if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&v.kind==268){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
     io.F32(v.sourceNormalSpeed41);
     if(v.kind==3)io.U8(v.sourceRogueStatus41);
@@ -1252,6 +1254,14 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(v.kind==909||v.kind==926||v.kind==918)
         {if(!FusionWorldRemainder269PlantStateValid(v.kind,v.batchShotCount,v.batchRageTicks,v.batchBagCount,v.batchMode,v.damageStage)||
             !FusionWorldRemainder269ClockValid(v.kind,v.productionTicks,v.pendingProductionTicks,v.animationSpeed,v.shootSeconds))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceElementWallNut41Kind(v.kind)){
+            if(!v.sourceAttack41.timeline.ready||!SourceElementWallNutAttack41Valid(v.kind,v.sourceAttack41,v.batchShotCount)||!v.sourceAttribute41.ready||
+               v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||
+               v.shootSeconds!=-1||v.animationSpeed<.9f||v.animationSpeed>1.1f||v.damageStage||
+               (v.kind==997?v.batchMode!=0:v.batchMode!=((v.sourceAttack41.timeline.phase==SourceAttackPhase41::ShooterShoot||v.sourceAttack41.timeline.shootQueued)?25:0))||
+               (v.kind==997&&(v.sourceAttack41.timeline.phase!=SourceAttackPhase41::ShooterEmpty||v.sourceAttack41.timeline.blending)))return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&SourceTemporalWallNut41Kind(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceTemporalWallNut41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||(v.kind==1215&&!v.sourceAttribute41.ready)||
                v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||

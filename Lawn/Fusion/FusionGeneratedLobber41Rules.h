@@ -17,6 +17,8 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {264,55,55,1,0,false,false},
+    {266,0,0,1,255,false,false},
     {268,55,55,1,0,false,false},
     {120,65535,65535,4,255,false,false},
     {203,65535,65535,11,255,true,false},
@@ -131,14 +133,16 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==219)return ready(70);
  if(kind==221)return ready(100);
- if(kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==266||kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
  if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
  return ready(104)&&ready(105);
 }
-struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;};
+struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {264,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaMelon.prefab",.18f},
+    {266,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbage.prefab",.18f},
     {268,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_scaredyMelon.prefab"},
     {120,.4f,1.0787985f,1.1213596f,-.012087107f,-.022978932f,"Resources/bullet/prefabs/Bullet_butter_portal.prefab"},
     {203,.54f,1.5719006f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_squashCabbage.prefab"},
@@ -208,7 +212,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
- if(kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
+ if(kind==264||kind==266||kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
  if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }
@@ -238,7 +242,7 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  case 52:n.Damage(4,n.Base());n.Effect(0);n.MaterialSound();n.Retire();break;
  case 53:n.Damage(4,n.Base());n.MaterialSound();n.Bounce();n.Sun();n.Effect(84);break;
  case 158:n.Effect(112);n.Damage(1,n.Base());n.Hypno(n.target);n.Splash(6);n.Sound(104,2);n.Retire();break;
- case 268:case 59:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
+ case 264:case 268:case 59:n.Effect(55);n.Damage(1,n.Base());n.Splash(0);n.Sound(104,2);n.Retire();break;
  case 60:{const int raw=n.FrozenDamage();n.Effect(56);n.Damage(3,raw);n.Cold(50);n.Splash(4);n.Sound(104,2);n.Retire();break;}
  case 61:n.Sound(98,2);n.Damage(4,n.PoisonDamage(20));n.PoisonAdd();n.Retire();break;
  case 62:n.Sound(100,1);n.Effect(57);n.Damage(4,n.PoisonDamage(20));n.Butter(4.f,false);n.PoisonSet();n.Retire();break;
@@ -276,7 +280,7 @@ template<class Native> bool RunGeneratedLobber41Land(uint16_t kind,Native& n)
  case 62:n.Sound(100,1);n.Effect(57);break;
  case 63:n.Sound(0,3);n.Effect(57);break;
  case 158:n.Effect(112);n.Splash(6);n.Sound(104,2);break;
- case 268:case 59:n.Effect(55);n.Splash(0);n.Sound(104,2);break;
+ case 264:case 268:case 59:n.Effect(55);n.Splash(0);n.Sound(104,2);break;
  case 60:n.Effect(56);n.Splash(4);n.Sound(104,2);break;
  case 64:n.Effect(58);n.Splash(2);n.Sound(104,2);break;
  case 66:n.Effect(60);n.Splash(0);n.Sound(104,2);break;

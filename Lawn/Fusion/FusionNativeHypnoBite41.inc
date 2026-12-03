@@ -209,6 +209,9 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         }else if(action.kind==SourceDelayedAction41Kind::IceMineAsync41){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.index?15u:50u))continue;
             action.remaining=0;
+        }else if(action.kind==SourceDelayedAction41Kind::HugeNutMultiplier997_41){
+            if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<300u)continue;
+            action.remaining=0; // Actual scaled UniTask.Delay3000ms, native100Hz projection.
         }else if(action.kind==SourceDelayedAction41Kind::MelonNutTempShield41){
             if(uint32_t(board->mMainCounter)-uint32_t(action.initialNativeTick)<(action.index?50u:1u))continue;
             action.remaining=0; // Actual yield-null, then WaitForSeconds(.5), on the existing native clock.
@@ -227,6 +230,7 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
         if(action.kind==SourceDelayedAction41Kind::IceMineAsync41)ResumeNativeSourceIceMine1401_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::HugeNutMultiplier997_41)ResumeNativeSourceHugeNut997_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::MelonNutTempShield41)ResumeNativeSourceMelonNutShield41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::PotatoMineRiseOver41)ResumeNativeSourcePotatoMineRise41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41||action.kind==SourceDelayedAction41Kind::UmbrellaFumeHit41||action.kind==SourceDelayedAction41Kind::UmbrellaDoomFlight41)ResumeNativeSourceCornUmbrella41(board,action);

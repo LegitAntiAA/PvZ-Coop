@@ -1,3 +1,4 @@
+#include "FusionNativeElementWallNut41.h"
 #ifndef LAWN_FUSION_NATIVE_DEFENDER_H
 #define LAWN_FUSION_NATIVE_DEFENDER_H
 

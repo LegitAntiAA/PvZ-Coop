@@ -190,7 +190,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
-    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
+    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=264&&kind!=266&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&(fromType==-1||fromType==1343))))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;

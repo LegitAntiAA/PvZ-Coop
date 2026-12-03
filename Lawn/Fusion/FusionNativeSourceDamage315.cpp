@@ -52,7 +52,7 @@ struct SourceZombieDamageEvent315Scope {
  ~SourceZombieDamageEvent315Scope(){
   if(!SourceZombieDamageEvent41Report(report)||app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=lifetime)return;
   const auto*c=GetNativeContext(board);if(!c||c->epoch!=epoch)return;auto*z=board->mZombies.DataArrayTryToGet(uid);
-  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token&&!z->mMindControlled){NativeSourceUltimateIce2Damage41(z,report,resolvedDamage);if(app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==lifetime)ReportNativeSourceStarMissionDamage41(board,report,resolvedDamage,damageType);}
+  const auto*d=GetNativeSourceZombieData(z);if(z&&d&&d->instanceToken==token){const bool enemy=!z->mMindControlled;NativeSourceUltimateIce2Damage41(z,report,resolvedDamage);if(enemy&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==lifetime)ReportNativeSourceStarMissionDamage41(board,report,resolvedDamage,damageType);}
  }
 };
 bool Authority(Zombie* z)

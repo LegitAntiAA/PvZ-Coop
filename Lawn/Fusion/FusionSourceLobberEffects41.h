@@ -22,7 +22,7 @@ inline constexpr const NativeLobberEffect41Binding* FindNativeLobberEffectResour
 inline constexpr bool TryGetNativeLobberEffectReceiver41(int effect,uint16_t& resource)
 {for(const auto& x:kNativeLobberEffects41)if(x.particleEffect==effect){resource=x.resourceKind;return true;}return false;}
 inline constexpr bool TryGetNativeLobberProjectileEffect41(uint16_t kind,uint16_t& source,bool& emitted)
-{uint16_t id=0;switch(kind){case 52:id=0;break;case 53:id=84;break;case 268:case 59:id=55;break;case 60:id=56;break;
+{uint16_t id=0;switch(kind){case 266:case 52:id=0;break;case 53:id=84;break;case 264:case 268:case 59:id=55;break;case 60:id=56;break;
  case 61:source=0xffff;emitted=false;return true;case 62:case 63:id=57;break;case 64:id=58;break;
  case 66:id=60;break;case 67:id=61;break;case 86:id=74;break;default:return false;}source=id;emitted=true;return true;}
 }

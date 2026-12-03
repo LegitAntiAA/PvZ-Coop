@@ -1,3 +1,4 @@
+#include "FusionNativeElementWallNut41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativeCornUmbrella41.h"

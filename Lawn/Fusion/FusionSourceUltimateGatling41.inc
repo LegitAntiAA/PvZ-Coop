@@ -139,6 +139,7 @@ bool UltimateSteel41Impact(Projectile*p,Zombie*z)
 }
 void NativeSourcePlantHealthEvent41(Plant*changed,int value,bool recovery,bool real)
 {
+ NativeSourceHugeNut997PlantHealth41(changed,value,recovery,real);
  if(!changed||!value||!Current(changed))return;(void)real;
  const auto*changedData=GetNativePlantData(changed);if(!changedData)return;
  const uint16_t changedKind=changedData->kind;uint32_t tags=0;const bool donorNut=TryGetNativeSourcePlantTags41(changed,tags)&&(tags&(1u<<8));

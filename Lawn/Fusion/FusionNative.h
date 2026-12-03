@@ -47,6 +47,7 @@
 #include "FusionSourceWallNut41Rules.h"
 #include "FusionSourceWallNutWeapons41Rules.h"
 #include "FusionSourceTemporalWallNut41Rules.h"
+#include "FusionSourceElementWallNut41Rules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
 #include "FusionNativeQing208.h"
@@ -264,6 +265,8 @@ struct NativePlantData
     SourcePlantAttack41State sourceAttack41;
     SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
+    SourceSeaNut1293_41State sourceSeaNut1293_41;
+    float sourceHugeNutCooldown997_41=0,sourceHugeNutTemper997_41=1; // Actual997 +270/+274.
     bool sourcePortalNutRevived1215_41=false; // Actual PortalNut640; consumed before virtual Revive.
     float sourcePortalNutInvuln1215_41=0; // Actual PortalNut644, independent from shared Flash520.
     float sourceNutCooldown969_41=0; // Actual UltimateJalaNut.coolTime624, ctor.1, active Fixed only.
@@ -364,6 +367,11 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
+    if(!SourceSeaNut1293Fields41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaNut1293_41)||
+       !std::isfinite(d.sourceHugeNutCooldown997_41)||d.sourceHugeNutCooldown997_41<0||d.sourceHugeNutCooldown997_41>.02f||
+       !std::isfinite(d.sourceHugeNutTemper997_41)||d.sourceHugeNutTemper997_41<0||
+       ((!FusionUsesSource41Plant(d.kind)||d.kind!=997||!d.sourceAttack41.timeline.ready)&&(d.sourceHugeNutCooldown997_41!=0||d.sourceHugeNutTemper997_41!=1))||
+       (!d.sourceAttack41.timeline.ready&&d.sourceSeaNut1293_41!=SourceSeaNut1293_41State{}))return false;
     if(!d.sourceAttack41.timeline.ready&&(d.sourcePortalNutRevived1215_41||d.sourcePortalNutInvuln1215_41!=0))return false;
     if(!SourceHamburger243StateValid41(d.sourceHamburger243_41)||
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=243)&&!SourceHamburger243StateFresh41(d.sourceHamburger243_41)))return false;
@@ -490,7 +498,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -609,6 +617,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(SourceSniper41Kind(d.kind))return s.policy==SourcePlantAttack41Policy::DamageOnly&&d.batchShotCount==0;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&(SourceReactive41MainKind(d.kind)||SourceLotus41Kind(d.kind)||d.kind==1402))return true;
     if(s.policy==SourcePlantAttack41Policy::GatlingDoom930)return (d.kind==930||d.kind==972)&&d.batchShotCount<16;
+    if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind))return SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
@@ -632,6 +641,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return neutral&&SourceTemporalWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return neutral&&SourceWallNut41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==251){const auto&c=d.sourceAttribute41;
@@ -839,6 +849,7 @@ struct NativeProjectileData
     bool sourceShootByZombie41=false; // Actual Bullet.shootByZombie+C4; independent of fromEnemy/team.
     bool sourceRevision41=false;
     int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume additive damage ledger; native velocity is canonical.
+    bool sourcePeaCabbageBounced41=false; // Actual Bullet_peaCabbage.hasBounced168.
     SourcePultSprite41 sourcePultSprite41;
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     bool sourceCactusFromPlant41=false; // Actual Bullet.fromPlant presence, only100/102; full ref is the same captured parent pair.
@@ -873,6 +884,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(bool(d.sourceTargetId41)!=bool(d.sourceTargetToken41)||((!d.sourceRevision41||!NativeProjectileHasSourceTarget41Fields(d))&&(d.sourceTargetId41||d.sourceTargetToken41)))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
+    if(d.sourcePeaCabbageBounced41&&(!d.sourceRevision41||d.kind!=266))return false;
     if(!SourcePultSpriteValid41(d.kind,d.sourceRevision41,d.sourcePultSprite41))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
     if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
@@ -1136,6 +1148,7 @@ struct NativeContext
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> fireContacts; // Current native contact episodes only.
     struct SourcePlantLight31641 {uint32_t token=0,epoch=0;uint64_t lifetime=0;int32_t value=0;};
     std::unordered_map<uint32_t,std::shared_ptr<SourceLanternPea41Host>> sourceLanternPea41; // Host coroutine locals; no second DTO/clock.
+    std::unordered_map<uint32_t,SourceSeaNut1293Contacts41> sourceSeaNut1293Contacts41; // Host physical enter/exit state, not a clock.
     std::unordered_map<uint32_t,SourcePortalNutHistory41> sourcePortalNutHistory1215_41; // Host-only actual timed HP history, full generation/lifetime bound.
     std::unordered_map<uint32_t,SourcePlantLight31641> sourcePlantLight316_41; // Host-only actual Plant.Update cache, not a live query.
     std::unordered_map<uint32_t,std::unordered_set<uint32_t>> sourceIceLanternTargets41; // Host-only full generation histories.

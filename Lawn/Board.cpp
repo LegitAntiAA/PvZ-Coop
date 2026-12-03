@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTower41.h"
 #include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeUltimateSword24441.h"
@@ -3326,7 +3327,7 @@ void Board::GetPlantsOnLawn(int theGridX, int theGridY, PlantsOnLawn* thePlantOn
 	while (IteratePlants(aPlant))
 	{
 		if (aPlant->mBurnedCounter != -1) continue;
-		if (LawnFusion::NativeFireActionUntargetable(aPlant)||LawnFusion::NativeSourcePlantwalker41Moving(aPlant)) continue;
+		if (LawnFusion::NativeFireActionUntargetable(aPlant)||LawnFusion::NativeSourcePlantwalker41Moving(aPlant)||LawnFusion::NativeSourceSeaNut1293Rolling41(aPlant)) continue;
 		if (const auto* fusion=LawnFusion::GetNativePlantData(aPlant);fusion&&LawnFusion::IsNativeFusionBoard(this)&&
 			LawnFusion::IsFusionSourcePresentOverlayKind(fusion->kind)) continue;
 

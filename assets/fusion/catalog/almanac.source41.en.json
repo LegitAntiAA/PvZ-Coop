@@ -1277,6 +1277,14 @@
       "sourceFieldsSha256": "620909ccaf874bb19a37c5979b14a539c812301c09a409f9d249758e46eae324"
     },
     {
+      "id": 997,
+      "name": "Obsidian Jugger-nut",
+      "introduce": "<align=left><color=black>Obsidian Jugger-nut often lets out a muffled \"Hmph!\" on the battlefield. Plants believe it is a display of confidence, while zombies think it is a mockery directed at them. Only Obsidian Jugger-nut knows the truth: it is merely a severe cold caused by its body constantly alternating between icy and scorching temperatures.</color>",
+      "info": "Obsidian Jugger-nut channels the power of the Obsidian family, unleashing utter landfall in battle like a mountain crashing down.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable</color>\n<color=black>Toughness: </color><color=#8B0000>64000</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Tall plant and Titan plant. Anti-crush. Incoming damage is capped at 1000 per hit.\n<color=black>•</color> Heals 1500 HP every 15s.\n<color=black>•</color> When Obsidian plants on the lawn have their HP changed, Energy is generated equal to the amount changed (limited to once every 0.02s). When Obsidian plants deal damage, 300 Energy is generated. This Energy is evenly distributed among all Obsidian Jugger-nuts on the lawn.\n<color=black>•</color> When gaining Energy, can consume 300 Energy to perform a Tempering attack at the Energy source. Tempering deals damage in a 1-tile radius equal to 0.1% of the total HP of all Obsidian plants on the lawn.\n<color=black>•</color> Whenever affected by Ice-shroom or Jalapeno effects, gains 10% increased damage for 3s.</color>\n<color=black>•</color> Obsidian Plants: Obsidian Barley and any plant with Spicicle directly or indirectly (like Obsidian Spikerock) in its recipe.\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. While on the lawn, all Obsidian plants take reduced final damage by [10% + 50%×(types of Obsidian plants on the lawn)/(types of Obsidian plants in the game)] \n2. Tempering Damage ×2</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spicicle > Jugger-nut</color>\n",
+      "sourceFieldsSha256": "616f0e35b6a180ede53bd2414dd6c34eeddb290794e9e6bbb32e3f739f8e3e23"
+    },
+    {
       "id": 999,
       "name": "SP Phoenix Threepeater",
       "introduce": "<align=left><color=black>Most plants no longer remember the age when heavenly flames rained from above and the world burned with dazzling brilliance. Even those who do dismiss it as nothing more than a myth. But today, SP Phoenix Drone spreads his wings after enduring an eternity of fire. Gale winds scatter the ashes of his rebirth, while blazing flames burn away the shell that once confined him. \"I shall bless all plants with the courage to rise. Let the flames herald a new era.\"</color>",
@@ -3491,6 +3499,14 @@
       "info": "Brainstorm Commando fires lots of hypno peas, and has a chance to fire a massive burst of them!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>30×6/1.5s</color>\n<color=black>Ultimate: </color><color=#8B0000>30×3/0.02s</color>\n<color=black>Special: </color><color=#8B0000>2% chance to shoot a barrage of hypno peas each attack, lasting 5s.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Pea-storm Commando + Hypno-shroom</color>\n",
       "sourceFieldsSha256": "3e006b2094914dca83fe1b078b3804cedb593550a8c60b75e691c990be8900ea"
+    },
+    {
+      "id": 1293,
+      "name": "Sea-nut",
+      "introduce": "<align=left><color=black>Sea-nut loves spending time with the Water Beads, watching them soak up water and grow, its round body shimmering with rainbow light, reflected in innocent eyes. \"Time is like a blue butterfly fluttering past the stream~ Once it's gone, you'll never see it again~\"</color>",
+      "info": "Sea-nut grows larger and larger after being fused, eventually rolling down the lane and destroying all zombies in its wake..\n\n<color=black>Toughness: </color><color=#8B0000>2000 (initial), 6000 (max)</color>\n<color=black>Special: </color><color=#8B0000>Grows at 10s and 20s after planting, increasing HP and Toughness by 2000 each time. At 30s after planting, turns into a bowling nut rolling forward, dealing 600 damage every 0.02s on contact.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "e2cbda96fe04e51ac419fdfd1350ad6c7c4de0f0a7e7581f8de8825048fb3fa7"
     },
     {
       "id": 1294,

@@ -1,3 +1,4 @@
+#include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionAnimation.h"
@@ -119,17 +120,22 @@ bool RecoverNativeDefender41(Plant* plant,int amount){return IsNativeSource41Def
 namespace {
 bool RecoverSourcePlantCore41(Plant*p,int amount)
 {
- auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0)return true;
+ auto*d=GetNativePlantData(p);if(d->sourceDamage41.timers[0]>0||amount<=0)return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+ const int sum=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
+ if(sum>=0){p->mPlantHealth=sum;NativeSourcePlantHealthEvent41(p,amount,true,false);}
+ NativePlant41Facts facts;if(!TryReadNativePlant41(key,facts))return true;
+ p=key.board->mPlants.DataArrayTryToGet(key.fullUid);d=GetNativePlantData(p);
  const bool threeNut=d->kind==1295;const uint8_t priorStage=d->damageStage;
  const int maximum=(d->kind==310||(FusionUsesSource41Plant(d->kind)&&SourceWallNut41JalaKind(d->kind)))?1000000000:(d->kind==1129||d->kind==1013)?int(int64_t(p->mPlantMaxHealth)*4):p->mPlantMaxHealth;
- p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-amount);
  if(p->mPlantHealth>maximum)p->mPlantHealth=maximum;
  if(threeNut){
   if(priorStage==1)p->mPlantHealth=(std::min)(p->mPlantHealth,int(int64_t(p->mPlantMaxHealth)*2/3));
   else if(priorStage==2)p->mPlantHealth=(std::min)(p->mPlantHealth,p->mPlantMaxHealth/3);
   NativeSourceShooter33HealthChanged41(p);
  }
- NativePlantHealthChanged(p,amount,true,false);return true;
+ NativePlantHealthChanged(p); // Presentation/legacy observers; Event15 was emitted once before LimHealth.
+ if(TryReadNativePlant41(key,facts)){p=key.board->mPlants.DataArrayTryToGet(key.fullUid);NativeSourceWallNutRecoverSprite41(p);}return true;
 }
 }
 bool RecoverNativeSourcePlant41(Plant*p,int amount)
@@ -179,7 +185,7 @@ bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind))return false;
  switch(d->kind){
  case 234:case 913:case 925:limit=200;return true;
- case 931:case 310:limit=1000;return true;
+ case 931:case 310:case 945:case 997:limit=1000;return true;
  case 1129:case 1151:limit=p->mPlantMaxHealth;return true;
  case 309:case 1266:case 1013:limit=p->mPlantMaxHealth/3;return true;
  case 1423:limit=p->mPlantMaxHealth/4;return true;
@@ -378,6 +384,7 @@ void InitializeNativeDefender(Plant* plant)
 }
 void NativeDefenderHealthChanged(Plant* plant)
 {
+    if(IsNativeSourceElementWallNut41(plant))return; // Own ReplaceSprite is RET for both actual classes.
     const auto* profile = Profile(plant);
     if (!profile || !plant->mApp || !plant->mBoard || plant->mApp->mBoard != plant->mBoard ||
         !IsNativeFusionBoard(plant->mBoard) || !NativeFusionBackgroundValid(static_cast<uint8_t>(plant->mBoard->mBackground)) ||
@@ -505,6 +512,7 @@ void NativeDefenderElementPulse(Board* board, FusionDefenderElement element, int
     Plant* plant = nullptr;
     while (board->IteratePlants(plant))
     {
+        if(IsNativeSourceElementWallNut41(plant)&&GetNativePlantData(plant)->kind==997&&(element!=FusionDefenderElement::Fire||plant->mRow==row)){(void)InfluenceNativeSourceHugeNut997_41(plant);continue;}
         const auto* profile = Profile(plant);
         if (!profile || (element == FusionDefenderElement::Fire && plant->mRow != row)) continue;
         const bool sourceTall=FusionUsesSource41Plant(profile->kind)&&(profile->kind==913||profile->kind==925);
@@ -563,4 +571,5 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
 #include "FusionSourceWallNut41.inc"
 #include "FusionSourceWallNutWeapons41.inc"
 #include "FusionSourceTemporalWallNut41.inc"
+#include "FusionSourceElementWallNut41.inc"
 }

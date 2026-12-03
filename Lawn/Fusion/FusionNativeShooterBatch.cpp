@@ -1,4 +1,5 @@
 #include "FusionNativeMelonScaredy1500_41.h"
+#include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTower41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionSourceLanternPea41Rules.h"

@@ -1,3 +1,4 @@
+#include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeWallNutWeapons41.h"
@@ -586,6 +587,7 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(TryNativeSourceElementWallNutDamage41(p,damage,sourceType))return;
  if(TryNativeSourceTemporalWallNutDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutWeaponDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutDamage41(p,damage,sourceType))return;

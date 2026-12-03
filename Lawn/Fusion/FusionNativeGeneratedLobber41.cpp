@@ -390,10 +390,12 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceLittleCabbage41.inc"
 #include "FusionSourcePortalCornHole41.inc"
 #include "FusionSourceLobber8Leaf41.inc"
+#include "FusionSourcePeaCabbage266Receiver41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
+ if(data->kind==266)return PeaCabbage266Impact41(p,z);
  if(data->kind==176)return Winter176Impact41(p,z);
  if(Lobber8Leaf41Kind(data->kind))return Lobber8Leaf41Impact(p,z);
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||data->hitLatched)return true;
@@ -436,7 +438,11 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
   const uint32_t zuid=p->mBoard->mZombies.DataArrayGetID(z);
   const auto prior=c->rollingHits.find(uid);if(prior!=c->rollingHits.end()&&prior->second.count(zuid))continue;
   std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
-  if(!QueryNativeSourceRawRootCollider41(z,points,count,active)||!active||!GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))continue;
+  if(!QueryNativeSourceRawRootCollider41(z,points,count,active)||!active)continue;
+  if(const auto*shape=FindGeneratedLobber41Shape(data->kind);shape&&shape->circleRadius>0){
+   for(uint8_t i=0;i<count;++i)points[i]={(points[i].x-p->mPosX-20)/float(kFusionLobberPixelsX),(points[i].y-p->mPosY-p->mPosZ-20)/float(GetNativeFusionPixelsY(p->mBoard))};
+   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,shape->circleRadius,{points.data(),count},hit)||!hit)continue;
+  }else if(!GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))continue;
   targets.push_back({z->mPosX,{zuid,z->mNetId}});
  }
  std::sort(targets.begin(),targets.end(),[](const auto& a,const auto& b){return a.first<b.first||(a.first==b.first&&a.second.uid<b.second.uid);});
