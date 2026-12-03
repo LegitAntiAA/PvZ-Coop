@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeSquashRemainder41.h"
@@ -226,6 +227,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     RemoveNativeSourceBigNutFixedKnockBack41(plant);
     RemoveNativeSourcePlantDamageDictionary41(plant);
     RemoveNativeSourcePlantListOrder41(plant);
+    RemoveNativeSourceUltimateGatling927_41(plant);
     RemoveNativeSourcePlantShootListener41(plant,sourceReason);
     NativeSourceSPThree41Removing(plant,sourceReason); // Actual virtual53 then virtual54; Board-lifetime tails survive owner retirement.
     NativeSourceDrone939DieEvent41(plant,sourceReason);

@@ -1125,6 +1125,14 @@
       "sourceFieldsSha256": "6222db30e7bcefa06698da435c0a260dbca47ce7cf1bb958e843cd18fa82c9a4"
     },
     {
+      "id": 927,
+      "name": "Apeacalypse Minigun",
+      "introduce": "<align=left><color=black>Apeacalypse Minigun rarely interacts with people. It's not due to arrogance, but because people keep asking whether the fire on his body is hot or cold, and whether he can create hot ice or cold fire. These questions bore him.</color>",
+      "info": "Apeacalypse Minigun damages itself every attack, gains charge when any plant's hp changes, and consumes charges to release a devastating Ultimate Move.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>80×3×3/0.5s</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Each attack consumes 10% of current HP, but will not reduce HP below 500; if at ≤500 HP, gain 50 Energy instead.\n<color=black>•</color> Whenever any plant's HP changes, gain Energy equal to the amount changed.\n<color=black>•</color> Bullet final damage = Attack Power × (1+2×Energy/150k).\n<color=black>•</color> At 50k/100k Energy, fire rate and projectile speed increase to 1.5×/2×.\n<color=black>•</color> Consumes 150k Energy to release an Ultimate Move. While firing, also releases 4 waves of Frostflame:\nEach wave hits zombies in a ±15° cone 7 times, dealing 36 × Attack Power (can target zombies in all positions).\nBetween waves, triggers a muzzle burst: alternates between a Jalapeño effect (18 × Attack Power, ignores DR) and an Ice-shroom effect, and heals plants in this lane for 1000 HP.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Attack Power ×3\n2. Doing Ultimate move refunds 50k energy; Lv2: Ultimate also deals 20% bonus damage that ignores DR</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spicicle > Titan Pea Turret</color>\n",
+      "sourceFieldsSha256": "321acc49832a266432e970bd43d60f6ff7ed1bdb2e5a7929a1641cba8ed5914d"
+    },
+    {
       "id": 928,
       "name": "Calamity-shroom",
       "info": "Calamity-shroom curses and hypnotizes all zombies in a large area!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>Hypnotizes all zombies in range (same as Doom-shroom) and makes them explode upon death like Doom-shrooms.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. All Doom-shroom explosions are now craterless | Avarice-shroom Subspecies Unlocked\n2. Now spawns 3 extra Hypnotized Gargantuars and Zombonis when it explodes</color>",

@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeUltimateFume904_41.h"
 #include "FusionNativeThrowLandEvent17_41.h"
@@ -1231,7 +1232,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceTower41.inc"
 bool IsNativeSourceGatlingRage41(const Plant*p){return NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||Gatling41Plant(p)||SourceGatlingRage41(p);}
 bool StartNativeSourceGatlingSuper41(Plant*p,float seconds){return NutGatling1423Plant41(p)?StartSourceGatling41Core(p,seconds,NutGatling1423Attribute41):PeaMineGatling41Plant(p)?PeaMineGatling41Start(p,seconds):BloverGatling41Plant(p)?BloverGatling41Start(p,seconds):Gatling41Plant(p)?Gatling41Start(p,seconds):SourceGatlingRage41Start(p,seconds);}
-bool SetNativeSourceGatlingKeepShooting41(Plant*p,bool value){if((!NutGatling1423Plant41(p)&&!ThreeGatling1271Plant41(p)&&!PeaMineGatling41Plant(p)&&!BloverGatling41Plant(p)&&!Gatling41Plant(p)&&!SourceGatlingRage41(p))||!Live(p))return false;GetNativePlantData(p)->batchBagCount=value?1:0;return true;}
+bool SetNativeSourceGatlingKeepShooting41(Plant*p,bool value){if((!IsNativeSourceUltimateGatling927_41(p)&&!NutGatling1423Plant41(p)&&!ThreeGatling1271Plant41(p)&&!PeaMineGatling41Plant(p)&&!BloverGatling41Plant(p)&&!Gatling41Plant(p)&&!SourceGatlingRage41(p))||!Live(p))return false;GetNativePlantData(p)->batchBagCount=value?1:0;return true;}
 bool NativeSourceDoomShooter41WorldSupported(const Board*b){return SourceDoomWorld41(b)&&NativeSourcePlantShootEvent5Bindings41(const_cast<Board*>(b));}
 bool InitializeNativeSourceDoomShooter41Plant(Plant*p){return SourceDoomPlant41(p)&&InitializeSourceDoomShooter41(p);}
 Projectile* LaunchNativeSourceDoom41(Plant*p,uint16_t k,int raw,int row,uint8_t way,uint8_t status,float x,float y,int report){return EmitSourceDoom41(p,k,raw,row,way,status,x,y,report);}
@@ -1244,6 +1245,7 @@ void ResumeNativeSourceCherryUltimate901_41(Board*b,const SourceDelayedAction41&
 bool NativeSourceSniper41WorldSupported(const Board*b){return SourceSniperWorld41(b)&&NativeSourcePlantShootEvent5Bindings41(const_cast<Board*>(b));}
 bool CanShootNativeSourcePotBonus41(const Plant*p)
 {
+ if(IsNativeSourceUltimateGatling927_41(p))return CanInvokeNativeSourceUltimateGatling927_41(p);
  if(IsNativeSourceUltimateCattail958_41(p))return CanInvokeNativeSourceUltimateCattail958_41(p);
  if(IsNativeSourceUltimateFume904_41(p))return CanInvokeNativeSourceUltimateFume904_41(p);
  if(IsNativeSourceHolyStar311_41(p))return CanInvokeNativeSourceHolyStar311_41(p);
@@ -1266,6 +1268,7 @@ bool CanShootNativeSourcePotBonus41(const Plant*p)
 }
 bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
 {
+ if(IsNativeSourceUltimateGatling927_41(p))return InvokeNativeSourceUltimateGatling927_41(p,animShoot,false,returned);
  if(IsNativeSourceUltimateCattail958_41(p))return InvokeNativeSourceUltimateCattail958_41(p,animShoot,returned);
  if(IsNativeSourceUltimateFume904_41(p))return InvokeNativeSourceUltimateFume904_41(p,animShoot,returned);
  if(IsNativeSourceHolyStar311_41(p)){returned=nullptr;return ShootNativeSourceHolyStar311_41(p,animShoot);}
@@ -1312,6 +1315,7 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
 }
 bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 {
+ if(IsNativeSourceUltimateGatling927_41(p))return CanInvokeNativeSourceUltimateGatling927_41(p);
  if(IsNativeSourceUltimateCattail958_41(p))return CanInvokeNativeSourceUltimateCattail958_41(p);
  if(IsNativeSourceUltimateFume904_41(p))return CanInvokeNativeSourceUltimateFume904_41(p);
  if(IsNativeSourceHolyStar311_41(p))return CanInvokeNativeSourceHolyStar311_41(p);
@@ -1360,6 +1364,7 @@ bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 }
 bool InvokeNativeSourceShooterAnimShoot41(Plant*p,Projectile*&returned)
 {
+ if(IsNativeSourceUltimateGatling927_41(p))return InvokeNativeSourceUltimateGatling927_41(p,false,true,returned);
  if(IsNativeSourceUltimateCattail958_41(p))return InvokeNativeSourceUltimateCattail958Shoot2_41(p,returned);
  if(IsNativeSourceUltimateFume904_41(p))return InvokeNativeSourceUltimateFume904_41(p,true,returned);
  if(IsNativeSourceHolyStar311_41(p)){returned=nullptr;return ShootNativeSourceHolyStar311_41(p,true);}

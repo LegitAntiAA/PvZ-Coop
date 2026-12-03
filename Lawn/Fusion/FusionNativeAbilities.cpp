@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeApple223_41.h"
@@ -402,6 +403,7 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(!StartNativeSourceUltimateGatling927_41(plant))return;
     // Real Unity Start precedes the shared Plant.Update prefix exactly once.
     if(IsNativeSourceSuperFurnace1234_41(plant)&&!StartNativeSourceSuperFurnace1234_41(plant))return;
     if(IsNativeSourceDiamondImitater227_41(plant)&&!StartNativeSourceDiamondImitater227_41(plant))return;

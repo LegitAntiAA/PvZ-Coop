@@ -1,3 +1,4 @@
+void ResumeNativeSourceUltimateGatling927_41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceUltimateGloom910_41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceHolyStar311Award41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceGoldTorch932Row41(Board*,const SourceDelayedAction41&);
@@ -250,7 +251,8 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // Remove before arbitrary factory callbacks, retaining no vector/data
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
-        if(action.kind==SourceDelayedAction41Kind::UltimateGloomSpores910_41)ResumeNativeSourceUltimateGloom910_41(board,action);
+        if(action.kind==SourceDelayedAction41Kind::UltimateGatling927_41)ResumeNativeSourceUltimateGatling927_41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::UltimateGloomSpores910_41)ResumeNativeSourceUltimateGloom910_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::HolyStar311Award41)ResumeNativeSourceHolyStar311Award41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::GoldThreeTorch932Row41)ResumeNativeSourceGoldTorch932Row41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41)ResumeNativeSourceThreePeaterLeafExtra41(board,action);

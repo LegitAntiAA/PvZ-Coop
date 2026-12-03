@@ -1,3 +1,7 @@
+#include "FusionNativeUltimateGatling927_41.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionSourceRay41Rules.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSourceDamage315.h"
@@ -397,7 +401,7 @@ bool DispatchNativeShooter267Shot(Plant* p)
 bool GetNativeShooter267VisualPose(const Plant* p,const char*& state,float& elapsed)
 {
     if(!IsNativeShooter267(p))return false;const auto* d=GetNativePlantData(p);
-    if(UltimateGatling41(p)){constexpr const char* states[]={"Kaiji","idle","shoot","shoot_loop","Bigshoot"};const auto&s=d->sourceUltimateGatling41;state=states[s.mode];elapsed=s.seconds;return true;}
+    if(UltimateGatling41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateGatlingPose927_41(p,true,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
     state="idle";elapsed=d->idleSeconds;
     if(d->kind==904)
     {constexpr const char* states[]={"idle","startshoot","shooting","endshoot"};if(d->batchMode>3)return false;state=states[d->batchMode];if(d->batchMode)elapsed=d->shootSeconds;}
@@ -429,7 +433,7 @@ void NativeShooter267PlantRemoving(Plant* p,int reason)
 bool IsNativeShooter267Projectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);if(!d)return false;
-    return (d->kind==7||d->kind==47||d->kind==87||d->kind==93||d->kind==98||d->kind==99||d->kind==11&&d->effectVariant==1)&&
+    return (UltimateSteel41(p)||d->kind==7||d->kind==47||d->kind==87||d->kind==93||d->kind==98||d->kind==99||d->kind==11&&d->effectVariant==1)&&
         NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
 }
 bool MoveNativeShooter267Projectile(Projectile* p)
@@ -459,6 +463,8 @@ bool MoveNativeShooter267Projectile(Projectile* p)
 }
 bool GetNativeShooter267ProjectileRect(const Projectile* p,Sexy::Rect& rect)
 {
+    if(UltimateSteel41(p)){FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return false;
+        const int x=int(std::floor(box.aabb[0])),y=int(std::floor(box.aabb[1]));rect=Sexy::Rect(x,y,int(std::ceil(box.aabb[2]))-x,int(std::ceil(box.aabb[3]))-y);return true;}
     if(IsNativeSourceCoin932_41(p)){int x=0,y=0,w=0,h=0;if(!GetNativeSourceCoin932Rect41(p,x,y,w,h))return false;rect=Sexy::Rect(x,y,w,h);return true;}
     if(!IsNativeShooter267Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
     const bool made=TryMakeFusionShooter267ProjectileRect(d->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,r,

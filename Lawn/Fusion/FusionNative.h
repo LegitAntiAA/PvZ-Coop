@@ -640,6 +640,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((!FusionUsesSource41Plant(d.kind)||(d.kind!=1238&&d.kind!=1232))&&d.sourceWaterSpeed4_41!=0))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoPumpkin41Kind(d.kind)&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==927)return SourceUltimateGatling927AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==8)&&d.batchBagCount<=1&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==958)return SourceUltimateCattail958AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==25||d.batchMode==38)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==223)return SourceApple223AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==904&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceUltimateFume904AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -1346,6 +1347,7 @@ struct NativeContext
     int sourceSwordShieldSoundTick1467_41=-1;
     std::vector<SourcePlantShootSubscription41> sourcePlantDeathSubscribers41; // Actual Event19 registration order; host-only delegates.
     std::vector<NativeThrowLandEvent17Subscription41> sourceThrowLandSubscribers17_41; // Actual Event17 registration order; host delegates only.
+    std::vector<NativePlant41Key> sourceUltimateGatlingHealthSubscribers927_41; // Actual Start Event14+15 delegate order, including glove-held plants.
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
     std::unordered_map<uint32_t,std::pair<uint32_t,int>> sourcePlantwalkerMoveYield41; // Host-only actual OnMove PlayerLoop yield: token and starting tick.
     std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.
