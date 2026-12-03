@@ -1,3 +1,4 @@
+#include "FusionSourcePrism34_41Rules.h"
 #include "FusionSourceThornsAloes1409_41Rules.h"
 #include "FusionSourceSolarLunar41Rules.h"
 #include "FusionSourceSquashPumpkin1202_41Rules.h"
@@ -720,6 +721,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==983)return SourceDeathMine983AttackValid41(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==34)return SourcePrism34AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==11)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1150)return SourceGoldMagnet1150AttackValid41(s,d.batchShotCount)&&d.batchMode<=1&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1307)return SourceSunStar1307AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==25)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==236)return SourceFrozenPear236AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==24)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -861,6 +863,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1350||d.kind==935)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1409){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==34)return neutral&&SourcePrism34ClockValid41(d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceSolarLunar41Kind(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&SourceAttributeClock41Valid(c)&&c.maximum==-1&&!c.completionPending&&c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&SourceCabbageCannon41Kind(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==943){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}

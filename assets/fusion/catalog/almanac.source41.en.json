@@ -277,6 +277,14 @@
       "sourceFieldsSha256": "b946a4a4934d7e9c19982e132f364c9f05a3c46d0d0f2435b1c7c348ff49f76b"
     },
     {
+      "id": 34,
+      "name": "Amp-nion",
+      "introduce": "<align=left><color=black>Amp-nion thought his moment had come — after all, who else had eaten lightning over a hundred times? Surely, he was destined to play the Frankenstein monster! But when he received the script, his dreams short-circuited. He wasn't a star. He wasn't even a sidekick. He was just Dr. Stanley's lightning rod...</color>",
+      "info": "Amp-nion zaps approaching zombies with lightning rays!\n\n<color=black>Damage: </color><color=#8B0000>100/1.5s</color>\n<color=black>Attack Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Idle Amp-nions in range will channel power to the attacking one, each boosting the damage by 150.\n<color=black>•</color> Each shot can arc to other zombies to deal half the damage, up to a maximum of 3 zombies.</color>",
+      "cost": "Cost: <color=#8B0000>225</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "2c075c30cf9c1cbb045fdb0209c8cd596a5d59ebc5f1e03f22b115a63b1c643c"
+    },
+    {
       "id": 35,
       "name": "Firnace",
       "info": "Firnace is a floating firwood heater that helps nearby plants resist the cold and produces Sun.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant. Reduces Freeze time on protected plants by 75%.\n<color=black>•</color> Deals 500 damage every 3s to ice blocks within its protection range and drops 25 Sun.\n<color=black>•</color> Absorbs the base Snow plant below it to temporarily evolve into a Hi-temp Firnace, expanding its protection range to 3×3 for (1 × Plant Cost) seconds before reverting. Otherwise lasts 180s. Hi-temp Firnaces continuously produce Sun, returning a total of 5× the Sun Cost of the absorbed plant.</color>",

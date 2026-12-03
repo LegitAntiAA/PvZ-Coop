@@ -1,5 +1,10 @@
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeWorldActors269.h"
+#include "FusionNativePrism34_41.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeEffects269.h"
 #include "FusionNativeZombies.h"
@@ -136,12 +141,15 @@ void AcquirePrism(Plant* p,NativeWorld269PlantState& s)
     }
 }
 }
+// Source4.1 shares the existing world-plant references and beam carrier.
+#include "FusionSourcePrism34_41.inc"
 bool IsNativeWorld269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&(d->kind==34||d->kind==937)&&IsNativeFusionBoard(p->mBoard);}
 const FusionShooterTimingProfile* GetNativeWorld269Timing(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&d->kind==34?&PrismTiming():nullptr;}
 bool InitializeNativeWorld269Plant(Plant* p)
 {
+    if(IsNativeSourcePrism34_41(p))return InitializeNativeSourcePrism34_41(p);
     if(!IsNativeWorld269Plant(p))return false;if(!Host(p))return true;if(!CanCreateNativeWorld269Effects(p,false))return false;auto* s=EditNativeWorld269PlantState(p,true);if(!s)return false;*s={};auto* d=GetNativePlantData(p);
     p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=p->mShootingCounter=0;d->animationSpeed=RandRangeFloat(.9f,1.1f);d->shootSeconds=-1;d->idleSeconds=0;
     if(d->kind==34)p->mLaunchCounter=150;
@@ -150,6 +158,7 @@ bool InitializeNativeWorld269Plant(Plant* p)
 }
 bool UpdateNativeWorld269Plant(Plant* p)
 {
+    if(IsNativeSourcePrism34_41(p))return UpdateNativeSourcePrism34_41(p);
     if(!IsNativeWorld269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorld269PlantState(p);if(!s)return true;
     if(GetNativePlantData(p)->kind==34){if(--p->mLaunchCounter<=0){p->mLaunchCounter=150;if(GetNativePlantData(p)->shootSeconds<0&&CanCreateNativeWorld269Effects(p,false))AcquirePrism(p,*s);}return true;}
     if(s->connected&&!ResolvePlant(p->mBoard,s->connectedPlant))DisconnectNativeLaser269(p);
@@ -173,9 +182,10 @@ bool UpdateNativeWorld269Plant(Plant* p)
     return true;
 }
 void UpdateNativeWorld269PlantPhase(Plant* p)
-{if(IsNativeWorld269Plant(p)&&Playing(p)){if(GetNativePlantData(p)->kind==34)UpdateNativeShooterPhase(p,PrismTiming());else GetNativePlantData(p)->idleSeconds+=.01f;}}
+{if(IsNativeSourcePrism34_41(p))return;if(IsNativeWorld269Plant(p)&&Playing(p)){if(GetNativePlantData(p)->kind==34)UpdateNativeShooterPhase(p,PrismTiming());else GetNativePlantData(p)->idleSeconds+=.01f;}}
 bool DispatchNativeWorld269Shot(Plant* p)
 {
+    if(IsNativeSourcePrism34_41(p))return true;
     if(!IsNativeWorld269Plant(p))return false;if(GetNativePlantData(p)->kind!=34||!Playing(p))return true;
     bool due=false;if(!TryGetFusionShooterEventAtCounter(PrismTiming(),GetNativePlantData(p)->animationSpeed,p->mShootingCounter,0,due)||!due)return true;
     auto* s=EditNativeWorld269PlantState(p);if(!s)return true;float x=0,y=0;if(!Muzzle(p,x,y))return true;
@@ -208,7 +218,7 @@ bool AdjustNativeLaser269Damage(Plant* p,int& damage)
     TryFusionTravelConnectedDamage369(damage,s->connected&&HasNativeTravelAdvanced369(p->mBoard,33),damage);return true;
 }
 bool GetNativeWorld269VisualPose(const Plant* p,const char*& state,float& seconds)
-{if(!IsNativeWorld269Plant(p))return false;const auto* d=GetNativePlantData(p);const auto* s=GetNativeWorld269PlantState(p);if(d->kind==34){state=d->shootSeconds>=0?"shoot":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}else{state=s&&s->connected?"connect":s&&std::any_of(s->zombies.begin(),s->zombies.end(),[](auto r){return r.id!=0;})?"shoot":"idle";seconds=d->idleSeconds;}return true;}
+{if(IsNativeSourcePrism34_41(p)){SourceAttackTimelinePose41 phase;if(!GetNativeSourcePrism34Pose41(p,phase))return false;state=phase.state;seconds=phase.seconds;return true;}if(!IsNativeWorld269Plant(p))return false;const auto* d=GetNativePlantData(p);const auto* s=GetNativeWorld269PlantState(p);if(d->kind==34){state=d->shootSeconds>=0?"shoot":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}else{state=s&&s->connected?"connect":s&&std::any_of(s->zombies.begin(),s->zombies.end(),[](auto r){return r.id!=0;})?"shoot":"idle";seconds=d->idleSeconds;}return true;}
 bool GetNativeLaser269Segment(const Plant* p,unsigned index,float& x,float& y,float& tx,float& ty,int& row)
 {
     const auto* d=GetNativePlantData(p);const auto* s=GetNativeWorld269PlantState(p);if(!d||d->kind!=937||!s||index>=8||(s->connected&&!s->main))return false;
@@ -218,15 +228,15 @@ bool GetNativeLaser269Segment(const Plant* p,unsigned index,float& x,float& y,fl
 }
 bool IsNativeWorld269Beam(const Projectile* p){return p&&IsNativeFusionBoard(p->mBoard)&&GetNativeWorld269BeamState(p);}
 bool UpdateNativeWorld269Beam(Projectile* p)
-{if(!IsNativeWorld269Beam(p))return false;const auto*s=GetNativeWorld269BeamState(p);if(Host(p)&&(s->sourceLaserStyle41?p->mProjectileAge>=30:FusionPrism269Expired(p->mProjectileAge)))p->Die();return true;}
+{if(!IsNativeWorld269Beam(p))return false;const auto*s=GetNativeWorld269BeamState(p);if(Host(p)&&((s->sourceLaserStyle41>=1&&s->sourceLaserStyle41<=3)?p->mProjectileAge>=30:FusionPrism269Expired(p->mProjectileAge)))p->Die();return true;}
 bool DrawNativeWorld269Beam(Sexy::Graphics* g,Projectile* p)
 {
-    const auto* s=GetNativeWorld269BeamState(p);if(!g||!s)return false;const float alpha=s->sourceLaserStyle41?(std::max)(0.f,1.f-float(p->mProjectileAge)/30.f):FusionPrism269Alpha(p->mProjectileAge);if(alpha<=0)return true;
+    const auto* s=GetNativeWorld269BeamState(p);if(!g||!s)return false;const float alpha=s->sourceLaserStyle41==4?1.f:s->sourceLaserStyle41?(std::max)(0.f,1.f-float(p->mProjectileAge)/30.f):FusionPrism269Alpha(p->mProjectileAge);if(alpha<=0)return true;
     // Serialized PrismLine width=.2, two RGBA gradient keys. CPU ribbon keeps
     // source geometry/color; URP material bloom/MSAA remain a visual limit.
     const double dx=s->endX-s->startX,dy=s->endY-s->startY,py=GetNativeFusionPixelsY(p->mBoard),len=std::hypot(dx/kFusionBasePixelsX,dy/py);if(len<=1e-6)return true;
     const double half=s->width*.5,nx=-(dy/py)/len*half*kFusionBasePixelsX,ny=(dx/kFusionBasePixelsX)/len*half*py;
-    g->PushState();for(int i=0;i<16;++i){const double t0=i/16.,t1=(i+1)/16.;Sexy::Point pts[4]={{int(s->startX+dx*t0+nx),int(s->startY+dy*t0+ny)},{int(s->startX+dx*t1+nx),int(s->startY+dy*t1+ny)},{int(s->startX+dx*t1-nx),int(s->startY+dy*t1-ny)},{int(s->startX+dx*t0-nx),int(s->startY+dy*t0-ny)}};const double t=(t0+t1)*.5;if(s->sourceLaserStyle41){
+    g->PushState();for(int i=0;i<16;++i){const double t0=i/16.,t1=(i+1)/16.;Sexy::Point pts[4]={{int(s->startX+dx*t0+nx),int(s->startY+dy*t0+ny)},{int(s->startX+dx*t1+nx),int(s->startY+dy*t1+ny)},{int(s->startX+dx*t1-nx),int(s->startY+dy*t1-ny)},{int(s->startX+dx*t0-nx),int(s->startY+dy*t0-ny)}};const double t=(t0+t1)*.5;if(s->sourceLaserStyle41>=1&&s->sourceLaserStyle41<=3){
         const double mix=s->sourceLaserStyle41==1?0.:std::clamp((t-(s->sourceLaserFraction41-.1))/.2,0.,1.);
         const double red=s->sourceLaserStyle41==3?.5:0.;g->SetColor(Sexy::Color(int(255*(1.-mix+red*mix)),int(255*(1.-mix)),255,int(alpha*255)));
     }else g->SetColor(Sexy::Color(255,int(255*(.9701796+(.96862745-.9701796)*t)),int(255*(.6650944+(.6666667-.6650944)*t)),int(alpha*255)));g->PolyFillAA(pts,4,true);}g->PopState();return true;

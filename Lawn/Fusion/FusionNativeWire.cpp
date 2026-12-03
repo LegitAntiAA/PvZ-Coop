@@ -710,7 +710,7 @@ template <typename IO> void Fields(IO& io,NativeWorld269BeamState& v)
 {
     io.U32(v.instanceToken);io.U16(v.ownerId);io.U32(v.ownerToken);
     io.F32(v.startX);io.F32(v.startY);io.F32(v.endX);io.F32(v.endY);io.F32(v.width);io.I32(v.sortingRow);io.I32(v.ageTicks);
-    io.U8(v.sourceLaserStyle41);if(v.sourceLaserStyle41>1)io.F32(v.sourceLaserFraction41);else if(v.sourceLaserFraction41!=1)io.valid=false;
+    io.U8(v.sourceLaserStyle41);if(v.sourceLaserStyle41==2||v.sourceLaserStyle41==3)io.F32(v.sourceLaserFraction41);else if(v.sourceLaserFraction41!=1)io.valid=false;
 }
 template<class IO> void Fields(IO& io,NativeWorld269Miasma41State& v)
 {io.U32(v.instanceToken);io.I32(v.ageTicks);io.F32(v.pulseRemaining);io.F32(v.lifeSeconds);io.U8(v.mode);io.F32(v.range);io.F32(v.damageMultiplier);io.F32(v.directionX);io.F32(v.directionY);}
@@ -1246,6 +1246,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==34){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==218){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1202){if(!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v)||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1150){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}
@@ -1762,8 +1763,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(plant==frame.plants.end()||!NativeWorld269PlantStateValid(plant->data.kind,record.data))return false;
         const auto validPlant=[&](FusionWorld269Reference ref){return !ref.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==ref.id&&p.data.instanceToken==ref.token;});};
         for(auto ref:record.data.plants)if(!validPlant(ref))return false;
-        if(!validPlant(record.data.receiver)||!validPlant(record.data.connectedPlant))return false;
-        for(auto ref:record.data.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))return false;
+        const bool weakPrism=plant->data.kind==34&&FusionUsesSource41Plant(34);
+        if((!weakPrism&&!validPlant(record.data.receiver))||!validPlant(record.data.connectedPlant))return false;
+        if(!weakPrism)for(auto ref:record.data.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))return false;
     }
     for(const auto& record:frame.worldBeams269)
     {
@@ -1874,6 +1876,8 @@ void ProjectNativeStar269LiveTargets(NativeSnapshotFrame& frame)
     for(auto& record:frame.worldPlants269)
     {
         auto& state=record.data;
+        const auto owner=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==record.id;});
+        if(owner!=frame.plants.end()&&owner->data.kind==34&&FusionUsesSource41Plant(34))continue; // Actual Unity weak references expire at AnimShoot.
         for(auto& ref:state.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))ref={};
         for(auto& ref:state.plants)if(!plantAlive(ref))ref={};
         if(!plantAlive(state.receiver))state.receiver={};
