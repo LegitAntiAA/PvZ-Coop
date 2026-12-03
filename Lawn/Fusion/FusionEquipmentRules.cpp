@@ -16,6 +16,7 @@ constexpr FusionEquipmentProfile profiles[]={
     {1101,FusionEquipmentFamily::Capture,300,0,50,750,0,15},
     {1102,FusionEquipmentFamily::Capture,300,0,200,750,.5f,1},
     {1166,FusionEquipmentFamily::Capture,300,300,250,750,0,15},
+    {944,FusionEquipmentFamily::Capture,300,300,375,5000,0,15},
     {1092,FusionEquipmentFamily::Pumpkin,4000,20,225,3000,6,6},
     {1097,FusionEquipmentFamily::Pumpkin,8000,0,275,3000,6,6},
     {1098,FusionEquipmentFamily::Pumpkin,4000,0,275,3000,6,6},
@@ -32,7 +33,7 @@ constexpr uint16_t members[]={25,246,247,909,911,920,922,924,935,1092,1093,1094,
 }
 bool FusionEquipmentTypeValid(int type){return type>=0&&type<=11;}
 const FusionEquipmentProfile* FindFusionEquipmentProfile(uint16_t kind)
-{if(kind==974&&!FusionUsesSource41Plant(974))return nullptr;for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
+{if((kind==974||kind==944)&&!FusionUsesSource41Plant(kind))return nullptr;for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 std::size_t FusionEquipmentProfileCount(){return sizeof(profiles)/sizeof(profiles[0]);}
 const FusionEquipmentProfile* FusionEquipmentProfileAt(std::size_t i){return i<FusionEquipmentProfileCount()?&profiles[i]:nullptr;}
 bool TryGetFusionMagnetCaptureProfile(uint16_t kind,int light,bool grown,int previousRows,FusionMagnetCaptureProfile& out)

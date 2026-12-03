@@ -1,3 +1,4 @@
+#include "FusionSourceUltimateMagnet944_41Rules.h"
 #ifndef LAWN_FUSION_NATIVE_EQUIPMENT268_H
 #define LAWN_FUSION_NATIVE_EQUIPMENT268_H
 #include "FusionEquipmentRules.h"
@@ -22,17 +23,20 @@ struct NativeEquipmentPlantState
     uint8_t retainedRowRange=2;
     bool seaGrown=false;
     int8_t pendingItemDraw=-1;
+    SourceUltimateMagnet944Plant41 sourceUltimate944_41;
 };
 NativeEquipmentPlantState* GetNativeEquipmentPlantState(Plant* plant);
 const NativeEquipmentPlantState* GetNativeEquipmentPlantState(const Plant* plant);
 inline bool NativeEquipmentPlantStateValid(uint16_t kind,const NativeEquipmentPlantState& s)
 {
     const auto* profile=FindFusionEquipmentProfile(kind);
+    if(!SourceUltimateMagnet944PlantValid41(kind,FusionUsesSource41Plant(kind),s.sourceUltimate944_41))return false;
     if(!profile||s.componentSize<1||s.componentSize>1024||s.retainedRowRange<2||s.retainedRowRange>5||s.seaCallbacks>static_cast<uint32_t>((std::numeric_limits<int>::max)())||!FusionEquipmentTypeValid(int(s.lastCapturedType))||((s.targetItemId==0)!=(s.targetItemToken==0)))return false;
     if(s.pendingItemDraw< -1||s.pendingItemDraw>((kind==1154||kind==974)&&FusionUsesSource41Plant(kind)?5:9)||(kind!=1154&&kind!=974&&s.pendingItemDraw!=-1))return false;
     if(profile->family!=FusionEquipmentFamily::Capture&&(s.targetItemId||s.lastCapturedType!=FusionEquipmentType::Bucket))return false;
+    if(kind==944&&(s.targetItemId||s.targetItemToken||s.lastCapturedType!=FusionEquipmentType::Bucket))return false;
     if(kind==1101)return s.seaGrown==(s.seaCallbacks>=3);
-    return !s.seaCallbacks&&!s.seaGrown&&(kind==1100||s.retainedRowRange==2);
+    return !s.seaCallbacks&&!s.seaGrown&&(kind==1100||kind==944||s.retainedRowRange==2);
 }
 // Actual canonical Jackbox/Heavy object views supply mutable source enum74.
 // Unknown/unbound unique producers return false; no HP/status inference.

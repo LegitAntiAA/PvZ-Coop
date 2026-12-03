@@ -1,3 +1,6 @@
+#include <bit>
+#include "FusionNativeTravelConsumers369.h"
+#include "FusionNativeUltimateMagnet944_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIronStrike41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
@@ -512,6 +515,7 @@ void InitializeNativeEquipmentPlant(Plant* p)
 }
 bool UpdateNativeEquipmentPlant(Plant* p)
 {
+    if(IsNativeSourceUltimateMagnet944_41(p))return true; // Own Update already executes once after common Plant.Update.
     if(!IsNativeEquipmentPlant(p))return false;if(!Host(p)||!Live(p)||p->mSquished)return true;
     auto* d=GetNativePlantData(p);const auto* profile=FindFusionEquipmentProfile(d->kind);
     if(SourcePumpkin41(p)){AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);return true;}
@@ -547,6 +551,7 @@ bool UpdateNativeEquipmentPlant(Plant* p)
 }
 void UpdateNativeEquipmentPlantPhase(Plant* p)
 {
+    if(IsNativeSourceUltimateMagnet944_41(p))return;
     if(!IsNativeEquipmentPlant(p)||!Host(p)||!Live(p))return;if(SourcePumpkin41(p)){UpdateNativeSource41Defender(p);return;}auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->shootSeconds>=0)d->shootSeconds+=.01f;
     if(d->batchMode==kEquipmentBlow&&d->shootSeconds>=1.2666667f/d->animationSpeed)
@@ -579,11 +584,13 @@ bool ApplyNativeEquipmentPlantSpecial(Plant* p)
 void NativeEquipmentPlantRemoving(Plant* p,int)
 {
     if(!Current(p)||p->mNetGhost||p->mApp->NetIsClient()||!IsNativeEquipmentPlant(p))return;
+    if(IsNativeSourceUltimateMagnet944_41(p)){NativeSourceUltimateMagnet944Removing41(p);RebuildNativeEquipmentGraph(p->mBoard);return;}
     if(auto* coin=GetNativeEquipmentHeldBy(p)){if(GetNativePlantData(p)->kind==1102||(SourceCapture41(p)&&GetNativePlantData(p)->kind==1166&&GetNativeEquipmentData(coin)->weapon))ConsumeNativeEquipment(coin);else DropNativeEquipmentFromPlant(coin);}
     RebuildNativeEquipmentGraph(p->mBoard);
 }
 void NativeEquipmentCoinRemoving268(Coin* coin)
 {
+    NativeSourceUltimateMagnet944CoinRemoving41(coin);
     RemoveNativeSourceIronStrikeCoin41(coin);
     const auto* data=GetNativeEquipmentData(coin);if(!data||!coin->mBoard||coin->mApp->NetIsClient())return;
     Plant* p=nullptr;while(coin->mBoard->IteratePlants(p))if(auto* state=GetNativeEquipmentPlantState(p))
@@ -597,7 +604,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
 {
     if(!Host(p)||!CanUseNativeEquipmentOnPlant(p,type))return false;
     uint32_t itemToken=0;
-    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->phase==NativeEquipmentPhase::IronStrike41||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
+    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->phase==NativeEquipmentPhase::IronStrike41||data->sourceUltimate944_41.mode||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
         itemToken=data->instanceToken;if(!itemToken||p->mBoard->mCoins.DataArrayTryToGet(itemToken)!=item)return false;}
     if(IsNativeSourceSuperMachineNut1151_41(p))return UseNativeSourceSuperMachineNutItem1151_41(p,item);
     if(GetNativePlantData(p)->kind==924)return TryUseNativeHypno269Item(p,item);
@@ -624,5 +631,6 @@ bool GetNativeEquipmentPlantVisualPose(const Plant* p,const char*& state,float& 
 #include "FusionSourceIronStrike41.inc"
 #include "FusionSourceMagnetIronCollect1494_41.inc"
 #include "FusionSourceMagnetSquashNut5008_41.inc"
+#include "FusionSourceUltimateMagnet944_41.inc"
 
 }

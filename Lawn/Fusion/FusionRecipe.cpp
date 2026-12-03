@@ -810,6 +810,7 @@ const FusionRecipe kRecipes[] =
     {971, 9, 972}, // Fusion4.1 source acquisition
     {972, 0, 971}, // Fusion4.1 source acquisition
     {973, 1067, 926}, // Fusion4.1 source acquisition
+    {974, 2, 944}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
     {981, 32, 957}, // Fusion4.1 source acquisition
     {982, 18, 932}, // Fusion4.1 source acquisition
@@ -952,6 +953,7 @@ const FusionRecipe kRecipes[] =
     {1093, 213, 1095}, // Fusion4.1 source acquisition
     {1093, 224, 1096}, // Fusion4.1 source acquisition
     {1100, 23, 1104}, // LanternMagnet + StarFruit -> SuperStar
+    {1100, 1166, 944}, // Fusion4.1 source acquisition
     {1103, 1104, 909}, // MagnetCactus + SuperStar -> UltimateStar
     {1104, 1103, 909}, // SuperStar + MagnetCactus -> UltimateStar
     {1105, 0, 1107}, // DoubleSnow + Peashooter -> SnowSplit
@@ -992,6 +994,7 @@ const FusionRecipe kRecipes[] =
     {1159, 225, 1160}, // Fusion4.1 source acquisition
     {1160, 1149, 940}, // Fusion4.1 source acquisition
     {1161, 1173, 927}, // BigGatling + ObsidianJalapeno -> UltimateBigGatling
+    {1166, 1100, 944}, // Fusion4.1 source acquisition
     {1168, 0, 1109}, // SuperGatling + Peashooter -> SniperPea
     {1168, 2, 1331}, // Fusion4.1 source acquisition
     {1168, 3, 1423}, // Fusion4.1 source acquisition

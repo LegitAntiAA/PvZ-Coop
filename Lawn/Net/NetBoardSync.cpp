@@ -811,7 +811,7 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
     for(const auto& r:frame.equipmentCoins)
     {
         if(!coinIds.contains(r.id))return false;
-        if(r.data.sourcePlantId&&!r.data.weapon&&std::none_of(frame.equipmentPlants.begin(),frame.equipmentPlants.end(),[&](const auto& source)
+        if(r.data.sourcePlantId&&!r.data.weapon&&!r.data.sourceUltimate944_41.mode&&std::none_of(frame.equipmentPlants.begin(),frame.equipmentPlants.end(),[&](const auto& source)
             {return source.id==r.data.sourcePlantId&&source.data.targetItemId==r.id&&source.data.targetItemToken==r.data.instanceToken;}))return false;
     }
     for(const auto& r:frame.equipmentPlants)if(!plantIds.contains(r.id))return false;
@@ -3898,7 +3898,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 			if (!LawnFusion::EnsureNativeSourceZombieVisuals(this,record.data.kind,&visualError))
 			{ zombieVisualsReady = false; break; }
         for(const auto& record:aFusionFrame.equipmentCoins)
-            if(!LawnFusion::CanCreateNativeEquipmentVisual(this,record.data.factoryType,record.data.phase==LawnFusion::NativeEquipmentPhase::IronStrike41))
+            if(!LawnFusion::CanCreateNativeEquipmentVisual(this,record.data.factoryType,(record.data.phase==LawnFusion::NativeEquipmentPhase::IronStrike41||record.data.sourceUltimate944_41.mode)))
             {zombieVisualsReady=false;visualError="Source equipment package unavailable";break;}
         for(const auto& record:aFusionFrame.fertilizeCoins269)if(!LawnFusion::EnsureNativeFertilize269Visuals(this)){zombieVisualsReady=false;visualError="Source Fertilize resource unavailable";break;}
         for(const auto& record:aFusionFrame.droppedCards269)

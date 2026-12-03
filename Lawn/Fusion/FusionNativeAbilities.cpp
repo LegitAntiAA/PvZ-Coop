@@ -1,5 +1,6 @@
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
+#include "FusionNativeUltimateMagnet944_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeApple223_41.h"
@@ -149,6 +150,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceApple223_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceApple223_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateFume904_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateFume904_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceUltimateMagnet944_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateMagnet944_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
@@ -429,6 +431,7 @@ void UpdateNativePlant(Plant* plant)
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     if(UpdateNativeSourceDeathChomper956_41(plant))return;
+    if(UpdateNativeSourceUltimateMagnet944_41(plant))return;
     if(UpdateNativeSourceUltimateGloom910_41(plant))return;
     if(UpdateNativeSourceBigChomper951_41(plant))return;
     if(UpdateNativeSourceCherryBlover1244_41(plant))return;

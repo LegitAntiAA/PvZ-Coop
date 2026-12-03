@@ -1253,6 +1253,14 @@
       "sourceFieldsSha256": "f1f7980bff9d2c53dbd69ac513177bc6b2005e6f0fba313264e4cafa266a0369"
     },
     {
+      "id": 944,
+      "name": "Tesla Magnet",
+      "introduce": "<align=left><color=black>Tesla Magnet commands iron with thunder and thunder with magnetic fields. He grants his people eternal magnetism and built a kingdom of electricity. Yet beyond his military conquests and political achievements, he still suffers headaches in the search for a queen with the opposite charge.</color>",
+      "info": "Tesla Magnet is extremely magnetic, quickly absorbing metal objects and turning them into explosive cherries, but requires lots of light to be powerful.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits the traits of Lumos Magnet, metal object absorption CD: 0.5s.\n<color=black>•</color> Can pull the pogo sticks from Clown-on-the-Pogo Zombies and convert them into Jack-in-the-Boxes; also pulls Kirov Drones and converts them into Jack-in-the-Boxes (insta-kills).\n<color=black>•</color> At lumos levels 0/1/2/3, the attraction range is 1.5/3.7/4.5/5.2 tiles.\n<color=black>•</color> At lumos levels 2 or higher, triggers a small-range explosion at the point of attraction.\n<color=black>•</color> If there are no metal objects to attract, deals 300 damage every 0.5s to all Giga Trident-nut Zombies or Giga Football-nut Zombies within range.\n<color=black>•</color> Launches absorbed metal after 3s, dealing the same damage and AoE as explosive cherries; with full-map targeting and anti-air capability.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Attack Range ×2 | Dyson Magnet Subspecies Unlocked\n2. Absorbs 3 Metal Objects at once, damage to Giga Trident-nut Zombies or Giga Football-nut Zombies ×3</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Lumos Magnet + Grenadier Magnet</color>\n",
+      "sourceFieldsSha256": "99f6d5689f4c12338576d7d78614480674509a9c78f4b95784fe67348b2523c6"
+    },
+    {
       "id": 946,
       "name": "Apeacalypse Railgun",
       "introduce": "<align=left><color=black>He left behind the ceaseless minigun for a railgun that fires with precise, silent power—channeling electromagnetic force sharp enough to remind some of Academy City's famed Railgun and a certain relentless shooter cloaked in black.</color>",

@@ -149,6 +149,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 917:case 1041:return SEED_HYPNOSHROOM;
     case 928:return SEED_DOOMSHROOM;
     case 1147:case 905:return SEED_WALLNUT;
+    case 944:if(FusionUsesSource41Plant(944))return SEED_MAGNETSHROOM;break;
     case 1150:case 1157:case 1166:return SEED_MAGNETSHROOM;
     case 1164:case 911:case 922:case 1110:case 1169:return SEED_PUMPKINSHELL;
     case 912:return SEED_BLOVER;
@@ -356,6 +357,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
+    if(kind==944&&FusionUsesSource41Plant(944))return true;
     if(kind==227&&FusionUsesSource41Plant(227))return true;
     if(SourcePresentGift41Kind(kind)&&FusionUsesSource41Plant(kind))return true;
     if(kind==220&&FusionUsesSource41Plant(220))return true;

@@ -834,6 +834,8 @@ template <typename IO> void Fields(IO& io, NativeEquipmentData& v)
     io.F32(v.gravity);io.I32(v.phaseStartAge);io.Bool(v.disappear);io.Bool(v.flashing);
     io.Bool(v.weapon);
     for(auto& element:v.attachmentBasis)io.F32(element);
+    io.U8(v.sourceUltimate944_41.mode);if(v.sourceUltimate944_41.mode){auto&s=v.sourceUltimate944_41;io.F32(s.angle);io.F32(s.existTimer);io.F32(s.targetX);io.F32(s.targetY);io.I32(s.damage);io.Bool(s.startPending);}
+    if(!SourceUltimateMagnet944ItemValid41(v.sourceUltimate944_41))io.valid=false;
     if(v.phase==NativeEquipmentPhase::IronStrike41)Fields(io,v.sourceIronStrike41);else if(!SourceIronStrike41Fresh(v.sourceIronStrike41))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeEquipmentPlantState& v)
@@ -842,6 +844,11 @@ template <typename IO> void Fields(IO& io, NativeEquipmentPlantState& v)
     uint8_t type=static_cast<uint8_t>(v.lastCapturedType);io.U8(type);v.lastCapturedType=static_cast<FusionEquipmentType>(type);
     io.U8(v.retainedRowRange);io.Bool(v.seaGrown);
     uint8_t draw=static_cast<uint8_t>(v.pendingItemDraw);io.U8(draw);v.pendingItemDraw=draw==255?-1:static_cast<int8_t>(draw);
+    auto&s=v.sourceUltimate944_41;io.Bool(s.ready);if(s.ready)for(auto*list:{&s.buckets,&s.bullets}){
+        if constexpr(std::is_same_v<IO,Writer>)if(list->size()>65535){io.valid=false;return;}
+        uint16_t count=uint16_t(list->size());io.U16(count);if(!io.valid)return;if constexpr(std::is_same_v<IO,Reader>)list->resize(count);
+        for(auto&r:*list){io.U16(r.id);io.U32(r.token);}
+    }
 }
 template <typename IO> void Fields(IO& io, int& v) { io.I32(v); }
 template <typename IO> void Fields(IO& io, uint32_t& v) { io.U32(v); }
@@ -920,6 +927,7 @@ template <typename T> bool UniqueIds(const std::vector<NativeSnapshotRecord<T>>&
 }
 bool Equipment268PlantValid(const NativePlantData& v)
 {
+    if(v.kind==944&&FusionUsesSource41Plant(944))return NativePlantSourceAttack41Valid(v);
     const auto* p=FindFusionEquipmentProfile(v.kind);if(!p||v.batchShotCount||v.batchRageTicks||v.batchBagCount)return false;
     const auto mode=v.batchMode;
     if(v.kind==1102)
@@ -1735,7 +1743,8 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             const auto* profile=source==frame.plants.end()?nullptr:FindFusionEquipmentProfile(source->data.kind);
             if(source==frame.plants.end()||
                 (v.weapon?source->data.kind!=1166:!profile||profile->family!=FusionEquipmentFamily::Capture)||
-                !equipmentSources.insert({v.sourcePlantId,v.sourcePlantToken}).second)return false;
+                (!v.sourceUltimate944_41.mode&&!equipmentSources.insert({v.sourcePlantId,v.sourcePlantToken}).second)||
+                ((v.sourceUltimate944_41.mode!=0)!=(source->data.kind==944)))return false;
         }
     }
     for(const auto& record:frame.equipmentPlants)
@@ -1749,6 +1758,19 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             if(item==frame.equipmentCoins.end()||item->data.sourcePlantId!=record.id||item->data.sourcePlantToken!=plant->data.instanceToken)return false;
         }
     }
+    //944 owns ordered lists, while the same Coin carries each live record.
+    std::set<std::pair<uint16_t,uint32_t>> ultimate944Items;
+    for(const auto&record:frame.equipmentPlants)if(record.data.sourceUltimate944_41.ready){
+        const auto p=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&q){return q.id==record.id;});
+        if(p==frame.plants.end()||p->data.kind!=944||!FusionUsesSource41Plant(944))return false;
+        unsigned mode=1;for(const auto*list:{&record.data.sourceUltimate944_41.buckets,&record.data.sourceUltimate944_41.bullets}){
+            for(const auto&ref:*list){if(!ultimate944Items.insert({ref.id,ref.token}).second)return false;
+                const auto c=std::find_if(frame.equipmentCoins.begin(),frame.equipmentCoins.end(),[&](const auto&q){return q.id==ref.id&&q.data.instanceToken==ref.token;});
+                if(c==frame.equipmentCoins.end()||c->data.sourceUltimate944_41.mode!=mode||c->data.sourcePlantId!=record.id||c->data.sourcePlantToken!=p->data.instanceToken)return false;
+            }++mode;
+        }
+    }
+    for(const auto&r:frame.equipmentCoins)if(r.data.sourceUltimate944_41.mode&&!ultimate944Items.contains({r.id,r.data.instanceToken}))return false;
     std::set<uint16_t> heldPlants;
     for (size_t slot = 0; slot < frame.gloveHolds.size(); ++slot)
     {

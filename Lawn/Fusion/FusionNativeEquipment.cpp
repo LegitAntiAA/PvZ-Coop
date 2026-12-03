@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateMagnet944_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIronStrike41.h"
 #include "FusionNativePlantDamage.h"
@@ -186,7 +187,7 @@ bool BeginNativeEquipmentPull(Coin* c,Plant* p,float x,float y)
     if(!CanMutate(c)||!SourcePlant(p)||p->mBoard!=c->mBoard||!Point(x,y))return false;
     std::array<float,6> matrix;if(!ParentTransform(p,matrix))return false;
     auto* d=GetNativeEquipmentData(c);const auto* source=GetNativePlantData(p);
-    if(d->phase==NativeEquipmentPhase::IronStrike41||d->phase==NativeEquipmentPhase::Cursor||d->sourcePlantId||GetNativeEquipmentHeldBy(p))return false;
+    if(d->phase==NativeEquipmentPhase::IronStrike41||d->phase==NativeEquipmentPhase::Cursor||d->sourcePlantId||(source->kind!=944&&GetNativeEquipmentHeldBy(p)))return false;
     const float k=GetNativeSourcePixelsPerWorldUnit();
     const double det=double(matrix[0])*matrix[3]-double(matrix[1])*matrix[2];
     d->attachmentBasis={float(matrix[3]*k/det),float(-matrix[1]*k/det),
@@ -196,11 +197,23 @@ bool BeginNativeEquipmentPull(Coin* c,Plant* p,float x,float y)
     d->phaseStartAge=c->mCoinAge;d->disappear=false;d->claimSlot=255;c->mHitGround=true;
     return true;
 }
+bool SetNativeSourceUltimateMagnet944ItemPosition41(Coin*c,float x,float y)
+{
+ if(!CanMutate(c)||!Point(x,y))return false;auto*d=GetNativeEquipmentData(c);if(!d->sourceUltimate944_41.mode)return false;
+ if(d->phase==NativeEquipmentPhase::Pulling)return true; // Real .3s MoveObject remains the final writer.
+ auto*p=ResolveSource(c->mBoard,*d);std::array<float,6>m;if(!p||!ParentTransform(p,m)||!ParentLocal(m,x,y,d->pullStartX,d->pullStartY))return false;Position(c,x,y);return true;
+}
+bool GetNativeSourceUltimateMagnet944ItemDirection41(const Coin*c,float&cosine,float&sine)
+{
+ const auto*d=GetNativeEquipmentData(c);if(!d||!d->sourceUltimate944_41.mode)return false;auto*p=ResolveSource(c->mBoard,*d);std::array<float,6>m;if(!p||!ParentTransform(p,m))return false;
+ const auto&b=d->attachmentBasis;const float x=(m[0]*b[0]+m[2]*b[1])/float(kFusionBasePixelsX),y=-(m[1]*b[0]+m[3]*b[1])/float(GetNativeFusionPixelsY(c->mBoard)),length=std::hypot(x,y);if(length<=1e-12f)return false;cosine=x/length;sine=y/length;return true;
+}
 Coin* CreateNativeEquipmentForCapture(Plant* p,FusionEquipmentType type,float startX,float startY,float endX,float endY)
 {
-    if(!SourcePlant(p)||!Point(startX,startY)||!Point(endX,endY)||GetNativeEquipmentHeldBy(p))return nullptr;
+    if(!SourcePlant(p)||!Point(startX,startY)||!Point(endX,endY)||(GetNativePlantData(p)->kind!=944&&GetNativeEquipmentHeldBy(p)))return nullptr;
     std::array<float,6> matrix;if(!ParentTransform(p,matrix))return nullptr;
-    auto* c=CreateNativeEquipment(p->mBoard,type,startX,startY,false);if(!c)return nullptr;
+    const bool ultimate=GetNativePlantData(p)->kind==944;auto* c=ultimate?CreateNativeDisabledBucket41(p->mBoard,type,startX,startY):CreateNativeEquipment(p->mBoard,type,startX,startY,false);if(!c)return nullptr;
+    if(ultimate&&type==FusionEquipmentType::Door)GetNativeEquipmentData(c)->type=FusionEquipmentType::Bucket;
     // Source coroutine's initial world position precedes Bucket.Start's clamp.
     Position(c,startX,startY);
     if(BeginNativeEquipmentPull(c,p,endX,endY))return c;
@@ -214,7 +227,7 @@ bool TryGetNativeEquipmentHoldAnchor(const Plant* p,float& x,float& y)
 }
 bool PutDownNativeEquipment(Coin* c)
 {
-    if(!CanMutate(c))return false;auto* d=GetNativeEquipmentData(c);
+    if(!CanMutate(c))return false;auto* d=GetNativeEquipmentData(c);if(d->sourceUltimate944_41.mode)return false;
     float localX=0,localY=0;
     if(d->sourcePlantId)
     {
@@ -228,7 +241,7 @@ bool PutDownNativeEquipment(Coin* c)
 }
 bool DropNativeEquipmentFromPlant(Coin* c)
 {
-    if(!CanMutate(c))return false;auto* d=GetNativeEquipmentData(c);
+    if(!CanMutate(c))return false;auto* d=GetNativeEquipmentData(c);if(d->sourceUltimate944_41.mode)return false;
     if(auto* source=ResolveSource(c->mBoard,*d))
     {
         std::array<float,6> m;
@@ -307,6 +320,11 @@ bool UpdateNativeEquipmentCoin(Coin* c)
     // every typed field and all motion on remote peers.
     if(!CanMutate(c)||!CanApplyNativeFusionGameplay(c->mBoard))return true;
     if(d->phase==NativeEquipmentPhase::IronStrike41)return UpdateNativeSourceIronStrike41(c);
+    if(d->sourceUltimate944_41.startPending){
+        d->sourceUltimate944_41.startPending=false;d->anchorX=c->mPosX+20;d->anchorY=c->mPosY+20;
+        c->mVelX=RandRangeFloat(-1.5f,1.5f)*float(kFusionBasePixelsX)*.01f;c->mVelY=-4.f*float(GetNativeFusionPixelsY(c->mBoard))*.01f;
+        const auto bounds=BoardBounds(c->mBoard);Position(c,(std::max)(bounds.left,(std::min)(c->mPosX+20,bounds.right)),(std::max)(bounds.top,(std::min)(c->mPosY+20,bounds.bottom)));
+    }
     if(d->phase==NativeEquipmentPhase::Falling)
     {
         const float py=float(GetNativeFusionPixelsY(c->mBoard));
@@ -323,7 +341,7 @@ bool UpdateNativeEquipmentCoin(Coin* c)
     else if(d->phase==NativeEquipmentPhase::Pulling)
     {
         auto* source=ResolveSource(c->mBoard,*d);std::array<float,6> matrix;
-        if(!source){DropNativeEquipmentFromPlant(c);return true;}
+        if(!source){if(d->sourceUltimate944_41.mode)RetireNativeEquipment(c,false);else DropNativeEquipmentFromPlant(c);return true;}
         const float t=(std::min)(1.f,float(c->mCoinAge-d->phaseStartAge)/30.f);
         Position(c,d->pullStartX+(d->pullEndX-d->pullStartX)*t,d->pullStartY+(d->pullEndY-d->pullStartY)*t);
         if(t>=1&&ParentTransform(source,matrix)&&ParentLocal(matrix,d->pullEndX,d->pullEndY,d->pullStartX,d->pullStartY))
@@ -332,7 +350,7 @@ bool UpdateNativeEquipmentCoin(Coin* c)
     else if(d->phase==NativeEquipmentPhase::Attached||(d->phase==NativeEquipmentPhase::World&&d->sourcePlantId))
     {
         auto* source=ResolveSource(c->mBoard,*d);std::array<float,6> matrix;
-        if(!source){DropNativeEquipmentFromPlant(c);return true;}
+        if(!source){if(d->sourceUltimate944_41.mode)RetireNativeEquipment(c,false);else DropNativeEquipmentFromPlant(c);return true;}
         if(ParentTransform(source,matrix))Position(c,matrix[0]*d->pullStartX+matrix[2]*d->pullStartY+matrix[4],
             matrix[1]*d->pullStartX+matrix[3]*d->pullStartY+matrix[5]);
     }

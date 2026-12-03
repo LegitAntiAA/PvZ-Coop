@@ -1,4 +1,5 @@
 #include "FusionSourceDeathChomper956_41Rules.h"
+#include "FusionSourceUltimateMagnet944_41Rules.h"
 #include "FusionSourceUltimateCattail958_41Rules.h"
 #include "FusionSourceApple223_41Rules.h"
 #include "FusionSourceUltimateFume904_41Rules.h"
@@ -734,6 +735,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     }
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     if(FusionUsesSource41Plant(d.kind)&&SourceCornFume41Kind(d.kind))return s.baseDamage==(d.kind==991?300:40)&&(d.kind==991?(d.batchMode==0||d.batchMode==25):!d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&d.shootSeconds==-1&&(d.kind==991?(std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=1):!d.idleSeconds)&&SourceCornFume41AttackValid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==944)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateMagnet944AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==961)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceIFVBlover961AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1369)return SourceCabbageFume1369Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==5004&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateFurnace5004AttackValid41(s,d.batchShotCount);
@@ -1046,7 +1048,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceLantern41Kind(d.kind))
         return SourceLantern41ClockValid(d.kind,d.sourceAttribute41)&&
             (d.kind==1341||((d.kind==949||d.kind==982)?d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=1000:d.sourceAttributeCount41==0))&&neutral;
-    if(FusionUsesSource41Plant(d.kind)&&SourceMagnetCapture41Kind(d.kind))
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==944||SourceMagnetCapture41Kind(d.kind)))
         return SourceMagnetCapture41ClockValid(d.sourceAttribute41)&&!d.sourceAttributeCount41&&neutral;
     if(FusionUsesSource41Plant(d.kind)&&SourceMagnetPumpkin41Kind(d.kind)){
       const auto& c=d.sourceAttribute41;

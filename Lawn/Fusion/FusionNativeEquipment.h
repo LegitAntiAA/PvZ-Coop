@@ -1,3 +1,4 @@
+#include "FusionSourceUltimateMagnet944_41Rules.h"
 #ifndef LAWN_FUSION_NATIVE_EQUIPMENT_H
 #define LAWN_FUSION_NATIVE_EQUIPMENT_H
 #include "FusionEquipmentRules.h"
@@ -31,6 +32,7 @@ struct NativeEquipmentData
     bool disappear=true,flashing=false;
     bool weapon=false; // Source CherryMagnet removes the Bucket component and launches this same native Coin.
     SourceIronStrike41State sourceIronStrike41;
+    SourceUltimateMagnet944Item41 sourceUltimate944_41;
     std::array<float,4> attachmentBasis{1,0,0,1};
 };
 inline bool NativeEquipmentDataValid(const NativeEquipmentData& d)
@@ -41,6 +43,8 @@ inline bool NativeEquipmentDataValid(const NativeEquipmentData& d)
         ((d.sourcePlantId==0)!=(d.sourcePlantToken==0))||d.phaseStartAge<0||d.gravity!=((d.weapon||d.phase==NativeEquipmentPhase::IronStrike41)?0.f:9.8f))return false;
     if(d.phase==NativeEquipmentPhase::IronStrike41){if(!FusionUsesSource41Plant(1494)||!SourceIronStrike41Valid(d.sourceIronStrike41)||d.disappear||d.weapon||d.sourcePlantId||d.sourcePlantToken)return false;}
     else if(!SourceIronStrike41Fresh(d.sourceIronStrike41))return false;
+    if(!SourceUltimateMagnet944ItemValid41(d.sourceUltimate944_41))return false;
+    if(d.sourceUltimate944_41.mode&&(!FusionUsesSource41Plant(944)||!d.sourcePlantId||d.weapon||d.disappear||(d.phase!=NativeEquipmentPhase::Pulling&&d.phase!=NativeEquipmentPhase::Attached)))return false;
     if(d.phase==NativeEquipmentPhase::Cursor?d.claimSlot>=4:d.claimSlot!=255)return false;
     if(d.weapon&&(d.phase!=NativeEquipmentPhase::Attached||d.disappear||d.claimSlot!=255))return false;
     if((d.phase==NativeEquipmentPhase::Pulling||d.phase==NativeEquipmentPhase::Attached)&&!d.sourcePlantId)return false;
