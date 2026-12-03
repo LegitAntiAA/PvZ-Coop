@@ -116,6 +116,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
  (void)ApplyNativeSourcePotEffectsMoved41(p,originalColumn,originalRow);
  NativeSourceXXSPotMoved41(p,originalColumn,originalRow);
+  NativeSourceSeaPot1460Moved41(p);
  (void)NativeSourceLantern41GridMoved(p,originalColumn,originalRow);
  (void)NativeSourceCornUmbrellaGridMoved41(p,originalColumn,originalRow);
  NativeSourcePlantwalker41Moved(p);

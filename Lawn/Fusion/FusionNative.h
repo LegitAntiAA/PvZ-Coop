@@ -1,5 +1,6 @@
 #include "FusionSourceUltimateMelon964_41Rules.h"
 #include "FusionNativeSetCoin41.h"
+#include "FusionNativeSeaPot1460_41.h"
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceUltimateChomper41Rules.h"
@@ -1169,6 +1170,7 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeSourceZombieData> sourceZombies;
     struct {uint32_t uid=0,token=0;uint16_t net=0;} sourceInsteadMachineNut41; // HOST ONLY exact last219 Start registration; no fallback/no wire.
     std::unordered_map<uint32_t,NativeDisablePlant53State41> sourceDisablePlant53_41; // Host-only actual HashSet generations.
+    std::unordered_map<uint64_t,NativeSeaPot1460State41> sourceSeaPot1460_41; // Host-only source BoardGrid waterLevel contributors;0 wire.
     std::unordered_map<uint32_t,int> sourceImpOriginalRow41; // Host-only actual Imp37.originalRow(+680).
     std::unordered_map<uint32_t, uint64_t> sourceZombieBirthOrdinals; // HOST actual birth order, not sparse IDs.
     uint64_t sourceZombieBirthSequence=0;

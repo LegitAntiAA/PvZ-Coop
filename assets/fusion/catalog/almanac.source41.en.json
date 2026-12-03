@@ -4821,6 +4821,14 @@
       "sourceFieldsSha256": "47c8e17d134c5e1ec53a29caef9c6220a97ddac72eee50a4b950c35fff5bda90"
     },
     {
+      "id": 1460,
+      "name": "Sea Pot",
+      "introduce": "<align=left><color=black>\"I'm surrounded by moisture every day. I'm going to grow mold and mushroom on myself sooner or later!\" Sea Pot often complains like this while feeling the damp air, despite being a mushroom herself.</color>",
+      "info": "Sea Pot draws from nearby water sources to invigorate aquatic plants on land.\n\n<color=black>Special: </color><color=#8B0000>Short plant. When there is a water tile within a 3×3 area, becomes Moist, granting aquatic plant fusions on land within the 3×3 area a 50% attack speed bonus. Odyssey plants only receive a 25% speed bonus. This bonus does not stack.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Sea-shroon > Flower Pot</color>\n",
+      "sourceFieldsSha256": "ab5d974b5f205cba25895f5015b6d11c2f2d465729b1e32dbc9bb16b96f608d2"
+    },
+    {
       "id": 1461,
       "name": "Starlic",
       "info": "Starlic fires poisonous stars.\n\n<color=black>Damage: </color><color=#8B0000>30×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Poison stars gain a damage bonus of (5× the target's current Poison point), then inflict 1 Poison point onto the target after dealing damage.</color>",

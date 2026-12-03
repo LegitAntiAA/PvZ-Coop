@@ -191,6 +191,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     RemoveNativeSourceTemporalWallNut41(plant);
     NativeSourcePotTailRemoving41(plant,sourceReason);
     ApplyNativeSourcePotEffectsRemoving41(plant); // Actual unconditional Pot.Must54, including existing relocation/Mix removal.
+    RemoveNativeSourceSeaPot1460_41(plant); // Actual SeaPot.Must invokes base Pot first, then removes water.
     RemoveNativeSourceBloverMine1426_41(plant); // Actual unconditional Must removes Event19 listener.
     NativeSourceDeathMine983Removing41(plant,sourceReason);
     NativeSourcePotatoPuff1170Removing41(plant,sourceReason);

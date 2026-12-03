@@ -344,6 +344,7 @@ const PlantPackage plantPackages[] = {
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1460,"plant-source41-1460","portrait-source41-1460"},
 PlantPackage{1303,"plant-source41-1303","portrait-source41-1303"},
 PlantPackage{1198,"plant-source41-1198","portrait-source41-1198"},
 PlantPackage{978,"plant-source41-978","portrait-source41-978"},
@@ -3484,6 +3485,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(data->kind==1460&&FusionUsesSource41Plant(1460))out.options.nodeActivityOverrides.push_back({"Pot_top/Pot_top_1",NativeSourceSeaPot1460Moist41(plant)});
     if(data->sourceAttack41.timeline.ready&&data->kind==211&&FusionUsesSource41Plant(211)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceCoffee211Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();

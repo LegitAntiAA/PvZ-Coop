@@ -1241,6 +1241,7 @@ void PruneNativeMetadata(Board* board)
     if(context->capturedPlants314)context->capturedPlants314->Prune();
     if(auto* effects=GetNativeSourceEffects269(board,false))effects->UpdateEmbedded(board);
     Prune(board->mPlants, context->plants);
+    StepNativeSourceSeaPot1460Yields41(board);
     Prune(board->mPlants, context->sourceLanternPea41);
     Prune(board->mPlants, context->sourcePlantLight316_41); // Destroy/free only; held/dead allocated references keep their actual property.
     Prune(board->mPlants, context->lobberAims);

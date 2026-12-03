@@ -553,6 +553,7 @@ const FusionRecipe kRecipes[] =
     {27, 11, 1454}, // Fusion4.1 source acquisition
     {27, 14, 1442}, // Fusion4.1 source acquisition
     {27, 16, 1474}, // Fusion4.1 source acquisition
+    {27, 19, 1460}, // Fusion4.1 source acquisition
     {27, 20, 1195}, // Fusion4.1 source acquisition
     {27, 22, 1437}, // Fusion4.1 source acquisition
     {27, 26, 1112}, // Pot + Cabbagepult -> CabbagePot

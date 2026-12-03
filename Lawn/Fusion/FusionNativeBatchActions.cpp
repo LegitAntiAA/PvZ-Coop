@@ -998,7 +998,7 @@ void UpdateNativeSourceCaltropWaterSpeed41(Plant* p)
     p->mBoard->mPaused||p->mBoard->mMainCounter%2||!NativeSourcePlantDamage41WorldSupported(p->mBoard))return;
  // Ordinary Adventure has the actual dry0/water1 grid levels. OnFixedUpdate
  // sets index4 to min(WaterLevel,1)*.5; repeated sets must not stack.
- const float value=p->mBoard->IsPoolSquare(p->mPlantCol,p->mRow)?.5f:0.f;
+ const float value=GetNativeSourceGridWaterLevel41(p->mBoard,p->mPlantCol,p->mRow)>0?.5f:0.f;
  const float delta=value-d->sourceWaterSpeed4_41;if(!delta)return;
  auto next=d->sourceAttack41;next.speedAdder+=delta;next.attributeSpeed+=delta;
  if(SourcePlantAttack41StateValid(next)){d->sourceAttack41=std::move(next);d->sourceWaterSpeed4_41=value;}

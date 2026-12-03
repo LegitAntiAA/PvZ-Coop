@@ -10,6 +10,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionDefenderProfile profiles[] = {
+    {1460,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,25,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {5005,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,550,9000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1474,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1442,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,275,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},

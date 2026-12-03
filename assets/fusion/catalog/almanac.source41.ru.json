@@ -4822,6 +4822,14 @@
       "sourceFieldsSha256": "47c8e17d134c5e1ec53a29caef9c6220a97ddac72eee50a4b950c35fff5bda90"
     },
     {
+      "id": 1460,
+      "name": "Морской горшок",
+      "introduce": "«Кругом сырость! Скоро сама покроюсь плесенью и грибами!» — жалуется Морской горшок, вдыхая влажный воздух. То, что она сама гриб, её совершенно не смущает.",
+      "info": "Использует ближайшую воду, чтобы усиливать водные растения на суше.\n\n• Низкое растение.\n• Если в области 3×3 есть клетка воды, становится влажным.\n• Влажный горшок увеличивает скорость атаки водных гибридов на суше в области 3×3 на 50%.\n• Растения Одиссеи получают 25% дополнительной скорости.\n• Ускорение от нескольких таких горшков не складывается.",
+      "cost": "Скрещивание: Морской гриб + Цветочный горшок",
+      "sourceFieldsSha256": "ab5d974b5f205cba25895f5015b6d11c2f2d465729b1e32dbc9bb16b96f608d2"
+    },
+    {
       "id": 1461,
       "name": "Starlic",
       "info": "Starlic fires poisonous stars.\n\n<color=black>Damage: </color><color=#8B0000>30×5/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Poison stars gain a damage bonus of (5× the target's current Poison point), then inflict 1 Poison point onto the target after dealing damage.</color>",

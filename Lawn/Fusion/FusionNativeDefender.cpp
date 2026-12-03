@@ -320,11 +320,13 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
 #include "FusionNativePotBuff41.inc"
 #include "FusionNativeXXSPot22641.inc"
 #include "FusionNativePotMove41.inc"
+#include "FusionNativeSeaPot1460_41.inc"
 
 bool UpdateNativeSource41Defender(Plant* p)
 {
  if(!IsNativeSource41Defender(p))return false;
  if(UpdateSourceIfvPumpkinPrefix41(p))return true;
+ if(GetNativePlantData(p)->kind==1460&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)UpdateNativeSourceSeaPot1460_41(p);
  if(GetNativePlantData(p)->kind==1464&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING)GetNativePlantData(p)->crushFlags366=0; // Own OnUpdate runs while inactive too.
  // The independent fire layer has no Speed parameter and survives inactive Update.
  if(GetNativePlantData(p)->kind==1413&&Host(p)&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING&&!NativePlantDisabled363(p))GetNativePlantData(p)->shootSeconds+=.01f;
