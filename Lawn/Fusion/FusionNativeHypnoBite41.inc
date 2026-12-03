@@ -1,5 +1,5 @@
 void ResumeNativeSourceGoldTorch932Row41(Board*,const SourceDelayedAction41&);
-void ResumeNativeSourceThreeSquash1047Extra41(Board*,const SourceDelayedAction41&);
+void ResumeNativeSourceThreePeaterLeafExtra41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceMagma991_41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceKelpMine1232_41(Board*,const SourceDelayedAction41&);
 void ResumeNativeSourceFumeChomper1458_41(Board*,const SourceDelayedAction41&);
@@ -248,7 +248,7 @@ void UpdateNativeSourceDelayedActions41(Board* board)
         // reference across them. Newly appended clips stay beyond this index.
         context->sourceDelayedActions41.erase(context->sourceDelayedActions41.begin()+index);
         if(action.kind==SourceDelayedAction41Kind::GoldThreeTorch932Row41)ResumeNativeSourceGoldTorch932Row41(board,action);
-        else if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41)ResumeNativeSourceThreeSquash1047Extra41(board,action);
+        else if(action.kind==SourceDelayedAction41Kind::ThreeSquash1047Extra41)ResumeNativeSourceThreePeaterLeafExtra41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::CornFume991Spring41)ResumeNativeSourceMagma991_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::FumeChomper1458Attack41)ResumeNativeSourceFumeChomper1458_41(board,action);
         else if(action.kind==SourceDelayedAction41Kind::KelpMineInvoke1232_41)ResumeNativeSourceKelpMine1232_41(board,action);

@@ -11,6 +11,7 @@
 #include "FusionSourceThreeSquash1047_41Rules.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
 #include "FusionSourceUltimateMelon964_41Rules.h"
+#include "FusionSourceUltimateExplodeCannon953_41Rules.h"
 #include "FusionNativeSetCoin41.h"
 #include "FusionNativeSeaPot1460_41.h"
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
@@ -557,7 +558,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==940&&s.policy!=SourcePlantAttack41Policy::Unbound)return (d.batchMode==0||d.batchMode==17)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=.4166667f&&SourceSpring940AttackValid41(s,d.batchShotCount);
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==953&&SourceUltimateExplodeCannon953Attack41Valid(s,d.batchShotCount))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -690,7 +691,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==236)return SourceFrozenPear236AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==24)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==1047)return SourceThreeSquash1047AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
+    if(FusionUsesSource41Plant(d.kind)&&SourceThreePeaterLeaf41Kind(d.kind))return SourceThreePeaterLeafAttackValid41(d.kind,s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1372)return SourceCaltropPot1372AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1237)return SourceCaltropKelp1237AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1337)return SourceCornCaltrop1337AttackValid41(s)&&!d.batchShotCount&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
@@ -701,6 +702,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
         !s.selfSpeed&&!s.countdown&&!s.timeline.ready&&SourceAttackTimeline41Valid(SourcePlantAttack41Policy::Unbound,s.timeline);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==953)return SourceUltimateExplodeCannon953Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==964)return SourceUltimateMelon964Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1204)return SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount);
     if(SourceCornUmbrella41Kind(d.kind))return SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount);
@@ -750,7 +752,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1459){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1458)return neutral&&!d.sourceAttributeCount41&&(d.sourceAttack41.timeline.ready?SourceChomper41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
-    if(FusionUsesSource41Plant(d.kind)&&(d.kind==964||d.kind==915)){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==953||d.kind==964||d.kind==915)){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=35&&c.last>=0&&c.last<=35&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return neutral&&SourceTemporalWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return neutral&&SourceWallNut41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);

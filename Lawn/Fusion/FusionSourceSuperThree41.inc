@@ -2,7 +2,7 @@ namespace {
 bool SourceSuperThree41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&d->kind==919&&FusionUsesSource41Plant(919);}
 bool SourceSuperFirePea41(const Projectile*p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->kind==87&&d->sourceRevision41&&(d->sourceFromType41==919||d->sourceFromType41==999||d->sourceFromType41==5000);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->kind==87&&d->sourceRevision41&&(d->sourceFromType41==919||d->sourceFromType41==962||d->sourceFromType41==999||d->sourceFromType41==5000);}
 bool SourceSuperThree41Shot(Plant*p,bool extra)
 {
  if(!SourceSuperThree41(p))return false;float x=0,y=0;int raw=0;

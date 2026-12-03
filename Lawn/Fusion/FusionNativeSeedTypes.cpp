@@ -71,7 +71,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==1336&&FusionUsesSource41Plant(kind))return SEED_JALAPENO;
     if(kind==1427&&FusionUsesSource41Plant(kind))return SEED_CACTUS;
     if(FusionUsesSource41Plant(kind)&&SourceTangle41MainKind(kind))return SEED_TANGLEKELP;
-    if(kind==1047&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
+    if(SourceThreePeaterLeaf41Kind(kind)&&FusionUsesSource41Plant(kind))return SEED_THREEPEATER;
     if(kind==236&&FusionUsesSource41Plant(kind))return SEED_WALLNUT;
     if(kind==1372&&FusionUsesSource41Plant(kind))return SEED_FLOWERPOT;
     if(kind==1237&&FusionUsesSource41Plant(kind))return SEED_TANGLEKELP;
@@ -151,6 +151,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1459:if(FusionUsesSource41Plant(1459))return SEED_PUFFSHROOM;break;
     case 1458:if(FusionUsesSource41Plant(1458))return SEED_CHOMPER;break;
     case 915:if(FusionUsesSource41Plant(915))return SEED_COBCANNON;break;
+    case 953:if(FusionUsesSource41Plant(953))return SEED_COBCANNON;break;
     case 964:if(FusionUsesSource41Plant(964))return SEED_COBCANNON;break;
     case 1120:case 1122:case 1123:case 1132:case 915:return SEED_COBCANNON;
     case 1139:return SEED_KERNELPULT;

@@ -6,7 +6,7 @@ Projectile* CreateSourceDefaultHeavyWay8_41(Board*b,int row,float x,float y,int 
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
   row<0||row>=GetNativeFusionRowCount(b)||!std::isfinite(x)||!std::isfinite(y)||raw<0||
   !b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
- const auto type=kind==187?PROJECTILE_COBBIG:PROJECTILE_PEA;
+ const auto type=(kind==166||kind==187)?PROJECTILE_COBBIG:PROJECTILE_PEA;
  NativeProjectileData d;d.kind=kind;d.damage=raw;
  if(!PrepareNativeProjectileSource41(d,-1,8))return nullptr;
  d.sourceCapturedAttack41=true; // Actual newBullet.SetDamage(oldBullet.Damage), not a catalog damage alias.
@@ -18,19 +18,19 @@ Projectile* CreateSourceDefaultHeavyWay8_41(Board*b,int row,float x,float y,int 
  p->mProjectileAge=p->mNumPierced=0;p->mRotation=p->mRotationSpeed=0;p->mShadowY=y;
  p->mX=int(p->mPosX);p->mY=int(p->mPosY);
  // Source InitData zeroes velocity/acceleration. The caller subsequently calls
- // the real SetSpeed(.5), which writes velocity/14.715 acceleration only.
+ // the caller's real SetSpeed, which writes velocity/14.715 acceleration only.
  // Source cannonPos remains the actual fresh prefab(0,0); SetSpeed does not write it.
  return p;
 }
-struct SourceDefault187Key41 {
+struct SourceDefaultCannonKey41 {
  Board*b;LawnApp*app;uint64_t serial;uint32_t epoch,uid;uint16_t net;
- explicit SourceDefault187Key41(Projectile*p):b(p->mBoard),app(p->mApp),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId){}
+ explicit SourceDefaultCannonKey41(Projectile*p):b(p->mBoard),app(p->mApp),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId){}
  bool Same()const{const auto*c=app&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&!c->adventureTeardown&&c->epoch==epoch;}
- Projectile* P(bool dead=false)const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);return p&&(dead||!p->mDead)&&p->mNetId==net&&IsNativeSourceDefault187Way8_41(p)?p:nullptr;}
+ Projectile* P(bool dead=false)const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);return p&&(dead||!p->mDead)&&p->mNetId==net&&(IsNativeSourceDefault187Way8_41(p)||IsNativeSourceDefault166Way8_41(p))?p:nullptr;}
 };
-void SourceDefault187HitLand41(const SourceDefault187Key41&key)
+void SourceDefaultCannonHitLand41(const SourceDefaultCannonKey41&key)
 {
- auto*p=key.P();if(!p)return;const int raw=GetNativeProjectileData(p)->damage,row=p->mRow;
+ auto*p=key.P();if(!p)return;if(GetNativeProjectileData(p)->kind==166){(void)ApplyNativeSourceUltimateExplode166Impact41(p);return;}const int raw=GetNativeProjectileData(p)->damage,row=p->mRow;
  auto*b=key.b;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
  // Actual Bullet.cannonPos is serialized(0,0), not the moving Transform or the
  // SetSpeed destination. Default187 does not enter Cannon's typed73/83/84/166 arms.
@@ -53,9 +53,9 @@ void SourceDefault187HitLand41(const SourceDefault187Key41&key)
  }
  if((p=key.P()))p->Die();
 }
-bool MoveSourceDefault187Way8_41(Projectile*p)
+bool MoveSourceDefaultCannonWay8_41(Projectile*p)
 {
- if(!IsNativeSourceDefault187Way8_41(p))return false;
+ if(!IsNativeSourceDefault187Way8_41(p)&&!IsNativeSourceDefault166Way8_41(p))return false;
  if(!Host(p)||p->mDead||p->mBoard->mPaused||p->mBoard->mTimeStopCounter||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  auto*b=p->mBoard;float age=0;bool expired=false;
  if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(8,age,expired))return true;
@@ -67,7 +67,7 @@ bool MoveSourceDefault187Way8_41(Projectile*p)
  // MoveWay_throw.PositionUpdate runs before Rigidbody integration, despite the
  // independent Bullet.HitLandUpdate way8 early return. Descending strictly only.
  if(p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
-  const SourceDefault187Key41 key(p);SourceDefault187HitLand41(key);
+  const SourceDefaultCannonKey41 key(p);SourceDefaultCannonHitLand41(key);
   if((p=key.P(true)))DispatchNativeSourceThrowLandEvent17_41(p);return true;
  }
  p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;
@@ -82,3 +82,8 @@ Projectile* CreateNativeSourceDefault224Way8_41(Board*b,int row,float x,float y,
 {return CreateSourceDefaultHeavyWay8_41(b,row,x,y,raw,224);}
 bool IsNativeSourceDefault187Way8_41(const Projectile*p)
 {const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==187&&NativeCabbageFume1369Copy41(*d)&&p->mProjectileType==PROJECTILE_COBBIG&&p->mMotionType==MOTION_LOBBED&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+
+Projectile* CreateNativeSourceDefault166Way8_41(Board*b,int row,float x,float y,int raw)
+{return CreateSourceDefaultHeavyWay8_41(b,row,x,y,raw,166);}
+bool IsNativeSourceDefault166Way8_41(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->kind==166&&NativeCabbageFume1369Copy41(*d)&&p->mProjectileType==PROJECTILE_COBBIG&&p->mMotionType==MOTION_LOBBED&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}

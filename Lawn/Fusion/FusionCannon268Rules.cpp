@@ -1,4 +1,4 @@
-﻿#include "FusionCannon268Rules.h"
+#include "FusionCannon268Rules.h"
 #include "FusionSourceCannon41Rules.h"
 #include "FusionCatalog.h"
 #include <algorithm>
@@ -11,6 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionCannon268Profile profiles[]={
+    {953,166,300,3600,700,90,35,true},
     {964,187,300,1800,575,90,35,true},
     {1120,65,300,1800,300,50,36,true},{1122,68,300,3600,425,50,36,true},
     {1123,69,300,1800,375,50,36,true},{1132,73,1000,200,750,50,36,true},
@@ -51,7 +52,7 @@ const FusionShooterTimingProfile charges[]={
 }
 const FusionCannon268Profile* FindFusionCannon268Profile(uint16_t kind)
 {
-    if(kind==964&&!FusionUsesSource41Plant(964))return nullptr;
+    if((kind==953||kind==964)&&!FusionUsesSource41Plant(kind))return nullptr;
     static const auto source=[] {
         auto result=std::to_array(profiles);
         for(auto& p:result)if(SourceCannon41Kind(p.kind))if(const auto* d=FusionFindPlant(p.kind);d&&d->hasStats)
@@ -122,7 +123,7 @@ bool TryGetFusionCannon268DoomDamage(int base,float body,int armor,int& damage)
     damage=static_cast<int>(result);return true;
 }
 bool IsFusionCannon268Way14(uint16_t kind)
-{return kind==65||kind==68||kind==69||kind==73||kind==83||kind==84||(kind==184&&FusionUsesSource41Plant(304))||(kind==187&&FusionUsesSource41Plant(964));}
+{return (kind==166&&FusionUsesSource41Plant(953))||kind==65||kind==68||kind==69||kind==73||kind==83||kind==84||(kind==184&&FusionUsesSource41Plant(304))||(kind==187&&FusionUsesSource41Plant(964));}
 bool FusionCannon268RotationValid(float rotation)
 {return rotation==kFusionCannon268UpRotation||rotation==kFusionCannon268DownRotation;}
 double FusionCannon268LandingProbe(uint16_t kind)

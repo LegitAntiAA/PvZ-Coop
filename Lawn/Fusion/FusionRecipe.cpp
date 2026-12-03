@@ -741,6 +741,7 @@ const FusionRecipe kRecipes[] =
     {917, 8, 900}, // HypnoQueen + HypnoShroom -> HypnoEmperor
     {918, 16, 919}, // AshThreePeater + Jalapeno -> SuperThreePeater
     {919, 16, 999}, // Fusion4.1 source acquisition
+    {919, 22, 962}, // Fusion4.1 source acquisition
     {920, 23, 909}, // UltimateBlover + StarFruit -> UltimateStar
     {921, 2, 903}, // GarlicUltimateChomper + CherryBomb -> UltimateChomper
     {922, 21, 911}, // CherryUltimatePumpkin + Cactus -> UltimatePumpkin
@@ -771,6 +772,7 @@ const FusionRecipe kRecipes[] =
     {963, 16, 969}, // Fusion4.1 source acquisition
     {964, 28, 915}, // Fusion4.1 source acquisition
     {965, 2, 959}, // Fusion4.1 source acquisition
+    {966, 28, 953}, // Fusion4.1 source acquisition
     {968, 1, 905}, // Fusion4.1 source acquisition
     {968, 3, 969}, // Fusion4.1 source acquisition
     {969, 1, 963}, // Fusion4.1 source acquisition
@@ -934,6 +936,7 @@ const FusionRecipe kRecipes[] =
     {1120, 10, 1123}, // CobCannon + IceShroom -> IceCannon
     {1120, 16, 1122}, // CobCannon + Jalapeno -> FireCannon
     {1121, 26, 1126}, // CornMelon + Cabbagepult -> SuperMelon
+    {1122, 1179, 953}, // Fusion4.1 source acquisition
     {1123, 1040, 915}, // IceCannon + IceDoom -> UltimateCannon
     {1124, 28, 1126}, // CabbageMelon + Cornpult -> SuperMelon
     {1126, 1119, 914}, // SuperMelon + GarlicMelon -> UltimateMelon

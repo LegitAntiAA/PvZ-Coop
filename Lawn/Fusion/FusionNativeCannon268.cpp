@@ -3,6 +3,8 @@
 #include "FusionNativeDefaultHeavyWay8_41.h"
 #include "FusionSourceProjectileCore41Rules.h"
 #include "FusionNativeUltimateCannon915_41.h"
+#include "FusionNativeUltimateExplodeCannon953_41.h"
+#include "FusionNativeFire.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
 #include "FusionSourceSetPlant41Data.h"
@@ -135,6 +137,7 @@ void Split(Projectile* p)
 bool SourceImpact41(Projectile* p)
 {
     const auto* source=GetNativeProjectileData(p);
+    if(source&&source->sourceRevision41&&source->kind==166)return ApplyNativeSourceUltimateExplode166Impact41(p);
     if(source&&source->sourceRevision41&&source->kind==84)return ApplyNativeSourceUltimateCannon84Impact41(p);
     if(!source||!source->sourceRevision41||!SourceCannon41Projectile(source->kind))return false;
     if(!Host(p)||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
@@ -256,6 +259,7 @@ void Impact(Projectile* p)
 #include "FusionNativeDefaultHeavyWay8_41.inc"
 #include "FusionSourceUltimateMelon964_41.inc"
 #include "FusionSourceUltimateCannon915_41.inc"
+#include "FusionSourceUltimateExplodeCannon953_41.inc"
 Projectile* SpawnNativeSourceSunCannon41(Board* b,int row,int raw,float x,float y,float targetX,float targetY)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||!FusionUsesSource41Plant(304)||raw<0||!b->IsValidGridCell(0,row)||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(targetX)||!std::isfinite(targetY))return nullptr;
@@ -270,6 +274,7 @@ bool IsNativeCannon268(const Plant* p)
 }
 bool CanAimNativeCannon268(const Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return CanAimNativeSourceUltimateExplodeCannon953_41(p);
     if(IsNativeSourceUltimateCannon915_41(p))return CanAimNativeSourceUltimateCannon915_41(p);
     if(IsNativeSourceUltimateMelon964_41(p))return CanAimNativeSourceUltimateMelon964_41(p);
     const auto* d=GetNativePlantData(p);
@@ -278,6 +283,7 @@ bool CanAimNativeCannon268(const Plant* p)
 }
 bool CommitAimNativeCannon268(Plant* p,int x,int y)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return AimNativeSourceUltimateExplodeCannon953_41(p,x,y);
     if(IsNativeSourceUltimateCannon915_41(p))return AimNativeSourceUltimateCannon915_41(p,x,y);
     if(IsNativeSourceUltimateMelon964_41(p))return AimNativeSourceUltimateMelon964_41(p,x,y);
     if(!Host(p)||!CanAimNativeCannon268(p)||!p->mBoard->IsValidGridCell(p->mBoard->PixelToGridX(x,y),p->mBoard->PixelToGridY(x,y)))return false;
@@ -289,6 +295,7 @@ bool CommitAimNativeCannon268(Plant* p,int x,int y)
 }
 bool InitializeNativeCannon268(Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return InitializeNativeSourceUltimateExplodeCannon953_41(p);
     if(IsNativeSourceUltimateCannon915_41(p))return InitializeNativeSourceUltimateCannon915_41(p);
     if(IsNativeSourceUltimateMelon964_41(p))return InitializeNativeSourceUltimateMelon964_41(p);
     if(!Host(p)||!IsNativeCannon268(p))return false;auto* d=GetNativePlantData(p);
@@ -301,6 +308,7 @@ bool InitializeNativeCannon268(Plant* p)
 }
 bool UpdateNativeCannon268(Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return UpdateNativeSourceUltimateExplodeCannon953_41(p);
     if(IsNativeSourceUltimateCannon915_41(p))return UpdateNativeSourceUltimateCannon915_41(p);
     if(IsNativeSourceUltimateMelon964_41(p))return UpdateNativeSourceUltimateMelon964_41(p);
     if(!IsNativeCannon268(p))return false;if(!Host(p)||!Live(p))return true;
@@ -326,6 +334,7 @@ bool UpdateNativeCannon268(Plant* p)
 }
 bool DispatchNativeCannon268Events(Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return true;
     if(IsNativeSourceUltimateCannon915_41(p))return true;
     if(IsNativeSourceUltimateMelon964_41(p))return true;
     if(!IsNativeCannon268(p))return false;if(!Host(p)||!Live(p))return true;
@@ -349,6 +358,7 @@ bool DispatchNativeCannon268Events(Plant* p)
 }
 void UpdateNativeCannon268Phase(Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return;
     if(IsNativeSourceUltimateCannon915_41(p))return;
     if(IsNativeSourceUltimateMelon964_41(p))return;
     if(!Host(p)||!Live(p))return;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
@@ -358,6 +368,7 @@ void UpdateNativeCannon268Phase(Plant* p)
 }
 bool GetNativeCannon268VisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateExplodeCannon953Pose41(p,pose))return false;state=pose.state;seconds=pose.seconds;return true;}
     if(IsNativeSourceUltimateCannon915_41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateCannon915Pose41(p,pose))return false;state=pose.state;seconds=pose.seconds;return true;}
     if(IsNativeSourceUltimateMelon964_41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateMelon964Pose41(p,pose))return false;state=pose.state;seconds=pose.seconds;return true;}
     if(!IsNativeCannon268(p))return false;const auto* d=GetNativePlantData(p);
@@ -367,7 +378,7 @@ bool GetNativeCannon268VisualPose(const Plant* p,const char*& state,float& secon
 }
 bool IsNativeCannon268Projectile(const Projectile* p)
 {
-    if(IsNativeSourceDefault187Way8_41(p))return true;
+    if(IsNativeSourceDefault187Way8_41(p)||IsNativeSourceDefault166Way8_41(p))return true;
     const auto* d=GetNativeProjectileData(p);
     return p&&p->mBoard&&IsNativeFusionBoard(p->mBoard)&&d&&IsFusionCannon268Way14(d->kind)&&
         d->specialType==14&&p->mProjectileType==PROJECTILE_COBBIG&&p->mMotionType==MOTION_LOBBED;
@@ -376,7 +387,7 @@ bool GetNativeCannon268ProjectileCenter(const Projectile* p,float& x,float& y)
 {if(!IsNativeCannon268Projectile(p))return false;x=p->mPosX+20;y=p->mPosY+p->mPosZ+20;return true;}
 bool MoveNativeCannon268Projectile(Projectile* p)
 {
-    if(IsNativeSourceDefault187Way8_41(p))return MoveSourceDefault187Way8_41(p);
+    if(IsNativeSourceDefault187Way8_41(p)||IsNativeSourceDefault166Way8_41(p))return MoveSourceDefaultCannonWay8_41(p);
     if(!IsNativeCannon268Projectile(p))return false;if(!Host(p)||p->mDead)return true;
     if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->sourceRevision41&&GetNativeProjectileData(p)->kind==187){
         p->mPosX=p->mCobTargetX-20;p->mX=int(p->mPosX);p->mRotation=kFusionCannon268DownRotation;
@@ -533,6 +544,7 @@ bool UpdateNativeCannon268LittleGoldRotation(Projectile* p)
 }
 bool DispatchNativeCannon268SubEvents(Plant* p)
 {
+    if(IsNativeSourceUltimateExplodeCannon953_41(p))return true;
     if(IsNativeSourceUltimateCannon915_41(p))return true;
     const auto* current=GetNativePlantData(p);if(!IsNativeCannon268(p)||!current||current->kind!=915)return false;
     if(!Host(p)||!Live(p))return true;auto* d=GetNativePlantData(p);d->pendingProductionTicks=p->mDoSpecialCountdown;

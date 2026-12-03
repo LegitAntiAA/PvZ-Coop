@@ -1,5 +1,6 @@
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionSourceSetBulletChild41.h"
+#include "FusionNativeDefaultHeavyWay8_41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeIceSword14341.h"
 #include "FusionNativeSpruce41.h"
