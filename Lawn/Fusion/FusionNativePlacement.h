@@ -51,7 +51,7 @@ inline bool IsFusionSourcePresentOverlayKind(uint16_t kind){return kind==256;}
 // same-cell Puff actors to three before trying a source recipe.
 inline bool IsFusionSourcePuffKind(uint16_t kind)
 {
-    if((kind==1280||kind==990||kind==1384||kind==1301)&&FusionUsesSource41Plant(kind))return true; // Source PuffPlants category14.
+    if((kind==1280||kind==990||kind==1384||kind==1301||kind==1459)&&FusionUsesSource41Plant(kind))return true; // Source PuffPlants category14.
     switch(kind)
     {
     case 6:case 908:case 929:case 1018:case 1019:case 1021:case 1022:case 1031:

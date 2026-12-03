@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativePuffChomper1459_41.h"
 #include "../Fusion/FusionNativePeaPult41.h"
 #include "../Fusion/FusionNativeWater268.h"
 #include "../Fusion/FusionNativeTower41.h"
@@ -1005,6 +1006,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 		Plant* plant = board->NetGetGhostPlant(record.id);
         if(!LawnFusion::AttachNativePlant(board, plant, record.data))return false;
         LawnFusion::AdoptNativeSourcePlantwalker41Position(plant);
+        LawnFusion::AdoptNativeSourcePuffChomper1459Position41(plant);
         if(record.data.sourceAttack41.policy!=LawnFusion::SourcePlantAttack41Policy::Unbound&&
            !LawnFusion::AdoptNativeSourceAttackPresentation41(plant))return false;
         if(LawnFusion::NativePlantHasSourceAbilityCooldown41(record.data.kind))

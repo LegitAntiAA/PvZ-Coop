@@ -1,3 +1,4 @@
+#include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeKelpMine1232_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionSourceSnowBird4001_41.h"
@@ -221,6 +222,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
  if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourcePeaPultCarry41Kind(d->kind)&&d->sourcePeaPultCarry41.uncrashable)return true;
+ if(IsNativeSourcePuffChomper1459_41(p))return true; // Own ordinary Crashed4DEB00 does not delegate.
  if(NativeSourceSeaNut1293Rolling41(p))return true; // Actual SeaNut.Crashed does not delegate outside status0.
  if(SourceSnowBird4001Crashed41(p))return true;
  if(NativeSourcePlantwalker41Crashed(p,boss))return true;

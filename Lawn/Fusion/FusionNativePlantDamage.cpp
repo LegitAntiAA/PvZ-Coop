@@ -1,3 +1,4 @@
+#include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeUltimateChomper41.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -484,6 +485,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
         // Actual Shulkflower.TakeDamage: raw positive amount only; no base HP debit.
         if(damage>0)AddNativeSourceStarMissionCount41(p->mBoard,63,damage);return true;
     }
+    if(!sourceNutDamageBaseDepth41&&NativeSourcePuffChomper1459Started41(p))return true; // Own TakeDamage615CD0 after permanent startJump.
     if(!sourceNutDamageBaseDepth41&&NativeSourceUltimateCactusStopped41(p))return true;
     if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);
     // ZombieEndoFlame.TakeDamage5D17F0 directly subtracts unchecked I32 raw.

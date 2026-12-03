@@ -162,6 +162,7 @@ const FusionRecipe kRecipes[] =
     {6, 2, 1451}, // Fusion4.1 source acquisition
     {6, 3, 1021}, // SmallPuff + WallNut -> PuffNut
     {6, 4, 1170}, // SmallPuff + PotatoMine -> PotatoPuff
+    {6, 5, 1459}, // Fusion4.1 source acquisition
     {6, 7, 6}, // SmallPuff + FumeShroom -> SmallPuff
     {6, 8, 1022}, // SmallPuff + HypnoShroom -> HypnoPuff
     {6, 9, 6}, // SmallPuff + ScaredyShroom -> SmallPuff

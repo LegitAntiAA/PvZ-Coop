@@ -1,3 +1,4 @@
+#include "FusionNativePuffChomper1459_41.h"
 #include "FusionSourceKnockBack41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeBase41Bridge.h"
@@ -708,6 +709,7 @@ void NativeFireActionPlantRemoving(Plant* p,int reason)
 bool NativeFireActionUntargetable(const Plant* p)
 {
     const auto* d=GetNativePlantData(p);
+    if(NativeSourcePuffChomper1459Started41(p))return true; // Actual RemoveFromList, independent of live allocation.
     if(d&&d->kind==250&&FusionUsesSource41Plant(250))return true; // Actual prefab has no collider.
     return Profile(p)&&(d->kind==1179||IsNativeSourceCherryRunner41(p))&&p->mState==STATE_DOINGSPECIAL;
 }

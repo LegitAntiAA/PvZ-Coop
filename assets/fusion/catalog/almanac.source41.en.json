@@ -4861,6 +4861,14 @@
       "sourceFieldsSha256": "80d79416c862285746b16b600c008d523370f2ac1cb4d17bf5248e17973175c8"
     },
     {
+      "id": 1459,
+      "name": "Nibble-shroom",
+      "introduce": "<align=left><color=black>Nibble-shrooms come from the jungle. They're fierce, hot-tempered, and have no interest in enjoying plant life or savoring the satisfaction of digestion. All they know is bite and advance. But we're not Nibble-shrooms, so who knows? Maybe biting is their idea of a good time.</color>",
+      "info": "Nibble-shroom charges forward, consuming and swallowing prey along the way.\n\n<color=black>Damage: </color><color=#8B0000>200</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant, can be stacked.\n<color=black>•</color> Immune to freeze and crush. When a zombie is one tile ahead, starts to hop forward, becoming immune to damage during the attack. Advances approximately 0.4 tiles each hop, swallowing Imps or zombies below 1/3 HP within a small area; otherwise deals damage. Drowns when advancing into water tiles without Lily Pads.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chomper > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "83e45d38fe4348d038a93aca5d6cdda09d60897db16dad922623e4d07ce9f5fc"
+    },
+    {
       "id": 1460,
       "name": "Sea Pot",
       "introduce": "<align=left><color=black>\"I'm surrounded by moisture every day. I'm going to grow mold and mushroom on myself sooner or later!\" Sea Pot often complains like this while feeling the damp air, despite being a mushroom herself.</color>",

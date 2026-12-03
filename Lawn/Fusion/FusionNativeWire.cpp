@@ -289,6 +289,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(v.kind==353||(FusionUsesSource41Plant(v.kind)&&SourceWallNut41SpeedKind(v.kind)))io.F32(v.sourceTowerNutSpeed41);
     if(v.kind==969&&FusionUsesSource41Plant(969))io.F32(v.sourceNutCooldown969_41);
     if(v.kind==997&&FusionUsesSource41Plant(997)){io.F32(v.sourceHugeNutCooldown997_41);io.F32(v.sourceHugeNutTemper997_41);}
+    if(v.kind==1459&&FusionUsesSource41Plant(1459)){auto&s=v.sourcePuffChomper1459_41;io.F32(s.worldX);io.F32(s.worldY);}
+    else if(v.sourcePuffChomper1459_41!=SourcePuffChomper1459_41State{})io.valid=false;
     if(v.kind==1293&&FusionUsesSource41Plant(1293)){auto&s=v.sourceSeaNut1293_41;io.F32(s.scaleRatio);io.F32(s.axisX);io.F32(s.axisY);}
     if(v.kind==1215&&FusionUsesSource41Plant(1215)){io.Bool(v.sourcePortalNutRevived1215_41);io.F32(v.sourcePortalNutInvuln1215_41);}
     if(v.kind==354){io.Bool(v.sourceTowerMineReady41);io.Bool(v.sourceTowerMineExploded41);}
@@ -1179,6 +1181,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1237){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1459){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1458){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1303){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1198){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
