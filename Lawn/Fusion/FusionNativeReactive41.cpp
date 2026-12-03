@@ -1,3 +1,5 @@
+#include "FusionNativeCornUmbrella41.h"
+#include "FusionNativeKinematics41.h"
 #include "FusionNativeStar269.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
@@ -120,7 +122,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -491,6 +493,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceIceMine1401_41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourceJalaStar1198_41.inc"
+#include "FusionSourceDoomSea1303_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceCoffee211_41.inc"
 #include "FusionSourceLotusAloes1227_41.inc"
@@ -509,6 +512,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==983)return DeathMine983Initialize41(p);
  if(d->kind==1401)return IceMine1401Initialize41(p);
  if(d->kind==4000||d->kind==4001)return InitializeNativeSourceNightWalker41(p);
+ if(d->kind==1303)return DoomSea1303Initialize41(p);
  if(d->kind==1198)return JalaStar1198Initialize41(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
@@ -579,6 +583,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==983)return DeathMine983Update41(p);
  if(d->kind==1401)return IceMine1401Update41(p);
  if(d->kind==4000||d->kind==4001)return UpdateNativeSourceNightWalker41(p);
+ if(d->kind==1303)return DoomSea1303Update41(p);
  if(d->kind==1198)return JalaStar1198Update41(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
@@ -616,6 +621,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(d->kind==1303){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomSea1303Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1198){SourceAttackTimelinePose41 pose;if(!GetNativeSourceJalaStar1198Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1043){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomFume1043Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1173){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}

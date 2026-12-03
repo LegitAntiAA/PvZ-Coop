@@ -294,7 +294,7 @@ bool NativeHeavyZombie313BLoseJumper(Zombie* z,NativeHeavyZombie313BState& s,int
  auto p=Pogo(s);FusionPogo313BLoseJumper(p,k,z->IsDeadOrDying(),reason);Pogo(s,p);z->mVelX=z->mVelZ=0;z->mHasObject=false;Trigger(z,s,h,Param::Walk);return true;
 }
 bool NativeMiner313BRise41(Zombie*z,NativeHeavyZombie313BState&s,const NativeHeavyZombie313BHooks&h)
-{if(Kind(z)!=28)return false;if(!Authority(z))return true;s.status=13;s.lookBack=!z->mMindControlled;Trigger(z,s,h,Param::Rise);h.sound(z,94);return true;}
+{if(Kind(z)!=28)return false;if(!Authority(z))return true;s.status=13;s.axePresent=false;z->mHasObject=false;s.lookBack=!z->mMindControlled;Trigger(z,s,h,Param::Rise);h.sound(z,94);return true;}
 bool NativeMiner313BAxeLost(Zombie* z,NativeHeavyZombie313BState& s,bool natural,const NativeHeavyZombie313BHooks& h)
 {if(Kind(z)!=28)return false;if(!Authority(z))return true;s.status=13;if(natural){s.axePresent=false;s.lookBack=!s.lookBack;z->mHasObject=false;Trigger(z,s,h,Param::Rise);h.sound(z,94);}else Trigger(z,s,h,Param::Surprise);return true;}
 bool BeginNativeHeavyZombie313BDeath(Zombie* z,NativeHeavyZombie313BState& s,const NativeHeavyZombie313BHooks& h)

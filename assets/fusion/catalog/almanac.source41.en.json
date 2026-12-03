@@ -3661,6 +3661,14 @@
       "sourceFieldsSha256": "51b877feed2d9c15dd6f6835d092ea1c27fe14a62ddc33e2959db9fcc42baaad"
     },
     {
+      "id": 1303,
+      "name": "Orca-shroom",
+      "introduce": "<align=left><color=black>They say this giant used to swim in the open seas of Sharktooth Ridge, the terror of all fish. But one fateful mishap with a certain Shrink Shroom bubble somehow left him tiny. His body's shrunken, but not his appetite, nor his penchant for explosive enthusiasm when a Sea-shroom drifts too close.</color>",
+      "info": "Orca-shroom can consume a Sea-shroom to fire a powerful Doom Spore forward.\n\n<color=black>Damage: </color><color=#8B0000>600</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Launches a Doom spore that deals 600 splash damage in a moderate radius after consuming a Sea-shroom (damages zombies in all positions). Feeding has no CD, but each shot takes 1.5s to fire and only a max of 2 shots can register at the same time.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Doom-shroom > Sea-shroom</color>\n",
+      "sourceFieldsSha256": "8f0e12997eb80881ffd20d2fdb962c81bc8564077a340da46fea0f594670b6ed"
+    },
+    {
       "id": 1304,
       "name": "Torchflower",
       "info": "Torchflower periodically turns nearby projectiles into Sun!\n\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000>Each time she produces Sun, converts all plant (and hypnotized zombie) projectiles in a 1.5 tile radius into Sun at a rate of 5 Sun per projectile.</color>",

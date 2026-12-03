@@ -334,7 +334,7 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
     if(!moving&&cell.mNormalPlant&&CanFeedNativeSourceUltimateIceDoom41(cell.mNormalPlant,incoming))
     {plan={cell.mNormalPlant,981,981};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mNormalPlant)
-        if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&(recipient->kind==1294||recipient->kind==1291||recipient->kind==1297||recipient->kind==1305)&&FusionUsesSource41Plant(recipient->kind))
+        if(const auto*recipient=GetNativePlantData(cell.mNormalPlant);recipient&&(recipient->kind==1294||recipient->kind==1291||recipient->kind==1297||recipient->kind==1305||recipient->kind==1303)&&FusionUsesSource41Plant(recipient->kind))
         {plan={cell.mNormalPlant,recipient->kind,recipient->kind};plan.sourceFeed41=true;return true;}
     if(!moving&&incoming==19&&cell.mPumpkinPlant)
         if(const auto* recipient=GetNativePlantData(cell.mPumpkinPlant);
@@ -746,7 +746,7 @@ static Plant* PlaceNativeFusionPlantInternal41(Board* board, int column, int row
             if(movingSource)if(auto*held=ResolveNativeAttributePlant41(donor))held->Die(0);
             return ResolveNativeAttributePlant41(target);
         }
-        if(plan.sourceFeed41)return (parentData->kind==960?FeedNativeSourceSea960_41(parent,incoming.kind):parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
+        if(plan.sourceFeed41)return (parentData->kind==960?FeedNativeSourceSea960_41(parent,incoming.kind):parentData->kind==981?FeedNativeSourceUltimateIceDoom41(parent,incoming.kind):parentData->kind==1303?FeedNativeSourceDoomSea1303_41(parent):parentData->kind==1294?FeedNativeSourceScaredySea41(parent):parentData->kind==1291?FeedNativeSourceSeaFume41(parent):(parentData->kind==1297||parentData->kind==1305)?FeedNativeSourceSeaFed41(parent):ApplyNativeSource41DefenderFeed(parent,incoming.kind))?parent:nullptr;
         if(parentData->kind==243&&result==243)
             return TryUpgradeNativeHamburger269(parent,incoming.kind)?parent:nullptr;
     }

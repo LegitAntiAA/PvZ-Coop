@@ -375,7 +375,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
-    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==4000||d->kind==4001||d->kind==1401||d->kind==983||d->kind==1364||d->kind==1173||d->kind==1198||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==4000||d->kind==4001||d->kind==1401||d->kind==983||d->kind==1364||d->kind==1173||d->kind==1198||d->kind==1303||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

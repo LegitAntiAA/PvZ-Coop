@@ -1018,6 +1018,7 @@ bool IsNativeWater268Projectile(const Projectile* p)
 {
     const auto* d=GetNativeProjectileData(p);
     if(d&&d->sourceRevision41&&(d->kind==41||d->kind==42))return false;
+    if(d&&d->sourceRevision41&&d->kind==152)return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(SourceTrack41(p)||SourceKelp29(p)||SourceKelp32(p))return NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);
     if(!d||!FusionWater268ProjectileMetadataValid(d->kind,NativeProjectileValidationDamage369(*d),d->specialType))return false;
     // Ordinary puff9 remains owned by its canonical native controller.
@@ -1031,6 +1032,7 @@ bool IsNativeWater268Projectile(const Projectile* p)
 bool GetNativeWater268ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
     if(!IsNativeWater268Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
+    if(d->sourceRevision41&&d->kind==152){const float x=p->mPosX+20,y=p->mPosY+20,w=.4f*float(kFusionBasePixelsX),h=.4f*float(GetNativeFusionPixelsY(p->mBoard));out=Sexy::Rect(int(std::floor(x-w)),int(std::floor(y-h)),int(std::ceil(2*w)),int(std::ceil(2*h)));return true;}
     if(Cactus4Projectile41(p)){
         const bool ultimate=d->kind==100,lantern=d->kind==38||d->kind==106;const double ox=ultimate?0:lantern?-.114749774:-.015957542,oy=ultimate?0:-4.4703484e-8;
         const double scale=ultimate?.2:1.7,w=ultimate?3.68:lantern?.28635082:.26838857,h=ultimate?1.7:.16374153,py=GetNativeFusionPixelsY(p->mBoard),c=std::cos(p->mRotation),s=std::sin(p->mRotation);
@@ -1143,6 +1145,7 @@ bool UpdateNativeWater268Projectile(Projectile* p)
 }
 bool ApplyNativeWater268ProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&d->kind==152)return ApplyNativeSourceUmbrellaDoom152Impact41(p);
     if(SourceKelp32Impact(p,z)||SourceKelp29Impact(p,z)||SourceIceCactusImpact41(p,z)||SourceTrackImpact41(p,z))return true;
     if(!IsNativeWater268Projectile(p)||p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!WaterCanHit(p,z))return false;
     auto* d=GetNativeProjectileData(p);int damage=d->damage;const bool water=z->mInPool;

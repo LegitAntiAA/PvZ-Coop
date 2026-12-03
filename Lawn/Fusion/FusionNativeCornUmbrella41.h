@@ -2,7 +2,8 @@
 #include "FusionSourceCornUmbrella41Rules.h"
 class Plant;class Board;class Projectile;
 namespace LawnFusion {
-struct SourceAttackTimelinePose41;struct SourceDelayedAction41;
+struct SourceAttackTimelinePose41;struct SourceDelayedAction41;struct FusionLobberLaunch;
+Projectile* EmitNativeSourceDoomThrow152_41(Board*,int row,const FusionLobberLaunch&,int raw,int report,const Plant* actualEmitter=nullptr);
 struct SourceCornUmbrellaHost41;
 bool IsNativeSourceCornUmbrella41(const Plant*);
 bool InitializeNativeSourceCornUmbrella41(Plant*);

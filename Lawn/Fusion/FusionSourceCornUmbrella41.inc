@@ -366,6 +366,18 @@ void ResumeNativeSourceCornUmbrella41(Board*b,const SourceDelayedAction41&a)
  if(a.kind==SourceDelayedAction41Kind::UmbrellaFumeScan41)(void)SourceCornUmbrellaNative41::FumeScan(p);
  else (void)SourceCornUmbrellaNative41::FumeHit(p);
 }
+Projectile* EmitNativeSourceDoomThrow152_41(Board*b,int row,const FusionLobberLaunch&launch,int raw,int report,const Plant*emitter)
+{
+ if(!std::isfinite(launch.spawn.x+launch.spawn.y+launch.velocityX+launch.velocityY+launch.accelerationY))return nullptr;
+ if(report==-1&&(!emitter||!GetNativePlantData(emitter)||GetNativePlantData(emitter)->kind!=1303))return nullptr;
+ // Same genuine152 allocation as UmbrellaDoom; each source caller owns its SetSpeed.
+ NativeProjectileData shot;shot.kind=152;shot.damage=raw;
+ if(!PrepareNativeProjectileSource41(shot,report,8)||(emitter&&!MarkNativeSourceCapturedAttack41(shot,emitter))||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_LOBBED))return nullptr;
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||raw<0||row<0||row>=GetNativeFusionRowCount(b)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,152))return nullptr;
+ auto*q=b->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,3),row,PROJECTILE_PEA);if(!q)return nullptr;
+ q->mMotionType=MOTION_LOBBED;q->mPosX=float(launch.spawn.x-20);q->mPosY=float(launch.spawn.y-20);q->mPosZ=q->mVelZ=0;q->mVelX=float(launch.velocityX);q->mVelY=float(launch.velocityY);q->mAccZ=float(launch.accelerationY);q->mRotation=q->mRotationSpeed=0;q->mShadowY=SourceCornUmbrellaNative41::LandY(b,float(launch.spawn.x),row);
+ if(!AttachNativeProjectile(b,q,shot)){q->Die();return nullptr;}return q;
+}
 bool ApplyNativeSourceUmbrellaDoom152Impact41(Projectile*p)
 {
  using namespace SourceCornUmbrellaNative41;const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=152)return false;
@@ -373,6 +385,9 @@ bool ApplyNativeSourceUmbrellaDoom152Impact41(Projectile*p)
  auto*b=p->mBoard;auto*app=p->mApp;const auto lifetime=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
  const auto uid=b->mProjectiles.DataArrayGetID(p);const auto net=p->mNetId;
  const float x=p->mPosX+20,y=p->mPosY+20;GetNativeProjectileData(p)->hitLatched=true;
+ if(d->sourceBulletStatus41==6){const bool applied=ApplyNativeSourceIceDoomNoPit41(b,x,y,p->mRow,d->damage,d->sourceFromType41);
+  if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==lifetime&&GetNativeContext(b)->epoch==epoch)if(auto*q=b->mProjectiles.DataArrayTryToGet(uid);q&&q->mNetId==net){if(applied)q->Die();else GetNativeProjectileData(q)->hitLatched=false;}return true;}
+ // Source PS27 at scale2 is pure presentation and explicitly deferred.
  LawnNet::NetPlaySourceSound284(app,70,.5f,1.f);std::vector<NativePoisonRecipient41> targets;std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(b,order))return true;
  for(auto zid:order){auto*z=b->mZombies.DataArrayTryToGet(zid);if(!z||!Layer(z))continue;
   std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool enabled=false;if(!QueryNativeSourceRawRootCollider41(z,polygon,n,enabled)||!enabled||n<3)continue;
@@ -381,7 +396,7 @@ bool ApplyNativeSourceUmbrellaDoom152Impact41(Projectile*p)
  }
  for(const auto&key:targets){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=lifetime||GetNativeContext(b)->epoch!=epoch)return true;
   auto*q=b->mProjectiles.DataArrayTryToGet(uid);const auto*shot=GetNativeProjectileData(q);if(!q||q->mNetId!=net||!shot)return true;
-  if(auto*z=ResolveNativePoisonRecipient41(key);z&&!z->mMindControlled)(void)ApplyNativeSourceTypedDamage41(z,14,shot->damage,shot->sourceFromType41,true);}
+  if(auto*z=ResolveNativePoisonRecipient41(key);z&&!z->mMindControlled)(void)ApplyNativeSourceProjectileDamage41(q,z,1,shot->damage,shot->sourceFromType41,false);}
  if(app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==lifetime&&GetNativeContext(b)->epoch==epoch)if(auto*q=b->mProjectiles.DataArrayTryToGet(uid);q&&q->mNetId==net)q->Die();return true;
 }
 bool UpdateNativeSourceUmbrellaDoom15241(Projectile*p)
@@ -391,6 +406,7 @@ bool UpdateNativeSourceUmbrellaDoom15241(Projectile*p)
  float age=0;bool expired=false;if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(8,age,expired))return true;
  const float sx=(p->mPosX+20-float(p->mBoard->GetCellCenterX(0,0)))/float(kFusionBasePixelsX)-4.8f;
  if(expired||sx< -12||sx>1.35f*(p->mBoard->GetColumnCount()-1)-4.8f+3.85f){p->Die();return true;}
+ p->mRotationSpeed=std::fmod(p->mRotationSpeed-d->sourceTrackSpeed41*30.f*.01f*.017453292f,6.28318530718f);
  if(p->mBoard->mMainCounter&1)return true;const float floor=LandY(p->mBoard,p->mPosX+20,p->mRow),py=float(GetNativeFusionPixelsY(p->mBoard));
  if(p->mPosY+20>floor-.5f*py&&p->mVelY>0)return ApplyNativeSourceUmbrellaDoom152Impact41(p);
  p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mShadowY=floor;p->mX=int(p->mPosX);p->mY=int(p->mPosY);

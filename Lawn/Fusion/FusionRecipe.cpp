@@ -411,6 +411,7 @@ const FusionRecipe kRecipes[] =
     {19, 8, 1305}, // Fusion4.1 source acquisition
     {19, 9, 1294}, // Fusion4.1 source acquisition
     {19, 10, 1297}, // Fusion4.1 source acquisition
+    {19, 11, 1303}, // Fusion4.1 source acquisition
     {19, 13, 1392}, // Reviewed Fusion4.1 Squash acquisition
     {19, 18, 1430}, // Fusion4.1 source acquisition
     {19, 20, 1078}, // SeaShroom + Plantern -> SeaLantern

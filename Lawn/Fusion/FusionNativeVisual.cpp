@@ -344,6 +344,7 @@ const PlantPackage plantPackages[] = {
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1303,"plant-source41-1303","portrait-source41-1303"},
 PlantPackage{1198,"plant-source41-1198","portrait-source41-1198"},
 PlantPackage{978,"plant-source41-978","portrait-source41-978"},
 PlantPackage{988,"plant-source41-988","portrait-source41-988"},
@@ -3684,6 +3685,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
+    if(data->kind==1303&&FusionUsesSource41Plant(1303)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceDoomSea1303Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
     if(data->kind==1198&&FusionUsesSource41Plant(1198)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceJalaStar1198Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
@@ -4296,6 +4302,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
         const float angle=std::atan2(-(projectile->mVelY+projectile->mVelZ)/float(GetNativeFusionPixelsY(projectile->mBoard)),projectile->mVelX/float(kFusionBasePixelsX));
         options.nodeRotations.push_back({"Center",angle,true});
     }
+    if(data->sourceRevision41&&data->kind==152){options.nodeRotations.push_back({"GameObject",projectile->mRotationSpeed,false});options.nodeRotations.push_back({"GameObject_1",projectile->mRotationSpeed,false});}
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).

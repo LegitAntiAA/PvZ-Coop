@@ -1,3 +1,4 @@
+#include "FusionNativeBatchActions.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionNativeTravelConsumers369.h"
