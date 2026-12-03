@@ -17,6 +17,7 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {111,105,105,6,5,false,false},
     {137,0,24,4,255,false,false},
     {264,55,55,1,0,false,false},
     {265,55,55,1,0,false,false},
@@ -144,6 +145,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {111,.54f,1.5247226f,1.2702997f,.023409933f,-.0037617683f,"Resources/bullet/prefabs/Bullet_springMelon.prefab"},
     {137,1.f,.4067508f,.3553408f,-.011647761f,.0046491474f,"Resources/bullet/prefabs/Bullet_iceBlock_recover.prefab"},
     {265,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaMelonHead.prefab",.32f},
     {267,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbageHead.prefab",.32f},

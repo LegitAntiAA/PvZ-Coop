@@ -1,3 +1,4 @@
+#include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativePlantDamage.h"
@@ -55,10 +56,11 @@ Availability Preview(const Plant* p,int slot,FusionMoneyActionQuote& quote)
                 (d->kind==1136?(identity->kind==1137||identity->kind==936):identity->kind==1188))++goldCount;
     if(!TryGetFusionMoneyActionQuote(d->kind,d->kind==1136&&HasNativeTravelAdvanced369(p->mBoard,21)?(std::min)(goldCount,2):goldCount,quote)||
         (quote.upgrade&&GetNativeSeedForPlant(quote.resultKind)==SEED_NONE))return Availability::Unsupported;
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1503&&!CanActivateNativeSourceGoldSquash1503_41(p))return Availability::Cooldown;
     if(!quote.upgrade){
         const bool source=FusionUsesSource41Plant(d->kind);
         const bool cooldown=source&&(d->kind==1188||d->kind==1252)?d->sourceSkillRemaining41>0:
-            source&&(d->kind==1285||d->kind==1368||d->kind==1450||d->kind==304||d->kind==954||d->kind==1447)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
+            source&&(d->kind==1285||d->kind==1368||d->kind==1450||d->kind==304||d->kind==954||d->kind==1447||d->kind==1503)?!NativeSourcePlantFlashSkillReady41(p):p->mEatenFlashCountdown>0;
         if(cooldown)return Availability::Cooldown;
     }
     if(c->money<quote.fee)return Availability::Funds;
@@ -86,6 +88,7 @@ bool Skill(Plant* p)
 {
     const auto* d=GetNativePlantData(p);
     if(!d||!Living(p))return false;
+    if(FusionUsesSource41Plant(d->kind)&&d->kind==1503)return TryActivateNativeSourceGoldSquash1503_41(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1188)return TryActivateNativeEconomySkill(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1252)return TryActivateNativeSourceBombSkill41(p);
     if(FusionUsesSource41Plant(d->kind)&&d->kind==1368)return TryActivateNativeSourceGoldIce41(p);

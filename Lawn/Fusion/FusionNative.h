@@ -946,6 +946,7 @@ struct NativeProjectileData
     uint16_t sourceTargetId41=0;uint32_t sourceTargetToken41=0; // Snapshot projection of97/210's actual native target.
     int sourceFromType41=-1; // Source fromType, never parent/packet ancestry.
     uint8_t sourceRogueStatus41=0; // Actual Bullet.rogueStatus(+B4), distinct from BulletStatus/effectVariant.
+    int32_t sourceShootingLevel111_41=0; // Actual Bullet.shootingLevel(+FC), genuine111 emitter/FireOcean writer.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
@@ -961,6 +962,8 @@ inline bool NativeProjectileHasSourceTarget41Fields(const NativeProjectileData& 
     ((d.kind==20&&d.sourceFromType41==252)||(d.kind==37&&d.sourceFromType41==1076)||(d.kind==240&&d.sourceFromType41==309));}
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if((!d.sourceRevision41||d.kind!=111)&&d.sourceShootingLevel111_41)return false;
+    if(d.sourceRevision41&&d.kind==111&&d.sourceBulletStatus41==7){auto normal=d;normal.sourceBulletStatus41=0;return NativeProjectileSource41FieldsValid(normal);}
     if(!FusionWorld269ReferenceValid(d.sourceTargetPlant41)||((!d.sourceRevision41||d.sourceMovingWay41!=8)&&d.sourceTargetPlant41.id))return false;
     if(d.sourceRevision41&&d.kind==221&&d.sourceBulletStatus41==9){auto normal=d;normal.sourceBulletStatus41=0;return NativeProjectileSource41FieldsValid(normal);}
     if(d.sourceRevision41&&d.kind==152&&d.sourceBulletStatus41==6){auto normal=d;normal.sourceBulletStatus41=0;return NativeProjectileSource41FieldsValid(normal);}
@@ -979,7 +982,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(!SourcePeaPultReceiverValid267_41(d.sourceRevision41,d.kind,d.sourcePeaPultReceiver267_41))return false;
     if(!SourcePultSpriteValid41(d.kind,d.sourceRevision41,d.sourcePultSprite41))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
-    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=209&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
+    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=111&&d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=209&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceRevision41&&(d.kind==37||d.kind==38||d.kind==47||d.kind==106)&&!SourceCactus4ProjectileOrigin41(d.sourceFromType41,d.kind)&&d.sourcePierceMaxHits41)return false;
     if(d.sourceCactusFromPlant41&&(!d.sourceRevision41||(d.kind!=100&&d.kind!=102)||!SourceCactus4ProjectileOrigin41(d.sourceFromType41,d.kind)||!d.sourceParentId41||!d.sourceParentToken41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;

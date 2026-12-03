@@ -1,5 +1,8 @@
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
+#include "FusionNativeFireOcean41.h"
+#include "FusionNativeKinematics41.h"
+#include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
@@ -55,6 +58,7 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(k==111)return LawnNet::NetSourceSound284Ready(b->mApp,40)&&LawnNet::NetSourceSound284Ready(b->mApp,59)&&LawnNet::NetSourceSound284Ready(b->mApp,60);
  if(k==137)return EnsureNativeSourceEffect269(b,24)&&EnsureNativeLobberEffect41(b,0);
  if(k==120)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::PortalCornBlackHole41,0);
  if(k==203)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::LittleCabbageSquash41,0);
@@ -395,6 +399,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourcePortalCornHole41.inc"
 #include "FusionSourceLobber8Leaf41.inc"
 #include "FusionSourcePeaCabbage266Receiver41.inc"
+#include "FusionSourceSpringMelon111_41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
@@ -402,6 +407,7 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
+ if(data->kind==111)return Spring111Impact41(p,z);
  if(data->kind==137&&!z)return ApplyNativeSourceLotusRecover137Land41(p);
  if(data->kind==266)return PeaCabbage266Impact41(p,z);
  if(data->kind==176)return Winter176Impact41(p,z);

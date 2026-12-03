@@ -5181,6 +5181,22 @@
       "sourceFieldsSha256": "6a1c265785822edead59f265d902675523ff5af6764beb263247caaff9940fcb"
     },
     {
+      "id": 1502,
+      "name": "Silver Squash",
+      "introduce": "<align=left><color=black>\"Some might mistake me for a Bucket Squash. I must solemnly declare: he is iron, I am silver,\" Silver Squash said with a serious expression. \"Silver has better ductility, so I can make much more vivid facial expressions when slamming!\"</color>",
+      "info": "A Squash as heavy as a mountain of silver.\n\n<color=black>Damage: </color><color=#8B0000>2400 (Crush)</color>\n<color=black>Range: </color><color=#8B0000>Left 0.5 tiles ~ Right 1 tile</color>\n<color=black>Special: </color><color=#8B0000>Can be upgraded to <b>Gold Squash</b> for 3000 coins.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash + Marigold</color>",
+      "cost": "",
+      "sourceFieldsSha256": "5d1be6a2e9c70592e11ddcef4204bffa3035d48ccb2a1adae4fcc926803dc633"
+    },
+    {
+      "id": 1503,
+      "name": "Gold Squash",
+      "introduce": "<align=left><color=black>As a rising star on Wall Street, Gold Squash is currently embroiled in public controversy, accused of plagiarizing patents from Starfruit Squash and Squash-shroom. \"There must be zombies slandering me!\" Gold Squash fumed. He decided to place a high bounty on other Squashes to crush anyone suspicious.</color>",
+      "info": "A Squash as heavy as a mountain of gold. Special skill summons Squashes to crush the lawn.\n\n<color=black>Damage: </color><color=#8B0000>3600 (Crush)</color>\n<color=black>Range: </color><color=#8B0000>Left 0.5 tiles ~ Right 1 tile</color>\n<color=black>Special: </color><color=#8B0000>Casts special skill once for free when upgraded from Silver Squash.</color>\n<color=black>Super: </color><color=#8B0000>Costs 3000 coins, 15s cooldown. Summons 3 Gold Squashes that slam random zombies on the field, each dealing 0.5x damage.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "deab2cb54daeb31019756d71c773178ed865c94dc51551e7610a5713d87e5d34"
+    },
+    {
       "id": 3000,
       "name": "Placeholder Plant",
       "introduce": "<align=left><color=black></color>",

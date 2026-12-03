@@ -1,5 +1,6 @@
 #include "FusionSourceSubMelon41Rules.h"
 #include "FusionSourceFireOcean41Rules.h"
+#include "FusionSourceGoldSquashShadow41Rules.h"
 #ifndef LAWN_FUSION_NATIVE_WORLD_REMAINDER269_H
 #define LAWN_FUSION_NATIVE_WORLD_REMAINDER269_H
 #include "FusionWorldRemainder269Rules.h"
@@ -31,7 +32,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41,LoonNut41,LittleSquash41,SubMelon41,FireOcean41=16};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41,LoonNut41,LittleSquash41,SubMelon41,GoldSquashShadow41=15,FireOcean41=16};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -58,6 +59,7 @@ struct NativeWorldRemainder269AuxState
     SourceLittleSquash41State littleSquash41;
     SourceSubMelon41State subMelon41;
     SourceFireOcean41State fireOcean41;
+    SourceGoldSquashShadow41State goldSquashShadow41;
 };
 struct NativeWorldRemainder269ShotState
 {NativeWorldRemainder269Reference parent;int ageTicks=0;};

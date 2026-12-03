@@ -1,3 +1,5 @@
+#include "FusionNativeGoldSquashShadow41.h"
+#include "FusionNativeSeaPot1460_41.h"
 #include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeFireActionBatch.h"
 #include <bit>

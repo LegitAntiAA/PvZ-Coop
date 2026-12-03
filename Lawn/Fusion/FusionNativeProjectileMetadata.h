@@ -527,6 +527,12 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if(data.sourceRevision41&&data.kind==92&&data.sourceFromType41==1170)return FusionUsesSource41Plant(1170)&&NativeProjectileSource41FieldsValid(data)&&data.sourceCapturedAttack41&&data.damage>=0&&
         data.sourceMovingWay41==1&&type==PROJECTILE_PUFF&&motion==MOTION_PUFF&&!data.specialType&&!data.sourceBulletStatus41&&NativeNew268ProjectileExtrasClear(data)&&
         !data.isZombieBullet&&!data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
+    if(data.sourceRevision41&&data.kind==111)return NativeProjectileSource41FieldsValid(data)&&data.damage>=0&&data.sourceMovingWay41==8&&
+        (data.sourceBulletStatus41==0||data.sourceBulletStatus41==7)&&type==PROJECTILE_MELON&&motion==MOTION_LOBBED&&data.sourceCapturedAttack41&&
+        (data.sourceFromType41==-1||FusionUsesSource41Plant(uint16_t(data.sourceFromType41)))&&data.sourceFromType41>=-1&&
+        (data.sourcePierceMaxHits41==0||data.sourcePierceMaxHits41==99999)&&!data.sourceParentId41&&!data.sourceParentToken41&&
+        !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.effectVariant&&
+        !data.isZombieBullet&&!data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
     if(data.sourceCapturedAttack41){NativeProjectileData shape;return NormalizeNativeCapturedAttack41(data,shape)&&NativeProjectileMetadataValidCore(shape,type,motion);}
     // PeaSquash captures actual currentAttack/90 before the parent can Die8.
     // Keep the real way5 trajectory through ordinary Pea heating as well.

@@ -42,6 +42,10 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
 {
     if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
     if(family==NativeWorldRemainder269Family::SubMelon41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
+    if(family==NativeWorldRemainder269Family::GoldSquashShadow41){
+        if(!BoardValid(b)||type||!EnsureNativeWorldRemainder269AuxVisual(b,family,0)||!EnsureNativeSourceEffect269(b,1))return false;
+        for(uint16_t sound:{uint16_t(72),uint16_t(73),uint16_t(74)})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;return true;
+    }
     if(family==NativeWorldRemainder269Family::LoonNut41){
         if(!BoardValid(b)||type>=sourceLoonNut41Profiles.size()||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
         for(uint16_t sound:{22,53,54,55})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;

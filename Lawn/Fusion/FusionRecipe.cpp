@@ -330,6 +330,7 @@ const FusionRecipe kRecipes[] =
     {13, 26, 1378}, // Fusion4.1 source acquisition
     {13, 28, 1363}, // Fusion4.1 source acquisition
     {13, 29, 1501}, // Fusion4.1 source acquisition
+    {13, 31, 1502}, // Fusion4.1 source acquisition
     {13, 32, 1343}, // Fusion4.1 source acquisition
     {13, 224, 1253}, // Fusion4.1 source acquisition
     {14, 0, 1347}, // Fusion4.1 source acquisition
@@ -632,6 +633,7 @@ const FusionRecipe kRecipes[] =
     {31, 8, 1449}, // Fusion4.1 source acquisition
     {31, 10, 1367}, // Fusion4.1 source acquisition
     {31, 11, 1251}, // Fusion4.1 source acquisition
+    {31, 13, 1502}, // Fusion4.1 source acquisition
     {31, 25, 1150}, // Marigold + Magnetshroom -> GoldMagnet
     {31, 26, 1134}, // Marigold + Cabbagepult -> SilverCabbage
     {31, 28, 1138}, // Marigold + Cornpult -> SilverCorn

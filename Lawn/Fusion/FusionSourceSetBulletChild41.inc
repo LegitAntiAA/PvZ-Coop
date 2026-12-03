@@ -6,7 +6,7 @@ Projectile* CreateNativeSourceSetBulletChild41(Board*b,int row,float x,float y,u
  // Bootstrap only: the source caller immediately performs its actual SetSpeed.
  launch.accelerationY=9.81*GetNativeFusionPixelsY(b)*.0001;
  if(FindGeneratedLobber41(kind)||FindGeneratedKernel41(kind)||FindFusionSource41LobberProjectileProfile(kind))
-    return EmitLobberChild(b,row,y,launch,kind,raw,false,0,true,-1,nullptr,.4f,true);
+    return EmitLobberChild(b,row,NativeSourceLobberShadowY41(b,x,row),launch,kind,raw,false,0,true,-1,nullptr,.4f,true);
  Projectile*p=nullptr;
  if(kind==152)p=EmitNativeSourceDoomThrow152_41(b,row,launch,raw,-1);
  else if(kind==143)p=CreateNativeIceSword14341(b,row,x,y,x,y,raw,false);

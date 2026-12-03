@@ -16,6 +16,7 @@ bool TryGetFusionMoneyUpgrade(uint16_t source,int goldCount,uint16_t& result,int
     uint16_t next=0xffff; int base=0;
     switch(source)
     {
+    case 1502: if(!FusionUsesSource41Plant(1502)||!FusionUsesSource41Plant(1503))return false;next=1503;base=3000;break;
     case 1449: if(!FusionUsesSource41Plant(1450))return false;next=1450;base=1000;break; // Money.ctor/4C3D70.
     case 1284: if(!FusionUsesSource41Plant(1285))return false;next=1285;base=1000;break; // Source4C3D70; baseEBX1000.
     case 1134: next=1135; base=1000; break;
@@ -38,6 +39,7 @@ bool TryGetFusionMoneyUpgrade(uint16_t source,int goldCount,uint16_t& result,int
 }
 bool TryGetFusionMoneySkillFee(uint16_t kind,int& fee)
 {
+    if(kind==1503&&FusionUsesSource41Plant(kind)){fee=3000;return true;}
     if(kind==304&&FusionUsesSource41Plant(kind)){fee=16000;return true;} // Actual4C3C10 SolarSunflower branch.
     if(kind==954&&FusionUsesSource41Plant(kind)){fee=3000;return true;}
     if((kind==1252||kind==1368)&&FusionUsesSource41Plant(kind)){fee=3000;return true;} // Actual Money.GetSuperSkillCost4C3D37.

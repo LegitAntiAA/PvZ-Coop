@@ -1,3 +1,6 @@
+#include "FusionNativeGoldSquashShadow41.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionShulk268Rules.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeFireOcean41.h"
 #include "FusionNativeSubMelon41.h"
@@ -442,10 +445,12 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceLittleSquash41.inc"
 #include "FusionSourceSubMelon41.inc"
 #include "FusionSourceFireOcean41.inc"
+#include "FusionSourceGoldSquashShadow41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::FireOcean41)return UpdateNativeSourceFireOcean41(p);
+    if(s->family==NativeWorldRemainder269Family::GoldSquashShadow41)return UpdateNativeSourceGoldSquashShadow41(p);
     if(s->family==NativeWorldRemainder269Family::SubMelon41)return UpdateNativeSourceSubMelon41(p);
     if(s->family==NativeWorldRemainder269Family::LittleSquash41)return UpdateNativeSourceLittleSquash41(p);
     if(s->family==NativeWorldRemainder269Family::LoonNut41)return UpdateNativeSourceLoonNut41(p);
