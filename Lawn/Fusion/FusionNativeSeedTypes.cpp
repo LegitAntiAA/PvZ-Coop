@@ -18,6 +18,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(kind==1370&&FusionUsesSource41Plant(1370))return SEED_PUFFSHROOM;
     if(kind==1495&&FusionUsesSource41Plant(1495))return SEED_UMBRELLA;
     if(SourceCabbageCannon41Kind(kind)&&FusionUsesSource41Plant(kind))return SEED_COBCANNON;
     if(kind==943&&FusionUsesSource41Plant(943))return SEED_KERNELPULT;

@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativePuffPlace41.h"
 #include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTower41.h"
 #include "Fusion/FusionNativeWallNut41.h"
@@ -14098,6 +14099,7 @@ void Board::MovePlantInternal41(Plant* thePlant,int theGridX,int theGridY,bool s
 	thePlant->mY = aPosY;
 	thePlant->mPlantCol = theGridX;
 	thePlant->mRow = theGridY;
+    if(!LawnFusion::AssignNativeSourcePuffPlace41(thePlant,true))return;
     LawnFusion::NativeSourcePlantGridMoved41(thePlant,sourceOriginalColumn41,sourceOriginalRow41);
 
 	PLANT_ORDER anOrder = PLANT_ORDER::PLANT_ORDER_NORMAL;

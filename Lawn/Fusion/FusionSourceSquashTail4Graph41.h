@@ -79,5 +79,15 @@ inline constexpr FusionSourceGraph313 graph={1494,states,5,&layer,1};
 inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41(17),SourceAttackPhase41(18),SourceAttackPhase41(19),SourceAttackPhase41(20),SourceAttackPhase41(21)};
 inline constexpr SourcePlantGraph41Profile profile=[] {SourcePlantGraph41Profile p{&graph,phases,false,"idle",1.f,false,FusionSourceGraph313Param::SquashLookRight41,ReadNativeSourceSquashTail4Input41,ConsumeNativeSourceSquashTail4Input41};p.primaryParameter=FusionSourceGraph313Param::SquashLookLeft41;return p;}();
 }
-inline const SourcePlantGraph41Profile& SourceSquashTail4Profile41(uint16_t kind){return kind==1494?SquashTail1494Graph41::profile:kind==1463?SquashTail1463Graph41::profile:SquashTail1503Graph41::profile;}
+namespace Squalour248Graph41 {
+using P=FusionSourceGraph313Param;using E=FusionSourceGraph313Event;
+inline constexpr FusionSourceGraph313Condition left[]={{P::SquashLookLeft41,1,0}},right[]={{P::SquashLookRight41,1,0}};
+inline constexpr FusionSourceGraph313Edge e0[]={{1,.02f,0,.75f,false,true,true,left,1},{2,.02f,0,.75f,false,true,true,right,1}},look[]={{3,.25f,0,.8333333f,true,true,true,nullptr,0}},jump[]={{4,.25f,0,.875f,true,true,true,nullptr,0}};
+inline constexpr FusionSourceGraph313Marker m3[]={{.55f,E::PlantSquashAnimMove41,0}},m4[]={{.33333334f,E::PlantAttackZombie41,0},{1.5f,E::PlantSquashDie41,0}};
+inline constexpr FusionSourceGraph313State states[]={{"idle","idle",2,1,true,1,false,e0,2,nullptr,0,-1},{"lookleft","lookleft",.083333336f,1.2f,false,1,false,look,1,nullptr,0,-1},{"lookright","lookright",.083333336f,1.2f,false,1,false,look,1,nullptr,0,-1},{"jump","jump",1.1666666f,1,false,1,false,jump,1,m3,1,-1},{"jumppop","jumppop",1.5f,1.8f,false,1,false,nullptr,0,m4,2,-1}};
+inline constexpr uint8_t ids[]={0,1,2,3,4};inline constexpr FusionSourceGraph313Layer layer={0,ids,5,nullptr,0,false};inline constexpr FusionSourceGraph313 graph={248,states,5,&layer,1};
+inline constexpr SourceAttackPhase41 phases[]={SourceAttackPhase41(17),SourceAttackPhase41(18),SourceAttackPhase41(19),SourceAttackPhase41(20),SourceAttackPhase41(21)};
+inline constexpr SourcePlantGraph41Profile profile=[] {SourcePlantGraph41Profile p{&graph,phases,false,"idle",1,false,P::SquashLookRight41,ReadNativeSourceSquashTail4Input41,ConsumeNativeSourceSquashTail4Input41};p.primaryParameter=P::SquashLookLeft41;return p;}();
+}
+inline const SourcePlantGraph41Profile& SourceSquashTail4Profile41(uint16_t kind){return kind==248?Squalour248Graph41::profile:kind==1494?SquashTail1494Graph41::profile:kind==1463?SquashTail1463Graph41::profile:SquashTail1503Graph41::profile;}
 }

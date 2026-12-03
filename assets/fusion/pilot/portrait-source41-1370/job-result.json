@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1370,
+  "role": "preview",
+  "prefab": "Resources/Plants/Squash/PuffSquash/PuffSquashpreview.prefab",
+  "output": "models/18ba2ef1acae9085151f54b5",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b2e5b6029d7cf990c97b2a2c5885e40acb46f160058cb1c2595066e56e8631ae",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.05685439985245466
+}

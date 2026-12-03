@@ -1,3 +1,4 @@
+#include "FusionSourcePuffSquash1370_41Rules.h"
 #include "FusionSourceSquashRemainder41Graph.h"
 #include "FusionSourceMagnetSquashNut5008_41Rules.h"
 #include "FusionSourceCornCaltrop1337_41Rules.h"
@@ -380,6 +381,8 @@ struct NativePlantData
     SourceBloverPulse41State sourceBloverPulse41;
     std::vector<SourceFumeRain41State> sourceFumeRain41;
     int32_t sourceManualDisableCount41=0; // Actual TryBeDisable(timer0) leases; no timer alias.
+    uint8_t sourcePuffPlace41=0; // Actual Plant.puffPlace(+134), source Puff domain only; native mX/mY own the offset.
+    SourcePuffSquash1370State41 sourcePuffSquash1370_41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
 {
@@ -391,6 +394,7 @@ inline bool NativeSourcePlantNegativeHealth41(const NativePlantData& d)
 {return NativeSourcePortalNutNegativeHealth1215_41(d)||(FusionUsesSource41Plant(d.kind)&&d.kind==1346);}
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
+    if(data.sourcePuffPlace41>2||((!FusionUsesSource41Plant(data.kind)||!IsFusionSourcePuffKind(data.kind))&&data.sourcePuffPlace41))return false;
     if(FusionUsesSource41Plant(data.kind)&&data.kind==940?!SourceSpring940FieldsValid41(data.sourceSpring940_41):!SourceSpring940Fresh41(data.sourceSpring940_41))return false;
     if(!std::isfinite(data.sourcePortalNutInvuln1215_41)||data.sourcePortalNutInvuln1215_41<0||data.sourcePortalNutInvuln1215_41>3||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=1215)&&(data.sourcePortalNutRevived1215_41||data.sourcePortalNutInvuln1215_41!=0))||
@@ -442,7 +446,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if((!FusionUsesSource41Plant(d.kind)||d.kind!=1150)&&d.sourceGoldCaptured1150_41)return false;
     if(!std::isfinite(d.sourceTowerNutSpeed41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==353){if(d.sourceTowerNutSpeed41!=0&&d.sourceTowerNutSpeed41!=d.animationSpeed)return false;}
-    else if(FusionUsesSource41Plant(d.kind)&&(SourceWallNut41SpeedKind(d.kind)||SourceSquashRemainder41Kind(d.kind))){
+    else if(FusionUsesSource41Plant(d.kind)&&(SourceWallNut41SpeedKind(d.kind)||SourceSquashRemainder41Kind(d.kind)||d.kind==1370)){
         if(d.sourceTowerNutSpeed41!=0&&(d.sourceTowerNutSpeed41<.9f||d.sourceTowerNutSpeed41>1.1f))return false;
     }else if(d.sourceTowerNutSpeed41!=0)return false;
     if(!SourceTower41StateValid(d.sourceTower41)||
@@ -521,6 +525,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==5008&&d.sourceMagnetNut5008_41.ready){if(!SourceMagnetNutState5008Valid41(d.sourceMagnetNut5008_41))return false;}else if(!SourceMagnetNutState5008Fresh41(d.sourceMagnetNut5008_41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1495&&d.sourceUmbrellaSquash1495_41.ready){if(!SourceUmbrellaSquash1495Valid41(d.sourceUmbrellaSquash1495_41))return false;}else if(!SourceUmbrellaSquash1495Fresh41(d.sourceUmbrellaSquash1495_41))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1498&&d.sourceFumeSquash1498_41.ready){if(!SourceFumeSquash1498Valid41(d.sourceFumeSquash1498_41))return false;}else if(!SourceFumeSquash1498Fresh41(d.sourceFumeSquash1498_41))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1370&&d.sourcePuffSquash1370_41.ready){if(!SourcePuffSquash1370Valid41(d.sourcePuffSquash1370_41))return false;}else if(!SourcePuffSquash1370Fresh41(d.sourcePuffSquash1370_41))return false;
     if(!SourceSquashTail4FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSquashTail4_41))return false;
     if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
     if(!SourcePotathisom41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotathisom41))return false;
@@ -570,6 +575,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==940&&s.policy!=SourcePlantAttack41Policy::Unbound)return (d.batchMode==0||d.batchMode==17)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=.4166667f&&SourceSpring940AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceSquashRemainder41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceSquashRemainderAttack41Valid(d.kind,s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1370&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourcePuffSquash1370AttackValid41(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==1150&&SourceGoldMagnet1150AttackValid41(s,d.batchShotCount))||(d.kind==236&&SourceFrozenPear236AttackValid41(s,d.batchShotCount))||(d.kind==1307&&SourceSunStar1307AttackValid41(s,d.batchShotCount))||(d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==953&&SourceUltimateExplodeCannon953Attack41Valid(s,d.batchShotCount))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;

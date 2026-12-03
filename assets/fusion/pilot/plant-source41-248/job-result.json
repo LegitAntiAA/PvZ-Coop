@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 248,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Squash/Squalour/Squalourprefab.prefab",
+  "output": "models/9418bc3a8ed8b5ca34a72019",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 4,
+    "4": 4,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 2
+  },
+  "status": "StrictArt",
+  "modelSha256": "d6ba39beb630baa748d81817210dc7a2a257c5803b5d26acfbb3507230d44b05",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 4,
+  "sprites": 2,
+  "clips": 5,
+  "sourceInputs": 21,
+  "textureLinks": 2,
+  "seconds": 0.3672952998895198
+}

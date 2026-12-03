@@ -1,3 +1,5 @@
+#include "FusionNativePuffPlace41.h"
+#include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeCabbageCaltrop1417_41.h"
@@ -105,6 +107,8 @@ bool HasNativeContext(const GameObject* object)
 }
 }
 
+#include "FusionSourcePuffPlace41.inc"
+
 void NativePlantInitializedController41(Plant* plant)
 {
     if (!HasNativeContext(plant)) return;
@@ -121,11 +125,13 @@ void NativePlantInitializedController41(Plant* plant)
     data->idleSeconds = 0.0f;
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
+    if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
     if(IsNativeSourceElementWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceElementWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceTemporalWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceTemporalWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
+    if(IsNativeSourcePuffSquash1370_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePuffSquash1370_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSquashRemainder41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSquashRemainder41(plant))plant->Die(255);return;}
     if(IsNativeSourceMagnetNut5008_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceMagnetNut5008_41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
@@ -386,6 +392,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceElementWallNut41(plant))return;
     if(UpdateNativeSourceTemporalWallNut41(plant))return;
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
+    if(UpdateNativeSourcePuffSquash1370_41(plant))return;
     if(UpdateNativeSourceSquashRemainder41(plant))return;
     if(UpdateNativeSourceMagnetNut5008_41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;

@@ -1,3 +1,4 @@
+#include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeCaltropPot1372_41.h"
 #include "FusionNativePuffChomper1459_41.h"
@@ -223,6 +224,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 }
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
+ if(CrashedNativeSourcePuffSquash1370_41(p,boss))return true;
  if(IsNativeSourceUmbrellaSquash1495_41(p)&&GetNativePlantData(p)->sourceUmbrellaSquash1495_41.blockCount>=3)return true;
  if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourcePeaPultCarry41Kind(d->kind)&&d->sourcePeaPultCarry41.uncrashable)return true;
  if(IsNativeSourcePuffChomper1459_41(p))return true; // Own ordinary Crashed4DEB00 does not delegate.

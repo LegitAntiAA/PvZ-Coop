@@ -1533,6 +1533,8 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
                  pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
         }
         pending.enabled=local.boxEnabledChanged?local.boxEnabled:found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
+        if(options){if(options->boxColliderEnabled41.size()>2048)return false;std::set<int64_t> seen;
+            for(const auto&value:options->boxColliderEnabled41){if(!value.fileId||!seen.insert(value.fileId).second||std::none_of(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto&box){return box.fileId==value.fileId;}))return false;if(value.fileId==found->fileId)pending.enabled=value.enabled;}}
         if(options&&options->boxCollidersDisabled41)pending.enabled=false;
         pendingResult.collider=pending;
     }

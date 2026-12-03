@@ -549,6 +549,14 @@
       "sourceFieldsSha256": "9d311a399e530c782ce04c89213a6f3ace8d4f513173db5755198804db58abfa"
     },
     {
+      "id": 248,
+      "name": "Nyan Squash",
+      "introduce": "<align=left><color=black>\"The grace of a cat and the clumsiness of a squash make a unique kind of beauty,\" Nyan Squash murmurs. \"Once I master both, I'll stir things up on this lawn.\" She adjusts her hat and locks eyes on an unsuspecting zombie nearby.</color>",
+      "info": "Super Neko, Nyan Squash!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Drops itself if it doesn't hit anything. For each zombie crushed, a Squash seed packet is dropped, up to a maximum of 3. Crushing 3 or more zombies will drop an additional Spicy Squash seed packet. This does not trigger in water lanes.</color>",
+      "cost": "Cost: <color=#8B0000>125</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "682c56828629e9456ff9a068b52ea8ec98b241bf1e61c129e2e07aaf27a25671"
+    },
+    {
       "id": 249,
       "name": "Swordmaster Starfruit",
       "info": "A guest from afar, I think you will want to become friends.\n\n<color=black>Damage: </color><color=#8B0000>(200×5+30×20)/6s</color>\n<color=black>Special: </color><color=#8B0000>Each attack unleashes 5 swords that pierce infinitely, dealing 200 damage each. Additionally, it inflicts 30 damage to all zombies within the surrounding area, repeating this 20 times.</color>",
@@ -4315,6 +4323,14 @@
       "info": "Rebound-shroom can bounce a launched projectile between itself and a zombie until the projectile runs out of velocity.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When a lobbed projectile in the same lane hits a zombie in front, it will rebound toward Rebound-shroom and then continue bouncing back and forth between the two.\n<color=black>•</color> Only one projectile can be bounced at a time; the bounce height gradually decreases until it hits the ground.\n<color=black>•</color> Does not bounce squash projectiles or projectiles that can already bounce on their own.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Fume-shroom + Cabbage-pult</color>\n",
       "sourceFieldsSha256": "f162ffaf3ae4e423e7d4ee91630d573551aca8a58506d17c4c8842b906fc2d32"
+    },
+    {
+      "id": 1370,
+      "name": "Squish",
+      "introduce": "<align=left><color=black>They're just three kids pestering you for candy. The only unusual thing is that if you refuse their request, you might feel a bit of \"pressure.\"</color>",
+      "info": "Squish can target and deal damage to zombies nearby by squashing them multiple times.\n\n<color=black>Damage: </color><color=#8B0000>300 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>1 tile to the left and right</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Can be planted 3 times in one tile.\n<color=black>•</color> Smashes once every 1s and does not disappear after smashing; when not targeting, jumps back to its original tile.\n<color=black>•</color> Vulnerable to zombie attack for 0.6s after each smash.\n<color=black>•</color> Immune to crush. When crushed, takes 500 damage every 0.02s. When smashed, takes damage equal to the corresponding damage a hypnotized zombie would take when smashed.\n<color=black>•</color> Drowns when jumping into water tiles without Lily Pads.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash > Puff-shroom</color>\n",
+      "sourceFieldsSha256": "840cc8a2a8cbeb00371001a3bdd89ce3ec75accbe30bf6f618ab8d74995a1751"
     },
     {
       "id": 1371,

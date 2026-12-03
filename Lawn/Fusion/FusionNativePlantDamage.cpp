@@ -1,3 +1,4 @@
+#include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeSquashTail4_41.h"
@@ -409,6 +410,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
     const auto* data=GetNativePlantData(p);
     if(!data||p->mDead||p->mSquished||!p->mIsOnBoard||p->mPlantHealth<=0)return false;
     if(data->kind==4000&&FusionUsesSource41Plant(4000)&&data->sourcePlantwalker41.dying)return false;
+    if(IsNativeSourcePuffSquash1370_41(p)&&data->sourcePuffSquash1370_41.ready&&!data->sourcePuffSquash1370_41.colliderEnabled)return false;
     if(NativeSourceSquashRemainderInvincible41(p))return false;
     if(IsNativeSourceSquashTail4_41(p)&&data->sourceSquashTail4_41.invincible)return false;
     if(data->kind==250&&FusionUsesSource41Plant(250))return false; // Own prefab has no Collider2D.

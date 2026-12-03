@@ -1,3 +1,5 @@
+#include "FusionNativePuffSquash1370_41.h"
+#include "FusionSourcePuffSquash1370_41Rules.h"
 #include "FusionNativeSunStar1307_41.h"
 #include "FusionSourceUmbrella41.generated.h"
 #include "FusionNativeFireActionBatch.h"
@@ -652,6 +654,7 @@ bool SourceSquashHit41(Plant* p)
 }
 #include "FusionSourceSquashTail4_41.inc"
 #include "FusionSourceSquashRemainder41.inc"
+#include "FusionSourcePuffSquash1370_41.inc"
 // Actual inherited Plant.AttributeEvent is empty.
 bool SourceNuclearSquashAttribute41(const NativePlant41Key&key){return key.kind==965&&SourceSquashBoardCurrent41(key);}
 void Squash(Plant* plant)

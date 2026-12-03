@@ -23,6 +23,7 @@ bool SquashTail4Move41(Plant*p)
   const float time=float(uint32_t(key.board->mMainCounter)-s.targetTick)*.01f;
   tx=x+(time>0?(x-s.originalTargetX)/time*.5f:0);ty=y-1.75f*float(GetNativeFusionPixelsY(key.board));p->mRow=z->mRow;
  }
+ if(key.kind==248&&s.squalourSkin248_41){tx-=float(kFusionBasePixelsX);ty+=1.75f*float(GetNativeFusionPixelsY(key.board));}
  if(key.kind==1463)ty-=4.630000114440918f*float(GetNativeFusionPixelsY(key.board));
  s.jumping=true;s.moving=true;s.startX=startX;s.startY=startY;s.endX=tx;s.endY=ty;s.elapsed=0;
  const float dx=(tx-startX)/float(kFusionBasePixelsX),dy=(ty-startY)/float(GetNativeFusionPixelsY(key.board)),distance=std::sqrt(dx*dx+dy*dy);
@@ -59,11 +60,32 @@ bool SquashTail4Attack41(Plant*p,int* copiedRaw=nullptr)
  if(GetNativeSourceStarMissionResult41(key.board,26,1)){const int32_t add=int32_t(float(raw)*.1f*float(victims.size()));raw=std::bit_cast<int32_t>(uint32_t(raw)+uint32_t(add));if(!SetNativeSourceAttackDamage41(p,raw))return false;}
  if(copiedRaw)*copiedRaw=raw;
  for(const auto&ref:victims){auto*z=ResolveNativePoisonRecipient41(ref);if(z&&!CanApplyNativeSourceTypedDamage41(z,11,raw,key.kind,false))return false;}
- for(const auto&ref:victims){if(!SourceSquashBoardCurrent41(key))return true;if(auto*z=ResolveNativePoisonRecipient41(ref))(void)ApplyNativeSourceTypedDamage41(z,11,raw,key.kind,false);}
+ for(const auto&ref:victims){if(!SourceSquashBoardCurrent41(key))return true;if(auto*z=ResolveNativePoisonRecipient41(ref)){
+  (void)ApplyNativeSourceTypedDamage41(z,11,raw,key.kind,false);
+  if(key.kind==248)if(auto*owner=ResolveNativeAttributePlant41(key)){auto&own=GetNativePlantData(owner)->sourceSquashTail4_41;own.squalourCount248_41=std::bit_cast<int32_t>(uint32_t(own.squalourCount248_41)+1U);own.squalourHit248_41=true;}
+ }}
  if(!SourceSquashBoardCurrent41(key))return true;if(victims.size()>=5)AddNativeSourceStarMissionCount41(key.board,26);
  p=ResolveNativeAttributePlant41(key);if(!p)return true;
  if(GetNativeSourceGridWaterLevel41(key.board,key.board->PixelToGridX(int(x),int(y)),p->mRow)>0){LawnNet::NetPlaySourceSound284(key.app,75,.5f,1.f);p->Die(8);return true;}
  LawnNet::NetPlaySourceSound284(key.app,74,.5f,1.f);key.board->ShakeBoard(1,4);return true;
+}
+bool Squalour248Die41(Plant*p)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key)||key.kind!=248)return false;const auto state=GetNativePlantData(p)->sourceSquashTail4_41;
+ const int count=state.squalourHit248_41?(std::max)(0,(std::min)(state.squalourCount248_41,3)):1;const bool spicy=state.squalourHit248_41&&state.squalourCount248_41>2;const uint16_t normal=state.squalourHit248_41?13:248;
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;y+=.5f*float(GetNativeFusionPixelsY(key.board));
+ if(key.board->mCoins.mMaxSize-key.board->mCoins.mSize<count+int(spicy)||(count&&!CanCreateNativeDroppedCard269(key.board,normal,0))||(spicy&&!CanCreateNativeDroppedCard269(key.board,1054,0)))return false;
+ // Ordinary0/Star10/Snow8 do not enable GameAPP.hypnoPotatoMode(+AC).
+ if(spicy&&!CreateNativeDroppedCard269(key.board,1054,0,x,y))return false;
+ for(int i=0;i<count;++i){if(!SourceSquashBoardCurrent41(key))return true;if(!CreateNativeDroppedCard269(key.board,normal,0,x,y))return false;}
+ if((p=ResolveNativeAttributePlant41(key)))p->Die(0);return true;
+}
+bool Squalour248Attack41(Plant*p)
+{
+ NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;const bool skin=GetNativePlantData(p)->sourceSquashTail4_41.squalourSkin248_41;
+ if(!skin)return SquashTail4Attack41(p);const auto before=GetNativePlantData(p)->sourceSquashTail4_41;
+ (void)SquashTail4SetRoot41(p,before.rootX+float(kFusionBasePixelsX),before.rootY);const bool okay=SquashTail4Attack41(p);
+ if((p=ResolveNativeAttributePlant41(key))){const auto&now=GetNativePlantData(p)->sourceSquashTail4_41;(void)SquashTail4SetRoot41(p,now.rootX-float(kFusionBasePixelsX),now.rootY);}return okay;
 }
 bool SquashTail4Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
 {
@@ -72,13 +94,13 @@ bool SquashTail4Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
  case FusionSourceGraph313Event::PlantSquashFinishSuper41:GetNativePlantData(p)->sourceSquashTail4_41.summoning=false;return true;
  case FusionSourceGraph313Event::PlantSquashAnimMove41:return SquashTail4Move41(p);
  case FusionSourceGraph313Event::PlantAnimShoot41:return GetNativePlantData(p)->kind==1463&&CactusSquash1463Shoot41(p);
- case FusionSourceGraph313Event::PlantAttackZombie41:{if(GetNativePlantData(p)->kind!=1494)return SquashTail4Attack41(p);
+ case FusionSourceGraph313Event::PlantAttackZombie41:{if(GetNativePlantData(p)->kind==248)return Squalour248Attack41(p);if(GetNativePlantData(p)->kind!=1494)return SquashTail4Attack41(p);
   auto&s=GetNativePlantData(p)->sourceSquashTail4_41;if(s.ironAttackStarted1494_41)return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;std::vector<NativeSourceIronItem41>items;
   if(!CollectNativeSourceMagnetSquashIron1494_41(p,items))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;GetNativePlantData(p)->sourceSquashTail4_41.ironAttackStarted1494_41=true;int raw=0;
   if(!SquashTail4Attack41(p,&raw))return false;if(!SourceSquashBoardCurrent41(key)||items.empty())return true;LawnNet::NetPlaySourceSound284(key.app,83,.5f,1.f);
   return !SourceSquashBoardCurrent41(key)||LaunchNativeSourceMagnetSquashIron1494_41(key,raw,items);
  }
- case FusionSourceGraph313Event::PlantSquashDie41:p->Die(0);return true;
+ case FusionSourceGraph313Event::PlantSquashDie41:if(GetNativePlantData(p)->kind==248)return Squalour248Die41(p);p->Die(0);return true;
  default:return false;
  }
 }
@@ -122,7 +144,7 @@ bool UpdateNativeSourceSquashTail4_41(Plant*p)
    auto&s=d->sourceSquashTail4_41;s.invincible=true;s.targetTick=uint32_t(key.board->mMainCounter);s.originalTargetX=tx;
    d->waterTargetId=selected->mNetId;d->waterTargetToken=key.board->mZombies.DataArrayGetID(selected);p->mTargetZombieID=key.board->ZombieGetID(selected);p->mState=STATE_SQUASH_LOOK;
    if(tx>x)d->sourceAttack41.timeline.shoot2Queued=true;else d->sourceAttack41.timeline.shootQueued=true;
-   LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(72,73)),.5f,1.f);
+   if(key.kind!=248)LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(72,73)),.5f,1.f); // Own Squalour.Sound is actual RET.
   }
  }
  (void)AdvanceNativeSourcePlantGraph41(key,SourceSquashTail4Profile41(key.kind),.01f,true,SquashTail4Event41);return true;

@@ -68,6 +68,8 @@ struct FusionAnimationDrawOptions
     };
     float rootScaleMultiplier = 1.f; // Runtime root localScale, sampled by nodes/colliders/Draw together.
     bool rootFlipX = false; // Reflect the complete source hierarchy around its placed root.
+    struct BoxColliderEnabled41 {int64_t fileId=0;bool enabled=false;};
+    std::vector<BoxColliderEnabled41> boxColliderEnabled41; // Exact runtime component enable, independent of all-collider teardown.
     bool boxCollidersDisabled41 = false; // Actual all-Collider2D enable writer, shared by every pose/geometry query.
     bool restPoseOnly = false; // Explicit read-only pre-Animator query. DrawPose refuses it.
     std::array<int,4> colorMultiplierRGBA{255,255,255,255};
