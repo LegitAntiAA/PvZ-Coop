@@ -1,3 +1,4 @@
+#include "FusionNativeCattailLour926_41.h"
 bool NativeSourceCurrentMovementCanHit41(const Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);if(!p||!d||!zd||!z||z->mBoard!=p->mBoard||GetNativeFusionZombieHealth(z)<=0||z->mMindControlled!=d->isZombieBullet)return false;
@@ -188,6 +189,7 @@ bool MoveNativeSourceRuntimePhysical41(Projectile*p)
   (d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2&&d->sourceMovingWay41!=5&&d->sourceMovingWay41!=6))return false;
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mApp->mBoard!=p->mBoard||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType,GetNativeStar269ProjectileState(p)))return true;
+ if(d->kind==91)TickNativeSourceLourCactus91Class41(p);
  SourcePhysicalBulletKey41 key(p);
  if(UpdateNativeSuperCherryStart(p))return true;
  (void)StepNativeSourceStarClass41(p);if(!(p=key.P()))return true;d=GetNativeProjectileData(p);

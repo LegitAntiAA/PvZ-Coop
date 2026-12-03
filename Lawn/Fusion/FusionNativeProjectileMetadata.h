@@ -882,6 +882,8 @@ inline bool NativeProjectileMetadataValidClassSchema41(const NativeProjectileDat
     if(data.sourceRevision41&&(data.kind==101||data.kind==224))return false;
     if(!star&&NativeDay273ProjectileMetadataValid(data,type,motion))return true;
     if(data.kind==101)return !star&&NativeNew268ProjectileExtrasClear(data)&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&FusionSnowBall363Metadata(data.kind,data.damage,data.specialType,type,motion);
+    if(data.sourceRevision41&&data.kind==91)return type==PROJECTILE_SPIKE&&data.damage>=0&&!data.isZombieBullet&&data.sourceFromType41==926&&NativeNew268ProjectileExtrasClear(data)&&!data.sunOnHit&&!data.fireState&&!data.melonEnhanced&&!data.effectVariant&&
+       ((data.sourceMovingWay41==3&&data.specialType==6&&motion==MOTION_HOMING)||((data.sourceMovingWay41==0||data.sourceMovingWay41==11)&&!data.specialType&&motion==MOTION_STRAIGHT));
     if(data.kind==91)return type==PROJECTILE_SPIKE&&motion==(data.specialType==6?MOTION_HOMING:MOTION_STRAIGHT)&&
         (data.specialType==0||data.specialType==6||data.specialType==10)&&
         (data.damage==160||data.damage==480||data.damage==800)&&

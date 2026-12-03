@@ -326,6 +326,7 @@ struct NativePlantData
     SourceHamburger243_41State sourceHamburger243_41;
     SourceSpruce41State sourceSpruce41;
     SourceAttributeClock41 sourceAttribute41;
+    int32_t sourceCattailLourCount926_41=0;
     int32_t sourceAttributeCount41=0;
     int32_t sourceGoldCaptured1150_41=0; // Actual GoldMagnet.count270; conditional4B, independent of graph events.
     float sourcePumpkinSupplyTimer41=0; // Actual1327 supplyTimer; its own FIFO update owns the timer.
@@ -403,6 +404,7 @@ inline bool NativeSourcePlantNegativeHealth41(const NativePlantData& d)
 {return NativeSourcePortalNutNegativeHealth1215_41(d)||(FusionUsesSource41Plant(d.kind)&&d.kind==1346);}
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
+    if((FusionUsesSource41Plant(d.kind)&&d.kind==926)?(d.sourceCattailLourCount926_41<0||d.sourceCattailLourCount926_41>101):d.sourceCattailLourCount926_41!=0)return false;
     if(!SourceLittleSquashRef41Valid(data.sourceLittleSquash1202_41)||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=1202)&&(data.sourceLittleSquash1202_41.id||data.sourceLittleSquash1202_41.token)))return false;
     if(data.sourcePuffPlace41>2||((!FusionUsesSource41Plant(data.kind)||!IsFusionSourcePuffKind(data.kind))&&data.sourcePuffPlace41))return false;
@@ -788,6 +790,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==926){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=3&&c.last>=0&&c.last<=3&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
     if(FusionUsesSource41Plant(d.kind)&&SourceGiftUtility41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceGiftUtilityClockValid41(d.kind,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==218)return neutral&&SourcePudding218ClockValid41(d.sourceAttribute41,d.sourceAttributeCount41,d.sourceAttack41.timeline.ready);
@@ -1040,6 +1043,7 @@ struct NativeProjectileData
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
+    float sourceLourTimer926_41=0; // Actual Bullet_lourCactus160, advances even after current manager changes.
     float sourceTrackSpeed41=5.f; // Actual Bullet.trackSpeed128; separate from normalSpeed and Star269's own state.
     FusionWorld269Reference sourceBlackHole41; // Actual Bullet.blackHole(+A8), weak full AUX identity.
     float sourceProjectileScale41=1.f; // Actual176 root scale after InitData/cloud override.
@@ -1053,6 +1057,7 @@ inline bool NativeProjectileHasSourceTarget41Fields(const NativeProjectileData& 
     ((d.kind==20&&d.sourceFromType41==252)||(d.kind==37&&d.sourceFromType41==1076)||(d.kind==240&&d.sourceFromType41==309));}
 inline bool NativeProjectileSource41FieldsValidRaw(const NativeProjectileData& d)
 {
+    if(!std::isfinite(d.sourceLourTimer926_41)||(d.sourceRevision41&&d.kind==91?(d.sourceLourTimer926_41<0||d.sourceLourTimer926_41>20.02f):d.sourceLourTimer926_41!=0))return false;
     if(!d.sourceRevision41&&d.sourceBlocked41)return false;
     if(d.sourceRevision41&&SourceSuperMelonButterPKind41(d.kind)){if(d.sourceMelonButterP41!=0&&d.sourceMelonButterP41!=2&&d.sourceMelonButterP41!=4)return false;}
     else if(d.sourceMelonButterP41)return false;

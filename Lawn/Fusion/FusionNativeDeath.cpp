@@ -1,3 +1,4 @@
+#include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeThreeSquash1047_41.h"
@@ -195,6 +196,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourceCattailLour926_41(plant);
     NativeSourceFlyingThree962Removing41(plant,sourceReason);
     RemoveNativeSourcePudding218_41(plant);
     RemoveNativeSourceGoldTorch932_41(plant);

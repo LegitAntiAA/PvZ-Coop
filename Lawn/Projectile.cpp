@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeCattailLour926_41.h"
 #include "Fusion/FusionNativeSourceProjectileMotion41.h"
 #include "Fusion/FusionNativePeaPult41.h"
 #include "Fusion/FusionNativeSpruce41.h"
@@ -471,6 +472,7 @@ namespace
 {
 bool HandleNativeWorldSource91Collision(Projectile* p)
 {
+ if(LawnFusion::NativeSourceCattailLour926Projectile41(p))return true;
  const auto* d=LawnFusion::GetNativeProjectileData(p);if(!d||d->kind!=91)return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!LawnFusion::CanApplyNativeFusionGameplay(p->mBoard))return true;
  Rect broad;if(!LawnFusion::GetNativeWorldRemainder269Source91Rect(p,broad))return true;

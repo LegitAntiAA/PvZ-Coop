@@ -1,3 +1,4 @@
+namespace {bool CattailLour926Attribute41(const NativePlant41Key&key){auto*p=ResolveNativeAttributePlant41(key);if(!p)return true;for(int32_t i=0;i<GetNativePlantData(p)->sourceShootingLevel41;++i){if(!SupplyNativeSourceCattailLour926_41(p,false))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;}GetNativePlantData(p)->sourceAttribute41.remaining=3;return true;}}
 // Included in the existing authoritative shooter module. Source41 only.
 namespace {
 bool Shooter33Plant41(const Plant*p)
@@ -61,7 +62,7 @@ bool Shooter33NutFumeVictim41(Plant*p,NativePlant41Key&victim)
 }
 bool PuffSea1302Search41(Plant*);
 bool Shooter33Shootable41(Plant*p)
-{if(GetNativePlantData(p)->kind==1302)return PuffSea1302Search41(p);if(!Shooter33BaseShootable41(p))return false;NativePlant41Key victim;return GetNativePlantData(p)->kind!=1312||Shooter33NutFumeVictim41(p,victim);}
+{if(GetNativePlantData(p)->kind==926){if(FindNativeSourceCattail41Target(p))return true;Zombie*z=nullptr;while(p->mBoard->IterateZombies(z)){const auto*d=GetNativeSourceZombieData(z);if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true;}return NativeGoldMagnet269CanTrigger(p);}if(GetNativePlantData(p)->kind==1302)return PuffSea1302Search41(p);if(!Shooter33BaseShootable41(p))return false;NativePlant41Key victim;return GetNativePlantData(p)->kind!=1312||Shooter33NutFumeVictim41(p,victim);}
 bool Shooter33PlantInterval41(const Plant*p,float&interval)
 {
  const auto*d=GetNativePlantData(p);if(!d||p->mDead||!FusionUsesSource41Plant(d->kind))return false;
@@ -102,6 +103,7 @@ Projectile* CreateNativeSourcePeaNut2_41(Plant*p,int raw,float x,float y,int max
 Projectile* Shooter33Shoot1_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ if(kind==926){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return nullptr;auto*q=CreateNativeSourceCattailLour926Bullet41(p,x,y,3,false);if(q)LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1);return q;}
  if(kind==939)return nullptr;
  if(kind==1302)return PuffSea1302Shoot41(p);
  if(kind==901)return CherryUltimate901Shoot1_41(p);
@@ -146,7 +148,7 @@ Projectile* Shooter33Shoot1_41(Plant*p)
 }
 Projectile*Shooter33Shoot2_41(Plant*p)
 {
- if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
+ if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;if(kind==926)return nullptr;
  float x=0,y=0;int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return nullptr;
  if(kind==988){
   if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;
@@ -195,11 +197,12 @@ bool Shooter33Animator41(const Shooter33Owner41&owner)
 bool InitializeShooter33_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return false;auto*d=GetNativePlantData(p);const auto&profile=*FindSourceShooter33Profile41(d->kind);
- const float speed=RandRangeFloat(.9f,1.1f),countdown=profile.interval*RandRangeFloat(.2f,.8f);
+ const float speed=RandRangeFloat(.9f,1.1f);if(d->kind==926)(void)RandRangeFloat(.9f,1.1f);const float countdown=profile.interval*RandRangeFloat(.2f,.8f);
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,countdown))return false;d=GetNativePlantData(p);
  d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->animationSpeed=speed;d->idleSeconds=0;d->shootSeconds=-1;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=0;
  d->sourceAttributeCount41=d->kind==989?1:0;d->damageStage=0;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
+ if(d->kind==926){d->sourceCattailLourCount926_41=0;d->sourceAttribute41={};d->sourceAttribute41.ready=true;return true;}
  if(d->kind==939)return Drone939Init41(p);
  if(d->kind==1302)return PuffSea1302Init41(p);
  if(d->kind==5001)return SetNativeSourceMagicSnowUpgrade1021_41(p->mBoard);
@@ -228,6 +231,7 @@ bool UpdateShooter33_41(Plant*p)
    d->sourceAttack41.timeline.shootQueued=true;
   }
  }
+ if(d->kind==926){(void)AdvanceNativeAttributeClock41(p,.01f,CattailLour926Attribute41);p=owner.P();if(!p)return true;d=GetNativePlantData(p);}
  if(d->kind==1302){(void)AdvanceNativeAttributeClock41(p,.01f,PuffSea1302Attribute41);p=owner.P();if(!p)return true;d=GetNativePlantData(p);}
  d->idleSeconds+=.01f*d->animationSpeed;(void)Shooter33Animator41(owner);return true;
 }

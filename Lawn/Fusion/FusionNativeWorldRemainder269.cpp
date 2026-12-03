@@ -1,3 +1,4 @@
+#include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativeSquashPumpkin1202_41.h"
@@ -228,7 +229,7 @@ void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 #include "FusionSourceDoomMeteorite41.inc"
 #include "FusionSourceSuperStarMeteorite41.inc"
 bool IsNativeWorldRemainder269Plant(const Plant* p)
-{const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&(d->kind==909||d->kind==926||d->kind==918);}
+{const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&(d->kind==909||(d->kind==926&&!FusionUsesSource41Plant(926))||d->kind==918);}
 bool InitializeNativeWorldRemainder269Plant(Plant* p)
 {
     if(!IsNativeWorldRemainder269Plant(p))return false;if(!Host(p))return true;
@@ -457,12 +458,14 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceFireOcean41.inc"
 #include "FusionSourceCannonExplodeSplat41.inc"
 #include "FusionSourceSolarLunarWorld41.inc"
+#include "FusionSourceCattailLour926World41.inc"
 #include "FusionSourceGoldSquashShadow41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41)return UpdateNativeSourceUmbrellaSquash1495Projectile41(p);
     if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return UpdateNativeSourceMagnetNutVisual5008_41(p);
+    if(s->family==NativeWorldRemainder269Family::CattailLourFly41)return UpdateNativeSourceCattailLourFly926_41(p);
     if(s->family==NativeWorldRemainder269Family::SolarLunar41)return UpdateNativeSourceSolarLunarAux41(p);
     if(s->family==NativeWorldRemainder269Family::CannonExplodeSplat41)return UpdateNativeSourceCannonExplodeSplat41(p);
     if(s->family==NativeWorldRemainder269Family::FireOcean41)return UpdateNativeSourceFireOcean41(p);
@@ -505,6 +508,7 @@ bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 }
 bool MoveNativeWorldRemainder269Source91(Projectile* p)
 {
+    if(NativeSourceCattailLour926Projectile41(p))return UpdateNativeSourceCattailLour926Projectile41(p);
     const auto* d=GetNativeProjectileData(p);if(!d||d->kind!=91)return false;if(!Playing(p)||p->mDead)return true;
     auto* s=EditNativeWorldRemainder269ShotState(p);if(!s)return true;
     const double py=GetNativeFusionPixelsY(p->mBoard),x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
@@ -523,6 +527,7 @@ bool MoveNativeWorldRemainder269Source91(Projectile* p)
 }
 bool ApplyNativeWorldRemainder269Source91Impact(Projectile* p,Zombie* z)
 {
+    if(NativeSourceCattailLour926Projectile41(p))return ApplyNativeSourceLourCactus91Hit41(p,z);
     const auto* d=GetNativeProjectileData(p);if(!d||d->kind!=91)return false;if(!Playing(p)||p->mDead||!Live(z)||z->mMindControlled)return true;
     const auto* state=GetNativeWorldRemainder269ShotState(p);if(!state)return true;const auto parent=state->parent;
     const int before=GetNativeFusionZombieHealth(z);const bool dying=z->IsDeadOrDying();z->TakeDamage(d->damage,0U);p->PlayImpactSound(z);

@@ -1,3 +1,4 @@
+#include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeKelpRemainder41.h"
 #include "FusionSourcePlantDamageAlias41.h"
 #include "FusionNativeSeaPot1460_41.h"
@@ -418,6 +419,7 @@ void SourceTangleDeath41(Plant*p)
 }
 #include "FusionSourceKelpRemainder41.inc"
 #include "FusionSourcePresentKelp5003_41.inc"
+#include "FusionSourceCattailLour926Projectile41.inc"
 namespace {
 
 bool Capture(Plant* p)

@@ -1061,6 +1061,14 @@
       "sourceFieldsSha256": "e2dc52242df4281eb2f5c4d052f217b405cd846ec7444396d8b1aabf3b4ff09e"
     },
     {
+      "id": 926,
+      "name": "Aristocattail",
+      "introduce": "<align=left><color=black>\"I think it's better to use animal hair to keep myself above water than relying on, for example, a swim ring!\" Aristocattail stands by her belief. Hmm... If you think this is due to her poor academic skills and inability to stay afloat on the river, you're right. How could a cat possibly swim! Though she refuses to be categorized randomly.</color>",
+      "info": "Aristocattail summons drones to attack every time she defeats a zombie.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>160×2/1.5s</color>\n<color=black>Special: </color><color=#8B0000>Summons a drone every time she kills a zombie. The drone lasts for 3s, firing 60 nettle spikes that deal 160 damage each and cannot target flying zombies.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Drone Attack Damage ×3\n2. Regular Attack Damage ×5 | Thunder Bunnyon Subspecies Unlocked</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cattail + Nyan Squash</color>\n",
+      "sourceFieldsSha256": "6222db30e7bcefa06698da435c0a260dbca47ce7cf1bb958e843cd18fa82c9a4"
+    },
+    {
       "id": 928,
       "name": "Calamity-shroom",
       "info": "Calamity-shroom curses and hypnotizes all zombies in a large area!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special: </color><color=#8B0000>Hypnotizes all zombies in range (same as Doom-shroom) and makes them explode upon death like Doom-shrooms.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. All Doom-shroom explosions are now craterless | Avarice-shroom Subspecies Unlocked\n2. Now spawns 3 extra Hypnotized Gargantuars and Zombonis when it explodes</color>",
