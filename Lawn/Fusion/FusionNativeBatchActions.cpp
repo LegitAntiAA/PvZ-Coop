@@ -1,4 +1,4 @@
-﻿#include "FusionNativeFrozenPlant41.h"
+#include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeLantern41.h"
@@ -380,7 +380,7 @@ bool SourceCaltropStrike41(Plant* p)
  }
  if(key.kind==1415&&(key.board->mProjectiles.mSize+3>key.board->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(key.board,37)))return false;
  if(key.kind==1063&&!victims.empty()&&!CanEmitNativeSourceCaltropSquash41(p,x,y))return false;
- if(key.kind==1419&&!FusionProducerCanFitCallback(key.board->mCoins.mSize,key.board->mCoins.mMaxSize,1))return false;
+ if(key.kind==1419&&!NativeSourceSunCoinCanFit41(key.board,1))return false;
  // Existing native virtual KillByCaltrop bridge owns vehicle caps and death.
  // Capture the whole damage pass before native Die retires the short plant.
  for(auto uid:cars)

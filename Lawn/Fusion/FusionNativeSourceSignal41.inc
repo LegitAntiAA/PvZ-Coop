@@ -18,7 +18,7 @@ bool CanApplyNativeSourceSignalBreakdown41(Zombie*z,int col,int row,bool red)
 {
  if(!SourceSignalOwner41(z,red))return false;const auto*c=GetNativeContext(z->mBoard);if(!c)return false;
  if(c->sourceSignalRewardTicks41[red?1:0]==z->mBoard->mMainCounter)return true;
- return z->mBoard->mCoins.mBlock&&z->mBoard->mCoins.mMaxSize-z->mBoard->mCoins.mSize>=SourceSignalSunCount41(z->mBoard,col,row);
+ return NativeSourceSunCoinCanFit41(z->mBoard,SourceSignalSunCount41(z->mBoard,col,row));
 }
 bool ApplyNativeSourceSignalBreakdown41(Zombie*z,int col,int row,bool red)
 {
@@ -36,7 +36,7 @@ bool ApplyNativeSourceSignalBreakdown41(Zombie*z,int col,int row,bool red)
    if(packet.mRefreshing)packet.mRefreshCounter=(std::max)(packet.mRefreshCounter,int(float(packet.mRefreshTime)*.95f));}
  }
  for(int i=0;;++i){
-  if(!world.Same())return true;if(i>=SourceSignalSunCount41(world.b,col,row))return true;
+  if(!world.Same())return true;if(i>=NativeSourceSetCoinSunPeak41(world.b,SourceSignalSunCount41(world.b,col,row)))return true;
   if(world.b->mCoins.mSize>=world.b->mCoins.mMaxSize)return false;
   const float x=float(world.b->GetCellCenterX(col,row)),y=float(world.b->GridToPixelY(col,row)+50);
   auto*coin=world.b->AddCoin(x-20,y-20,COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25);

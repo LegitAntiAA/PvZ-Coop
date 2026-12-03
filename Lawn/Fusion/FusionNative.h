@@ -1,4 +1,5 @@
 #include "FusionSourceUltimateMelon964_41Rules.h"
+#include "FusionNativeSetCoin41.h"
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceUltimateChomper41Rules.h"

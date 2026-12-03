@@ -73,7 +73,8 @@ bool EmitNativeSourceSun(Plant* plant, uint16_t sourceItem, bool sound)
     if (!plant || !TryGetFusionSourceSunValue(sourceItem,value) || !plant->mBoard || !plant->mApp ||
         plant->mApp->mBoard!=plant->mBoard || plant->mApp->NetIsClient() || plant->mNetGhost ||
         !IsNativeFusionBoard(plant->mBoard) || plant->mDead || !plant->mIsOnBoard || !Gameplay(plant) ||
-        !FusionProducerCanFitCallback(plant->mBoard->mCoins.mSize,plant->mBoard->mCoins.mMaxSize,1)) return false;
+        !NativeSourceSunCoinCanFit41(plant->mBoard,1)) return false;
+    if(NativeSourceSetCoinSunNull41(plant->mBoard)){if(sound)plant->mApp->PlayFoley(FOLEY_SPAWN_SUN);return true;}
     const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
     auto* coin=plant->mBoard->AddCoin(plant->mX,plant->mY,type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
     if (!coin || !AttachNativeCoinValue(plant->mBoard,coin,value)) return false;
@@ -96,7 +97,7 @@ bool EmitNativeSunBatch(Plant* plant, int count, bool sound)
     const auto* data = GetNativePlantData(plant);
     if (!data || GetNativeSeedForPlant(data->kind) != plant->mSeedType) return false;
     auto* board = plant->mBoard;
-    if (!FusionProducerCanFitCallback(board->mCoins.mSize,board->mCoins.mMaxSize,count)) return false;
+    if (!NativeSourceSunCoinCanFit41(board,count)) return false;
     for (int i = 0; i < count; ++i)
         board->AddCoin(plant->mX,plant->mY,COIN_SUN,COIN_MOTION_FROM_PLANT);
     if (sound) plant->mApp->PlayFoley(FOLEY_SPAWN_SUN);
@@ -230,23 +231,23 @@ NativeCoinData* SourceCoin41(Coin* coin)
     if(!coin||!coin->mBoard)return nullptr;auto*c=GetNativeContext(coin->mBoard);if(!c)return nullptr;
     auto it=c->coinValues.find(coin->mBoard->mCoins.DataArrayGetID(coin));return it==c->coinValues.end()?nullptr:&it->second;
 }
-Coin* SourceProducerSun41(Plant* plant,uint16_t item,int count=1,bool bind=false)
+bool SourceProducerSun41(Plant* plant,uint16_t item,int count=1,bool bind=false)
 {
     int value=0;if(!plant||count<1||!TryGetFusionSourceSunValue(item,value)||
-       !FusionProducerCanFitCallback(plant->mBoard->mCoins.mSize,plant->mBoard->mCoins.mMaxSize,count))return nullptr;
-    const ProducerPlant41 key(plant);Coin* last=nullptr;
+       !NativeSourceSunCoinCanFit41(plant->mBoard,count))return false;
+    if(NativeSourceSetCoinSunNull41(plant->mBoard))return true;
+    const ProducerPlant41 key(plant);
     for(int i=0;i<count;++i)
     {
-        plant=key.Resolve();if(!plant)return nullptr;
+        plant=key.Resolve();if(!plant)return false;
         const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
         NativeSourceSunBirth41Scope birth41(key.kind==1245?2:0);
         auto* coin=plant->mBoard->AddCoin(plant->mX,plant->mY,type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
-        if(!key.world.Same()||!coin||!AttachNativeCoinValue(key.world.board,coin,value))return nullptr;
-        auto* data=SourceCoin41(coin);if(!data)return nullptr;data->sourceSunItem41=item;
-        if(bind&&key.kind!=1245){plant=key.Resolve();if(!plant||!BindNativeSourceProducerSun41(coin,plant))return nullptr;}
-        last=coin;
+        if(!key.world.Same()||!coin||!AttachNativeCoinValue(key.world.board,coin,value))return false;
+        auto* data=SourceCoin41(coin);if(!data)return false;data->sourceSunItem41=item;
+        if(bind&&key.kind!=1245){plant=key.Resolve();if(!plant||!BindNativeSourceProducerSun41(coin,plant))return false;}
     }
-    return last;
+    return true;
 }
 bool SourceProducerClockEvent41(const NativePlant41Key& key)
 {
@@ -310,6 +311,7 @@ bool SourceConsumeProducerBullets41(Plant* p,bool makeSun,bool bindSun,int& coun
         const double dy=((std::max)(double(r.mY),(std::min)(double(y),double(r.mY+r.mHeight)))-y)/py;
         if(dx*dx+dy*dy<=4.)shots.push_back({p->mBoard->mProjectiles.DataArrayGetID(q),q->mNetId});
     }
+    if(makeSun&&!NativeSourceSunCoinCanFit41(key.world.board,int(shots.size()),kind==954))return false;
     for(auto ref:shots)
     {
         if(!(p=key.Resolve()))return true;q=key.world.board->mProjectiles.DataArrayTryToGet(ref.uid);const auto*d=GetNativeProjectileData(q);
@@ -319,7 +321,7 @@ bool SourceConsumeProducerBullets41(Plant* p,bool makeSun,bool bindSun,int& coun
         if(!key.world.Same())return true;
         if(makeSun)
         {
-            auto* coin=key.world.board->AddCoin(px-20,py-20,COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5);
+            auto* coin=key.world.board->AddCoin(px-20,py-20,COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,5,false,kind==954);
             if(!key.world.Same())return true;
             if(coin&&AttachNativeCoinValue(key.world.board,coin,5))
             {
@@ -355,7 +357,7 @@ bool SourceSolarCannon41(Plant* p,bool everyTarget)
         else {const double dx=(tx-rootX)/kFusionBasePixelsX,dy=(ty-rootY)/GetNativeFusionPixelsY(p->mBoard),distance=dx*dx+dy*dy;if(distance<best){best=distance;closest=aim;}}
     }
     if(!everyTarget&&closest.uid)aims.push_back(closest);
-    if(aims.empty())return everyTarget||SourceProducerSun41(p,1)!=nullptr;
+    if(aims.empty())return everyTarget||SourceProducerSun41(p,1);
     if(everyTarget)
     {
         int consumed=0;if(!SourceConsumeProducerBullets41(p,false,false,consumed))return false;
@@ -431,14 +433,14 @@ bool InitializeNativeSourceProducer41(Plant* p)
 namespace {thread_local uint8_t sourceSunBirthMove41=0;}
 NativeSourceSunBirth41Scope::NativeSourceSunBirth41Scope(uint8_t value):previous(sourceSunBirthMove41){sourceSunBirthMove41=value;}
 NativeSourceSunBirth41Scope::~NativeSourceSunBirth41Scope(){sourceSunBirthMove41=previous;}
-Coin* CreateNativeSourceSunItemAt41(Board*b,uint16_t item,float x,float y,uint8_t move)
+Coin* CreateNativeSourceSunItemAt41(Board*b,uint16_t item,float x,float y,uint8_t move,bool sourceFreeSet41)
 {
  int value=0;if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||
     !std::isfinite(x)||!std::isfinite(y)||std::abs(x)>4096||std::abs(y)>4096||(move!=0&&move!=2)||
-    !TryGetFusionSourceSunValue(item,value)||!FusionProducerCanFitCallback(b->mCoins.mSize,b->mCoins.mMaxSize,1))return nullptr;
+    !TryGetFusionSourceSunValue(item,value)||NativeSourceSetCoinSunNull41(b,sourceFreeSet41)||!NativeSourceSunCoinCanFit41(b,1,sourceFreeSet41))return nullptr;
  const ProducerWorld41 world(b);NativeSourceSunBirth41Scope birth(move);
  const CoinType type=value<25?COIN_SMALLSUN:value<50?COIN_SUN:COIN_LARGESUN;
- auto*c=b->AddCoin(int(x-20),int(y-20),type,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
+ auto*c=b->AddCoin(int(x-20),int(y-20),type,COIN_MOTION_FROM_PLANT,SEED_NONE,value,false,sourceFreeSet41);
  if(!world.Same()||!c||!AttachNativeCoinValue(b,c,value))return nullptr;
  auto*d=SourceCoin41(c);if(!d)return nullptr;d->sourceSunItem41=item;return c;
 }
@@ -548,8 +550,8 @@ bool ApplyNativeSourceProducerCallback41(Plant* p)
         for(auto ref:refs){if(!key.world.Same())return true;q=nullptr;while(key.world.board->IteratePlants(q))if(!q->mDead&&q->mNetId==ref.id){const auto*data=GetNativePlantData(q);if(data&&data->instanceToken==ref.token)(void)AddNativeSourcePlantShield41(q,150.f);break;}}
         return true;
     }
-    if(kind==230||kind==231||kind==232)return SourceProducerSun41(p,s->stage?54:53)!=nullptr;
-    if(kind==210)return SourceProducerSun41(p,0,2)!=nullptr;
+    if(kind==230||kind==231||kind==232)return SourceProducerSun41(p,s->stage?54:53);
+    if(kind==210)return SourceProducerSun41(p,0,2);
     if(kind==1304)
     {
         if(!SourceProducerSun41(p,0))return false;if(!(p=key.Resolve()))return true;
@@ -563,7 +565,7 @@ bool ApplyNativeSourceProducerCallback41(Plant* p)
     }
 
 
-    if(kind==1246||kind==1326||kind==974)return SourceProducerSun41(p,0)!=nullptr;
+    if(kind==1246||kind==1326||kind==974)return SourceProducerSun41(p,0);
     if(kind==1248){if(!SourceProducerSun41(p,0))return false;if((p=key.Resolve()))return SourceDoomSeed41(p);return true;}
     if(kind==1325)return SourceIceSun41(p);
     if(kind==1446)return EmitNativeMoneyItem(p->mBoard,float(p->mX+20),float(p->mY+20),s->stage?35:34);

@@ -17,10 +17,10 @@ bool SourceBloverSun41Impact(Projectile*p,Zombie*z)
  if(!SourceBloverSun41Projectile(p))return false;if(!Host(p)||p->mDead)return true;
  if(z&&!SourceBloverSun41Target(p,z))return true;SourcePuffShooter41Call call(p,z);
  if(z&&!CanApplyNativeSourceProjectileDamage41(p,z,0,call.raw,1348,false))return true;
- int value=0;if(!TryGetFusionSourceSunValue(13,value)||call.b->mCoins.mSize>=call.b->mCoins.mMaxSize)return true;
+ int value=0;if(!TryGetFusionSourceSunValue(13,value)||!NativeSourceSunCoinCanFit41(call.b,1))return true;
  // Bullet_smallSun42AED0/42AD10: status3 creates item13 before damage/land death.
  auto*coin=call.b->AddCoin(int(call.x),int(call.y),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
- if(!coin||!AttachNativeCoinValue(call.b,coin,value))return true;
+ if(!NativeSourceSetCoinSunNull41(call.b)&&(!coin||!AttachNativeCoinValue(call.b,coin,value)))return true;
  p=call.P();z=call.Z();if(!p)return true;
  if(z)(void)ApplyNativeSourceProjectileDamage41(p,z,0,call.raw,1348,false);
  if(!call.Same())return true;

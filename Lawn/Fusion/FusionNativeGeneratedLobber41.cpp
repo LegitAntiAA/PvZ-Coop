@@ -188,7 +188,7 @@ struct LobberOps41 {
     if(profile->splashMode==3&&!CanApplyNativeSource41Jala(z))return false;
    }
   }
-  if((kind==78||kind==79)&&board->mCoins.mSize>=board->mCoins.mMaxSize)return false;
+  if((kind==78||kind==79)&&!NativeSourceSunCoinCanFit41(board,1))return false;
   ready=true;return true;
  }
  void Sound(int first,int count)

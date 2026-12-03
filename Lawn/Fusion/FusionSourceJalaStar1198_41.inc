@@ -1,4 +1,4 @@
-// Source JalaStar. AttributeEvent512CD0 is RET: the clock never kills it.
+// Source JalaStar. AttributeEvent512CD0 tail-dispatches virtual Die(0).
 namespace {
 bool JalaStar1198Initialize41(Plant*p)
 {
@@ -15,7 +15,7 @@ bool JalaStar1198Initialize41(Plant*p)
 bool JalaStar1198Update41(Plant*p)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
- (void)AdvanceNativeAttributeClock41(p,.01f,[](const NativePlant41Key&){return true;});
+ (void)AdvanceNativeAttributeClock41(p,.01f,[](const NativePlant41Key& eventKey){auto* live=ResolveNativeAttributePlant41(eventKey);if(!live)return false;live->Die(0);return true;});
  if((p=ResolveNativeAttributePlant41(key))&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished)
   (void)AdvanceNativeSourcePlantGraph41(key,SourceJalaStar1198Graph41::profile,.01f,false,[](Plant*,FusionSourceGraph313Event,int32_t){return false;});
  return true;

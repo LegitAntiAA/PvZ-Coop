@@ -186,13 +186,13 @@ bool ApplyNativeGoldPaper269Post(Zombie* z,int award,int round,int difficulty)
 }
 bool CanCreateNativeGoldBoss269Award(const Zombie* z,const FusionGoldBoss269Award& a)
 {CoinType type;int value=0;return z&&Host(z->mBoard)&&AwardExact(a)&&TryGetFusionMoneyItem(uint16_t(a.sourceItemType),type,value)&&TryGetFusionSourceSunValue(uint16_t(a.sourceCoinType),value)&&
- FusionProducerCanFitCallback(z->mBoard->mCoins.mSize,z->mBoard->mCoins.mMaxSize,a.sourceCoinCount+a.sourceItemCount+(a.card!=0xffff))&&
+ FusionProducerCanFitCallback(z->mBoard->mCoins.mSize,z->mBoard->mCoins.mMaxSize,NativeSourceSetCoinSunPeak41(z->mBoard,a.sourceCoinCount)+a.sourceItemCount+(a.card!=0xffff))&&
  (a.card==0xffff||CanCreateNativeDroppedCard269(z->mBoard,a.card,0))&&EnsureNativeSourceEffect269(z->mBoard,62)&&CanCreditNativeGoldPaper269SourcePoints(z->mBoard,float(a.points));}
 bool CreateNativeGoldBoss269Award(Zombie* z,const FusionGoldBoss269Award& a)
 {
  if(!CanCreateNativeGoldBoss269Award(z,a))return false;float x=0,y=0;if(!GetNativeGoldBoss269SourcePoint(z,"axis",x,y))return false;auto* b=z->mBoard;int sun=0;if(!TryGetFusionSourceSunValue(uint16_t(a.sourceCoinType),sun))return false;
  if(!SpawnNativeSourceEffect269(b,62,x,y,z->mRenderOrder+1,true))return false;
- for(int i=0;i<a.sourceCoinCount;++i){auto* c=b->AddCoin(int(x-20),int(y-20),sun==50?COIN_LARGESUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,sun);if(!c||!AttachNativeCoinValue(b,c,sun))return false;}
+ for(int i=0;i<NativeSourceSetCoinSunPeak41(b,a.sourceCoinCount);++i){auto* c=b->AddCoin(int(x-20),int(y-20),sun==50?COIN_LARGESUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,sun);if(!c||!AttachNativeCoinValue(b,c,sun))return false;}
  for(int i=0;i<a.sourceItemCount;++i)if(!EmitNativeMoneyItem(b,x,y,uint16_t(a.sourceItemType)))return false;
  if(a.card!=0xffff&&!CreateNativeDroppedCard269(b,a.card,0,x,y))return false;
  if(a.points&&!CreditNativeGoldPaper269SourcePoints(b,float(a.points)))return false;

@@ -153,6 +153,7 @@ void UpdateNativeGloveState(Board* board)
         context->gloveCooldownTicks = AdvanceFusionGloveCooldown(
             context->gloveCooldownTicks, context->gloveTick, board->mMainCounter);
     context->gloveTick = board->mMainCounter;
+    if(NativeSourceIndestructible45Rest41(board))context->gloveCooldownTicks=0;
     for (int slot = 0; slot < static_cast<int>(kFusionBankPlayers); ++slot)
     {
         const auto identity = Identity(context->gloveHolds[slot]);
@@ -192,7 +193,7 @@ bool HandleNativeGloveCommand(Board* board, int slot, const FusionCommand& comma
         std::array<FusionGloveIdentity, kFusionBankPlayers> holds{};
         for (size_t i = 0; i < holds.size(); ++i) holds[i] = Identity(context->gloveHolds[i]);
         if (!CanReserveFusionGlove(holds, context->selection.State().activeMask, slot,
-            source, context->gloveCooldownTicks)) return false;
+            source, NativeSourceIndestructible45Rest41(board)?0:context->gloveCooldownTicks)) return false;
         context->gloveHolds[slot] = {source.plantId, source.instanceToken};
         RebuildNativeLaserConnections269Column(board,moving->mPlantCol);
         HoldCursor(board, slot, moving);

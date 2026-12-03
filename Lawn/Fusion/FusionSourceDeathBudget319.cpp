@@ -28,7 +28,7 @@ bool PlanFusionSourceDeathLeaves319(const FusionSourceDeathPending319& p,FusionS
   if(p.awardLevel&&!p.rewardCommitted)
   {
    FusionGoldBoss269Award award;if(!TryPlanFusionGoldBoss269Award(p.awardLevel,award))return false;
-   const auto animated=uint64_t(award.sourceCoinCount)+uint64_t(award.sourceItemCount);
+   const auto animated=(p.suppressSetCoinSun41?uint64_t(0):uint64_t(award.sourceCoinCount))+uint64_t(award.sourceItemCount);
    peak.coins+=animated;peak.reanimations+=animated;peak.attachments+=animated;
    if(award.card!=0xffff){peak.coins++;peak.droppedCards=1;}
   }

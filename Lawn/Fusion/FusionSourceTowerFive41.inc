@@ -27,7 +27,7 @@ bool TowerMine354Invoke41(Plant*p,SourceDelayedAction41Kind kind,float delay)
 bool TowerMine354Explode41(Plant*p)
 {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;float x=0,y=0;int raw=0;
- if(key.board->mCoins.mMaxSize-key.board->mCoins.mSize<2||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y)||!Tower41Damage(p,raw))return false;
+ if(!NativeSourceSunCoinCanFit41(key.board,2)||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y)||!Tower41Damage(p,raw))return false;
  const float range=GetNativePlantData(p)->sourceTower41.upgradeType==2?1.5f:1.f;
  if(!CanApplyNativeSourcePotatoArea41(key.board,x,y,p->mRow,raw,354,range))return false;
  auto*d=GetNativePlantData(p);if(d->sourceTowerMineExploded41)return true;d->sourceTowerMineExploded41=true;
@@ -37,7 +37,7 @@ bool TowerMine354Explode41(Plant*p)
  // Actual ParticleManager8 and camera shake are presentation tails; no alias.
  for(unsigned i=0;i<2;++i){if(!(p=Tower41Allocated(key)))return true;int value=0;if(!TryGetFusionSourceSunValue(0,value))return false;
   auto*coin=key.board->AddCoin(p->mX,p->mY,COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
-  if(!coin||!AttachNativeCoinValue(key.board,coin,value))return false;
+  if(NativeSourceSetCoinSunNull41(key.board))continue;if(!coin||!AttachNativeCoinValue(key.board,coin,value))return false;
   GetNativeContext(key.board)->coinValues[key.board->mCoins.DataArrayGetID(coin)].sourceSunItem41=0;NativeSourceProducerSunBorn41(coin);}
  return true;
 }

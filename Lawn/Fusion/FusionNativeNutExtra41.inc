@@ -1,11 +1,11 @@
 namespace {
 bool NutExtra41Coin(Zombie*z,int value,bool commit)
 {
- FusionSourceDeathBudget319 budget;budget.coins=1;if(!CanAllocateNativeSourceBudget319(z->mBoard,budget))return false;
+ FusionSourceDeathBudget319 budget;budget.coins=NativeSourceSetCoinSunPeak41(z->mBoard,1);if(!CanAllocateNativeSourceBudget319(z->mBoard,budget))return false;
  if(!commit)return true;float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;
  const int col=z->mBoard->PixelToGridX(int(x),int(y));
  auto*c=z->mBoard->AddCoin(z->mBoard->GetCellCenterX(col,z->mRow)-20,z->mBoard->GridToPixelY(col,z->mRow)-20,value==25?COIN_SUN:COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
- return c&&AttachNativeCoinValue(z->mBoard,c,value);
+ return NativeSourceSetCoinSunNull41(z->mBoard)||(c&&AttachNativeCoinValue(z->mBoard,c,value));
 }
 bool NutExtra41Sun(Zombie*z,int value,bool commit)
 {if(z->mMindControlled)return NutExtra41Coin(z,value,commit);if(commit)z->mBoard->mSunMoney=(std::max)(0,z->mBoard->mSunMoney-value);return true;}

@@ -93,7 +93,7 @@ template<class T>bool Pool(const DataArray<T>& pool,uint64_t& used,uint64_t& cap
 bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* error)
 {
  Ref r;if(!Capture(z,r))return Reject(error,"Source retirement requires an authoritative full local generation.");
- auto* c=GetNativeContext(r.board);FusionSourceDeathPending319 p;p.kind=r.kind;p.reason=Reason(r.kind,reason);p.controlled=z->mMindControlled;
+ auto* c=GetNativeContext(r.board);FusionSourceDeathPending319 p;p.kind=r.kind;p.reason=Reason(r.kind,reason);p.controlled=z->mMindControlled;p.suppressSetCoinSun41=NativeSourceSetCoinSunNull41(r.board);
  if(c->sourceDeathPoints313.contains(r.uid)){out={};return true;} // Already in genuine BaseDie: no callback/resource replay.
  if(const auto* action=GetNativeZombieActionData(z);action&&action->garlicDoom41){
   p.reason=2; // The source prefix overwrites the normalized virtual reason.
@@ -153,7 +153,7 @@ bool Leaves(Zombie* z,int reason,FusionSourceDeathBudget319& out,std::string* er
  if(r.kind==335&&!z->mMindControlled){const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;FusionSourceDeathBudget319 extra;extra.projectiles=int(s->ammo)*14;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(NativeSourceHammer19_41World(r.board)&&!z->mMindControlled){FusionSourceDeathBudget319 extra;extra.coins=3;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==63){FusionSourceDeathBudget319 extra;if(!PlanNativeGoldBungee63Death41(z,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
-  if(r.kind==98&&FusionUsesSource41Zombie(98)){FusionSourceDeathBudget319 extra;extra.coins=1;if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
+  if(r.kind==98&&FusionUsesSource41Zombie(98)){FusionSourceDeathBudget319 extra;extra.coins=NativeSourceSetCoinSunPeak41(r.board,1);if(!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  if(r.kind==201||r.kind==209||r.kind==222){FusionSourceDeathBudget319 extra;if(!PlanNativeLate363Death(z,p.reason,extra,error)||!AddFusionSourceDeathBudget319(out,extra,out))return false;}
  return true;
 }
@@ -208,7 +208,7 @@ bool AfterDeathEvent(const Ref& r)
    // Actual6B9040 creates source ItemType.NormalSun0. Native coin physics
    // retains its ordinary presentation; value25/real collect/sync is shared.
    auto* coin=r.board->AddCoin(int(x-20),int(y-20),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25);
-   if(!coin||!AttachNativeCoinValue(r.board,coin,25))return false;once.deathConsumed=true;}
+   if(!NativeSourceSetCoinSunNull41(r.board)&&(!coin||!AttachNativeCoinValue(r.board,coin,25)))return false;once.deathConsumed=true;}
  }
  if(auto* z=r.Get();z&&FusionSourceDriverA41Kind(r.kind))
  {

@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionAdventureProgress273.h"
+#include "FusionSourceIndestructible45Rules.h"
 #include "FusionSourceHammer19Rules.h"
 #include "FusionSourceNpcCards22Rules.h"
 #include <cstdint>
@@ -23,6 +24,7 @@ struct FusionAdventureSession273
     SourceStarMission41View sourceStarMission41;
     uint8_t sourceHammerEffect19_41=0;
     SourceNpcCards22View41 sourceNpcCards22_41;
+    uint8_t sourceIndestructible45Phase41=0;
 };
 bool FusionAdventureSessionValid273(const FusionAdventureSession273&);
 bool EncodeFusionAdventureSession273(const FusionAdventureSession273&,LawnNet::NetBuffer&);

@@ -2988,8 +2988,10 @@ void Board::ClearAdvice(AdviceType theHelpIndex)
 }
 
 //0x40CB10
-Coin* Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion, SeedType theUsableSeedType, int theSunValueOverride, bool theFusionMoney)
+Coin* Board::AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion, SeedType theUsableSeedType, int theSunValueOverride, bool theFusionMoney, bool sourceFreeSet41)
 {
+    if ((theCoinType == COIN_SUN || theCoinType == COIN_SMALLSUN || theCoinType == COIN_LARGESUN) &&
+        LawnFusion::NativeSourceSetCoinSunNull41(this,sourceFreeSet41)) return nullptr;
 	Coin* aCoin = mCoins.DataArrayAlloc();
 	aCoin->CoinInitialize(theX, theY, theCoinType, theCoinMotion);
 	// A usable packet must know what it contains before its spawn event is sent.

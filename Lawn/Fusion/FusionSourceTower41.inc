@@ -132,7 +132,7 @@ bool Tower41ProduceSun(Plant*p)
  const auto emit=[&](uint16_t item){p=ResolveNativeAttributePlant41(key);int value=0;if(!p||!TryGetFusionSourceSunValue(item,value))return false;
   NativeSourceSunBirth41Scope birth41(key.kind==351?2:0);
   auto*coin=key.board->AddCoin(p->mX,p->mY,value<25?COIN_SMALLSUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
-  if(!Tower41Allocated(key)||!coin||!AttachNativeCoinValue(key.board,coin,value))return false;
+  if(!Tower41Allocated(key))return false;if(NativeSourceSetCoinSunNull41(key.board))return true;if(!coin||!AttachNativeCoinValue(key.board,coin,value))return false;
   GetNativeContext(key.board)->coinValues[key.board->mCoins.DataArrayGetID(coin)].sourceSunItem41=item;NativeSourceProducerSunBorn41(coin);return true;};
  if(key.kind==351){if(!emit(0))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;
   if(GetNativePlantData(p)->sourceAttributeCount41>25)do{
@@ -306,7 +306,7 @@ bool UpgradeNativeSourceTower41(Plant*p,uint8_t type)
 {
  if(!Tower41Bindings(p))return false;auto*d=GetNativePlantData(p);auto next=d->sourceTower41;int price=0;
  if(!CanNativeSourceTower41Upgrade(p,type,price)||!UpgradeSourceTower41Simple(d->kind,type,next))return false;
- if(d->kind==359&&type==2&&p->mBoard->mCoins.mSize>=p->mBoard->mCoins.mMaxSize)return false;
+ if(d->kind==359&&type==2&&!NativeSourceSunCoinCanFit41(p->mBoard,1))return false;
  if(d->kind==353){
   if(type==1){p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,-2000);p->mPlantMaxHealth=SourcePlantDamage41Subtract(p->mPlantMaxHealth,-2000);}
   else if(type==2){const auto triple=[](int value){const uint32_t bits=uint32_t(value)*3u;return bits&0x80000000u?int(int64_t(bits)-0x100000000LL):int(bits);};p->mPlantHealth=triple(p->mPlantHealth);p->mPlantMaxHealth=triple(p->mPlantMaxHealth);}

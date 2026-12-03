@@ -163,6 +163,8 @@ void SeedPacket::Update()
 	if(const auto* source=LawnFusion::GetNativePacketData(this);source&&
         !LawnFusion::IsNativeSourceConveyor308(mBoard)&&LawnFusion::HasNativeTravelAdvanced369(mBoard,32))
         mRefreshTime=FloatRoundToInt(LawnFusion::GetNativeTravelCardSeconds369(mBoard,source->kind,source->rechargeSeconds)*100.f);
+    if(LawnFusion::GetNativePacketData(this)&&!mApp->NetIsClient()&&LawnFusion::NativeSourceIndestructible45Rest41(mBoard)&&mRefreshing)
+    {mRefreshCounter=0;mRefreshing=false;Activate();}
 	if (!mActive && mRefreshing)
 	{
 		mRefreshCounter+=LawnFusion::GetNativeTravelCardStep369(mBoard);

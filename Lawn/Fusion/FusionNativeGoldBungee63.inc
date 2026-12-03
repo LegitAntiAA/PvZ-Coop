@@ -62,7 +62,7 @@ bool GoldBungee63Plan(Zombie*z,FusionSourceDeathBudget319&out,std::string*error)
   if(!Bungee63DeliveryReady(z,121,error))return false;
   const uint16_t continuation[]={63};if(!GetNativeSourceZombieBirthBudget319(z->mBoard,continuation,peak,error))return false;
  }
- else if(d->health<=0)peak.coins=7;
+ else if(d->health<=0)peak.coins=NativeSourceSetCoinSunPeak41(z->mBoard,4)+3;
  out=peak;return true;
 }
 bool GoldBungee63Death(Zombie*z)
@@ -84,7 +84,7 @@ bool GoldBungee63Death(Zombie*z)
  if(health>0)return true;
  float x=0,y=0;if(!Node(z,"",x,y))return false;
  // Four genuine source BigSun1(value50) followed by three DiamondCoin36.
- for(int i=0;i<4;++i)
+ for(int i=0;i<NativeSourceSetCoinSunPeak41(owner.b,4);++i)
  {
   auto*coin=owner.b->AddCoin(int(x-20),int(y-20),COIN_LARGESUN,COIN_MOTION_FROM_PLANT,SEED_NONE,50);
   if(!owner.Same())return true;if(!coin||!AttachNativeCoinValue(owner.b,coin,50))return false;

@@ -88,7 +88,7 @@ bool EmitNativeWorldRemainder269MeteoriteSun(Board* b,float x,float y,int count)
     int value=0;
     if(!Host(b)||!CanApplyNativeFusionGameplay(b)||!Point(x,y)||(count!=10&&count!=50)||
        !TryGetFusionSourceSunValue(0,value)||value!=25||
-       !FusionProducerCanFitCallback(b->mCoins.mSize,b->mCoins.mMaxSize,count))return false;
+       !NativeSourceSunCoinCanFit41(b,count))return false;
     // BigStar.Crash453E60: both independent Range(-2,+2) draws precede SetCoin0.
     // ASM454063/4543C3, DLL1816AEBE8=-2 and1816AEA20=2; native motion keeps its
     // own cosmetic RNG. These are source birth positions, not coin fall jitter.
@@ -97,7 +97,7 @@ bool EmitNativeWorldRemainder269MeteoriteSun(Board* b,float x,float y,int count)
         const float sx=x+RandRangeFloat(-2,2)*float(kFusionBasePixelsX);
         const float sy=y-RandRangeFloat(-2,2)*float(GetNativeFusionPixelsY(b));
         auto* c=b->AddCoin(int(sx-20),int(sy-20),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
-        if(!c||!AttachNativeCoinValue(b,c,value))return false;
+        if(!NativeSourceSetCoinSunNull41(b)&&(!c||!AttachNativeCoinValue(b,c,value)))return false;
     }
     LawnNet::NetTrace("Fusion World269 sourceSun item=0 count=%d value=25 x=%.9g y=%.9g tick=%d",count,x,y,b->mMainCounter);
     return true;

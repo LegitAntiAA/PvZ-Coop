@@ -8,7 +8,7 @@ namespace LawnFusion
 {
 bool FusionAdventureSessionValid273(const FusionAdventureSession273& s)
 {
-    if(!SourceHammer19Effect41Valid(s.sourceMode41,s.run.level,s.sourceHammerEffect19_41)||!SourceNpcCards22Valid41(s.enabled,s.sourceMode41,s.run.level,s.sourceNpcCards22_41)||!SourceStarMission41Valid(s.sourceMode41,s.run.level,s.sourceStarMission41)||!FusionAdventureProfileValid273(s.profile,s.sourceMode41)||!FusionAdventureRunValid273(s.run,s.sourceMode41)||
+    if(!SourceIndestructible45PhaseValid41(s.enabled,s.sourceMode41,s.run.level,s.wave,s.maximumWaves,s.sourceIndestructible45Phase41)||!SourceHammer19Effect41Valid(s.sourceMode41,s.run.level,s.sourceHammerEffect19_41)||!SourceNpcCards22Valid41(s.enabled,s.sourceMode41,s.run.level,s.sourceNpcCards22_41)||!SourceStarMission41Valid(s.sourceMode41,s.run.level,s.sourceStarMission41)||!FusionAdventureProfileValid273(s.profile,s.sourceMode41)||!FusionAdventureRunValid273(s.run,s.sourceMode41)||
         s.sourceDifficulty>5||s.coopDifficulty<1||s.coopDifficulty>10||!std::isfinite(s.countdown)||!std::isfinite(s.hugeElapsed)||
         std::abs(s.countdown)>3600||s.hugeElapsed<0||s.hugeElapsed>3600)return false;
     if(!s.enabled)return !s.sourceMode41&&!s.profile.completedLevelsHigh41&&!s.run.level&&!s.wave&&!s.maximumWaves&&s.countdown==0&&s.hugeElapsed==0&&
@@ -67,6 +67,7 @@ bool EncodeFusionAdventureSession273(const FusionAdventureSession273& s,LawnNet:
         b.WriteU8((s.hugeWarning?1:0)|(s.schedulerFailed?2:0));
         if(s.sourceMode41==10&&s.run.level==22)for(auto elapsed:s.sourceNpcCards22_41.elapsed)b.WriteF32(elapsed);
         if(s.sourceMode41==10&&s.run.level==19)b.WriteU8(s.sourceHammerEffect19_41);
+        if(s.sourceMode41==10&&s.run.level==45)b.WriteU8(s.sourceIndestructible45Phase41);
     }
     out.WriteBytes(b.Data(),b.Size());return true;
 }
@@ -103,6 +104,7 @@ bool DecodeFusionAdventureSession273(LawnNet::NetBuffer& in,FusionAdventureSessi
         s.hugeWarning=(flags&1)!=0;s.schedulerFailed=(flags&2)!=0;
         if(s.sourceMode41==10&&r.level==22)for(auto&elapsed:s.sourceNpcCards22_41.elapsed)if(!b.ReadF32(&elapsed))return false;
         if(s.sourceMode41==10&&r.level==19&&!b.ReadU8(&s.sourceHammerEffect19_41))return false;
+        if(s.sourceMode41==10&&r.level==45&&!b.ReadU8(&s.sourceIndestructible45Phase41))return false;
     }
     if(!FusionAdventureSessionValid273(s))return false;
     out=s;in.mReadPos=b.mReadPos;return true;

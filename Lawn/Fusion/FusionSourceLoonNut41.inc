@@ -62,7 +62,7 @@ bool LoonHitEffect41(const LoonKey41&key,const NativePoisonRecipient41&victim)
   // The actual loop re-reads this object's current position before EACH coin.
   const int count=FusionRollingActor269DamageSum(hitCount,1);
   for(int i=0;i<count;++i){p=key.Allocated();if(!p)return true;
-   if(!CreateNativeSourceSunItemAt41(key.b,13,p->mPosX+20,p->mPosY+20,0))return false;}
+   if(!CreateNativeSourceSunItemAt41(key.b,13,p->mPosX+20,p->mPosY+20,0)&&!NativeSourceSetCoinSunNull41(key.b))return false;}
   if(!(p=key.Allocated())||!(z=ResolveNativePoisonRecipient41(victim)))return true;
  }
  return ApplyNativeSourceTypedDamage41(z,0,raw,kind,false);
@@ -102,7 +102,7 @@ bool UpdateNativeSourceLoonNut41(Projectile*p)
   const uint16_t kind=sourceLoonNut41Profiles[key.variant].kind;
   const int coins=FusionRollingActor269DamageSum(s->loonNut41.hitCount,1);
   if(kind==1003&&!CanApplyNativeSourceCherry269ExplosionAt(key.b,p->mPosX+20,p->mPosY+20-.5f*float(GetNativeFusionPixelsY(key.b)),z->mRow,0,-1,1800,true))return true;
-  if(kind==1006&&coins>0&&!FusionProducerCanFitCallback(key.b->mCoins.mSize,key.b->mCoins.mMaxSize,coins))return true;
+  if(kind==1006&&coins>0&&!NativeSourceSunCoinCanFit41(key.b,coins))return true;
   if(kind==1012&&!(s->loonNut41.hitCount&1)&&!CanRetireNativeSourceZombie313(z,2))return true;
   s->loonNut41.hit=true;
   if(!LoonHitEffect41(key,victim))return true;

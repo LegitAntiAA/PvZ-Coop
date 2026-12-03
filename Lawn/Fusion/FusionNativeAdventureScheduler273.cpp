@@ -197,10 +197,10 @@ bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std
 {
  if(key.mode==0)return NativeSourceAdventureLevelReady41(key.level,cycle,error);
  const auto*d=FindFusionCampaign41(key);
- // Source19 Hammer/graves,22 plantingZombie,43 SeedRain and45 Indestructible/summon rules require their own controllers.
+ // Source19 Hammer/graves,22 cards,43 SeedRain and45 Indestructible have genuine native controllers;43 still requires its complete source plant pool.
  // The other Night/Pool strategies use the genuine shared conveyor, column,
  // root-scale, source terrain and ordered ordinary placement receivers.
- if(!d||!((key.mode==8&&key.level>=10&&key.level<=18)||(key.mode==10&&key.level>=1&&key.level<=72&&key.level!=45))){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ if(!d||!((key.mode==8&&key.level>=10&&key.level<=18)||(key.mode==10&&key.level>=1&&key.level<=72))){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
  if(key==FusionCampaign41Key{10,43}&&!SourceSeedRain43PoolAdmitted41()){if(error)*error="Actual Source43 complete unfiltered seed pool has unavailable native bodies.";return false;}
  if(key.mode==8&&(GetNativeSeedForPlant(4000)==SEED_NONE||(key.level!=10&&GetNativeSeedForPlant(4001)==SEED_NONE))){if(error)*error="Actual NightSnow4000/4001 helper factory unavailable.";return false;}
  FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;

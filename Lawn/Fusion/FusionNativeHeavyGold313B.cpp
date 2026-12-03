@@ -81,7 +81,7 @@ bool AwardReady(Zombie* z,const FusionGoldBoss269Award& a)
 {
  CoinType type;int value=0;return TryGetFusionMoneyItem(uint16_t(a.sourceItemType),type,value)&&TryGetFusionSourceSunValue(uint16_t(a.sourceCoinType),value)&&
   CoinClocksReady()&&CardsFit(z->mBoard,a.card!=0xffff?1:0)&&
-  Pool(z->mBoard,0,a.sourceCoinCount+a.sourceItemCount,a.sourceCoinCount+a.sourceItemCount,0,a.sourceCoinCount+a.sourceItemCount+(a.card!=0xffff))&&
+  Pool(z->mBoard,0,NativeSourceSetCoinSunPeak41(z->mBoard,a.sourceCoinCount)+a.sourceItemCount,NativeSourceSetCoinSunPeak41(z->mBoard,a.sourceCoinCount)+a.sourceItemCount,0,NativeSourceSetCoinSunPeak41(z->mBoard,a.sourceCoinCount)+a.sourceItemCount+(a.card!=0xffff))&&
   (a.card==0xffff||CanCreateNativeDroppedCard269(z->mBoard,a.card,0))&&EnsureNativeSourceEffect269(z->mBoard,62)&&CreditReady(z->mBoard,float(a.points));
 }
 bool Award(Zombie* z,const FusionGoldBoss269Award& a)
@@ -90,7 +90,7 @@ bool Award(Zombie* z,const FusionGoldBoss269Award& a)
  auto* b=z->mBoard;int value=0;if(!TryGetFusionSourceSunValue(uint16_t(a.sourceCoinType),value))return false;
  // Tod may drop an admitted cosmetic effect at its own bounded capacity.
  SpawnNativeSourceEffect269(b,62,x,y,z->mRenderOrder+1,true);
- for(int i=0;i<a.sourceCoinCount;++i){auto* c=b->AddCoin(int(x-20),int(y-20),value==50?COIN_LARGESUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);if(!c||!AttachNativeCoinValue(b,c,value))return false;}
+ for(int i=0;i<NativeSourceSetCoinSunPeak41(b,a.sourceCoinCount);++i){auto* c=b->AddCoin(int(x-20),int(y-20),value==50?COIN_LARGESUN:COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);if(!c||!AttachNativeCoinValue(b,c,value))return false;}
  for(int i=0;i<a.sourceItemCount;++i)if(!EmitNativeMoneyItem(b,x,y,uint16_t(a.sourceItemType)))return false;
  if(a.card!=0xffff&&!CreateNativeDroppedCard269(b,a.card,0,x,y))return false;
  if(a.points&&!Credit(b,float(a.points)))return false;
@@ -118,7 +118,7 @@ bool RetireBatch(Zombie* owner,std::span<const uint32_t> ids,std::string* error)
  // must account for the complete batch, not count slots of actors being killed.
  int rewardCoins=0;float points=0;
  for(auto uid:ids){auto* z=owner->mBoard->mZombies.DataArrayTryToGet(uid);if(!z||!CanRetireNativeSourceZombie313(z,2,error))return false;
-  if(const auto* s=GetNativeHeavyZombie313B(z);s&&(Kind(z)==203||Kind(z)==223)&&!s->gold.rewardCommitted&&s->gold.awardLevel){FusionGoldBoss269Award a;if(!TryPlanFusionGoldBoss269Award(s->gold.awardLevel,a))return false;rewardCoins+=a.sourceCoinCount+a.sourceItemCount+(a.card!=0xffff)+1;points+=a.points;}
+  if(const auto* s=GetNativeHeavyZombie313B(z);s&&(Kind(z)==203||Kind(z)==223)&&!s->gold.rewardCommitted&&s->gold.awardLevel){FusionGoldBoss269Award a;if(!TryPlanFusionGoldBoss269Award(s->gold.awardLevel,a))return false;rewardCoins+=NativeSourceSetCoinSunPeak41(owner->mBoard,a.sourceCoinCount)+a.sourceItemCount+(a.card!=0xffff)+1;points+=a.points;}
  }
  return Pool(owner->mBoard,0,0,0,0,rewardCoins)&&CreditReady(owner->mBoard,points);
 }
@@ -219,7 +219,9 @@ bool GoldCanRetire(Zombie* z,std::string* error)
 {
  if(!Host(z))return false;const auto* s=GetNativeHeavyZombie313B(z);if(!s)return false;
  GoldPeak peak;if(!GoldPendingPeak(Kind(z),s->gold.awardLevel,s->gold.pointsCommitted,s->gold.deathVisualCommitted,s->gold.rewardCommitted,
-  int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth,peak)||!CoinClocksReady()||!CardsFit(z->mBoard,peak.cards)||
+  int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth+z->mShieldMaxHealth,peak))return false;
+ if(NativeSourceSetCoinSunNull41(z->mBoard)&&s->gold.awardLevel&&!s->gold.rewardCommitted){FusionGoldBoss269Award a;if(!TryPlanFusionGoldBoss269Award(s->gold.awardLevel,a))return false;peak.coins-=a.sourceCoinCount;peak.reanimations-=a.sourceCoinCount;peak.attachments-=a.sourceCoinCount;}
+ if(!CoinClocksReady()||!CardsFit(z->mBoard,peak.cards)||
   !Pool(z->mBoard,0,peak.reanimations,peak.attachments,0,peak.coins)||!CreditReady(z->mBoard,peak.points))return false;
  if(!s->gold.rewardCommitted&&s->gold.awardLevel){FusionGoldBoss269Award a;if(!TryPlanFusionGoldBoss269Award(s->gold.awardLevel,a)||!AwardReady(z,a))return false;}
  (void)error;return true;

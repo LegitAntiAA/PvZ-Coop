@@ -323,7 +323,7 @@ public:
 								const LawnFusion::NativePlantData* theFusionData = nullptr);
 	Projectile*						AddProjectile(int theX, int theY, int theRenderOrder, int theRow, ProjectileType theProjectileType);
 	Coin*							AddCoin(int theX, int theY, CoinType theCoinType, CoinMotion theCoinMotion,
-								SeedType theUsableSeedType = SeedType::SEED_NONE, int theSunValueOverride = 0, bool theFusionMoney = false);
+								SeedType theUsableSeedType = SeedType::SEED_NONE, int theSunValueOverride = 0, bool theFusionMoney = false, bool sourceFreeSet41 = false);
 	void							RefreshSeedPacketFromCursor();
 	ZombieType						PickGraveRisingZombieType(int theZombiePoints);
 	ZombieType						PickZombieType(int theZombiePoints, int theWaveIndex, ZombiePicker* theZombiePicker);

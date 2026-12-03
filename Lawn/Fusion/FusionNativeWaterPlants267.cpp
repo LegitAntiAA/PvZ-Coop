@@ -81,7 +81,7 @@ bool UpdateSourceLily41(Plant* p)
   int count=0;other=nullptr;while(p->mBoard->IteratePlants(other))if(NativeBrownLily41(other))++count;
   if(!count||!(RandRangeFloat(0.f,1.f)<.005f/float(count)))return true;
  }
- else {if(--p->mLaunchCounter>0)return true;p->mLaunchCounter=kFusionLily267CycleTicks;}
+ else {if(NativeSourceIndestructible45World41(p->mBoard))return true;if(--p->mLaunchCounter>0)return true;p->mLaunchCounter=kFusionLily267CycleTicks;}
  NativePlantData gift;gift.kind=d->batchBagCount;gift.owner=LawnNet::NET_SHARED_OWNER;
  TrySpawnNativeFusionPlant(p->mBoard,p->mPlantCol,p->mRow,gift);return true;
 }

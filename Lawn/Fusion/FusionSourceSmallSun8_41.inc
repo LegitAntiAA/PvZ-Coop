@@ -7,7 +7,7 @@ bool SourceSmallSun8Impact41(Projectile*p,Zombie*z)
  if(!Host(p)||p->mDead)return true;Shooter33ProjectileKey41 owner(p);const auto shot=*d;
  std::optional<Shooter33ZombieKey41> victim;if(z)victim.emplace(z);
  if(z&&!CanApplyNativeSourceProjectileDamage41(p,z,0,shot.damage,shot.sourceFromType41,false))return true;
- if(shot.sourceBulletStatus41==3){
+ if(shot.sourceBulletStatus41==3&&!NativeSourceSetCoinSunNull41(owner.board)){
   if(owner.board->mCoins.mSize>=owner.board->mCoins.mMaxSize)return true;
   // Both virtual hits create LittleSun13 BEFORE damage/particles. This is
   // the real native Coin with value5 and the existing shared collection path.

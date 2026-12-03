@@ -8,12 +8,12 @@ Plant* Allocated(const NativePlant41Key&key)
 {NativePlant41Facts facts;return TryReadNativePlant41(key,facts)?key.board->mPlants.DataArrayTryToGet(key.fullUid):nullptr;}
 bool SolarProduce(const NativePlant41Key&key)
 {
- auto*p=Allocated(key);if(!p||!FusionProducerCanFitCallback(key.board->mCoins.mSize,key.board->mCoins.mMaxSize,3))return false;
+ auto*p=Allocated(key);if(!p||!FusionProducerCanFitCallback(key.board->mCoins.mSize,key.board->mCoins.mMaxSize,1+NativeSourceSetCoinSunPeak41(key.board,2)))return false;
  const float x=float(key.board->GetCellCenterX(p->mPlantCol,p->mRow)),y=float(key.board->GridToPixelY(p->mPlantCol,p->mRow)+50);
  // CreateItem.SetCoin uses the cell, not a held/animated Plant axis. The two
  // actual CoinSun0 births keep the shared collector/OnGetSun callback paths.
  if(!EmitNativeMoneyItem(key.board,x,y,35))return false;
- for(int i=0;i<2;++i){p=Allocated(key);if(!p)return true;const float sx=float(key.board->GetCellCenterX(p->mPlantCol,p->mRow)),sy=float(key.board->GridToPixelY(p->mPlantCol,p->mRow)+50);if(!CreateNativeSourceSunItemAt41(key.board,0,sx,sy,0))return false;}
+ for(int i=0;i<2;++i){p=Allocated(key);if(!p)return true;const float sx=float(key.board->GetCellCenterX(p->mPlantCol,p->mRow)),sy=float(key.board->GridToPixelY(p->mPlantCol,p->mRow)+50);if(!CreateNativeSourceSunItemAt41(key.board,0,sx,sy,0)&&!NativeSourceSetCoinSunNull41(key.board))return false;}
  return true;
 }
 }

@@ -43,7 +43,7 @@ bool UpdateNativeProducer(Plant* plant);
 // native array rejects the entire batch before allocating any coin.
 bool EmitNativeSunBatch(Plant* plant, int count, bool sound);
 bool EmitNativeSourceSun(Plant* plant, uint16_t sourceItem, bool sound = true);
-Coin* CreateNativeSourceSunItemAt41(Board*,uint16_t sourceItem,float x,float y,uint8_t actualMoveType=0);
+Coin* CreateNativeSourceSunItemAt41(Board*,uint16_t sourceItem,float x,float y,uint8_t actualMoveType=0,bool sourceFreeSet41=false);
 void NativeProducerHealthChanged(Plant* plant);
 // Called by the first actual Plant.Die before mDead is set, not ghost cleanup.
 void NativeProducerDying(Plant* plant);

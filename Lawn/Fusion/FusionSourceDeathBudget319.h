@@ -18,6 +18,7 @@ struct FusionSourceDeathPending319
  uint16_t kind=0;int reason=2;bool consumed=false,controlled=false,changingRow=false;
  uint8_t machineType=0,awardLevel=0;bool pointsCommitted=false,deathCommitted=false,rewardCommitted=false;
  bool boxPresent=false,countdownStarted=false;
+ bool suppressSetCoinSun41=false; // Host operation policy, never canonical actor state.
 };
 bool PlanFusionSourceDeathLeaves319(const FusionSourceDeathPending319&,FusionSourceDeathBudget319& out);
 }

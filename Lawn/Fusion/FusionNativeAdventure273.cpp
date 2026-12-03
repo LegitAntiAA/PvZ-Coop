@@ -147,6 +147,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
         IsNativeSourceWorld313(b)&&int(b->mBackground)==geometry.background&&
         GetNativeFusionRowCount(b)==source->rows&&b->GetColumnCount()==source->columns;
 }
+#include "FusionNativeIndestructible45_41.inc"
 #include "FusionNativeStarMission41.inc"
 #include "FusionNativeSnowMap41.inc"
 #include "FusionNativeNpcCards22_41.inc"
@@ -166,7 +167,7 @@ bool NativeSourceCampaignFastGlove41(const Board*b)
  // SnowSub1Strategy.SetupBoard846670 -> GetNormalBuff1000. The ordinary
  // GetNormalBuff branch only records this normal buff; GetGloveCD884880
  // tests that exact value through TravelAdvanced and returns zero.
- return c&&c->sourceCampaign41Key==FusionCampaign41Key{10,67}&&QueryNativeSourceCampaignSettings41(b,settings);
+ return NativeSourceIndestructible45Rest41(b)||(c&&c->sourceCampaign41Key==FusionCampaign41Key{10,67}&&QueryNativeSourceCampaignSettings41(b,settings));
 }
 void ApplyNativeSourceCampaignSunMultiplier41(Board*b,int&value)
 {
@@ -263,6 +264,9 @@ bool UpdateNativeSourceAdventure273(Board* b)
     if(!StepNativeSourceNightGraves41(b)){Failed(b,"Source Grave rise/factory unavailable");return true;}
     if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
     c=GetNativeContext(b);if(!c)return true;
+    if(!StepIndestructible45_41(b)){Failed(b,"Source45 genuine freeSet Sun reward unavailable");return true;}
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
+    c=GetNativeContext(b);if(!c)return true;
     StepNpcCards22_41(b);
     UpdateSourceStarMission41(b,false);
     if(view.run.over)
@@ -275,11 +279,14 @@ bool UpdateNativeSourceAdventure273(Board* b)
     {Failed(b,"source TutorOver could not set the five-second wave countdown");return true;}
     FusionAdventureScheduler273Input input;input.host=true;input.deltaSeconds=.01f;
     input.tutorial=view.run.tutorial.active;input.iceDoom=c->sourceIceDoomFreezeTime41>0;
+    if(NativeSourceIndestructible45World41(b))input.allowSummon=view.sourceIndestructible45Phase41==SourceIndestructible45Running41;
     // IceDoom is read before the shared Board tick decrements its source clock.
     FusionAdventureScheduler273Events events;std::string error;
     const auto status=UpdateNativeAdventureScheduler273(b,c->adventureScheduler,input,BoardRandom(b),events,&error);
     if(status!=Result::Okay)
     {Failed(b,error.empty()?"host scheduler rejected the source tick":error.c_str());return true;}
+    if(NativeSourceIndestructible45World41(b)&&events.spawnedWave>0&&events.spawnedWave%10==0&&events.spawnedWave<c->adventureScheduler.maximumWaves)
+        view.sourceIndestructible45Phase41=SourceIndestructible45Wait41;
     View(b);Banners(b,events);
     return true;
 }
@@ -378,6 +385,7 @@ bool HandleNativeSourceAdventureRewardCommand273(Board* b,int slot,const FusionC
 bool HandleNativeSourceAdventurePointer273(Board* b,int button,int x,int y)
 {
     if(!IsNativeSourceAdventure273(b)||!button||!Playing(b)||b->mTimeStopCounter>0)return false;
+    if(HandleNativeSourceNextWave45Pointer41(b,button,x,y))return true;
     if(HandleNativeSourceNpcCardPointer22_41(b,button,x,y))return true;
     if(HandleNativeSourceHammer19Pointer41(b,button,x,y))return true;
     if(button<=0)return false;

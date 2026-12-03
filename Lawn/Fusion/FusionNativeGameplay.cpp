@@ -985,6 +985,9 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
     {
         const auto* plant = FusionPlantAt(index);
         if (!plant || !IsNativeBasePlantKind(plant->id)) continue;
+        // CardUI.Start destroys ordinary (fromSystem=false) Imiter245 on this
+        // exact board; isExtra is a DIFFERENT source field and cannot exempt it.
+        if(context->adventure.enabled&&context->sourceCampaign41Key==FusionCampaign41Key{10,45}&&plant->id==245)continue;
         if(hammer19&&std::find(std::begin(sourceHammer19Cards41),std::end(sourceHammer19Cards41),plant->id)==std::end(sourceHammer19Cards41))continue;
         if(npcCards22&&std::find(std::begin(sourcePlantCards22_41),std::end(sourcePlantCards22_41),plant->id)==std::end(sourcePlantCards22_41))continue;
         const FusionPlantId kind = plant->id;
@@ -1067,6 +1070,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
         !Active(context->selection.State(), slot)) return false;
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);
     if(command.action==FusionCommandKind::SourceHammerHit19_41||command.action==FusionCommandKind::SourceHammerType19_41)return HandleNativeSourceHammer19Command41(board,slot,command);
+    if(command.action==FusionCommandKind::SourceNextWave45_41)return HandleNativeSourceNextWave45Command41(board,slot);
     if(command.action==FusionCommandKind::SourceMissionSubmit41)return HandleNativeSourceStarMissionSubmit41(board);
     if(command.action==FusionCommandKind::SourceNpcCard22_41)return HandleNativeSourceNpcCardCommand22_41(board,slot,command);
     if(command.action==FusionCommandKind::AdventureRewardCollect)

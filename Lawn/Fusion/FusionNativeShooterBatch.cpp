@@ -695,9 +695,9 @@ bool SourcePuffShooter41Impact(Projectile*p,Zombie*z)
   // Ordinary base-pierce cap3: only prior0..2 reach HitZombie. IgnoreCollision
   // uses full generations and precedes the actual callback count increment.
   if(p->mNumPierced>=3)return true;
-  int value=0;if(!TryGetFusionSourceSunValue(13,value)||call.b->mCoins.mSize>=call.b->mCoins.mMaxSize)return true;
+  int value=0;if(!TryGetFusionSourceSunValue(13,value)||!NativeSourceSunCoinCanFit41(call.b,1))return true;
   auto*coin=call.b->AddCoin(int(call.x),int(call.y),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
-  if(!coin||!AttachNativeCoinValue(call.b,coin,value))return true;
+  if(!NativeSourceSetCoinSunNull41(call.b)&&(!coin||!AttachNativeCoinValue(call.b,coin,value)))return true;
  }
  // Source95 SetSun13 -> type1 -> PS84 -> material sound. Source90 type0 with
  // captured secondArmorHealth -> virtual KnockBack(.2,true) -> PS18 -> sound.
