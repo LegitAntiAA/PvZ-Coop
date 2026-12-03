@@ -7,6 +7,10 @@ namespace LawnFusion
 namespace
 {
 double Absolute(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p){return double(p.loop)*s.duration+p.seconds;}
+// A nonlooping clip holds its last pose while its real normalized state
+// clock reaches an authored unconditional exit beyond1 (Source300).
+float CursorEnd313(const FusionSourceGraph313State&s)
+{float end=s.duration;if(!s.loop)for(uint8_t i=0;i<s.edgeCount;++i){const auto&e=s.edges[i];if(e.hasExitTime&&!e.conditionCount&&e.exitTime>1.f){const float whole=std::floor(e.exitTime);end=(std::max)(end,whole*s.duration+(e.exitTime-whole)*s.duration);}}return end;}
 bool Parameters(const FusionSourceGraph313Parameters& p,bool signedPlayback=false){return std::isfinite(p.plantShootSpeed41)&&p.plantShootSpeed41>0&&std::isfinite(p.speed)&&(signedPlayback||p.speed>=0)&&std::isfinite(p.jumpSpeed)&&p.jumpSpeed>=0&&std::isfinite(p.attackSpeed)&&p.attackSpeed>=0&&(p.triggers&~FusionSourceGraph313TriggerPrefix(uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die)))==0;}
 bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Parameters& p,FusionSourceGraph313TriggerMask& consumed)
 {
@@ -31,7 +35,7 @@ bool ExitCrossed(const FusionSourceGraph313State& s,const FusionSourceGraph313Ed
 {
     if(!e.hasExitTime)return true;if(s.nullMotion)return s.duration==1.f?b.seconds>=e.exitTime*s.duration:nullReady;
     const double x=Absolute(s,a),y=Absolute(s,b);const float fraction=e.exitTime-std::floor(e.exitTime);const float seconds=fraction*s.duration;
-    if(e.exitTime>=1||!s.loop){const double threshold=double(std::floor(e.exitTime))*s.duration+seconds;return x<threshold&&y>=threshold;}
+    if(e.exitTime>=1||!s.loop){const double threshold=double(std::floor(e.exitTime))*s.duration+seconds;const double point=!s.loop&&!e.conditionCount&&e.exitTime>1.f?double(float(threshold)):threshold;return x<point&&y>=point;}
     const double next=(std::floor((x-seconds)/s.duration)+1)*s.duration+seconds;return next<=y;
 }
 }
@@ -43,10 +47,10 @@ bool FusionSourceGraph313ViewValid(const FusionSourceGraph313& g,uint8_t layer,c
         !std::isfinite(v.fadeDuration)||v.fadeDuration<0||v.fadeDuration>60||!std::isfinite(v.fadeElapsed)||v.fadeElapsed<0||v.fadeElapsed>v.fadeDuration||
         !std::isfinite(v.outgoingSeconds)||v.outgoingSeconds<0)return false;
     if(v.fadeDuration==0)return v.outgoing==v.state&&v.fadeElapsed==0&&v.outgoingSeconds==0&&!v.fadeNormalized;
-    const auto& s=g.states[v.outgoing];return s.nullMotion&&s.duration==0?v.outgoingSeconds==0:v.outgoingSeconds<=s.duration;
+    const auto& s=g.states[v.outgoing];return s.nullMotion&&s.duration==0?v.outgoingSeconds==0:v.outgoingSeconds<=CursorEnd313(s);
 }
 bool FusionSourceGraph313CursorValid(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p)
-{return p.loop<=UINT32_MAX&&(s.signedLoop41?(s.loop&&!s.markerCount&&!s.edgeCount&&s.speedParameter==1&&p.loop>=INT32_MIN):p.loop>=0)&&std::isfinite(p.seconds)&&p.seconds>=0&&(s.nullMotion&&s.duration==0?(p.loop==0&&p.seconds==0):s.duration>0&&p.seconds<=s.duration&&(s.loop||p.loop==0));}
+{return p.loop<=UINT32_MAX&&(s.signedLoop41?(s.loop&&!s.markerCount&&!s.edgeCount&&s.speedParameter==1&&p.loop>=INT32_MIN):p.loop>=0)&&std::isfinite(p.seconds)&&p.seconds>=0&&(s.nullMotion&&s.duration==0?(p.loop==0&&p.seconds==0):s.duration>0&&p.seconds<=CursorEnd313(s)&&(s.loop||p.loop==0));}
 float FusionSourceGraph313Rate(const FusionSourceGraph313State& s,float p)
 {return s.speed*(s.speedParameter?p:1.f);}
 float FusionSourceGraph313Multiplier(const FusionSourceGraph313State& s,const FusionSourceGraph313Parameters& p)
@@ -56,7 +60,7 @@ bool AdvanceFusionSourceGraph313(const FusionSourceGraph313State& s,FusionSource
     if(!FusionSourceGraph313CursorValid(s,p)||!std::isfinite(speed)||(speed<0&&!s.signedLoop41)||!std::isfinite(dt)||dt<0||dt>1)return false;
     if(s.nullMotion&&s.duration==0){out=p;return true;}double next=Absolute(s,p)+double(FusionSourceGraph313Rate(s,speed))*dt;
     FusionSourceGraph313Cursor q;
-    if(!s.loop){q.seconds=float((std::min)(next,double(s.duration)));}
+    if(!s.loop){q.seconds=float((std::min)(next,double(CursorEnd313(s))));}
     else{const double loops=std::floor(next/s.duration);if(loops>double(UINT32_MAX)||loops<double(INT32_MIN))return false;q.loop=int64_t(loops);q.seconds=float(next-loops*s.duration);}
     if(!FusionSourceGraph313CursorValid(s,q))return false;out=q;return true;
 }
@@ -134,7 +138,7 @@ bool NextFusionSourceGraph313Exit(const FusionSourceGraph313& g,uint8_t layer,co
         const double whole=std::floor(e.exitTime);const float seconds=(e.exitTime-float(whole))*s.duration;
         const double loop=e.exitTime>=1||!s.loop?whole:std::floor((x-seconds)/s.duration)+1;
         const double next=loop*s.duration+seconds;if(next<=x||next>=best||loop>UINT32_MAX)continue;
-        FusionSourceGraph313Cursor at{int64_t(loop),seconds};if(!s.loop){if(at.loop==1&&at.seconds==0)at={0,s.duration};else if(at.loop)return;}
+        FusionSourceGraph313Cursor at{int64_t(loop),seconds};if(!s.loop){if(e.exitTime>1.f&&!e.conditionCount)at={0,float(next)};else if(at.loop==1&&at.seconds==0)at={0,s.duration};else if(at.loop)return;}
         if(!FusionSourceGraph313CursorValid(s,at))continue;best=next;result=at;}};
     test(g.layers[layer].any,g.layers[layer].anyCount);test(s.edges,s.edgeCount);if(!std::isfinite(best))return false;output=result;return true;
 }

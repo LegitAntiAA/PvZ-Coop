@@ -661,6 +661,14 @@
       "sourceFieldsSha256": "2bb0aaf1023c7362adda8dd0f89a5bcec5cfb04df3a2eb8d2e910204fb5c8128"
     },
     {
+      "id": 300,
+      "name": "Swordsage Starfruit",
+      "introduce": "<align=left><color=black>\"The flowers in the hall intoxicate three thousand guests, and the sword frosts fourteen states.\" \"I won't board the ship when the emperor calls me, and I say I am a fairy in wine.\" Swordsage Starfruit likes to recite poems and practice his signature sword skills when he is drunk. The plants marveled at his power to defeat the zombies, but he said that he was aiming his flying sword at the bright moon in the sky, but when he put the sword away, it would fall back to the earth. </color>",
+      "info": "Swordsage Starfruit sweeps through enemies and summons ten giant swords descending from the sky.\n\n<color=blue>Unsealed form of Swordmaster Starfruit</color>\n<color=#4A2900>Usage Conditions:\n<color=black>•</color> Abyss Challenge (Level 11-30), upgraded from Swordmaster Starfruit after beating Level 10. You can only have 1 Swordsage Starfruit on the lawn.\n<color=black>•</color> Unlockable in Purgatory Cursed Mode</color>\n<color=black>Damage: </color><color=#8B0000>(1800×2+1800×10)/6s</color>\n<color=black>Special: </color><color=#8B0000>When attacking, deals 1800 damage to zombies within a 3×3 area twice, then summons 10 giant swords that seek out enemies across the entire field, each dealing 1800 area damage upon landing.</color>",
+      "cost": "Cost: <color=#8B0000>750</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "b15ec61d4563ed43f5656ab8e5f0a21701d208a428d5256938021f1368394feb"
+    },
+    {
       "id": 301,
       "name": "Overclocked Cherrybomber",
       "introduce": "<align=left><color=black>Other plants can't stop envying his explosive firepower. He just shrugs it off: \"I'm no genius here. It's all just hard work and sweat.\" Of course, he is referring to how he secretly stole everyone else's equipment and strapped it onto himself.</color>",

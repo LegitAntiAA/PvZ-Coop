@@ -128,7 +128,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 938:return SEED_NONE; // Actual boss dependencies remain gated.
     case 253:return SEED_SUNFLOWER;
     case 937:return SEED_UMBRELLA;
-    case 909:return SEED_STARFRUIT;
+    case 300:case 909:return SEED_STARFRUIT;
     case 926:return SEED_CATTAIL;
     case 918:return SEED_PEASHOOTER;
     case 1056:return SEED_TANGLEKELP;

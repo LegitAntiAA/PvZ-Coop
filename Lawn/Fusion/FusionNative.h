@@ -138,6 +138,7 @@
 #include "FusionSourceUltimateTorch41Rules.h"
 #include "FusionSourceUltimateStar909_41Rules.h"
 #include "FusionSourceHolyStar311_41Rules.h"
+#include "FusionSourceAbyssSword300_41Rules.h"
 #include "FusionSourcePudding218_41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShulk268Rules.h"
@@ -653,6 +654,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==311&&s.policy!=SourcePlantAttack41Policy::Unbound)return
         SourceHolyStar311AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&(d.batchMode==0||d.batchMode==25)&&d.batchBagCount<=uint32_t(INT32_MAX)&&
         !d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==300&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceAbyssSword300AttackValid41(s,d.batchShotCount)&&!d.sourceStarUp41&&(d.batchMode==0||d.batchMode==21)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==909&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.sourceStarUp41&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateStar909Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceUltimateTorch41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceUltimateTorch41AttackValid(s)&&d.batchShotCount<=uint32_t(d.kind==948?120:60)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1157)return (d.batchMode==0||d.batchMode==2)&&d.batchBagCount<=11&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&SourceHypnoMagnet1157Attack41Valid(s,d.batchShotCount);
@@ -1517,6 +1519,8 @@ struct NativeContext
     std::unordered_map<uint32_t, NativeNightZombie281State> nightZombies281;
     std::unordered_map<uint32_t, NativeJackbox300State> jackboxZombies300;
     std::unique_ptr<LawnNet::NetJackbox309Audio> jackboxAudio309;
+    std::unordered_map<uint32_t,SourceAbyssSword300Contact41> sourceAbyssSwordContacts300_41;
+    FusionWorld269Reference sourceAbyssSwordInstance300_41; // Actual host-only static Instance; scoped by this Context lifetime.
     std::unique_ptr<NativeSourceCharred311> sourceCharred311;
     std::unique_ptr<NativeCapturedPlants314> capturedPlants314;
     std::unordered_map<uint32_t, NativeSourceZombieCursor> sourceZombieCursors; // Host-only consumed native animation spans.

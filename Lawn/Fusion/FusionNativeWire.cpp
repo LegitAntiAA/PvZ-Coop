@@ -728,6 +728,7 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
      auto&gold=v.goldBlackHole141_41;if(v.type==1){io.I32(gold.shootLevel);io.Bool(gold.garlic);io.Bool(gold.dying);io.F32(gold.timer);io.F32(gold.existTime);io.F32(gold.rootScale);io.F32(gold.dieSeconds);if(!SourceGoldBlackHole141Valid41(gold))io.valid=false;}else if(!SourceGoldBlackHole141Fresh41(gold))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41){auto&s=v.umbrellaSquash1495_41;io.Bool(s.ready);Fields(io,s.motion);for(auto&f:s.basis)io.F32(f);Fields(io,s.frozen);if(!SourceUmbrellaSquash1495ProjectileValid41(s))io.valid=false;}else if(!SourceUmbrellaSquash1495ProjectileFresh41(v.umbrellaSquash1495_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)Fields(io,v.magnetNutVisual5008_41);else if(!SourceMagnetNutVisual5008Fresh41(v.magnetNutVisual5008_41))io.valid=false;
+    if(v.family==NativeWorldRemainder269Family::BigSword300_41){auto&s=v.bigSword300_41;io.F32(s.moveSpeed);io.F32(s.existTimer);io.U8(s.phase);io.F32(s.remaining);if(!SourceBigSword300Valid41(s,v.impacted))io.valid=false;}else if(!SourceBigSword300Fresh41(v.bigSword300_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::IFVWingman961_41){auto&s=v.ifvWingman961_41;io.Bool(s.ready);io.Bool(s.nearTarget);io.Bool(s.hasTarget);io.Bool(s.shooting);io.U8(s.column);io.U8(s.row);io.F32(s.speed);
      auto&t=s.timeline;io.Bool(t.ready);uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.events);
      if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}if(!SourceIFVWingman961Valid41(s))io.valid=false;
@@ -1967,7 +1968,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         const bool dragon=d.family==NativeWorldRemainder269Family::FlyingDragon979_41;
         const bool dragonOwner=!d.parent.id||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id;})||
             std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id&&p.data.instanceToken==d.parent.token&&p.data.kind==979;});
-        const bool ownerValid=ifv?ifvOwner:dragon?dragonOwner:tentacle?(!d.parent.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id&&p.data.instanceToken==d.parent.token&&p.data.kind==960;})):validWorldRemainderOwner(d.parent);
+        const bool bigSword=d.family==NativeWorldRemainder269Family::BigSword300_41;
+        const bool bigSwordOwner=!d.parent.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id&&p.data.instanceToken==d.parent.token&&p.data.kind==300;});
+        const bool ownerValid=bigSword?bigSwordOwner:ifv?ifvOwner:dragon?dragonOwner:tentacle?(!d.parent.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==d.parent.id&&p.data.instanceToken==d.parent.token&&p.data.kind==960;})):validWorldRemainderOwner(d.parent);
         if(!NativeWorldRemainder269AuxStateValid(d)||starTokens.contains(d.instanceToken)||!companionTokens.insert(d.instanceToken).second||
             !ownerValid||
             std::any_of(frame.projectiles.begin(),frame.projectiles.end(),[&](const auto& p){return p.id==record.id;})||

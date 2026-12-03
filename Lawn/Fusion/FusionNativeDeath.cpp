@@ -28,6 +28,7 @@
 #include "FusionNativeFurnace41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNative.h"
+#include "FusionNativeAbyssSword300_41.h"
 #include "FusionNativeGoldTorch932_41.h"
 #include "FusionNativePudding218_41.h"
 #include "FusionNativeUltimateTorch41.h"
@@ -199,6 +200,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RetainNativeSourceAbyssSword300Damage41(plant);
     RemoveNativeSourceCattailLour926_41(plant);
     NativeSourceFlyingThree962Removing41(plant,sourceReason);
     RemoveNativeSourceUltimateTorch41(plant);

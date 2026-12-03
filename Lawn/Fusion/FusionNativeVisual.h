@@ -91,6 +91,7 @@ public:
     bool CollectCapturedPlantMasks314(Sexy::Graphics*,uint16_t,const FrozenSourcePose314&,const CapturedMatrix314&,std::vector<FusionAnimationMask>&) const;
 
     bool PlantRootBoxes41(const Plant*,std::vector<FusionAnimationBoxCollider303>&) const;
+    bool PlantBoxById41(const Plant*,int64_t,FusionAnimationBoxCollider303&) const;
     bool GetPlantNodePoint(const Plant* plant,const char* path,float& x,float& y) const;
     bool GetPlantNodeActivity(const Plant*,const char* path,bool& active) const;
     bool GetPlantNodeTransform(const Plant* plant,const char* path,std::array<float,6>& out) const;
@@ -157,6 +158,8 @@ bool DrawNativeFusionPlantOverlay(Sexy::Graphics*,Plant*);
 // Board coordinates from the actual current source pose, shared with Draw.
 // Native world-pixel corners from the actual root Collider2D components.
 bool GetNativeSourcePlantRootBoxes41(const Plant*,std::vector<FusionAnimationBoxCollider303>&);
+// Exact sampled root/child component, same Board-pixel projection as root boxes.
+bool GetNativeSourcePlantBoxById41(const Plant*,int64_t,FusionAnimationBoxCollider303&);
 bool QueryNativeSourceLoonNutRootBoxes41(const Projectile*,std::vector<FusionAnimationBoxCollider303>&);
 bool GetNativeSourcePlantNodePoint(const Plant* plant,const char* path,float& x,float& y);
 bool GetNativeSourcePlantNodeActivity(const Plant*,const char* path,bool& active);

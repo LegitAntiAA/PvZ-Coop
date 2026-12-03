@@ -1,8 +1,9 @@
-﻿#include "FusionAnimation.h"
+#include "FusionAnimation.h"
 #include "FusionNativeWorldActors269.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceClock313.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -255,6 +256,20 @@ void Upgrade(Coin* c)
     }
     c->Die();
 }
+}
+bool HasNativeSourceSwordStarfruitTarget41(Plant*p)
+{
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=300||!FusionUsesSource41Plant(300))return false;
+ float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;y-=.3f*float(GetNativeFusionPixelsY(p->mBoard));
+ // Actual inherited SwordStarfruit.SearchZombie calls the virtual CheckStatus
+ // (the300 override), with no extra row/MC/HP predicate on this near search.
+ std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;
+ for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*zd=GetNativeSourceZombieData(z);if(!z||!zd||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie||!SourceAbyssSword300Ground41(GetNativeFusionZombieStatus(z)))continue;
+  std::array<MiasmaPoint41,8>polygon;uint8_t count=0;bool enabled=false,hit=false;if(!QueryNativeSourceRawRootCollider41(z,polygon,count,enabled)||!enabled||count<3)continue;
+  for(unsigned i=0;i<count;++i)polygon[i]={(polygon[i].x-x)/float(kFusionBasePixelsX),(polygon[i].y-y)/float(GetNativeFusionPixelsY(p->mBoard))};
+  if(TryMiasmaCirclePolygon41(0,0,2,{polygon.data(),count},hit)&&hit)return true;
+ }
+ return FindNativeSourceStarTarget41(p);
 }
 bool IsNativeRemainingLeaves269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&FindFusionRemainingLeaves269Timing(d->kind);}
