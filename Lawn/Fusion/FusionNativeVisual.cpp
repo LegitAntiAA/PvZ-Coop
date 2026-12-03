@@ -1,4 +1,5 @@
 #include "FusionNativeBloverUmbrella1204_41.h"
+#include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
@@ -336,6 +337,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1227,"plant-source41-1227","portrait-source41-1227"},
 PlantPackage{1204,"plant-source41-1204","portrait-source41-1204"},
 PlantPackage{1293,"plant-source41-1293","portrait-source41-1293",true},
 PlantPackage{997,"plant-source41-997","portrait-source41-997"},
@@ -1012,6 +1014,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{137,"projectile-source41-137","idle",0.0f},
 ProjectilePackage{106,"projectile-source41-106","idle",0.0f},
 ProjectilePackage{198,"projectile-source41-198","idle",0.0f},
 ProjectilePackage{152,"projectile-source41-152","idle",0.0f},
@@ -3383,6 +3386,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     if(data->sourceAttack41.timeline.ready&&data->kind==1043&&FusionUsesSource41Plant(1043)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceDoomFume1043Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->sourceAttack41.timeline.ready&&data->kind==1227&&FusionUsesSource41Plant(1227)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceLotusAloes1227Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }

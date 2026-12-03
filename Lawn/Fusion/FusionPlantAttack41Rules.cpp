@@ -51,11 +51,11 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
 {
     if(unsigned(s.policy)>unsigned(SourcePlantAttack41Policy::Shooter)||s.baseDamage<0||s.damage<0||
        !Finite(s.portalBalloonRemaining102)||s.portalBalloonRemaining102<0||s.portalBalloonRemaining102>1||
-       !Finite(s.cherryFastRemaining106)||s.cherryFastRemaining106<0||s.cherryFastRemaining106>5||!Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
+       !Finite(s.lotusFastRemaining107)||s.lotusFastRemaining107<0||s.lotusFastRemaining107>5||!Finite(s.cherryFastRemaining106)||s.cherryFastRemaining106<0||s.cherryFastRemaining106>5||!Finite(s.externalSpeed)||s.externalSpeed<-.750001f||s.externalSpeed>.000001f||!Finite(s.interval)||!Finite(s.speedAdder)||!Finite(s.attributeSpeed)||!Finite(s.countdown)||!Finite(s.selfSpeed)||!Finite(s.shootSpeed)||
        s.damageCount>s.damageEntries.size()||s.potSpeed41.size()>65535||s.tempDamage41.size()>65535||s.jalaRemaining.size()>65535||s.sunRepairRemaining31.size()>65535||!SourceAttackTimeline41Valid(s.policy,s.timeline)||
        !SourceShooterParent41StateValid(s.parent)||((s.policy==SourcePlantAttack41Policy::Unbound||s.policy==SourcePlantAttack41Policy::PlainPlant)&&!SourceShooterParent41Fresh(s.parent)))return false;
     if(s.policy==SourcePlantAttack41Policy::Unbound)
-        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.portalBalloonRemaining102==0&&s.cherryFastRemaining106==0&&s.attributeSpeed==0&&s.countdown==0&&
+        return !s.baseDamage&&!s.damage&&s.interval==0&&s.speedAdder==0&&s.externalSpeed==0&&s.portalBalloonRemaining102==0&&s.cherryFastRemaining106==0&&s.lotusFastRemaining107==0&&s.attributeSpeed==0&&s.countdown==0&&
             !s.shootSpeedWritten&&s.shootSpeed==0&&!s.selfSpeedPresent&&s.selfSpeed==0&&!s.damageCount&&
             std::all_of(s.damageEntries.begin(),s.damageEntries.end(),[](const auto& e){return !e.key&&e.value==0;})&&s.jalaRemaining.empty()&&s.sunRepairRemaining31.empty()&&s.tempDamage41.empty()&&s.potSpeed41.empty();
     if(Mutable(s)){if(s.interval<=0||(!s.baseDamage&&s.policy!=SourcePlantAttack41Policy::Thrower))return false;}
@@ -171,6 +171,19 @@ bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State& s,float dt)
  if(!SourcePlantAttack41StateValid(s)||!Finite(dt)||dt<0||dt>1)return false;
  if(s.cherryFastRemaining106==0)return true;auto next=s;next.cherryFastRemaining106-=dt;
  if(next.cherryFastRemaining106<=0){next.cherryFastRemaining106=0;next.speedAdder-=.5f;}
+ return Finalize(next,s);
+}
+bool TrySetSourceLotusFastShoot107_41(SourcePlantAttack41State& s)
+{
+ if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound)return false;
+ auto next=s;if(next.lotusFastRemaining107==0)next.speedAdder+=.3f;
+ next.lotusFastRemaining107=5.f;return Finalize(next,s);
+}
+bool TryStepSourceLotusFastShoot107_41(SourcePlantAttack41State& s,float dt)
+{
+ if(!SourcePlantAttack41StateValid(s)||!Finite(dt)||dt<0||dt>1)return false;
+ if(s.lotusFastRemaining107==0)return true;auto next=s;next.lotusFastRemaining107-=dt;
+ if(next.lotusFastRemaining107<=0){next.lotusFastRemaining107=0;next.speedAdder-=.3f;}
  return Finalize(next,s);
 }
 bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State& s,float value)

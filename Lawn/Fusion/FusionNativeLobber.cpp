@@ -203,7 +203,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     if(!p)return nullptr;
     NativeProjectileData d;d.kind=kind;d.damage=damage;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
     d.sourceCapturedAttack41=copiedCapture;d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;
-    if(source41&&kind==200&&capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=1375){p->Die();return nullptr;}
+    if(source41&&(kind==200||kind==137)&&capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=(kind==137?1227:1375)){p->Die();return nullptr;}
         d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}
     if(source41&&kind==176){if(!SourceWinterMelon176Scale41Valid(sourceRootScale)){p->Die();return nullptr;}d.sourceProjectileScale41=sourceRootScale;
         if(capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=957){p->Die();return nullptr;}

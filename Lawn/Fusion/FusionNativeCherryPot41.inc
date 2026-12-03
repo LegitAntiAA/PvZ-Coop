@@ -42,8 +42,8 @@ void UpdateNativeSourceCherryFastShoot41(Board*b)
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||b->mPaused||
     b->mApp->mGameScene!=SCENE_PLAYING||!NativeSourcePlantDamage41WorldSupported(b))return;
  Plant*p=nullptr;while(b->IteratePlants(p)){
-  auto*d=GetNativePlantData(p);if(!d||p->mDead||p->mNetGhost||!FusionUsesSource41Plant(d->kind)||d->sourceAttack41.cherryFastRemaining106==0)continue;
-  auto next=d->sourceAttack41;if(TryStepSourceCherryFastShoot106_41(next,.01f))d->sourceAttack41=std::move(next);
+  auto*d=GetNativePlantData(p);if(!d||p->mDead||p->mNetGhost||!FusionUsesSource41Plant(d->kind)||(d->sourceAttack41.cherryFastRemaining106==0&&d->sourceAttack41.lotusFastRemaining107==0))continue;
+  auto next=d->sourceAttack41;if(TryStepSourceCherryFastShoot106_41(next,.01f)&&TryStepSourceLotusFastShoot107_41(next,.01f))d->sourceAttack41=std::move(next);
  }
 }
 bool CanApplyNativeSourceCherryPotRecovery41(Plant*p)

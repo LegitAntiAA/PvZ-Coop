@@ -3037,6 +3037,14 @@
       "sourceFieldsSha256": "102933f75b83ee406f957b38b4550234cdfe0eb5b4d7677e2b5f7407da79dd25"
     },
     {
+      "id": 1227,
+      "name": "Aloe Alba",
+      "introduce": "<align=left><color=black>Doctor Aloe Alba is the most beloved young doctor in the hospital. It's not just due to his diligence and skill — it might also be his mustache-like leaves. After all, patients tend to trust older-looking doctors.</color>",
+      "info": "Aloe Alba uses some of its charges to boost plant health and attack speed!\n\n<color=#0077b6>Cryo System: </color><color=#8B0000>\n<color=black>•</color> Gains 1 ice charge passively every 5 seconds.\n<color=black>•</color> Gains 1/1/15/60 ice charges when affected by snowball/snow trident/Ice-shroom/blizzard respectively.\n<color=black>•</color> Every 5 seconds, consumes 5 charges to heal all plants in a 3×3 area for 50 HP and boost their attack speed by 30% for 5 seconds.</color>\n<color=black>Special: </color><color=#8B0000>Immune to freeze and glaciation.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Aloe Aqua + Snow Lotus</color>\n",
+      "sourceFieldsSha256": "bd8ccb1282585bd48d41073f219b3b9985c7a4e358df89cbd9416e1a65cf83b5"
+    },
+    {
       "id": 1228,
       "name": "Icy Squash",
       "info": "Icy Squash can freeze zombies near the crush site!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash) + 600 (3×3)</color>\n<color=black>Detection Range: </color><color=#8B0000>0.5 tiles to the left; 1 tile to the right</color>\n<color=black>Special: </color><color=#8B0000>Upon landing deals additional 600 damage to zombies in a 3×3 area and freezes them for 4s.</color>",

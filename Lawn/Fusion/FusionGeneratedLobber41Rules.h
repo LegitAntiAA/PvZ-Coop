@@ -17,6 +17,7 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {137,0,24,4,255,false,false},
     {264,55,55,1,0,false,false},
     {266,0,0,1,255,false,false},
     {268,55,55,1,0,false,false},
@@ -133,7 +134,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==219)return ready(70);
  if(kind==221)return ready(100);
- if(kind==266||kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==137||kind==266||kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
  if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
@@ -141,6 +142,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 }
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
+    {137,1.f,.4067508f,.3553408f,-.011647761f,.0046491474f,"Resources/bullet/prefabs/Bullet_iceBlock_recover.prefab"},
     {264,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaMelon.prefab",.18f},
     {266,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbage.prefab",.18f},
     {268,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_scaredyMelon.prefab"},
@@ -239,6 +241,7 @@ template<class Native> bool RunGeneratedLobber41Hit(uint16_t kind,Native& n)
  case 174:n.Effect(125);n.PortalMelon();n.Sound(104,2);n.Retire();break;
  case 219:n.Sound(70,1);n.Damage(1,n.Base());n.DoomCabbage();n.Retire();break;
  case 221:n.Jala();n.JalaRow();n.Butter(4.f,true);n.Sound(100,1);n.Effect(44);n.Retire();break;
+ case 137:
  case 52:n.Damage(4,n.Base());n.Effect(0);n.MaterialSound();n.Retire();break;
  case 53:n.Damage(4,n.Base());n.MaterialSound();n.Bounce();n.Sun();n.Effect(84);break;
  case 158:n.Effect(112);n.Damage(1,n.Base());n.Hypno(n.target);n.Splash(6);n.Sound(104,2);n.Retire();break;

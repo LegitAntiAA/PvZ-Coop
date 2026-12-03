@@ -7,7 +7,7 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
 {
     uint8_t policy=uint8_t(s.policy);io.U8(policy);if constexpr(Reading)s.policy=SourcePlantAttack41Policy(policy);
     io.I32(s.baseDamage);io.I32(s.damage);
-    io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);io.F32(s.externalSpeed);io.F32(s.cherryFastRemaining106);io.F32(s.portalBalloonRemaining102);
+    io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);io.F32(s.externalSpeed);io.F32(s.cherryFastRemaining106);io.F32(s.portalBalloonRemaining102);io.F32(s.lotusFastRemaining107);
     io.Bool(s.shootSpeedWritten);io.F32(s.shootSpeed);
     io.Bool(s.selfSpeedPresent);io.F32(s.selfSpeed);io.U8(s.damageCount);
     for(auto& e:s.damageEntries){io.U8(e.key);io.F32(e.value);}

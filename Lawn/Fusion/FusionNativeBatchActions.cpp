@@ -1,4 +1,5 @@
 #include "FusionNativeWallNut41.h"
+#include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeEffects269.h"
 #include "FusionSourcePumpkin41Rules.h"
@@ -785,6 +786,7 @@ bool ChargeNativeSnowBasic41(Plant*p)
     if(ChargeNativeSourceWaterShield1470_41(p))return true;
     if(ChargeNativeSourceSword1469_41(p))return true;
     if(ChargeNativeLichen41(p))return true;
+    if(ChargeNativeSourceLotusAloes1227_41(p))return true;
     if(!SnowBasic41Host(p))return false;auto*d=GetNativePlantData(p);
     d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+1u);
     if(SourceLotus41Kind(d->kind)&&d->sourceAttributeCount41>=5){d->sourceAttributeCount41-=5;d->batchBagCount=1;}
@@ -792,6 +794,7 @@ bool ChargeNativeSnowBasic41(Plant*p)
 }
 void InfluenceNativeSnowBasic41ByIce(Plant*p)
 {
+    InfluenceNativeSourceLotusAloes1227ByIce41(p);
     if(!SnowBasic41Host(p)||GetNativePlantData(p)->kind!=38)return;
     auto*d=GetNativePlantData(p);d->sourceAttributeCount41=int32_t(uint32_t(d->sourceAttributeCount41)+14u);
     DisableNativePlant363(p,100); // Actual virtual TryBeDisable(1,false), not healing.

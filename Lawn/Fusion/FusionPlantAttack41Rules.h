@@ -37,6 +37,7 @@ struct SourcePlantAttack41State
     float interval=0,speedAdder=0,attributeSpeed=0,countdown=0;
     float portalBalloonRemaining102=0; // Actual Effect102 membership: positive remaining, no refresh while present.
     float cherryFastRemaining106=0; // Effect106: one +.5 attack-only contribution, refreshed5s lease.
+    float lotusFastRemaining107=0; // Actual LotusFastShoot107, one refreshed5s +.3 attack-only contribution.
     float externalSpeed=0; // Actual external AddSpeed contributions, independent of keySelf.
     bool shootSpeedWritten=false;float shootSpeed=0; // Actual last Animator.SetFloat, never idle speed.
     bool selfSpeedPresent=false;float selfSpeed=0;
@@ -63,6 +64,8 @@ bool TryStepSourcePotSpeedLeases41(SourcePlantAttack41State&,float sourceDelta,i
 bool TrySetSourcePortalBalloon102_41(SourcePlantAttack41State&);
 bool TryStepSourcePortalBalloon102_41(SourcePlantAttack41State&,float sourceDelta);
 bool TrySetSourceCherryFastShoot106_41(SourcePlantAttack41State&);
+bool TrySetSourceLotusFastShoot107_41(SourcePlantAttack41State&);
+bool TryStepSourceLotusFastShoot107_41(SourcePlantAttack41State&,float);
 bool TryStepSourceCherryFastShoot106_41(SourcePlantAttack41State&,float);
 bool TrySetSourceUltimateIce2Modifier52_41(SourcePlantAttack41State&,float value);
 bool TrySetSourcePlantAttackModifier27_41(SourcePlantAttack41State&,float value);
