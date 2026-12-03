@@ -3540,6 +3540,15 @@
       "sourceFieldsSha256": "9dfbdf8ae55b8c7873856295bc2b01e8dafff6efe7e3bba2016b543fa1bc4ad1"
     },
     {
+      "id": 1240,
+      "name": "Тройная картошка-мина",
+      "introduce": "Тройная картошка-мина любит подземные розыгрыши. Сюрприз прилетает не один и не два раза: три головы приготовили целый запас картофельных зарядов.",
+      "info": "Поднимается из земли и стреляет картофелинами по трём дорожкам.\n\nУрон: 30 × 3. Базовый интервал: 1,5 с; уменьшается до 0,3 с по мере приближения зомби по лучу от центральной головы.\nПри контакте в поднятом состоянии взрывается с уроном, равным текущему урону × 180, и отбрасывает поражённых зомби на одну клетку. Затем скрывается в земле и снова поднимается через 15 с. От столкновения с машиной взрывается, если поднята, и погибает. Низкое растение.\n\nВетви RogueShooting и таланта Одиссеи 12003 не входят в обычный мир.",
+      "cost": "Слияние: Картофельная мина + Трёхстрел.",
+      "sourceFieldsSha256": "9b0cb01626b0bc81a6d35b38cbcae6381f31aab2956970bd1516bbc445823191",
+      "mappingId": 1240
+    },
+    {
       "id": 1241,
       "name": "Lumos Angler",
       "info": "Lumos Angler lures in zombies to snack on with his lophos.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000> Each Lumos level reduces digestion time by 10s to a minimum of 10s.</color>\n<color=black>Special: </color><color=#8B0000>Upon successful digestion, pulls a nearby zombie from adjacent lanes to its lane, if there are no zombies in its lane.</color>",

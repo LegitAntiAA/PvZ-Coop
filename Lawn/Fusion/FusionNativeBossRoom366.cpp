@@ -27,6 +27,7 @@
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeThreeMine1240_41.h"
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeVisual.h"
@@ -67,7 +68,7 @@ bool Playing(Board* b){return Current(b)&&!b->mPaused&&b->mApp->mGameScene==SCEN
 bool Active(Board* b,int slot)
 {const auto* c=GetNativeContext(b);if(!c||slot<0||slot>=4||!(c->selection.State().activeMask&(1u<<slot)))return false;
  return !b->mApp->NetActive()?slot==0:b->mApp->mNetManager&&b->mApp->mNetManager->GetPlayer(slot).mActive&&!b->mApp->mNetManager->GetPlayer(slot).mSpectator;}
-bool Invincible(const Plant* p){return NativeSourceTowerMineInvincible41(p)||NativeStar269Invulnerable(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||NativeShooterBatchInvulnerable(p)||IsNativeIceShroom(p);}
+bool Invincible(const Plant* p){return NativeSourceThreeMine1240Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeStar269Invulnerable(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||NativeShooterBatchInvulnerable(p)||IsNativeIceShroom(p);}
 int Local(Board* b){return b->mApp->NetActive()?b->mApp->mNetManager->GetMySlot():0;}
 CursorObject* Cursor(Board* b,int slot){return slot==Local(b)?b->mCursorObject:slot>=0&&slot<4?b->mNetPlayerCursors[slot]:nullptr;}
 std::vector<uint32_t> Plants(Board* b)
@@ -233,6 +234,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  if(NativeSourcePlantwalker41Crashed(p,boss))return true;
  if(NativeSourcePumpkinCrashed41(p))return true;
  if(CrashedNativeSourceTower368_41(p))return true;
+ if(CrashedNativeSourceThreeMine1240_41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;
  if(kind==1372&&FusionUsesSource41Plant(kind)&&NativeSourceCaltropPot1372BlocksCrush41(p))return true;

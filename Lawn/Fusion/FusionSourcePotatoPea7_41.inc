@@ -58,10 +58,10 @@ bool CollidePotatoPea7_41(Projectile*p)
 }
 Projectile* EmitPotatoPea7_41(Plant*p,int raw,float x,float y,float angle,uint8_t way,bool anonymous,int row=-1,float speed=6.f,const NativePlant41Key*allocatedOwner=nullptr,uint16_t bulletKind=7)
 {
- const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368&&d->kind!=1007&&d->kind!=1170)||!Host(p)||
+ const auto*d=GetNativePlantData(p);if(!p||!d||(d->kind!=1432&&d->kind!=368&&d->kind!=1007&&d->kind!=1170&&d->kind!=1240)||!Host(p)||
   ((!allocatedOwner)&&(p->mDead||!p->mIsOnBoard))||raw<0||
   (d->kind==1170?(way!=1||bulletKind!=92||anonymous||allocatedOwner):bulletKind!=7||
-   (d->kind==368?(way!=0&&way!=2&&way!=5&&way!=6):(way!=0&&way!=5)))||!std::isfinite(speed)||
+   (d->kind==368?(way!=0&&way!=2&&way!=5&&way!=6):d->kind==1240?(way!=0&&way!=2):(way!=0&&way!=5)))||!std::isfinite(speed)||
   !EnsureNativeProjectileVisuals(p->mBoard,bulletKind))return nullptr;
  if(allocatedOwner){NativePlant41Facts facts;if(d->kind!=1007||allocatedOwner->kind!=1007||
    !TryReadNativePlant41(*allocatedOwner,facts)||allocatedOwner->board!=p->mBoard||

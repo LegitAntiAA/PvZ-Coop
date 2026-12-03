@@ -13,9 +13,10 @@ bool Enemy(Plant*p){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))re
   if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true;}
  return NativeGoldMagnet269CanTrigger(p);
 }
-const char* ShootNode(Plant*p){return GetNativePlantData(p)->kind==5003?"ThreePeater_head_1":GetNativePlantData(p)->kind==962?"Body/ThreePeater_mouth_1":"headPos2/Shoot";}
+const char* ShootNode(Plant*p){return GetNativePlantData(p)->kind==1240?"monthwhite":GetNativePlantData(p)->kind==5003?"ThreePeater_head_1":GetNativePlantData(p)->kind==962?"Body/ThreePeater_mouth_1":"headPos2/Shoot";}
 bool Muzzle(Plant*p,float&x,float&y){if(!GetNativeSourcePlantNodePoint(p,ShootNode(p),x,y))return false;x+=.1f*float(kFusionBasePixelsX);return true;}
 Projectile* Emit(Plant*p,int row,uint8_t way,float x,float y){int raw=0;if(!World(p)||!GetNativeSourceAttackDamage41(p,raw))return nullptr;
+ if(GetNativePlantData(p)->kind==1240)return EmitNativeSourceThreeMine1240Bullet41(p,raw,row,way,x,y);
  if(GetNativePlantData(p)->kind==5003)return CreateNativeSourceKelpBullet41(p->mBoard,row,x,y,115,raw,5003,way,p);
  if(GetNativePlantData(p)->kind==1047)return CreateHamburger243Projectile41(p,28,raw,x,y,row,way);
  if(!EnsureNativeProjectileVisuals(p->mBoard,87))return nullptr;
@@ -46,6 +47,7 @@ bool InvokeNativeSourceThreePeaterLeaf41(Plant*p,bool anim,Projectile*&returned)
  if(anim&&!DispatchNativeSourcePlantOnShoot41(p,true))return false;p=ResolveNativeAttributePlant41(key);return !p||ThreePeaterLeafNative41::Shoot(p,returned);
 }
 bool InitializeNativeSourceThreePeaterLeaf41(Plant*p){
+ if(GetNativePlantData(p)&&GetNativePlantData(p)->kind==1240)return GetNativePlantData(p)->sourceAttack41.timeline.ready||InitializeNativeSourceThreeMine1240_41(p);
  if(!IsNativeSourceThreePeaterLeaf41(p)||!ThreePeaterLeafNative41::World(p)||!(GetNativePlantData(p)->kind==1047?Hamburger243Effects41(p->mBoard,28):EnsureNativeProjectileVisuals(p->mBoard,GetNativePlantData(p)->kind==5003?115:87)))return false;
  auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;const float speed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,(GetNativePlantData(p)->kind==5003?5.f:3.f)*RandRangeFloat(.2f,.8f)))return false;
@@ -54,6 +56,7 @@ bool InitializeNativeSourceThreePeaterLeaf41(Plant*p){
  p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;p->SetSleeping(false);p->mWakeUpCounter=0;return NativePlantSourceAttack41Valid(*d)&&(d->kind!=5003||NativeSourcePresentKelp5003Start41(p));
 }
 bool UpdateNativeSourceThreePeaterLeaf41(Plant*p){using namespace ThreePeaterLeafNative41;
+ if(GetNativePlantData(p)&&GetNativePlantData(p)->kind==1240)return UpdateNativeSourceThreeMine1240_41(p);
  if(!IsNativeSourceThreePeaterLeaf41(p))return false;if(!World(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;auto*d=GetNativePlantData(p);
  const bool active=!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;

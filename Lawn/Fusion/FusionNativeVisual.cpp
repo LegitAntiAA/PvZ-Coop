@@ -29,6 +29,7 @@
 #include "FusionNativeSunStar1307_41.h"
 #include "FusionNativeGoldMagnet1150_41.h"
 #include "FusionNativeThreeSquash1047_41.h"
+#include "FusionNativeThreeMine1240_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateExplodeCannon953_41.h"
 #include "FusionNativeUltimateChomper41.h"
@@ -401,6 +402,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1240,"plant-source41-1240","portrait-source41-1240"},
 PlantPackage{5004,"plant-source41-5004","portrait-source41-5004",true},
 PlantPackage{1234,"plant-source41-1234","portrait-source41-1234",true},
 PlantPackage{1487,"plant-source41-1487","portrait-source41-1487"},
@@ -3783,6 +3785,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             rx+=plant->mShakeOffsetX-visual.shadowX*kNativePixelsPerWorldUnit;ry+=plant->mShakeOffsetY+visual.shadowY*kNativePixelsPerWorldUnit;
             out.options.nodeWorldPositions.push_back({"Grab/grabs",(gx-rx)/kNativePixelsPerWorldUnit,-(gy-ry)/kNativePixelsPerWorldUnit});
         }
+    }
+    if(IsNativeSourceThreePeaterLeaf41(plant)&&data->kind==1240&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 body,head;if(!GetNativeSourceThreeMine1240BodyPose41(plant,body)||!GetNativeSourceThreePeaterLeafPose41(plant,head))return false;
+        out.baseState=body.state;out.baseSeconds=body.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(body.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{body.outgoing,body.outgoingSeconds,body.incomingWeight};
+        if(head.state||head.outgoing){FusionAnimationDrawOptions::ExtraState layer{head.state?head.state:head.outgoing,head.state?head.seconds:head.outgoingSeconds,1,1};
+            if(!head.state)layer.weight*=1-head.incomingWeight;else if(!head.outgoing)layer.weight*=head.incomingWeight;else layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{head.outgoing,head.outgoingSeconds,head.incomingWeight};out.options.extraStates.push_back(std::move(layer));}
     }
     if(IsNativeSourceThreePeaterLeaf41(plant)&&data->kind==5003&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceThreePeaterLeafPose41(plant,phase))return false;

@@ -3517,6 +3517,14 @@
       "sourceFieldsSha256": "9dfbdf8ae55b8c7873856295bc2b01e8dafff6efe7e3bba2016b543fa1bc4ad1"
     },
     {
+      "id": 1240,
+      "name": "Threetato Mine",
+      "introduce": "<align=left><color=black>Threetato Mine loves playing tricks underground. It shoots out surprises not once, not twice, but thrice—like a cheeky prankster with a never-ending stash of boom. Watch your step, or you might get a triple whammy that’ll blow your boots off.\n\n- Written by Mrs. Draco</color>",
+      "info": "Threetato Mine resurfaces after exploding and fires potatoes across three lanes.\n\n<color=black>Damage: </color><color=#8B0000>30×3/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Attacks faster as zombies get closer (down to 0.5s per attack).\n<color=black>•</color> When armed, explodes on contact, dealing 5400 damage, knocks back for 1 tile and retreats into the ground.\n<color=black>•</color> Re-emerges 15s after exploding. Explodes and disappears immediately upon contact with vehicles.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Threepeater</color>\n",
+      "sourceFieldsSha256": "9b0cb01626b0bc81a6d35b38cbcae6381f31aab2956970bd1516bbc445823191"
+    },
+    {
       "id": 1241,
       "name": "Lumos Angler",
       "info": "Lumos Angler lures in zombies to snack on with his lophos.\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>40s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000> Each Lumos level reduces digestion time by 10s to a minimum of 10s.</color>\n<color=black>Special: </color><color=#8B0000>Upon successful digestion, pulls a nearby zombie from adjacent lanes to its lane, if there are no zombies in its lane.</color>",
