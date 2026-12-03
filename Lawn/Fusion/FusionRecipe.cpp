@@ -712,6 +712,7 @@ const FusionRecipe kRecipes[] =
     {910, 20, 949}, // Fusion4.1 source acquisition
     {911, 2, 922}, // UltimatePumpkin + CherryBomb -> CherryUltimatePumpkin
     {913, 4, 925}, // UltimateTallNut + PotatoMine -> UltimatePotatoNut
+    {915, 32, 964}, // Fusion4.1 source acquisition
     {916, 32, 923}, // EmeraldUmbrella + Melonpult -> RedEmeraldUmbrella
     {917, 8, 900}, // HypnoQueen + HypnoShroom -> HypnoEmperor
     {918, 16, 919}, // AshThreePeater + Jalapeno -> SuperThreePeater

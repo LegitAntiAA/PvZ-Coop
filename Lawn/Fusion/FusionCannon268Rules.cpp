@@ -1,4 +1,4 @@
-#include "FusionCannon268Rules.h"
+﻿#include "FusionCannon268Rules.h"
 #include "FusionSourceCannon41Rules.h"
 #include "FusionCatalog.h"
 #include <algorithm>
@@ -11,6 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionCannon268Profile profiles[]={
+    {964,187,300,1800,575,90,35,true},
     {1120,65,300,1800,300,50,36,true},{1122,68,300,3600,425,50,36,true},
     {1123,69,300,1800,375,50,36,true},{1132,73,1000,200,750,50,36,true},
     {1139,77,300,60,225,7.5f,3,false},{1142,82,300,120,525,7.5f,3,false},
@@ -40,6 +41,7 @@ constexpr double oneShot[]={1.7333333};
 constexpr double melonShots[]={1.5666667,2.0333333,2.3,2.5666666};
 constexpr double chargeReady[]={1.3};
 const FusionShooterTimingProfile shots[]={
+    {964,35,melonShots,1,3.75,true,187,"shooting"},
     {1120,36,oneShot,1,3,true,65,"shooting"},{1122,36,oneShot,1,3,true,68,"shooting"},
     {1123,36,oneShot,1,3,true,69,"shooting"},{1132,36,melonShots,1,3.75,true,73,"shooting"},
     {915,36,oneShot,1,3,true,84,"shooting"}};
@@ -49,6 +51,7 @@ const FusionShooterTimingProfile charges[]={
 }
 const FusionCannon268Profile* FindFusionCannon268Profile(uint16_t kind)
 {
+    if(kind==964&&!FusionUsesSource41Plant(964))return nullptr;
     static const auto source=[] {
         auto result=std::to_array(profiles);
         for(auto& p:result)if(SourceCannon41Kind(p.kind))if(const auto* d=FusionFindPlant(p.kind);d&&d->hasStats)
@@ -119,7 +122,7 @@ bool TryGetFusionCannon268DoomDamage(int base,float body,int armor,int& damage)
     damage=static_cast<int>(result);return true;
 }
 bool IsFusionCannon268Way14(uint16_t kind)
-{return kind==65||kind==68||kind==69||kind==73||kind==83||kind==84||(kind==184&&FusionUsesSource41Plant(304));}
+{return kind==65||kind==68||kind==69||kind==73||kind==83||kind==84||(kind==184&&FusionUsesSource41Plant(304))||(kind==187&&FusionUsesSource41Plant(964));}
 bool FusionCannon268RotationValid(float rotation)
 {return rotation==kFusionCannon268UpRotation||rotation==kFusionCannon268DownRotation;}
 double FusionCannon268LandingProbe(uint16_t kind)

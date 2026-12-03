@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include <cstdint>
 namespace LawnFusion
 {
@@ -12,5 +12,5 @@ constexpr bool FusionSourceZombieIsGargantuar313(uint16_t kind)
 {return kind==35||kind==36||kind==38||kind==39||kind==43||kind==44||kind==46||kind==212||(kind>=218&&kind<=224);}
 constexpr bool FusionSourcePlantIsBigNut313(uint16_t kind){return kind==251||kind==255;}
 constexpr bool FusionSourcePlantIsDoubleBox313(uint16_t kind)
-{return kind==915||kind==927||kind==1120||kind==1122||kind==1123||kind==1132||kind==1161||kind==1169||kind==1174||kind==1175;}
+{return kind==964||kind==915||kind==927||kind==1120||kind==1122||kind==1123||kind==1132||kind==1161||kind==1169||kind==1174||kind==1175;}
 }

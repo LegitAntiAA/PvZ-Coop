@@ -1,3 +1,6 @@
+#include "FusionNativeCold.h"
+#include "FusionNativeSubMelon41.h"
+#include "FusionNativeBatchActions.h"
 #include "FusionNativeButter.h"
 #include "FusionNativeLittleSquash41.h"
 #include "FusionNativeKinematics41.h"
@@ -436,9 +439,11 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourcePotatoSeed41.inc"
 #include "FusionSourceLoonNut41.inc"
 #include "FusionSourceLittleSquash41.inc"
+#include "FusionSourceSubMelon41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
+    if(s->family==NativeWorldRemainder269Family::SubMelon41)return UpdateNativeSourceSubMelon41(p);
     if(s->family==NativeWorldRemainder269Family::LittleSquash41)return UpdateNativeSourceLittleSquash41(p);
     if(s->family==NativeWorldRemainder269Family::LoonNut41)return UpdateNativeSourceLoonNut41(p);
     if(s->family==NativeWorldRemainder269Family::PotatoSeed41)return UpdateNativeSourcePotatoSeed41(p);

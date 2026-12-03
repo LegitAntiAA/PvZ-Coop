@@ -1,3 +1,11 @@
+﻿#include "FusionNativePlantDisable363.h"
+#include "FusionNativeUltimateMelon964_41.h"
+#include "FusionSourceUltimateMelon964_41Rules.h"
+#include "FusionNativeSubMelon41.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeAttributeClock41.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionPlantAttack41Timeline.h"
 #include "FusionNativeCannon268.h"
 #include "FusionNative.h"
 #include "FusionNativeTravelUltimate370.h"
@@ -232,6 +240,7 @@ void Impact(Projectile* p)
     p->Die();
 }
 }
+#include "FusionSourceUltimateMelon964_41.inc"
 Projectile* SpawnNativeSourceSunCannon41(Board* b,int row,int raw,float x,float y,float targetX,float targetY)
 {
     if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||!FusionUsesSource41Plant(304)||raw<0||!b->IsValidGridCell(0,row)||!std::isfinite(x)||!std::isfinite(y)||!std::isfinite(targetX)||!std::isfinite(targetY))return nullptr;
@@ -246,12 +255,14 @@ bool IsNativeCannon268(const Plant* p)
 }
 bool CanAimNativeCannon268(const Plant* p)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return CanAimNativeSourceUltimateMelon964_41(p);
     const auto* d=GetNativePlantData(p);
     return Live(p)&&CanApplyNativeFusionGameplay(p->mBoard)&&d->batchMode==static_cast<uint8_t>(FusionCannon268Phase::Ready)&&
         d->productionTicks==0&&p->mState==STATE_COBCANNON_READY;
 }
 bool CommitAimNativeCannon268(Plant* p,int x,int y)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return AimNativeSourceUltimateMelon964_41(p,x,y);
     if(!Host(p)||!CanAimNativeCannon268(p)||!p->mBoard->IsValidGridCell(p->mBoard->PixelToGridX(x,y),p->mBoard->PixelToGridY(x,y)))return false;
     const auto* clock=FindFusionCannon268Timing(GetNativePlantData(p)->kind);
     int counter=0;if(!clock||!TryGetFusionCannon268ShotCounter(*clock,GetNativePlantData(p)->animationSpeed,counter))return false;
@@ -261,6 +272,7 @@ bool CommitAimNativeCannon268(Plant* p,int x,int y)
 }
 bool InitializeNativeCannon268(Plant* p)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return InitializeNativeSourceUltimateMelon964_41(p);
     if(!Host(p)||!IsNativeCannon268(p))return false;auto* d=GetNativePlantData(p);
     d->animationSpeed=RandRangeFloat(.9f,1.1f);d->idleSeconds=0;d->shootSeconds=-1;
     d->batchMode=0;d->batchShotCount=0;d->batchRageTicks=d->batchBagCount=0;d->pendingProductionTicks=0;
@@ -271,6 +283,7 @@ bool InitializeNativeCannon268(Plant* p)
 }
 bool UpdateNativeCannon268(Plant* p)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return UpdateNativeSourceUltimateMelon964_41(p);
     if(!IsNativeCannon268(p))return false;if(!Host(p)||!Live(p))return true;
     auto* d=GetNativePlantData(p);d->productionTicks=p->mStateCountdown;
     if(d->kind==915)
@@ -294,6 +307,7 @@ bool UpdateNativeCannon268(Plant* p)
 }
 bool DispatchNativeCannon268Events(Plant* p)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return true;
     if(!IsNativeCannon268(p))return false;if(!Host(p)||!Live(p))return true;
     auto* d=GetNativePlantData(p);const bool charging=d->batchMode==1||(d->batchMode==2&&d->shootSeconds>=0);
     if(!charging&&d->batchMode!=3)return true;
@@ -315,6 +329,7 @@ bool DispatchNativeCannon268Events(Plant* p)
 }
 void UpdateNativeCannon268Phase(Plant* p)
 {
+    if(IsNativeSourceUltimateMelon964_41(p))return;
     if(!Host(p)||!Live(p))return;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->batchMode!=1&&d->batchMode!=3&&!(d->batchMode==2&&d->shootSeconds>=0))return;
     const auto* clock=FindFusionCannon268Timing(d->kind,d->batchMode!=3);int initial=0;
@@ -322,6 +337,7 @@ void UpdateNativeCannon268Phase(Plant* p)
 }
 bool GetNativeCannon268VisualPose(const Plant* p,const char*& state,float& seconds)
 {
+    if(IsNativeSourceUltimateMelon964_41(p)){SourceAttackTimelinePose41 pose;if(!GetNativeSourceUltimateMelon964Pose41(p,pose))return false;state=pose.state;seconds=pose.seconds;return true;}
     if(!IsNativeCannon268(p))return false;const auto* d=GetNativePlantData(p);
     const bool charge=d->batchMode==1||(d->batchMode==2&&d->shootSeconds>=0);
     state=charge?"charge":d->batchMode==2?"idle2":d->batchMode==3?"shooting":"idle";
@@ -338,6 +354,10 @@ bool GetNativeCannon268ProjectileCenter(const Projectile* p,float& x,float& y)
 bool MoveNativeCannon268Projectile(Projectile* p)
 {
     if(!IsNativeCannon268Projectile(p))return false;if(!Host(p)||p->mDead)return true;
+    if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->sourceRevision41&&GetNativeProjectileData(p)->kind==187){
+        p->mPosX=p->mCobTargetX-20;p->mX=int(p->mPosX);p->mRotation=kFusionCannon268DownRotation;
+        (void)CreateNativeSourceSubMelon187_41(p);return true;
+    }
     if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->effectVariant)
     {Split(p);if(p->mDead)return true;}
     float x=0,y=0;GetNativeCannon268ProjectileCenter(p,x,y);bool land=false;

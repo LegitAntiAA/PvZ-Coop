@@ -1117,6 +1117,14 @@
       "sourceFieldsSha256": "578f83c65b315761ddff393cfe1a3708beedccbec25542d9eacd7b5318afbad6"
     },
     {
+      "id": 964,
+      "name": "Panmelonium",
+      "introduce": "<align=left><color=black>Panmelonium represents the peak of cold ordnance design: distributed warheads, guided escorts, and relentless frostfire. He advances without haste, ending battles not with fury, but with absolute zero.</color>",
+      "info": "Panmelonium launches bone-chilling clusterbombing melons accross the field for saturated bombardment.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Cob-literator</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator) ×40</color>\n<color=black>Reloading Time: </color><color=#8B0000>36s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Cob-literator.\n<color=black>•</color> Conversions between Panmelonium and Cob-literator reset remaining reloading time of both to 36s.\n<color=black>•</color> Manually click to fire 4 Oblivion Clusterbombs which spawn 36 additional Minishells. Minishells prioritize targeting zombies on the field, with a higher chance to strike zombies near the aimed position.\n<color=black>•</color> Oblivion Clusterbombs damage the full-screen; Minishells' splash radius is 1.5 tiles. On hit, both apply Freeze for 5s before dealing damage, and permanently reduce zombie speed by 0.005×, up to a maximum reduction to 0.9×.</color>\n<color=black>Odyssey Modifiers:\n<color=#8B0000>1. Damage ×4\n2. Reload Time → 12s</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Kernel-pult <-> Melon-pult</color>\n",
+      "sourceFieldsSha256": "a4b6c6badff253d625975e0935087cec1bf2ded4a75351a417ff1113209e943e"
+    },
+    {
       "id": 965,
       "name": "Big Crunch Squash",
       "introduce": "<align=left><color=black>Big Crunch Squash always glares straight ahead with a scowl, wearing the same bad temper even while eating or sleeping. Though this makes his allies uneasy, compared to those two noisy brothers, he is actually quite friendly.</color>",

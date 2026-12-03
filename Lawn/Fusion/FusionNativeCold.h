@@ -1,4 +1,4 @@
-#ifndef LAWN_FUSION_NATIVE_COLD_H
+﻿#ifndef LAWN_FUSION_NATIVE_COLD_H
 #define LAWN_FUSION_NATIVE_COLD_H
 
 #include "FusionColdRules.h"
@@ -11,6 +11,7 @@ class Zombie;
 namespace LawnFusion
 {
 struct NativePoisonRecipient41;
+bool ApplyNativeColdFreezeAllocated41(const NativePoisonRecipient41&,int ticks,int sourceControlLevel=0);
 bool ApplyNativeColdSlowAllocated41(const NativePoisonRecipient41&,int ticks,int sourceControlLevel=0);
 struct FusionColdDamageContext
 {

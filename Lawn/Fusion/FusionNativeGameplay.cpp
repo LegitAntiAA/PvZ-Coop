@@ -1,3 +1,4 @@
+#include "FusionNativeUltimateMelon964_41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeTower41.h"

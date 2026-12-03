@@ -1,3 +1,4 @@
+﻿#include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeLantern41.h"
@@ -1314,7 +1315,7 @@ namespace {
 struct BlastRef41 {uint32_t uid;uint16_t net;};
 struct Blast41 {
  Board* board;LawnApp* app;uint64_t serial;uint32_t epoch;int row,raw,report;
- float x,y;bool jala,ice,fix;std::vector<BlastRef41> refs;
+ float x,y;bool jala,ice,fix;std::vector<BlastRef41> refs;bool typedIce41=false;
  bool Same()const {if(!app||app->mBoard!=board||!serial||GetNativeContextLifetimeSerial41(board)!=serial)return false;const auto* c=GetNativeContext(board);return c&&c->epoch==epoch;}
  Zombie* Live(BlastRef41 r)const {if(!Same())return nullptr;auto* z=board->mZombies.DataArrayTryToGet(r.uid);return z&&!z->mDead&&z->mNetId==r.net?z:nullptr;}
 };
@@ -1346,7 +1347,7 @@ bool GatherBlast41(Blast41& a,const NativeSourceBlastAfter41* after=nullptr) {
   else if(a.jala&&d->kind==126) {} // exact source no-damage branch
   else if(a.jala&&(d->kind==111||d->kind==127)) {
    if(!CanApplyNativeSourceTypedDamage41(z,1,int((int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth)/3),a.report,true))return false;
-  } else if(!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report,a.jala&&a.fix))return false;
+  } else if(a.typedIce41?!CanApplyNativeSourceTypedDamage41(z,12,a.raw,a.report,false):!CanApplyNativeSourceCharred315(z,a.raw,nullptr,a.report,a.jala&&a.fix))return false;
   a.refs.push_back({a.board->mZombies.DataArrayGetID(z),z->mNetId});
  }
  return true;
@@ -1369,8 +1370,8 @@ void ApplyBlastVictims41(Blast41& a,const NativeSourceBlastAfter41* after=nullpt
    if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId!=ref.net)z=nullptr;if(z||after->receiveDestroyed)after->apply(z,after->context);if(!a.Same())return;}
    continue;
   }
-  if(a.ice){ApplyNativeColdFreeze(z,500);z=a.Live(ref);if(!a.Same())return;if(!z)continue;}
-  ApplyNativeSourceCharred315(z,a.raw,a.report);
+  if(a.ice){if(a.typedIce41){NativePoisonRecipient41 retained;if(CaptureNativePoisonRecipient41(z,retained))(void)ApplyNativeColdFreezeAllocated41(retained,500,0);}else ApplyNativeColdFreeze(z,500);z=a.Live(ref);if(!a.Same())return;if(!z)continue;}
+  if(a.typedIce41)ApplyNativeSourceTypedDamage41(z,12,a.raw,a.report,false);else ApplyNativeSourceCharred315(z,a.raw,a.report);
   if(!a.Same())return;
   if(after){z=a.board->mZombies.DataArrayTryToGet(ref.uid);if(z&&z->mNetId!=ref.net)z=nullptr;if(z||after->receiveDestroyed)after->apply(z,after->context);if(!a.Same())return;}
  }
@@ -1427,6 +1428,17 @@ bool ApplyNativeSourceDoom41(Board* b,float x,float y,int col,int row,bool pit,b
   }
  }
  return true;
+}
+
+bool ApplyNativeSourceIceDoomNoPit41(Board*b,float x,float y,int row,int raw,int report){
+ if(!b)return false;
+ // Actual id25 argument is the optional presentation index, not effect25.
+ auto a=BlastArgs41(b,x-.3f*float(kFusionBasePixelsX),y-.3f*float(GetNativeFusionPixelsY(b)),row,raw,report,false,true);a.typedIce41=true;
+ if(!GatherBlast41(a))return false;(void)SpawnNativeSourceEffect269(b,29,a.x,a.y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true);if(!a.Same())return true;ApplyBlastVictims41(a);if(!a.Same())return true;
+ std::vector<uint32_t>grids;GridItem*g=nullptr;while(b->IterateGridItems(g))if(!g->mDead&&(g->mGridItemType==GRIDITEM_LADDER||g->mGridItemType==GRIDITEM_FUSION_FREEZED))grids.push_back(b->mGridItems.DataArrayGetID(g));
+ for(auto uid:grids){if(!a.Same())return true;g=b->mGridItems.DataArrayTryToGet(uid);if(!g||g->mDead)continue;if(g->mGridItemType==GRIDITEM_LADDER)g->GridItemDie();else if(g->mGridItemType==GRIDITEM_FUSION_FREEZED)DamageNativeFrozenPlant41(g,raw,false);}
+ if(a.Same()){b->ShakeBoard(3,-4);LawnNet::NetPlaySourceSound284(a.app,41,.5f,1.f);}return true;
+ // An unbound actual PS29 remains cosmetic debt, never native Doom.
 }
 
 void NativeBatchPlantRemoving(Plant* plant,int reason)

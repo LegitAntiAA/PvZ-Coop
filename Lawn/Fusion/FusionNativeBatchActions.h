@@ -1,4 +1,4 @@
-#ifndef LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
+﻿#ifndef LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
 #define LAWN_FUSION_NATIVE_BATCH_ACTIONS_H
 #include "FusionBatchActionRules.h"
 #include "../../SexyAppFramework/Rect.h"
@@ -52,6 +52,8 @@ bool ApplyNativeSourceJala41(Board*,int row,int raw,int reportType,const NativeS
 bool CanApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
 bool ApplyNativeSourceSmallDoom41(Board*,float x,float y,int row,bool sourceFriendly,int raw=1800);
 bool CanApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
+// Actual SetDoom(setPit=false,iceDoom=true,effect0); no stock visual alias.
+bool ApplyNativeSourceIceDoomNoPit41(Board*,float x,float y,int row,int raw,int reportType);
 bool ApplyNativeSourceDoom41(Board*,float x,float y,int col,int row,bool setPit,bool iceDoom,int raw,int reportType,const NativeSourceBlastAfter41* after=nullptr);
 bool HandleNativeBatchPlantEaten(Zombie* zombie, Plant* plant);
 bool NativeBatchPlantUntargetable(const Plant* plant);

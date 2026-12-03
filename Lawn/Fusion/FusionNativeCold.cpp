@@ -1,3 +1,4 @@
+﻿#include "FusionNativeSourceDamage315.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeShooterBatch.h"
@@ -315,6 +316,16 @@ bool ApplyNativeColdSlowAllocated41(const NativePoisonRecipient41&recipient,int 
  auto*d=GetOrCreateNativeZombieColdData(z,true);FusionColdState next;
  if(!d||!TrySetFusionColdSlow(ReadState(z,*d),next,GetNativeColdPolicy(z),controlLevel,ticks))return false;
  Commit(z,*d,next,1,ticks,controlLevel);return true;
+}
+bool ApplyNativeColdFreezeAllocated41(const NativePoisonRecipient41&recipient,int ticks,int controlLevel)
+{
+ auto*z=ResolveNativePoisonRecipient41(recipient);const auto*source=GetNativeSourceZombieData(z);
+ if(!z||!source||!HasNativeSource41Controls(z)||!HostObject(z)||!NativeSourceDamage41WorldSupported(recipient.board)||ticks<0)return false;
+ if(source->kind==233||source->kind==241||source->kind==253)controlLevel=0;
+ if(FusionJackboxJump41Kind(source->kind)&&(GetNativeFusionZombieStatus(z)!=0||source->beforeDying))return ApplyNativeColdSlowAllocated41(recipient,1500,0);
+ auto*d=GetOrCreateNativeZombieColdData(z,true);FusionColdState next;
+ if(!d||!TrySetFusionColdFreeze(ReadState(z,*d),ticks,next,GetNativeColdPolicy(z),controlLevel))return false;
+ Commit(z,*d,next,2,ticks,controlLevel);return true;
 }
 bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {

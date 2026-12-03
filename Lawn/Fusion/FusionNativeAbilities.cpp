@@ -1,4 +1,5 @@
 #include "FusionNativeUltimateChomper41.h"
+#include "FusionNativeUltimateMelon964_41.h"
 #include "FusionNativePotTail41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativePeaPult41.h"
@@ -110,6 +111,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceTemporalWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceTemporalWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
+    if(IsNativeSourceUltimateMelon964_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateMelon964_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotTail41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotTail41(plant))plant->Die(255);return;}
     if(IsNativeSourceBloverUmbrella1204_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBloverUmbrella1204_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCornUmbrella41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornUmbrella41(plant))plant->Die(255);return;}
@@ -355,6 +357,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceTemporalWallNut41(plant))return;
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
+    if(UpdateNativeSourceUltimateMelon964_41(plant))return;
     if(UpdateNativeSourcePotTail41(plant))return;
     if(UpdateNativeSourceBloverUmbrella1204_41(plant))return;
     if(UpdateNativeSourceCornUmbrella41(plant))return;

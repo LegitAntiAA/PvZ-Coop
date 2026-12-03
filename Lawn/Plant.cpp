@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeUltimateMelon964_41.h"
 #include "Fusion/FusionNativePotTail41.h"
 #include "Fusion/FusionNativeBloverUmbrella1204_41.h"
 #include "Fusion/FusionNativePeaPult41.h"
@@ -3242,6 +3243,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceUltimateMelon964_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePotTail41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceBloverUmbrella1204_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceCornUmbrella41(this)){LawnFusion::UpdateNativePlant(this);return;}
