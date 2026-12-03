@@ -38,7 +38,6 @@
 #include "../Coin.h"
 #include "../GridItem.h"
 #include "FusionNativeGraveItem41.h"
-#include "FusionNativeBossRoom366.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "../SeedPacket.h"

@@ -64,7 +64,7 @@ GridItem* CreateNativeSourceGraveItem41(Board*b,int col,int row)
  const uint32_t uid=b->mGridItems.DataArrayGetID(g);GraveGridWorldKey41 key(b);std::vector<NativePlant41Key> plants;
  if(!CaptureNativeSourcePlantListOrder41(b,plants,false))return nullptr;
  for(const auto&plant:plants){auto*p=ResolveNativeAttributePlant41(plant);if(!p||p->mPlantCol!=col||p->mRow!=row)continue;
-  uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(p,tags))return nullptr;if(!(tags&1u)&&!ApplyNativeSourcePlantCrashed366(p,nullptr,0))return nullptr;
+  uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(p,tags))return nullptr;if(!(tags&1u))p->Die(0); // Actual Grave.Start calls Plant.Die slot35, not Crashed slot36.
   if(!key.Same())return nullptr;g=b->mGridItems.DataArrayTryToGet(uid);if(!g||g->mDead)return nullptr;
  }
  // Particle9 and119 remain explicit cosmetic tails, no legacy number alias.
