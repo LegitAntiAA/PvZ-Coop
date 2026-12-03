@@ -114,6 +114,7 @@ struct FusionAnimationDrawOptions
         // No clock/event ownership; null-motion states retain that baseline.
         std::optional<BaseBlend> baseBlend;
     };
+    struct NodeWorldTransform41 {std::string nodePath;std::array<float,6> matrix;};
     struct SpriteReplacement
     {
         std::string nodePath;
@@ -168,6 +169,7 @@ struct FusionAnimationDrawOptions
     std::vector<NodeLocalRotation> nodeLocalRotations;
     std::vector<NodeLocalScale> nodeLocalScales;
     std::vector<NodeWorldPosition> nodeWorldPositions;
+    std::vector<NodeWorldTransform41> nodeWorldTransforms41;
     // Explicit extra source layers; default empty preserves all existing poses.
     std::vector<ExtraState> extraStates;
     std::vector<SpriteReplacement> spriteReplacements;

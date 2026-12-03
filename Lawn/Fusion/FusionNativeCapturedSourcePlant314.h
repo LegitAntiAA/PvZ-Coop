@@ -24,6 +24,7 @@ struct CapturedSourceOptions314
  std::vector<FusionAnimationDrawOptions::NodeActivity> nodeActivityOverrides;
  std::vector<FusionAnimationDrawOptions::NodeRotation> nodeRotations;
  std::vector<FusionAnimationDrawOptions::NodeWorldPosition> nodeWorldPositions;
+ std::vector<FusionAnimationDrawOptions::NodeWorldTransform41> nodeWorldTransforms41;
  std::vector<FusionAnimationDrawOptions::ExtraState> extraStates;
  std::vector<FusionAnimationDrawOptions::SpriteReplacement> spriteReplacements;
  std::optional<FusionAnimationDrawOptions::BaseBlend> baseBlend;

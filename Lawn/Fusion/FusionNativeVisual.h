@@ -96,7 +96,7 @@ public:
     bool DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const;
     bool BuildProjectilePose41(Projectile*,SourceFrozenBulletVisual41&,float&centerX,float&centerY) const;
     bool CaptureProjectileVisual41(Projectile*,SourceFrozenBulletVisual41&,float&rootX,float&rootY) const;
-    bool DrawFrozenProjectileVisual41(Sexy::Graphics*,const SourceFrozenBulletVisual41&,float x,float y,float sx,float sy,float alpha) const;
+    bool DrawFrozenProjectileVisual41(Sexy::Graphics*,const SourceFrozenBulletVisual41&,float x,float y,float sx,float sy,float alpha,float radians=0) const;
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBoxById41(const Projectile*,int64_t,FusionAnimationBoxCollider303&) const;

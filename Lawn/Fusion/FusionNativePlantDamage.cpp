@@ -1,3 +1,4 @@
+#include "FusionNativeSquashRemainder41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeUltimateChomper41.h"
@@ -408,6 +409,7 @@ bool NativeSourcePlantColliderEnabled(const Plant* p)
     const auto* data=GetNativePlantData(p);
     if(!data||p->mDead||p->mSquished||!p->mIsOnBoard||p->mPlantHealth<=0)return false;
     if(data->kind==4000&&FusionUsesSource41Plant(4000)&&data->sourcePlantwalker41.dying)return false;
+    if(NativeSourceSquashRemainderInvincible41(p))return false;
     if(IsNativeSourceSquashTail4_41(p)&&data->sourceSquashTail4_41.invincible)return false;
     if(data->kind==250&&FusionUsesSource41Plant(250))return false; // Own prefab has no Collider2D.
     if(data->kind==367&&FusionUsesSource41Plant(367)&&!NativeSourceTowerNut367ColliderEnabled41(p))return false;
@@ -518,7 +520,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(const auto*d=GetNativePlantData(p);d&&d->kind==308&&FusionUsesSource41Plant(308))return true; // Source BedRockTallNut.TakeDamage is RET, including fix=true.
     if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourceCherryRunner41Kind(d->kind))return true; // Actual CherryJalapeno.TakeDamage RET.
     if(!sourceNutDamageBaseDepth41)PrefixNativeSourceUmbrellaFumeDamage41(p,damage);
-    if(SourceIronCurtain41(p))return true;
+    if(NativeSourceSquashRemainderInvincible41(p)||SourceIronCurtain41(p))return true;
     if(IsNativeSourceGatlingRage41(p)&&NativeShooterBatchInvulnerable(p))return true;
     if(const auto*d=GetNativePlantData(p);d&&d->kind==1310&&FusionUsesSource41Plant(1310)&&d->sourceScaredyNutNear41)damage/=2;
     // Actual Plant.TakeDamage slot70 clamps the incoming value before

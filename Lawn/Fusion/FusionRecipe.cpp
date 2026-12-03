@@ -196,6 +196,7 @@ const FusionRecipe kRecipes[] =
     {7, 9, 1025}, // FumeShroom + ScaredyShroom -> ScaredFume
     {7, 10, 1037}, // FumeShroom + IceShroom -> IceFumeShroom
     {7, 11, 1043}, // FumeShroom + DoomShroom -> DoomFume
+    {7, 13, 1498}, // Fusion4.1 source acquisition
     {7, 14, 1472}, // Fusion4.1 source acquisition
     {7, 16, 1193}, // Fusion4.1 source acquisition
     {7, 17, 1438}, // Fusion4.1 source acquisition
@@ -320,6 +321,7 @@ const FusionRecipe kRecipes[] =
     {13, 3, 1250}, // Fusion4.1 source acquisition
     {13, 4, 1353}, // Fusion4.1 source acquisition
     {13, 5, 1390}, // Fusion4.1 source acquisition
+    {13, 7, 1498}, // Fusion4.1 source acquisition
     {13, 8, 1229}, // Reviewed Fusion4.1 Squash acquisition
     {13, 10, 1228}, // Reviewed Fusion4.1 elementalSquash acquisition
     {13, 11, 1345}, // Fusion4.1 source acquisition
@@ -334,6 +336,7 @@ const FusionRecipe kRecipes[] =
     {13, 26, 1378}, // Fusion4.1 source acquisition
     {13, 28, 1363}, // Fusion4.1 source acquisition
     {13, 29, 1501}, // Fusion4.1 source acquisition
+    {13, 30, 1495}, // Fusion4.1 source acquisition
     {13, 31, 1502}, // Fusion4.1 source acquisition
     {13, 32, 1343}, // Fusion4.1 source acquisition
     {13, 224, 1253}, // Fusion4.1 source acquisition
@@ -626,6 +629,7 @@ const FusionRecipe kRecipes[] =
     {30, 3, 1206}, // Source4.1 Umbrella family
     {30, 7, 1453}, // Fusion4.1 source acquisition
     {30, 11, 1455}, // Fusion4.1 source acquisition
+    {30, 13, 1495}, // Fusion4.1 source acquisition
     {30, 20, 1185}, // Umbrellaleaf + Plantern -> LanternUmbrella
     {30, 21, 1186}, // Umbrellaleaf + Cactus -> CactusUmbrella
     {30, 22, 1204}, // Fusion4.1 source acquisition

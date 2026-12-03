@@ -118,3 +118,6 @@ void RemoveNativeSourceIronStrikeCoin41(Coin*c)
  const auto found=context->sourceIronStrikeBatches41.find(d->sourceIronStrike41.batch);if(found==context->sourceIronStrikeBatches41.end())return;
  auto&items=found->second->items;const auto token=d->instanceToken;std::erase_if(items,[&](const auto&r){return r.id==c->mNetId&&r.token==token;});if(items.empty())context->sourceIronStrikeBatches41.erase(found);
 }
+
+bool NativeSourceIronStrikeTarget41(Zombie*z){return SourceIronStrikeNative41::Target(z);}
+bool NativeSourceIronStrikeCenter41(Zombie*z,SourceIronVector41&v){return SourceIronStrikeNative41::BoundsCenter(z,v);}

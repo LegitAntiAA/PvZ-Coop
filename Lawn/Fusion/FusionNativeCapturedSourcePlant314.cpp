@@ -125,14 +125,14 @@ CapturedSourceOptions314 OwnCapturedSourceOptions314(const FusionAnimationDrawOp
 {
  CapturedSourceOptions314 x;x.rootScaleMultiplier=d.rootScaleMultiplier;x.rootFlipX=d.rootFlipX;x.colorMultiplierRGBA=d.colorMultiplierRGBA;x.attackSpeed=d.attackSpeed;x.spritePathPrefix=d.spritePathPrefix;
  x.spriteEnabledOverrides=d.spriteEnabledOverrides;x.spriteSortingOverrides=d.spriteSortingOverrides;x.sortingGroupOverrides=d.sortingGroupOverrides;x.maskSortingOverrides=d.maskSortingOverrides;
- x.hiddenNodePaths=d.hiddenNodePaths;x.nodeActivityOverrides=d.nodeActivityOverrides;x.nodeRotations=d.nodeRotations;x.nodeWorldPositions=d.nodeWorldPositions;
+ x.hiddenNodePaths=d.hiddenNodePaths;x.nodeActivityOverrides=d.nodeActivityOverrides;x.nodeRotations=d.nodeRotations;x.nodeWorldPositions=d.nodeWorldPositions;x.nodeWorldTransforms41=d.nodeWorldTransforms41;
  x.extraStates=d.extraStates;x.spriteReplacements=d.spriteReplacements;x.baseBlend=d.baseBlend;return x;
 }
 FusionAnimationDrawOptions DrawCapturedSourceOptions314(const CapturedSourceOptions314& x)
 {
  FusionAnimationDrawOptions d;d.rootScaleMultiplier=x.rootScaleMultiplier;d.rootFlipX=x.rootFlipX;d.colorMultiplierRGBA=x.colorMultiplierRGBA;d.attackSpeed=x.attackSpeed;d.spritePathPrefix=x.spritePathPrefix;
  d.spriteEnabledOverrides=x.spriteEnabledOverrides;d.spriteSortingOverrides=x.spriteSortingOverrides;d.sortingGroupOverrides=x.sortingGroupOverrides;d.maskSortingOverrides=x.maskSortingOverrides;
- d.hiddenNodePaths=x.hiddenNodePaths;d.nodeActivityOverrides=x.nodeActivityOverrides;d.nodeRotations=x.nodeRotations;d.nodeWorldPositions=x.nodeWorldPositions;
+ d.hiddenNodePaths=x.hiddenNodePaths;d.nodeActivityOverrides=x.nodeActivityOverrides;d.nodeRotations=x.nodeRotations;d.nodeWorldPositions=x.nodeWorldPositions;d.nodeWorldTransforms41=x.nodeWorldTransforms41;
  d.extraStates=x.extraStates;d.spriteReplacements=x.spriteReplacements;d.baseBlend=x.baseBlend;return d;
 }
 struct NativeCapturedPlants314::State

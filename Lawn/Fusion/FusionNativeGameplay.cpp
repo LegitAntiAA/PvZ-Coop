@@ -1,4 +1,5 @@
 #include "FusionNativeSunStar1307_41.h"
+#include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateMelon964_41.h"
@@ -1284,6 +1285,7 @@ void PruneNativeMetadata(Board* board)
     Prune(board->mZombies, context->sourceZombieCursors);
     Prune(board->mZombies, context->zombieInstanceTokens);
     Prune(board->mCoins, context->equipmentCoins);
+    PruneNativeSourceUmbrellaSquash1495Batches41(board);
     PruneNativeSourceMagnetSquashFlights41(board);
     Prune(board->mPlants, context->equipmentPlants);
     if (!board->mApp->NetIsClient()) ReleaseUnusedNativeSourceZombieVisuals(board);

@@ -1,0 +1,30 @@
+{
+  "domain": "plant",
+  "kind": 1498,
+  "role": "runtime",
+  "prefab": "Resources/Plants/FumeShroom/FumeSquash/FumeSquashprefab.prefab",
+  "output": "models/ee6418f4379d4af869986131",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 23,
+    "4": 23,
+    "61": 2,
+    "50": 1,
+    "95": 1,
+    "114": 1,
+    "212": 16,
+    "210": 2
+  },
+  "status": "StrictArt",
+  "modelSha256": "2c7b0a7aacef51e7315b98f8c333888ddf7264f7ca2ce610eb7464284450afa5",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 23,
+  "sprites": 16,
+  "clips": 3,
+  "sourceInputs": 39,
+  "textureLinks": 1,
+  "seconds": 1.8607426001690328
+}

@@ -304,6 +304,7 @@ struct Variant
 
 struct Pose
 {
+    bool localAffine41=false;std::array<float,6> affine41{};
     Vector position{}, scale{1, 1, 1};
     Quaternion rotation{0, 0, 0, 1};
     bool active = true;
@@ -320,6 +321,9 @@ struct Pose
     float sortingOrder = 0;
     bool sortingOrderChanged = false;
 };
+Matrix PoseTransform41(const Pose&p)
+{auto m=Transform(p.position,p.rotation,p.scale);if(p.localAffine41){m.m[0][0]=p.affine41[0];m.m[1][0]=p.affine41[1];m.m[0][1]=p.affine41[2];m.m[1][1]=p.affine41[3];m.position[0]=p.affine41[4];m.position[1]=p.affine41[5];}return m;}
+
 
 // Retain storage, never sampled actor/model state. Each render thread owns
 // its buffers; nested DrawPose calls use an independent local fallback.
@@ -584,7 +588,7 @@ struct FusionAnimation::Impl
         std::function<void(int)> calculate=[&](int index)
         {
             if(done[index])return;
-            const auto& local=pose[index];const auto transform=Transform(local.position,local.rotation,local.scale);
+            const auto& local=pose[index];const auto transform=PoseTransform41(local);
             const int parent=nodes[index].parent;
             if(parent>=0){calculate(parent);world[index]=Multiply(world[parent],transform);active[index]=active[parent]&&local.active;}
             else{world[index]=transform;active[index]=local.active;}done[index]=true;
@@ -1299,7 +1303,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             ambiguous(options->nodeWorldPositions)||ambiguous(options->spriteReplacements)||
             ambiguous(options->spriteSortingOverrides)||ambiguous(options->sortingGroupOverrides)||
             ambiguous(options->maskSortingOverrides)||ambiguous(options->spriteEnabledOverrides)||
-            ambiguous(options->spriteColorOverrides)||ambiguous(options->nodeLocalRotations)||ambiguous(options->nodeLocalScales))return false;
+            ambiguous(options->nodeWorldTransforms41)||ambiguous(options->spriteColorOverrides)||ambiguous(options->nodeLocalRotations)||ambiguous(options->nodeLocalScales))return false;
     }
     if(options)for(const auto& color:options->spriteColorOverrides)
         for(float value:color.rgba)if(!std::isfinite(value))return false;
@@ -1443,12 +1447,12 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             if (!std::isfinite(position.x) || !std::isfinite(position.y)) return false;
             const int index=FindNode(position.nodePath.c_str());
             if(index<0)return false;
-            Matrix world=Transform(pose[index].position,pose[index].rotation,pose[index].scale);
+            Matrix world=PoseTransform41(pose[index]);
             Matrix parent=Transform(Vector{0,0,0},Quaternion{0,0,0,1},Vector{1,1,1});
             int ancestor=nodes[index].parent;
             while(ancestor>=0)
             {
-                parent=Multiply(Transform(pose[ancestor].position,pose[ancestor].rotation,pose[ancestor].scale),parent);
+                parent=Multiply(PoseTransform41(pose[ancestor]),parent);
                 ancestor=nodes[ancestor].parent;
             }
             world=Multiply(parent,world);
@@ -1458,6 +1462,13 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             pose[index].position[0]+=float((parent.m[1][1]*dx-parent.m[0][1]*dy)/determinant);
             pose[index].position[1]+=float((-parent.m[1][0]*dx+parent.m[0][0]*dy)/determinant);
         }
+    if(options)for(const auto&value:options->nodeWorldTransforms41){
+        const int node=FindNode(value.nodePath.c_str());if(node<0)return false;for(float f:value.matrix)if(!std::isfinite(f))return false;
+        Matrix parent=Transform(Vector{0,0,0},Quaternion{0,0,0,1},Vector{1,1,1});int ancestor=nodes[node].parent;
+        while(ancestor>=0){parent=Multiply(PoseTransform41(pose[ancestor]),parent);ancestor=nodes[ancestor].parent;}
+        const float det=parent.m[0][0]*parent.m[1][1]-parent.m[0][1]*parent.m[1][0];if(!std::isfinite(det)||std::abs(det)<1e-12f)return false;const auto&a=value.matrix;auto&local=pose[node];local.localAffine41=true;
+        local.affine41={(parent.m[1][1]*a[0]-parent.m[0][1]*a[1])/det,(-parent.m[1][0]*a[0]+parent.m[0][0]*a[1])/det,(parent.m[1][1]*a[2]-parent.m[0][1]*a[3])/det,(-parent.m[1][0]*a[2]+parent.m[0][0]*a[3])/det,(parent.m[1][1]*(a[4]-parent.position[0])-parent.m[0][1]*(a[5]-parent.position[1]))/det,(-parent.m[1][0]*(a[4]-parent.position[0])+parent.m[0][0]*(a[5]-parent.position[1]))/det};
+    }
     return true;
 }
 
@@ -1483,11 +1494,11 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
         // Preserve the legacy ancestor multiplication order exactly; using
         // World()[node] would reassociate floating-point products.
         int index=node;
-        Matrix transform=Transform(pose[index].position,pose[index].rotation,pose[index].scale);
+        Matrix transform=PoseTransform41(pose[index]);
         bool active=pose[index].active;
         while((index=mImpl->nodes[index].parent)>=0)
         {
-            transform=Multiply(Transform(pose[index].position,pose[index].rotation,pose[index].scale),transform);
+            transform=Multiply(PoseTransform41(pose[index]),transform);
             active=active&&pose[index].active;
         }
         pendingResult.nodeTransform={transform.m[0][0],transform.m[1][0],transform.m[0][1],transform.m[1][1],transform.position[0],transform.position[1]};

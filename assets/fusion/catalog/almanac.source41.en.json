@@ -5245,6 +5245,14 @@
       "sourceFieldsSha256": "906f5115afe23b649f150d17d5435e961efba080b8c47463ddf9b394c2aceabf"
     },
     {
+      "id": 1495,
+      "name": "Umbrella Squash",
+      "introduce": "<align=left><color=black>\"I've grown hair!\" Umbrella Squash shouted excitedly. He was the only Squash here with a thick head of hair—though soon, not anymore. \"GIVE ME BACK MY HAIR!!!!\" Umbrella Squash leaped toward the zombies in a fury, eager to avenge his hair.</color>",
+      "info": "A Squash disguised as an Umbrella Leaf; takes action once its umbrella leaves wither after repeated use.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Crush)</color>\n<color=black>Special: ① </color><color=#8B0000>Deflected projectiles crush random zombies on the field, dealing 600 damage.</color>\n<color=black>② </color><color=#8B0000>After deflecting projectiles or knockbacks 3 times, turns into a Squash and slams the nearest zombie on the lawn (lane priority).</color>\n<color=black>③ </color><color=#8B0000>Umbrella knockback: Deals no damage.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash + Umbrella Leaf</color>",
+      "cost": "",
+      "sourceFieldsSha256": "05445e6001046f848f1b55e196c5c01e03fcf1d46d0a5d4619188b20c0bb779c"
+    },
+    {
       "id": 1496,
       "name": "Melon Peashooter",
       "introduce": "<align=left><color=black>\"Everyone says you reap what you sow, but I beg to differ,\" Melon Peashooter said. \"I shall prove: sow melons, reap peas.\" He was immensely proud, believing he had overturned the foundation of biology. Yet his pride lasted only briefly; he soon realized grafted traits cannot be inherited.</color>",
@@ -5259,6 +5267,14 @@
       "introduce": "<align=left><color=black>Triple Scaredy-shroom won the Scaredy-shroom division champion in the 6th Courage Competition. Even though they couldn't pass a single test stage, at least they weren't afraid of the other two heads right beside them.</color>",
       "cost": "",
       "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
+    },
+    {
+      "id": 1498,
+      "name": "Squash-shroom",
+      "introduce": "<align=left><color=black>Despite often being reported for using physical force to settle disputes, Squash-shroom insisted he never raised a hand. He explained that at most he only sprays harmless spores; as for the Squashes most frequently witnessed jumping from his back to crush folks, he claimed they were purely hallucinations from inhaling spores.</color>",
+      "info": "Sprays fumes to attack groups of zombies, and summons Squash brothers to crush nearby targets.\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>When attacking, protrudes two Squashes dealing 20x attack power; after 2s, slams the leftmost zombie on the field (lane priority), then requires a 10s recharge.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Fume-shroom + Squash</color>",
+      "cost": "",
+      "sourceFieldsSha256": "79089003f270897cd3b2e613d059784dea4af7c4bb164b4e9534250624c682c9"
     },
     {
       "id": 1499,

@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1495,
+  "role": "preview",
+  "prefab": "Resources/Plants/Umbrellaleaf/UmbrellaSquash/UmbrellaSquashpreview.prefab",
+  "output": "models/8a1ba0c9f44e68efbde4daf3",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "b55f2d6751d207fb5fede9f235edc9bc44fece2048afd7d2c727dbdef2c135ee",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.10798990004695952
+}

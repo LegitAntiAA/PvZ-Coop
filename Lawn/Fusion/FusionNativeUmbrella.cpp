@@ -1,3 +1,4 @@
+#include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeUmbrella.h"
 #include "FusionNativeCornUmbrella41.h"
@@ -45,7 +46,7 @@ bool Live(const Plant* plant)
 bool Umbrella(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return Live(plant) && data && (IsNativeSourceBloverUmbrella1204_41(plant)||IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
+    return Live(plant) && data && (IsNativeSourceUmbrellaSquash1495_41(plant)||IsNativeSourceBloverUmbrella1204_41(plant)||IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
 }
 bool KnownAxis(NativeUmbrellaVerticalAxis axis)
 { return axis == NativeUmbrellaVerticalAxis::PlanarY || axis == NativeUmbrellaVerticalAxis::LobZ; }
@@ -63,6 +64,7 @@ bool Incoming(Projectile* projectile, Plant* attacked, const NativeUmbrellaProje
 bool Eligible(Projectile* projectile,Plant* umbrella, Plant* attacked, const NativeUmbrellaProjectileView& view,
     NativeUmbrellaEligibility eligibility)
 {
+    if(IsNativeSourceUmbrellaSquash1495_41(umbrella)&&!NativeSourceUmbrellaSquash1495CanBlock41(umbrella))return false;
     if(IsNativeSourceBloverUmbrella1204_41(umbrella))return Host(umbrella)&&Umbrella(umbrella)&&
         CanBlockNativeSourceBloverUmbrella1204_41(projectile,attacked,umbrella);
     float animatorSpeed = 0;

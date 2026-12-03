@@ -34,6 +34,8 @@ template<class IO>void Fields(IO& io,FusionAnimationDrawOptions::NodeRotation& v
 {Fields(io,v.nodePath);io.F32(v.radiansZ);io.Bool(v.replace);}
 template<class IO>void Fields(IO& io,FusionAnimationDrawOptions::NodeWorldPosition& v)
 {Fields(io,v.nodePath);io.F32(v.x);io.F32(v.y);}
+template<class IO>void Fields(IO&io,FusionAnimationDrawOptions::NodeWorldTransform41&v)
+{Fields(io,v.nodePath);for(auto&f:v.matrix)io.F32(f);}
 template<class IO>void Fields(IO& io,FusionAnimationDrawOptions::SpriteReplacement& v)
 {Fields(io,v.nodePath);Fields(io,v.spriteGuid);io.F32(v.scaleX);io.F32(v.scaleY);io.F32(v.scaleZ);io.Bool(v.overrideScale);}
 template<class IO>void Fields(IO& io,CapturedSourceOptions314& v)
@@ -43,7 +45,7 @@ template<class IO>void Fields(IO& io,CapturedSourceOptions314& v)
     CapturedList314(io,v.sortingGroupOverrides);CapturedList314(io,v.maskSortingOverrides);
     CapturedList314(io,v.hiddenNodePaths);CapturedList314(io,v.nodeActivityOverrides);
     CapturedList314(io,v.nodeRotations);CapturedList314(io,v.nodeWorldPositions);
-    CapturedList314(io,v.extraStates,128);CapturedList314(io,v.spriteReplacements);CapturedOptional314(io,v.baseBlend);
+    CapturedList314(io,v.extraStates,128);CapturedList314(io,v.spriteReplacements);CapturedOptional314(io,v.baseBlend);CapturedList314(io,v.nodeWorldTransforms41);
 }
 template<class IO>void Fields(IO& io,FrozenSourcePose314& v)
 {Fields(io,v.baseState);Fields(io,v.actionState);io.F32(v.baseSeconds);io.F32(v.actionSeconds);io.F32(v.speed);Fields(io,v.options);}

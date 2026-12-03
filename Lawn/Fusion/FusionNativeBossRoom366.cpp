@@ -1,3 +1,4 @@
+#include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeCaltropPot1372_41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeKelpMine1232_41.h"
@@ -213,7 +214,7 @@ void DrawNativeBossTools366(Board* b,Sexy::Graphics* g)
  // Existing real native hammer art; its body clock is the cursor's real R.
  auto* cursor=b->mCursorObject;if(cursor)if(auto* hammer=b->mApp->ReanimationTryToGet(cursor->mReanimCursorID)){Sexy::Graphics local(*g);local.Translate(40,99);hammer->Draw(&local);}}
 
-bool NativeSourcePlantInvincible366(const Plant* p){return p&&Invincible(p);}
+bool NativeSourcePlantInvincible366(const Plant* p){return p&&(NativeSourceSquashRemainderInvincible41(p)||Invincible(p));}
 bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool rv,std::string* error)
 {
  if(!boss||!Host(boss->mBoard)||!FusionBoss361ViewValid(view))return false;
@@ -222,6 +223,7 @@ bool PreflightNativeBossCrush366(Zombie* boss,const FusionBoss361View& view,bool
 }
 bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
 {
+ if(IsNativeSourceUmbrellaSquash1495_41(p)&&GetNativePlantData(p)->sourceUmbrellaSquash1495_41.blockCount>=3)return true;
  if(const auto*d=GetNativePlantData(p);d&&FusionUsesSource41Plant(d->kind)&&SourcePeaPultCarry41Kind(d->kind)&&d->sourcePeaPultCarry41.uncrashable)return true;
  if(IsNativeSourcePuffChomper1459_41(p))return true; // Own ordinary Crashed4DEB00 does not delegate.
  if(NativeSourceSeaNut1293Rolling41(p))return true; // Actual SeaNut.Crashed does not delegate outside status0.

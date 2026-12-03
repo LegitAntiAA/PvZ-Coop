@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionNativeCapturedSourcePlant314.h"
 #include "../../Resources.h"
 #include "../../Sexy.TodLib/FilterEffectEnum.h"
@@ -19,12 +20,13 @@ bool FrozenSourcePose314Valid(const FrozenSourcePose314&pose,std::string*error)
  const auto& p=pose;const auto text=[](const std::string& s){return s.size()<=512&&s.find('\0')==std::string::npos;};
  if(!text(p.baseState)||!text(p.actionState)||!std::isfinite(p.baseSeconds)||p.baseSeconds<0||!std::isfinite(p.actionSeconds)||p.actionSeconds< -1||!std::isfinite(p.speed)||p.speed<=0||p.speed>100||!RGBAValid(p.options.colorMultiplierRGBA)||!std::isfinite(p.options.attackSpeed)||p.options.attackSpeed<=0||!std::isfinite(p.options.rootScaleMultiplier)||p.options.rootScaleMultiplier<=0||p.options.rootScaleMultiplier>100)return reject("captured source pose");
  const auto paths=[&](const auto& xs){if(xs.size()>2048)return false;return std::all_of(xs.begin(),xs.end(),[&](const auto& x){return text(x.nodePath);});};
- if(!text(p.options.spritePathPrefix)||!paths(p.options.spriteEnabledOverrides)||!paths(p.options.spriteSortingOverrides)||!paths(p.options.sortingGroupOverrides)||!paths(p.options.maskSortingOverrides)||!paths(p.options.nodeActivityOverrides)||!paths(p.options.nodeRotations)||!paths(p.options.nodeWorldPositions)||!paths(p.options.spriteReplacements)||p.options.hiddenNodePaths.size()>2048||p.options.extraStates.size()>128)return reject("captured option bounds");
+ if(!text(p.options.spritePathPrefix)||!paths(p.options.spriteEnabledOverrides)||!paths(p.options.spriteSortingOverrides)||!paths(p.options.sortingGroupOverrides)||!paths(p.options.maskSortingOverrides)||!paths(p.options.nodeActivityOverrides)||!paths(p.options.nodeRotations)||!paths(p.options.nodeWorldPositions)||!paths(p.options.nodeWorldTransforms41)||!paths(p.options.spriteReplacements)||p.options.hiddenNodePaths.size()>2048||p.options.extraStates.size()>128)return reject("captured option bounds");
  for(const auto& s:p.options.hiddenNodePaths)if(!text(s))return reject("captured hidden path");
  const auto blend=[&](const auto& s){return text(s.outgoingState)&&std::isfinite(s.outgoingElapsedSeconds)&&s.outgoingElapsedSeconds>=0&&std::isfinite(s.incomingWeight)&&s.incomingWeight>=0&&s.incomingWeight<=1;};
  for(const auto& s:p.options.extraStates)if(!text(s.stateName)||!std::isfinite(s.elapsedSeconds)||s.elapsedSeconds<0||!std::isfinite(s.weight)||s.weight<0||s.weight>1||(s.baseBlend&&!blend(*s.baseBlend)))return reject("captured extra state");
  for(const auto& s:p.options.nodeRotations)if(!std::isfinite(s.radiansZ))return reject("captured rotation");
  for(const auto& s:p.options.nodeWorldPositions)if(!std::isfinite(s.x)||!std::isfinite(s.y))return reject("captured node placement");
+ for(const auto&s:p.options.nodeWorldTransforms41)if(!CapturedMatrix314Valid(s.matrix))return reject("captured node affine");
  for(const auto& s:p.options.spriteReplacements)if(!text(s.spriteGuid)||!std::isfinite(s.scaleX)||!std::isfinite(s.scaleY)||!std::isfinite(s.scaleZ))return reject("captured sprite replacement");
  if(p.options.baseBlend){const auto& s=*p.options.baseBlend;if(!text(s.outgoingState)||!std::isfinite(s.outgoingElapsedSeconds)||s.outgoingElapsedSeconds<0||!std::isfinite(s.incomingWeight)||s.incomingWeight<0||s.incomingWeight>1)return reject("captured base blend");}
  return true;
@@ -32,6 +34,7 @@ bool FrozenSourcePose314Valid(const FrozenSourcePose314&pose,std::string*error)
 bool CapturedSourcePlant314ViewValid(const CapturedSourcePlant314View& v,std::string* error)
 {
  const auto reject=[&](const char* s){if(error)*error=s;return false;};if(error)error->clear();
+ if(!v.pose.options.nodeWorldTransforms41.empty()&&(!FusionUsesSource41Plant(v.kind)||v.kind!=1495||v.pose.options.nodeWorldTransforms41.size()!=1||v.pose.options.nodeWorldTransforms41[0].nodePath!="leaves"))return reject("foreign runtime parent affine");
  if(!v.epoch||!v.captureToken||!v.ownerId||!v.ownerToken||!v.plantId||!v.plantToken||!CapturedMatrix314Valid(v.localPlacement)||v.reanimations.empty()||v.reanimations.size()>128||v.edges.size()>2048)return reject("captured identity/matrix/graph bounds");
   const auto text=[](const std::string&s){return s.size()<=512&&s.find('\0')==std::string::npos;};
   if(!FrozenSourcePose314Valid(v.pose,error))return false;

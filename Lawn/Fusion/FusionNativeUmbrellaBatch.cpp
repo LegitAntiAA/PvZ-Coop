@@ -1,3 +1,4 @@
+#include "FusionNativeSquashRemainder41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
@@ -324,8 +325,9 @@ bool TryActivateNativeUmbrellaBatchSkill(Plant* p)
 static bool TryInterceptNativeUmbrellaBody41(Projectile* projectile,Plant* attacked)
 {
     if(!Host(projectile)||!Live(attacked))return false;auto* d=GetNativeProjectileData(projectile);auto* context=GetNativeContext(projectile->mBoard);if(!d||!context)return false;
-    NativeUmbrellaProjectileView view{Generation(projectile),d->kind,d->specialType,d->isZombieBullet,d->hitLatched,projectile->mRow,NativeUmbrellaVerticalAxis::PlanarY};
+    NativeUmbrellaProjectileView view{Generation(projectile),d->kind,d->specialType,d->isZombieBullet,d->sourceRevision41?d->sourceBlocked41:d->hitLatched,projectile->mRow,NativeUmbrellaVerticalAxis::PlanarY};
     auto* umbrella=FindNativeUmbrellaForTarget(projectile,attacked,&view,Awake);if(!umbrella)return false;
+    if(IsNativeSourceUmbrellaSquash1495_41(umbrella))return BlockNativeSourceUmbrellaSquash1495_41(umbrella,projectile);
     if(IsNativeSourceBloverUmbrella1204_41(umbrella))return BlockNativeSourceBloverUmbrella1204_41(umbrella,projectile);
     auto& block=context->umbrellaBlocks[view.generation];auto& pose=context->umbrellaPoses[Generation(umbrella)];bool start=false;
     if(!TryNativeUmbrellaIntercept(projectile,attacked,umbrella,&view,Awake,block,pose,start))return false;

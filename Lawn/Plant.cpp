@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeSquashRemainder41.h"
 #include "Fusion/FusionNativeMagnetSquashNut5008_41.h"
 #include "Fusion/FusionNativeCornCaltrop1337_41.h"
 #include "Fusion/FusionNativeCabbageCaltrop1417_41.h"
@@ -3250,6 +3251,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourceElementWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceSquashRemainder41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceMagnetNut5008_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateExplodeCannon953_41(this)){LawnFusion::UpdateNativePlant(this);return;}
