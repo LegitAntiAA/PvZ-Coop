@@ -203,6 +203,7 @@ const FusionRecipe kRecipes[] =
     {7, 23, 1356}, // Fusion4.1 source acquisition
     {7, 25, 1158}, // FumeShroom + Magnetshroom -> MagnetFume
     {7, 26, 1369}, // Fusion4.1 source acquisition
+    {7, 28, 1346}, // Fusion4.1 source acquisition
     {7, 29, 1172}, // FumeShroom + Garlic -> GarlicFume
     {7, 30, 1453}, // Fusion4.1 source acquisition
     {7, 31, 1447}, // Fusion4.1 source acquisition
@@ -576,6 +577,7 @@ const FusionRecipe kRecipes[] =
     {27, 979, 5005}, // Fusion4.1 source acquisition
     {27, 1109, 1405}, // Fusion4.1 source acquisition
     {28, 3, 1263}, // Reviewed Fusion4.1 defender acquisition
+    {28, 7, 1346}, // Fusion4.1 source acquisition
     {28, 10, 1376}, // Reviewed source4.1 normal-card acquisition
     {28, 11, 1411}, // Fusion4.1 source acquisition
     {28, 13, 1363}, // Fusion4.1 source acquisition

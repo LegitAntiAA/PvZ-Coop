@@ -24,6 +24,7 @@
 #include "../Net/NetPresentation.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeCornFume41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeShooter267.h"
@@ -487,6 +488,9 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
         // Actual Shulkflower.TakeDamage: raw positive amount only; no base HP debit.
         if(damage>0)AddNativeSourceStarMissionCount41(p->mBoard,63,damage);return true;
     }
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&SourceCornFume41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)){
+        (void)ActivateNativeSourceCornFume41(p); // Own TakeDamage calls virtual OnClicked(null) before explicit Plant.TakeDamage.
+    }
     if(!sourceNutDamageBaseDepth41&&NativeSourcePuffChomper1459Started41(p))return true; // Own TakeDamage615CD0 after permanent startJump.
     if(!sourceNutDamageBaseDepth41&&NativeSourceUltimateCactusStopped41(p))return true;
     if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);
@@ -599,6 +603,10 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(const auto*d=GetNativePlantData(p);d&&SourceCornFume41Kind(d->kind)&&FusionUsesSource41Plant(d->kind)){
+  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;(void)ActivateNativeSourceCornFume41(p);
+  if((p=ResolveNativeAttributePlant41(key)))ApplyNativeSourcePlantBaseDamage41(p,damage,sourceType);return;
+ }
  if(SourceSnowBird4001Owned41(p)){
   NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
   GetNativePlantData(p)->sourceSnowBird4001Be41=true; // Own prefix runs even when inherited damage returns early.

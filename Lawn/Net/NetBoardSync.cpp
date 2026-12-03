@@ -190,7 +190,7 @@ bool NetFusionPlantHealthValid(const LawnFusion::NativeSnapshotFrame* frame,uint
         const auto record=std::find_if(frame->plants.begin(),frame->plants.end(),[=](const auto& r){return r.id==id;});
         if(record==frame->plants.end())return false;
         const auto& d=record->data;
-        if(LawnFusion::FusionUsesSource41Plant(d.kind))return d.sourceSnapshotMaximum41>0&&(d.sourceSnapshotHealth41>=0||LawnFusion::NativeSourcePortalNutNegativeHealth1215_41(d))&&
+        if(LawnFusion::FusionUsesSource41Plant(d.kind))return d.sourceSnapshotMaximum41>0&&(d.sourceSnapshotHealth41>=0||LawnFusion::NativeSourcePlantNegativeHealth41(d))&&
             health==(std::clamp)(d.sourceSnapshotHealth41,0,65535)&&maximum==(std::min)(65535,d.sourceSnapshotMaximum41);
         if(d.kind==255)
         {const auto rolling=std::find_if(frame->rollingPlants269.begin(),frame->rollingPlants269.end(),[=](const auto& p){return p.id==id;});
@@ -316,7 +316,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
             LawnFusion::CaptureNativeSourceJalaPuffReferences41(plant,captured);
             LawnFusion::CaptureNativeSourceTowerReferences41(plant,captured);
             if(LawnFusion::FusionUsesSource41Plant(captured.kind)){
-                captured.sourceSnapshotHealth41=LawnFusion::NativeSourcePortalNutNegativeHealth1215_41(captured)?plant->mPlantHealth:(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
+                captured.sourceSnapshotHealth41=LawnFusion::NativeSourcePlantNegativeHealth41(captured)?plant->mPlantHealth:(std::max)(0,plant->mPlantHealth);captured.sourceSnapshotMaximum41=plant->mPlantMaxHealth;
             }else captured.sourceSnapshotHealth41=captured.sourceSnapshotMaximum41=0;
             if (captured.kind != 1000 && LawnFusion::IsNativeProducerKind(captured.kind))
 				captured.productionTicks = plant->mLaunchCounter;

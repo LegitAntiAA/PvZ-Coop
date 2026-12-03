@@ -219,6 +219,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
             d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}}
     p->mMotionType=MOTION_LOBBED;
     if(source41&&!PrepareNativeProjectileSource41(d,fromType,8)){p->Die();return nullptr;}
+    if(source41&&kind==221)d.sourceBulletStatus41=sourceStatus;
     if(copiedCapture)d.sourceCapturedAttack41=true;
     if(capturedEmitter)(void)MarkNativeSourceCapturedAttack41(d,capturedEmitter);
     if(!AttachNativeProjectile(board,p,d)){p->Die();return nullptr;}
@@ -259,6 +260,11 @@ void UpdateNativeSourceWinterMelonStage41(Plant*p)
     auto*d=GetNativePlantData(p);if(!p||!d||d->kind!=957||!FusionUsesSource41Plant(957)||p->mDead)return;
     d->batchBagCount=SourceWinterMelon41Status(d->sourceAttributeCount41);
     // Virtual UpdateHealthText is presentation; canonical health is untouched.
+}
+Projectile* EmitNativeSourceMagmaButter221_41(Plant* owner,int row,float baseline,const FusionLobberLaunch&launch,int raw)
+{
+ const auto*d=GetNativePlantData(owner);if(!d||d->kind!=991||!FusionUsesSource41Plant(991))return nullptr;
+ return EmitLobberChild(owner->mBoard,row,baseline,launch,221,raw,false,0,true,991,owner,.4f,false,9);
 }
 Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,int damage,int fromType,float scale,bool melonSputter,const Plant*emitter)
 {

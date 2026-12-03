@@ -41,6 +41,7 @@
 #include "FusionBasePlantRules.h"
 #include "FusionNativeLobber.h"
 #include "FusionGeneratedKernel41Rules.h"
+#include "FusionNativeCornFume41.h"
 #include "FusionGeneratedLobber41Rules.h"
 #include "../Net/NetPresentation.h"
 #include "FusionNativeDefender.h"
@@ -355,6 +356,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1346,"plant-source41-1346","portrait-source41-1346"},
 PlantPackage{1463,"plant-source41-1463","portrait-source41-1463"},
 PlantPackage{1237,"plant-source41-1237","portrait-source41-1237"},
 PlantPackage{1232,"plant-source41-1232","portrait-source41-1232"},
@@ -3546,6 +3548,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     if(data->sourceAttack41.timeline.ready&&IsNativeSourcePotatoPuff1170_41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePotatoPuff1170Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(data->sourceAttack41.timeline.ready&&SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceCornFume41Pose(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }

@@ -41,6 +41,7 @@ Projectile* EmitNativeSourceLobberCopy41(Board*,int row,float baseline,const Fus
 bool MakeNativeSourceLobberThrowTo41(Board*,float x,float y,Zombie*,float flight,FusionLobberLaunch&);
 struct SourceAttackTimelinePose41;
 bool GetNativeSourceThrower8_41Pose(const Plant*,SourceAttackTimelinePose41&,float& potShootSpeed,float& fireSeconds);
+Projectile* EmitNativeSourceMagmaButter221_41(Plant*,int row,float baseline,const FusionLobberLaunch&,int raw);
 Projectile* EmitNativeSourceWinterMelon176_41(Board*,int row,float baseline,const FusionLobberLaunch&,int damage,int fromType,float rootScale,bool melonSputter,const Plant* actualEmitter=nullptr);
 bool TryActivateNativeGoldCabbage(Plant* plant);
 void FireNativeGoldCabbageVolley(Plant* plant);

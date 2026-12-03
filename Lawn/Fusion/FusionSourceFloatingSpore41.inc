@@ -23,12 +23,16 @@ bool MoveSourceFloatingSpore41(Projectile*p)
 {
  if(!SourceFloatingSpore41(p))return false;if(!Host(p)||p->mDead)return true;
  if(NativeShooterBatchProjectileExpired(p)){Retire(p);return true;}
- p->mVelY+=p->mAccZ;p->mPosY+=p->mVelY;
+ if(p->mBoard->mMainCounter&1)return true;
  const float x=p->mPosX+20,py=float(GetNativeFusionPixelsY(p->mBoard));
  const float land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,x,p->mRow)+50.f:float(p->mBoard->GridToPixelY(0,p->mRow)+50);
  p->mShadowY=land;
  // Actual MoveWay_throw.PositionUpdate: root below land+.5 while velocity.y<0.
- if(p->mVelY>0&&p->mPosY+20>land-.5f*py){NativeSourceThrowLandEvent17Scope41 landed(p);(void)SourceFloatingSpore41Impact(p,nullptr);}
+ if(p->mVelY>0&&p->mPosY+20>land-.5f*py){NativeSourceThrowLandEvent17Scope41 landed(p);(void)SourceFloatingSpore41Impact(p,nullptr);return true;}
+ // PositionUpdate runs before the source50Hz physics step. The stored velocity
+ // is pixels/native100Hz tick, including a real SetSpeed1369 horizontal return.
+ p->mVelY+=2.f*p->mAccZ;p->mPosX+=2.f*p->mVelX;p->mPosY+=2.f*p->mVelY;
+ p->mX=int(p->mPosX);p->mY=int(p->mPosY);
  return true;
 }
 bool SourceFloatingSpore41Collision(Projectile*p)

@@ -40,6 +40,8 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
+    if(family==NativeWorldRemainder269Family::SubMelon41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
     if(family==NativeWorldRemainder269Family::LoonNut41){
         if(!BoardValid(b)||type>=sourceLoonNut41Profiles.size()||!EnsureNativeWorldRemainder269AuxVisual(b,family,type))return false;
         for(uint16_t sound:{22,53,54,55})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;

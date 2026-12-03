@@ -49,6 +49,7 @@
 #include "FusionDefenderRules.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBatchActions.h"
+#include "FusionNativeCornFume41.h"
 #include "FusionNativeBatchActions.h"
 #include "FusionNativeWater268.h"
 #include "FusionWater268Rules.h"
@@ -1097,6 +1098,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)?ActivateNativeSourceCornFume41(plant):
                 data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
                 CanActivateNativeSourceWallNut41(plant)?ActivateNativeSourceWallNut41(plant):
