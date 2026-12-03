@@ -39,7 +39,7 @@ enum class FusionCommandKind : uint8_t
     Choose = 1, Unchoose, Mystery, Ready, Plant, Shovel, CollectSun,
     GlovePickup, GlovePlace, GloveCancel, ActivatePlant, MoneyPlant,
     EquipmentPickup, EquipmentUse, EquipmentCancel, CannonAim,
-    DroppedCardPickup,DroppedCardPutDown,DroppedCardPlant,AdventureRewardCollect,BossHammer366,BossTrophy366,TowerUpgradeBasic41,TowerUpgradeBranchA41,TowerUpgradeBranchB41,TowerShoot41,SourceMissionSubmit41,SourceNpcCard22_41,SourceHammerHit19_41,SourceHammerType19_41,SourceNextWave45_41
+    DroppedCardPickup,DroppedCardPutDown,DroppedCardPlant,AdventureRewardCollect,BossHammer366,BossTrophy366,TowerUpgradeBasic41,TowerUpgradeBranchA41,TowerUpgradeBranchB41,TowerShoot41,SourceMissionSubmit41,SourceNpcCard22_41,SourceHammerHit19_41,SourceHammerType19_41,SourceNextWave45_41,SourceIFVAim961_41
 };
 
 // The connection supplies the sender. Prices, ownership and RNG results are

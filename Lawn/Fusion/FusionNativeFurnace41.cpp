@@ -171,7 +171,7 @@ bool HasSuperFurnace(const NativePlant41Key& key,int column,int row,bool& found)
         const auto* d=GetNativePlantData(p);if(!d||p->mDead)continue;
         // The primary predicate is 'a is SuperFurnace', not PineNut1227.
         // All nine AdvancedFurnuce kinds are not SuperFurnace subclasses.
-        if(d->kind==1234&&std::abs(p->mPlantCol-column)<=1&&std::abs(p->mRow-row)<=1) {
+        if((d->kind==1234||d->kind==5004)&&std::abs(p->mPlantCol-column)<=1&&std::abs(p->mRow-row)<=1) {
             // A future1234 admission must supply its own concrete backend;
             // presence is refused until then rather than aliased by name.
             if(!FusionUsesSource41Plant(d->kind))return false;
@@ -274,6 +274,7 @@ bool UpdateNativeFurnaceAwards41(Board* board,float delta) {
     const auto* context=GetNativeContext(board);if(!context)return false;
     NativePlant41Key lifetime; lifetime.app=board->mApp;lifetime.board=board;
     lifetime.epoch=context->epoch;lifetime.lifetimeSerial=GetNativeContextLifetimeSerial41(board);
+    if(!UpdateNativeSourceFurnaceEssenceWaits5004_41(board,delta)||!BoardCurrent(lifetime))return false;
     Plant* p=nullptr;
     while(BoardCurrent(lifetime)&&board->IteratePlants(p)) {
         const auto* data=GetNativePlantData(p);
@@ -305,4 +306,5 @@ NativeFurnace41Result UpdateNativeFurnace41(Plant* p,const NativeFurnace41Frame&
     return NativeFurnace41Result::Refused;
 }
 #include "FusionSourceSuperFurnace1234_41.inc"
+#include "FusionSourceUltimateFurnace5004_41.inc"
 }

@@ -1,3 +1,4 @@
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeSolarLunar41.h"
@@ -465,6 +466,7 @@ bool UpdateNativeWorldRemainder269Aux(Projectile* p)
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41)return UpdateNativeSourceUmbrellaSquash1495Projectile41(p);
     if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return UpdateNativeSourceMagnetNutVisual5008_41(p);
+    if(s->family==NativeWorldRemainder269Family::IFVWingman961_41)return UpdateNativeSourceIFVWingman961_41(p);
     if(s->family==NativeWorldRemainder269Family::CattailLourFly41)return UpdateNativeSourceCattailLourFly926_41(p);
     if(s->family==NativeWorldRemainder269Family::SolarLunar41)return UpdateNativeSourceSolarLunarAux41(p);
     if(s->family==NativeWorldRemainder269Family::CannonExplodeSplat41)return UpdateNativeSourceCannonExplodeSplat41(p);

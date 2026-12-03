@@ -6,7 +6,7 @@ namespace {
 // Source constant costs from exact nine ingredient DataAssets; ordinary
 // world profile only. Actual non-default price/stat mutation is not guessed.
 constexpr SourceFurnace41Profile profiles[]={
- {35,-1,0,false},{1234,1227,125,true},{1223,36,125,true},{1224,33,100,true},
+ {35,-1,0,false},{5004,-1,0,true},{1234,1227,125,true},{1223,36,125,true},{1224,33,100,true},
  {1225,37,50,true},{1226,38,75,true},{1265,39,50,true},
  {1480,40,100,true},{1481,41,25,true},{1482,42,150,true},{1483,43,150,true}};
 int32_t Fuel(int32_t cost){return static_cast<int32_t>(static_cast<float>(cost)*.34f);}
@@ -14,6 +14,7 @@ int32_t Fuel(int32_t cost){return static_cast<int32_t>(static_cast<float>(cost)*
 const SourceFurnace41Profile* FindSourceFurnace41Profile(uint16_t kind){for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;}
 bool SourceFurnace41StateValid(uint16_t kind,const SourceFurnace41State& s) {
  const auto* p=FindSourceFurnace41Profile(kind);if(!p||!std::isfinite(s.awardElapsed)||s.awardElapsed<0.f||s.awardElapsed>=1.f)return false;
+ if(kind==5004)return s.consumedIngredient==-1&&!s.awardActive&&!s.awardElapsed&&!s.awardInitialNativeTick;
  if(!p->advanced)return s.consumedIngredient==-1&&!s.awardActive&&s.awardElapsed==0.f&&!s.awardInitialNativeTick;
  if(s.consumedIngredient!=-1&&s.consumedIngredient!=p->ingredient)return false;
  return s.awardActive||(s.awardElapsed==0.f&&!s.awardInitialNativeTick);

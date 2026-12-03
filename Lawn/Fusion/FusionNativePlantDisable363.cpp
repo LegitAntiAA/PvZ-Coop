@@ -113,12 +113,15 @@ bool ActivateNativeManualPlant363(Plant*p)
  --d->sourceManualDisableCount41;
  if(!d->sourceManualDisableCount41&&d->disable363.empty()){RestoreIntervals(p);ApplyNativePlantDisable363Color(p);}return true;
 }
+bool NativeSourcePlantAnimatorStopped36341(const Plant*p)
+{return p&&!p->mDead&&GetNativePlantData(p)&&(NativePlantDisabled363(p)||p->mIsAsleep);}
 bool ForceActivateNativeSourcePlant36341(Plant*p)
 {
  if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;
  auto*d=GetNativePlantData(p);if(!FusionUsesSource41Plant(d->kind))return false;
- if(!NativePlantDisabled363(p))return true;
+ if(!NativeSourcePlantAnimatorStopped36341(p))return true;
  d->sourceManualDisableCount41=0;d->disable363.clear();
+ if(p->mIsAsleep){p->SetSleeping(false);p->mWakeUpCounter=0;}
  RestoreIntervals(p);ApplyNativePlantDisable363Color(p);ReconcileNativePlantDisables363(p->mBoard);return true;
 }
 bool CanDisableNativePlant363(const Plant* p)

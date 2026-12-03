@@ -1,3 +1,5 @@
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeKelpRemainder41.h"
 #include "FusionNativeThornsAloes1409_41.h"
@@ -649,6 +651,7 @@ bool SourcePuffShooter41Target(const Projectile* p,Zombie*z)
 {
  if(const auto*physical=GetNativeProjectileData(p);physical&&NativeSourceProjectilePhysicalMode41(*physical))return NativeSourceCurrentMovementCanHit41(p,z);
  const auto*d=GetNativeSourceZombieData(z);
+ if(IsNativeSourceIFVIronPea90_41(p))return d&&!z->mDead&&z->mBoard==p->mBoard&&!z->mMindControlled&&GetNativeFusionZombieHealth(z)>0&&(z->mRow==p->mRow||d->kind==44||d->kind==46)&&(GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z))||GetNativeFusionZombieStatus(z)==7);
  return d&&z->mBoard==p->mBoard&&!z->mDead&&z->mRow==p->mRow&&!z->mMindControlled&&
   d->collisionLayer41==MiasmaSourceLayer41::Zombie&&GetNativeFusionZombieHealth(z)>0&&SourcePuffShooter41Status(GetNativeFusionZombieStatus(z));
 }
@@ -1828,6 +1831,7 @@ bool NativeShooterBatchProjectileExpired(const Projectile* p)
 }
 bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
+    if(MoveNativeSourceIFVIronPea90_41(p))return true;
     if(MoveHamburger243Projectile41(p))return true;
     if(MoveJala312Projectile41(p))return true;
     if(MoveWatercan16441(p))return true;
@@ -2154,6 +2158,7 @@ bool ApplyNativeSuperCherryProjectileImpact(Projectile* p,Plant* attacked,bool p
 
 bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
 {
+    if(CollideNativeSourceIFVIronPea90_41(p))return true;
     if(CollideHamburger243Projectile41(p))return true;
     if(CollideJala312Projectile41(p))return true;
     if(CollideWatercan16441(p))return true;
@@ -2195,6 +2200,8 @@ bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
     }
     return true;
 }
+#include "FusionSourceIFVIronPea90_41.inc"
+
 }
 
 namespace LawnFusion {void ResumeNativeSourceSniperGatling309_41(Board*b,const SourceDelayedAction41&a){ResumeSniper309_41(b,a);}}

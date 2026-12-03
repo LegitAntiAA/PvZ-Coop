@@ -1,3 +1,13 @@
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionSourceCabbageFume1369_41.h"
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeShooterTiming.h"
+#include "FusionNativeLobber.h"
+#include "FusionNativeZombieVisual.h"
+#include "FusionNativeEffects269.h"
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionSourceKnockBack41.h"
 #include "FusionNativeShooterTiming.h"
@@ -987,4 +997,6 @@ bool ApplyNativeFireActionProjectileImpact(Projectile* p,Zombie* z)
         p->mNetId,d->kind,z->mNetId,d->specialType,d->damage,p->mBoard->mMainCounter);
     return true;
 }
+#include "FusionSourceIFVBlover961_41.inc"
+
 }

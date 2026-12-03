@@ -147,6 +147,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 912:return SEED_BLOVER;
     case 1178:return SEED_TORCHWOOD;
     case 1082:case 1084:case 920:return SEED_BLOVER;
+    case 961:if(FusionUsesSource41Plant(961))return SEED_BLOVER;break;
     case 998:if(FusionUsesSource41Plant(998))return SEED_BLOVER;break;
     case 1244:if(FusionUsesSource41Plant(1244))return SEED_BLOVER;break;
     case 1093:case 1094:case 1095:case 1104:return SEED_STARFRUIT;
@@ -351,7 +352,7 @@ bool IsNativeBasePlantKind(FusionPlantId kind)
     if(SourceGiftUtility41Kind(kind)&&FusionUsesSource41Plant(kind))return true;
     if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return true; // Actual standalone source239/361 cards; genuine receiver already admitted.
     if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return true;
-    if((kind==35||kind==1234)&&FusionUsesSource41Plant(kind))return true;
+    if((kind==35||kind==1234||kind==5004)&&FusionUsesSource41Plant(kind))return true;
     return (kind==36&&FusionUsesSource41Plant(kind))||kind==250||kind==243||kind==248||kind==256||kind==241||kind==244||kind==245||kind<=15||kind==25 || kind == 33 || kind == 16 || kind == 17 || kind == 18 || kind == 19 || kind == 30 ||
         kind == 20 || kind == 21 || kind == 22 || kind == 23 || kind == 24 || kind == 26 || kind == 27 || kind == 28 || kind == 29 || kind == 31 || kind == 32;
 }

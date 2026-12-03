@@ -1,4 +1,5 @@
 #include "FusionSourceCattailLour926_41Rules.h"
+#include "FusionSourceIFVBlover961_41Rules.h"
 #include "FusionSourceSolarLunar41Rules.h"
 #include "FusionSourceSquashRemainder41Rules.h"
 #include "FusionSourceMagnetSquashNut5008_41Rules.h"
@@ -37,7 +38,7 @@ struct NativeWorldRemainder269BoardState
     int passiveDeadline=0,activeDeadline=0,ultimateDeadline=0;
     std::vector<NativeWorldRemainder269Pending> pending;
 };
-enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41,LoonNut41,LittleSquash41,SubMelon41,GoldSquashShadow41=15,FireOcean41=16,MagnetSquashNutVisual5008_41=17,CannonExplodeSplat41=18,UmbrellaSquashProjectile1495_41=20,SolarLunar41=21,CattailLourFly41=22};
+enum class NativeWorldRemainder269Family:uint8_t {LourFly,Meteorite,JumpSun41,Radiation41,ConnectPortal41,WinterCloud41,SquashResidue41,LittleCabbageSquash41,PortalCornBlackHole41,Tentacle960_41,FlyingDragon979_41,PotatoSeed41,LoonNut41,LittleSquash41,SubMelon41,GoldSquashShadow41=15,FireOcean41=16,MagnetSquashNutVisual5008_41=17,CannonExplodeSplat41=18,UmbrellaSquashProjectile1495_41=20,SolarLunar41=21,CattailLourFly41=22,IFVWingman961_41=23};
 struct NativeWorldRemainder269AuxState
 {
     NativeWorldRemainder269Family family=NativeWorldRemainder269Family::LourFly;
@@ -68,6 +69,7 @@ struct NativeWorldRemainder269AuxState
     SourceCannonExplodeSplat41State cannonExplodeSplat41;
     SourceSolarLunar41State solarLunar41;
     SourceCattailLourFly926_41State lourFly926_41;
+    SourceIFVWingman961_41State ifvWingman961_41;
     SourceGoldSquashShadow41State goldSquashShadow41;
     SourceMagnetNutVisual5008_41 magnetNutVisual5008_41;
     SourceUmbrellaSquash1495Projectile41 umbrellaSquash1495_41;

@@ -1,3 +1,4 @@
+#include "FusionSourceUltimateFurnace5004_41Rules.h"
 #include "FusionSourceSuperFurnace1234_41Rules.h"
 #include "FusionSourcePinkOnion973_41Rules.h"
 #include "FusionSourceBigSpike1487_41Rules.h"
@@ -335,6 +336,7 @@ struct NativePlantData
     SourceAttributeClock41 sourceAttribute41;
     int32_t sourceCattailLourCount926_41=0;
     int32_t sourceAttributeCount41=0;
+    int32_t sourceStoredDamage980_41=0; // Actual UltimateBamboo.storedDamage270; signed unchecked I32, conditional4B.
     int32_t sourceGoldCaptured1150_41=0; // Actual GoldMagnet.count270; conditional4B, independent of graph events.
     float sourcePumpkinSupplyTimer41=0; // Actual1327 supplyTimer; its own FIFO update owns the timer.
     float sourceHypnoPumpkinTimer41=0; // Actual967 hypnoTimer, separate from AttributeCountdown.
@@ -363,7 +365,9 @@ struct NativePlantData
     float sourceSkillRemaining41=0; // Actual Plant.theSkillCountdown.
     bool sourceStarUp41=false; // Actual Plant.starUp; set only after its virtual OnStarUp accepts.
     int32_t sourcePlantStage41=0; // Actual Plant.thePlantStage; distinct from crack appearance.
+    NativeWorldRemainder269Reference sourceIfvWingman961_41;bool sourceIfvStartPending961_41=false;
     SourceFurnace41State sourceFurnace41;
+    SourceUltimateFurnace5004_41State sourceUltimateFurnace5004_41;
     float sourceFurnaceShootTimer1234_41=0; // Actual SuperFurnace.timer278; conditional4B.
     bool sourceFurnaceStartPending1234_41=false; // Real Unity Start, before the first own Update.
     SourceBigSpikes1487_41 sourceBigSpikes1487_41;
@@ -416,6 +420,7 @@ inline bool NativeSourcePlantNegativeHealth41(const NativePlantData& d)
 {return NativeSourcePortalNutNegativeHealth1215_41(d)||(FusionUsesSource41Plant(d.kind)&&d.kind==1346);}
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
+    if((!FusionUsesSource41Plant(data.kind)||data.kind!=980)&&data.sourceStoredDamage980_41)return false;
     if((FusionUsesSource41Plant(data.kind)&&data.kind==926)?(data.sourceCattailLourCount926_41<0||data.sourceCattailLourCount926_41>101):data.sourceCattailLourCount926_41!=0)return false;
     if(!SourceLittleSquashRef41Valid(data.sourceLittleSquash1202_41)||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=1202)&&(data.sourceLittleSquash1202_41.id||data.sourceLittleSquash1202_41.token)))return false;
@@ -446,7 +451,9 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 }
 inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 {
-    if(!std::isfinite(d.sourceFurnaceShootTimer1234_41)||d.sourceFurnaceShootTimer1234_41<0||d.sourceFurnaceShootTimer1234_41>15||((!FusionUsesSource41Plant(d.kind)||d.kind!=1234)&&(d.sourceFurnaceShootTimer1234_41!=0||d.sourceFurnaceStartPending1234_41)))return false;
+    if((!d.sourceIfvWingman961_41.id)!=(!d.sourceIfvWingman961_41.token)||((d.kind!=961||!FusionUsesSource41Plant(961))&&(d.sourceIfvWingman961_41.id||d.sourceIfvWingman961_41.token||d.sourceIfvStartPending961_41)))return false;
+    if(!SourceUltimateFurnace5004FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceUltimateFurnace5004_41))return false;
+    if(!std::isfinite(d.sourceFurnaceShootTimer1234_41)||d.sourceFurnaceShootTimer1234_41<0||d.sourceFurnaceShootTimer1234_41>15||((!FusionUsesSource41Plant(d.kind)||(d.kind!=1234&&d.kind!=5004))&&(d.sourceFurnaceShootTimer1234_41!=0||d.sourceFurnaceStartPending1234_41)))return false;
     if(!SourceBigSpikes1487Valid41(d.sourceBigSpikes1487_41)||((!FusionUsesSource41Plant(d.kind)||d.kind!=1487||!d.sourceAttack41.timeline.ready)&&d.sourceBigSpikes1487_41!=SourceBigSpikes1487_41{}))return false;
     if(!SourceCabbageCaltrop1417PayloadValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCabbageCaltrop1417_41)||
        (!d.sourceAttack41.timeline.ready&&d.sourceCabbageCaltrop1417_41!=SourceCabbageCaltrop1417Payload41{}))return false;
@@ -671,7 +678,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     }
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     if(FusionUsesSource41Plant(d.kind)&&SourceCornFume41Kind(d.kind))return s.baseDamage==(d.kind==991?300:40)&&(d.kind==991?(d.batchMode==0||d.batchMode==25):!d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&d.shootSeconds==-1&&(d.kind==991?(std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=1):!d.idleSeconds)&&SourceCornFume41AttackValid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==961)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceIFVBlover961AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1369)return SourceCabbageFume1369Attack41Valid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==5004&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateFurnace5004AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1234&&s.policy!=SourcePlantAttack41Policy::Unbound)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceSuperFurnace1234AttackValid41(s,d.batchShotCount);
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;

@@ -1301,6 +1301,14 @@
       "sourceFieldsSha256": "2540f6b081d90a7ab64f4f2c34ddea47d4b5090dc86290b04ad992118318d4a8"
     },
     {
+      "id": 961,
+      "name": "Buck-strike Squadron",
+      "introduce": "<align=left><color=black>After installing the latest magnetic suspension devices, the Buck-strike Squadron finally became a precision strike team. Due to technical limitations, they can no longer use heavy weapons and must rely on machine guns, but their resolve to hit zombies with speed and freedom remains unchanged.</color>",
+      "info": "Buck-strike Squadron controls highly mobile Buck-shroom unit that drowns the zombies in a copious amount of metal projectiles!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable With Buck-shroom Squad's Modifier</color>\n<color=black>Toughness: </color><color=#8B0000>6000</color>\n<color=black>Damage: </color><color=#8B0000>80 (240 after unlock condition Modifier)×3/0.16s</color><color=#8B0000></color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Buck-shroom Squad.\n<color=black>•</color> Clicking the Blover Controller allows deployment of a Buck-strike unit in any chosen tile to its left. Hold Ctrl to deploy all units simultaneously.\n<color=black>•</color> When there are zombies in the chosen tile or its adjacent tiles, the Buck-strike unit fires small Iron Peas, causing knockback and additional damage equal to the target's Type 2 armor HP.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Attack damage ×3\n2. Attack damage ×3 | Buck-strike Squadron Subspecies Unlocked</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Magnet-shroom <-> Blover</color>\n",
+      "sourceFieldsSha256": "e9ee728df54aa23c8f6144cb2d0792746ce8bbae078d996d1c3ed75f78e41d5b"
+    },
+    {
       "id": 962,
       "name": "Phoenix Drone",
       "introduce": "<align=left><color=black>\"It's time to live up to my name,\" said the Phoenix Drone. For years he was trapped on the ground, but now he can finally soar like a true phoenix. Though slightly frustrated that the Cherrybomber Drone beat him to it, conquering the skies is still a joy.\n\n-Written by Medineer Gaming</color>",
@@ -1443,6 +1451,14 @@
       "info": "Dragonbreath Torcher breathes fire, summons dragons, and blasts zombies away in a lively spectacle!\n\n<color=#4A2900>Usage Conditions: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>200</color>\n<color=black>Range: </color><color=#8B0000>5 Tiles Forward</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Breathes fire every 4s that covers a 5 tile range, dealing fire damage every 0.02s to all zombies it hits (including flying enemies) and triggering knockback and a small cherry explosion every 0.2s.\n<color=black>•</color> When they stop breathing, Dragonbreath Torcher will summon a mini flying Bamboom that knocks zombies back and triggers a small cherry explosion to every zombie it hits every 0.02s. Can also target flying enemies.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Explosion frequency ×2  | Pyroboros Pot Subspecies Unlocked\n2. Each zombie hit by Dragonbreath Torcher's fire breath increases the damage of the next hit of that same attack by 1%, stacking up to 400%</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Bamboom + Pepper Popper</color>\n",
       "sourceFieldsSha256": "14523172e38a318aa204606106b2d37bb79505beab4bb0b7ee6c22c29937fe33"
+    },
+    {
+      "id": 980,
+      "name": "Soulrender Bamboo",
+      "introduce": "<align=left><color=black>In the snowy plains, you'll often see the Soulrender Bamboo poking through thick snow. It's the winter vitality of the plains, growing a little more each day. As a sidenote, he absolutely loves drawing faces on Lifereaver Spruce while he naps.</color>",
+      "info": "Soulrender Bamboo tears zombies to shreds at the cost of some of its health if they dare touch.\n\n<color=#4A2900>Usage Conditions: Odyssey Mode | Unlockable with Lifereaver Spruce</color>\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Lifereaver Spruce. Other plants cannot absorb damage for Soulrender Bamboo.\n<color=black>•</color> Immune to crush, knockback, and freeze from Snowballs or Blizzards. Restores 1% max HP when hit by Snowball, Snow Fork, or Blizzard effects.\n<color=black>•</color> When HP/Shield is below 1× Toughness, restores 10% Toughness per 1.5s and gains a Shield equal to 10% toughness.\n<color=black>•</color> On contact with zombies with less than 10× its own HP, deals 10× Soulrender Bamboo's own HP in damage and takes 1× its own HP as self-damage.\n<color=black>•</color> Records incoming damage. While record damage > 0, takes 1% Toughness damage every 0.02s and deducts the same amount from the record. If record damage > 1M, this damage is increased. Ice-shroom effect clears the record.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Now receives only 1/3 incoming damage\n2. HP and Shield recovery ×2</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Spruce Sharpshooter <-> Bamblock</color>\n",
+      "sourceFieldsSha256": "ec30396bc6df9b945a967ad29396b68d652912d754b251fb764a2c39475f146d"
     },
     {
       "id": 981,
@@ -5611,6 +5627,14 @@
       "info": "Sea-greed Zombox summons an undead crew on land, allowing plants to expand their full-field offensive coverage.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Kelptain Goldbeard</color>\n<color=black>Damage: </color><color=#8B0000>40×3/5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Kelptain Goldbeard. Does not block zombies.\n<color=black>•</color> Any Tingle Kelp generated while it is on the lawn bursts into Greed Kelp projectiles instead.\n<color=black>•</color> Before each attack, spawns a Gold-box Zombie. If it is defeated within 10s, it will burst into 3 Greed Kelp projectiles.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Gain 1% Attack Speed for every 1000 points owned\n2. Point reward cap from defeating Gilded zombies is doubled | Using a Zombie Giftbox on an empty tile has a chance to spawn a seed packet for Sea-greed Zombox</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Plant Giftbox <-> Zombie Giftbox</color>\n",
       "sourceFieldsSha256": "c2c4a467150a10336a59d2e4cbf44f8b3770d36a6af056715c0d7d2db7e73f4d"
+    },
+    {
+      "id": 5004,
+      "name": "Firnessence Panacea",
+      "introduce": "<align=left><color=black>The entrance to the ice sculpture exhibition has always displayed a sign saying \"Zombies Not Allowed.\" But after Firnessence Panacea attended one time, the sign was changed to \"Zombies and Firnaces Not Allowed.\"</color>",
+      "info": "Firnessence Panacea rapidly thaws nearby plants while providing healing and the aura of the snowy plains.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying, has a 3×3 protection range. When planted or moved and its protection range overlaps with that of another Firnessence Panacea, drops itself as a seed packet.\n<color=black>•</color> For protected plants: reduces Freeze duration by 75%; when Glaciation is removed, it is always considered to have been removed by plants.\n<color=black>•</color> Essence Storage: Stores 1 Essence every 15s and 1 Essence when affected by Ice-shroom (up to 3).\n<color=black>•</color> Essence Usage: Automatically uses 1 Essence every 3s, If Essence storage is already full, or if a protected plant meets any of the following conditions, uses 1 stored Essence:\n-Frozen or Glaciated\n-HP below 1/3\n-Curse stacks exceed 2/3 of its HP\n<color=black>•</color> Essence Effects on discharge:\n-Immediately removes Freeze or Glaciation from 1 plant in range\n-Deals 500 damage to Ice blocks in range\n-Grants Snow plants in range 10 stacks of Ice Charge\n<color=black>•</color> Essence Effects on landing:\n-Restores 100 HP to all plants in range\n-Grants Snow plants in range 100 Shield\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Essence increases plants' max HP by 0.2% of their base Toughness for the current round\n2. Essence Healing & Shield power ×2 | Number of Freeze & Glaciation removals ×3 | Automatic Essence recovery speed ×2</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Firnurse + Aloe Nivea</color>\n",
+      "sourceFieldsSha256": "52065a976bf0534cd038feab8295d1a4f58ca3903a56aafe02db2973fd489042"
     },
     {
       "id": 5005,

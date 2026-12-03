@@ -10,6 +10,8 @@ namespace LawnFusion
 struct NativePlantDisable363State
 {uint32_t epoch=0;int lastTick=-1;std::array<uint32_t,8> clocks{};};
 bool NativePlantDisabled363(const Plant*);
+// Native adapter of the actual Source Animator.speed==0 predicate.
+bool NativeSourcePlantAnimatorStopped36341(const Plant*);
 bool CanDisableNativeManualPlant363(const Plant*);
 bool DisableNativeManualPlant363(Plant*); // Actual TryBeDisable(0,false).
 bool ActivateNativeManualPlant363(Plant*); // Matching TryBeActive(false), shared total count.

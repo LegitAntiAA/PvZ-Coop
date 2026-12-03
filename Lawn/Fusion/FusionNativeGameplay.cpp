@@ -1,3 +1,4 @@
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativePinkOnion973_41.h"
 #include "FusionNativeSunStar1307_41.h"
 #include "FusionNativeSquashRemainder41.h"
@@ -1091,7 +1092,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
         return HandleNativeDroppedCard269Command(board,slot,command.action==FusionCommandKind::DroppedCardPickup?NativeDroppedCard269Action::Pickup:
             command.action==FusionCommandKind::DroppedCardPutDown?NativeDroppedCard269Action::PutDown:NativeDroppedCard269Action::Plant,command);
     if(command.action==FusionCommandKind::EquipmentPickup||command.action==FusionCommandKind::EquipmentUse||
-        command.action==FusionCommandKind::EquipmentCancel||command.action==FusionCommandKind::CannonAim)
+        command.action==FusionCommandKind::EquipmentCancel||command.action==FusionCommandKind::CannonAim||command.action==FusionCommandKind::SourceIFVAim961_41)
         return HandleNativeTools268Command(board,slot,command);
     if (command.action == FusionCommandKind::Plant) return PlantPacket(board, *context, slot, command);
     if (command.action == FusionCommandKind::ActivatePlant || command.action == FusionCommandKind::MoneyPlant || IsNativeSourceTowerCommand41(command.action))

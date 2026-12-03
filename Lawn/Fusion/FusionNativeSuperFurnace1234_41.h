@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionNativeUltimateFurnace5004_41.h"
 class Plant;
 namespace LawnFusion {
 struct SourceAttackTimelinePose41;

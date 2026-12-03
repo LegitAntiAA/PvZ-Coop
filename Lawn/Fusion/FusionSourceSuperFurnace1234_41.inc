@@ -8,7 +8,7 @@ bool Charge(Plant*p){
  case 37:case 1222:case 1403:case 1469:case 1470:case 1479:return ChargeNativeSnowBasic41(p);
  case 1221:return ChargeNativeSourceLotus41(p);
  case 1258:return ChargeNativeBamboo41(p);
- case 980:return false; // Its actual virtual override must be supplied with980.
+ case 980:return ChargeNativeSourceUltimateBamboo980_41(p); // Its actual virtual override must be supplied with980.
  default:break;
  }
  // Plant.Charge4CB7A0: unchecked attributeCount++, virtual UpdateText.
@@ -42,8 +42,9 @@ bool Shoot(Plant*p,FusionSourceGraph313Event event,int32_t){
  auto*data=GetNativeProjectileData(q);data->sourceParentId41=ownerNet;data->sourceParentToken41=key.instanceToken;return true;
 }
 }
-bool IsNativeSourceSuperFurnace1234_41(const Plant*p){const auto*d=GetNativePlantData(p);return d&&d->kind==1234&&FusionUsesSource41Plant(1234);}
+bool IsNativeSourceSuperFurnace1234_41(const Plant*p){const auto*d=GetNativePlantData(p);return d&&(d->kind==1234||d->kind==5004)&&FusionUsesSource41Plant(d->kind);}
 void NativeSourceSuperFurnace1234Moved41(Plant*p){
+ if(IsNativeSourceUltimateFurnace5004_41(p)){NativeSourceUltimateFurnace5004Moved41(p);return;}
  using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p)||!Host(p))return;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;std::vector<NativePlant41Key>list;if(!CaptureNativeSourcePlantListOrder41(key.board,list))return;
  bool near=false;for(const auto&other:list){auto*q=ResolveNativeAttributePlant41(other);if(q&&q!=p&&(other.kind==1234||other.kind==5004)&&std::abs(q->mPlantCol-p->mPlantCol)<=1&&std::abs(q->mRow-p->mRow)<=1){near=true;break;}}
@@ -51,6 +52,7 @@ void NativeSourceSuperFurnace1234Moved41(Plant*p){
  if(BoardCurrent(key))(void)CreateNativeDroppedCard269(key.board,1234,0,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),true);
 }
 bool InitializeNativeSourceSuperFurnace1234_41(Plant*p){
+ if(IsNativeSourceUltimateFurnace5004_41(p))return InitializeNativeSourceUltimateFurnace5004_41(p);
  using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p)||!Host(p))return false;
  if(GetNativePlantData(p)->sourceAttack41.timeline.ready)return true;
  if(!EnsureNativePlantVisuals(p->mBoard,1234)||!PrepareNativeGeneratedLobber41(p->mBoard,137))return false;
@@ -67,6 +69,7 @@ bool StartNativeSourceSuperFurnace1234_41(Plant*p){
  d->sourceFurnaceStartPending1234_41=false;NativeSourceSuperFurnace1234Moved41(p);return ResolveNativeAttributePlant41(key)!=nullptr;
 }
 bool UpdateNativeSourceSuperFurnace1234_41(Plant*p){
+ if(UpdateNativeSourceUltimateFurnace5004_41(p))return true;
  using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p))return false;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
@@ -78,6 +81,7 @@ bool UpdateNativeSourceSuperFurnace1234_41(Plant*p){
  d->idleSeconds+=.01f*d->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(key,SourceSuperFurnace1234Graph41::profile,.01f,false,Shoot);return true;
 }
 bool GetNativeSourceSuperFurnace1234Pose41(const Plant*p,SourceAttackTimelinePose41&out){
+ if(IsNativeSourceUltimateFurnace5004_41(p))return GetNativeSourceUltimateFurnace5004Pose41(p,out);
  const auto*d=GetNativePlantData(p);if(!IsNativeSourceSuperFurnace1234_41(p)||!SourceSuperFurnace1234AttackValid41(d->sourceAttack41,d->batchShotCount)||!d->sourceAttack41.timeline.ready)return false;
  const auto&profile=SourceSuperFurnace1234Graph41::profile;const auto&t=d->sourceAttack41.timeline;FusionSourceGraph313Parameters input;if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return false;
  const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&name,float&clock){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];name=s.nativeTrack;const float rate=FusionSourceGraph313Rate(s,FusionSourceGraph313Multiplier(s,input));clock=rate>0?float((double(loops)*s.duration+seconds)/rate):0;};

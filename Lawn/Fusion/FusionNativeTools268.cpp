@@ -1,3 +1,4 @@
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeTools268.h"
 #include "FusionNativeSpring940_41.h"
 #include "FusionNative.h"
@@ -28,7 +29,7 @@ namespace LawnFusion
 namespace
 {
 bool CanSelectSourceOrCannon268(const Plant*p)
-{return CanAimNativeSourceSpring940_41(p)||CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeSourceLanternSplit984_41(p)||CanAimNativeCannon268(p);}
+{return CanAimNativeSourceIFVBlover961_41(p)||CanAimNativeSourceSpring940_41(p)||CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeSourceLanternSplit984_41(p)||CanAimNativeCannon268(p);}
 bool Current(Board* b){return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(Board* b){return Current(b)&&!b->mApp->NetIsClient();}
 int LocalSlot(Board* b){return b->mApp->NetActive()&&b->mApp->mNetManager?b->mApp->mNetManager->GetMySlot():0;}
@@ -182,12 +183,14 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
 {
     auto* context=GetNativeContext(b);
     if(!Host(b)||!context||command.epoch!=context->epoch||!Active(b,slot))return false;
-    if(command.action==FusionCommandKind::CannonAim)
+    if(command.action==FusionCommandKind::CannonAim||command.action==FusionCommandKind::SourceIFVAim961_41)
     {
         auto* p=ResolvePlant(b,command.sourceId,command.sourceToken);
         if(!Playing(b,slot)||GetNativeEquipmentClaimedBy(b,slot)||GetNativeFertilize269ClaimedBy(b,slot)||context->gloveHolds[slot].plantId||
             !AllowedPlant(b,p,slot)||!CanSelectSourceOrCannon268(p))return false;
-        if(IsNativeSourceUltimateIceDoom41(p)){if(!CommitNativeSourceUltimateIceDoomTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
+        if(command.action==FusionCommandKind::SourceIFVAim961_41){if(!AimNativeSourceIFVBlover961_41(p,command.column,command.row,command.enabled))return false;}
+        else if(CanAimNativeSourceIFVBlover961_41(p))return false;
+        else if(IsNativeSourceUltimateIceDoom41(p)){if(!CommitNativeSourceUltimateIceDoomTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(CanAimNativeSourceLanternSplit984_41(p)){if(!AimNativeSourceLanternSplit984_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
         else if(CanAimNativeSourceSpring940_41(p)){if(!AimNativeSourceSpring940_41(p,command.boardTargetX,command.boardTargetY))return false;}
@@ -300,7 +303,8 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
         if(!LocalPlant(b,p,slot)||!CanSelectSourceOrCannon268(p)||!d){b->ClearCursor();return true;}
         if(!b->IsValidGridCell(b->PixelToGridX(x,y),b->PixelToGridY(x,y)))return true;
         FusionCommand command;command.action=FusionCommandKind::CannonAim;command.sourceId=p->mNetId;command.sourceToken=d->instanceToken;
-        command.boardTargetX=int16_t(x);command.boardTargetY=int16_t(y);
+        if(CanAimNativeSourceIFVBlover961_41(p)){command.action=FusionCommandKind::SourceIFVAim961_41;command.column=uint8_t(b->PixelToGridX(x,y));command.row=uint8_t(b->PixelToGridY(x,y));command.enabled=b->mApp->mWidgetManager&&b->mApp->mWidgetManager->mKeyDown[Sexy::KEYCODE_CONTROL];}
+        else {command.boardTargetX=int16_t(x);command.boardTargetY=int16_t(y);}
         if(b->mApp->SubmitNativeFusionCommand(command))Reset(cursor);return true;
     }
     if(auto* held=GetNativeEquipmentClaimedBy(b,slot))
@@ -321,7 +325,7 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
         b->ClearCursor();b->mApp->SubmitNativeFusionCommand(command);return true;
     }
     if(cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
-    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||(!IsNativeCannon268(p)&&!IsNativeSourceJalaPuff41(p)))return false;
+    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||(!IsNativeCannon268(p)&&!IsNativeSourceJalaPuff41(p)&&!CanAimNativeSourceIFVBlover961_41(p)))return false;
     if(LocalPlant(b,p,slot)&&CanSelectSourceOrCannon268(p)&&d&&!GetNativeContext(b)->gloveHolds[slot].plantId)
     {b->ClearCursor();cursor->mCobCannonPlantID=static_cast<PlantID>(b->mPlants.DataArrayGetID(p));cursor->mCursorType=CURSOR_TYPE_COBCANNON_TARGET;}
     return true;

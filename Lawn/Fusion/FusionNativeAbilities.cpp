@@ -1,3 +1,4 @@
+#include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeBigSpike1487_41.h"
 #include "FusionNativeGiftUtility41.h"
 #include "FusionNativePuffPlace41.h"
@@ -135,6 +136,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceUltimateTorch41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateTorch41(plant))plant->Die(255);return;}
     if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
@@ -485,6 +487,7 @@ void UpdateNativePlant(Plant* plant)
     if (!data) return;
     if(UpdateNativeReactive41(plant))return;
     if(!UpdateNativeSourceFreePeaTap41Clock(plant,.01f))return;
+    if(UpdateNativeSourceIFVBlover961_41(plant))return;
     if(UpdateNativeSourceSuperFurnace1234_41(plant))return;
     if(IsNativeSourceFurnace41Plant(plant))
     {

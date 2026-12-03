@@ -1,3 +1,4 @@
+﻿#include "Fusion/FusionNativeIFVBlover961_41.h"
 #include "Fusion/FusionNativePuffSquash1370_41.h"
 #include "Fusion/FusionNativeSquashRemainder41.h"
 #include "Fusion/FusionNativeMagnetSquashNut5008_41.h"
@@ -3236,6 +3237,7 @@ void Plant::UpdateBowling()
 //0x463150
 void Plant::UpdateAbilities()
 {
+    if(LawnFusion::IsNativeSourceIFVBlover961_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceBigChomper951_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceCherryBlover1244_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateTorch41(this)){LawnFusion::UpdateNativePlant(this);return;}

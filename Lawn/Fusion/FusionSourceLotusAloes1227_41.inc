@@ -81,7 +81,8 @@ bool ApplyNativeSourceLotusRecover137Land41(Projectile*shot)
  std::vector<NativePlant41Key> refs;if(!CaptureNativeSource3x3PlantOrder41(b,col,row,refs))return false;
  for(const auto&key:refs){
   if(!live())return true;p=ResolveNativeAttributePlant41(key);if(!p)continue;
-  (void)RecoverNativeSourcePlant41(p,50);
+  (void)RecoverNativeSourcePlant41(p,recoverMode==10?100:50);
+  if(recoverMode==10){if(!live())return true;p=ResolveNativeAttributePlant41(key);uint32_t tags=0;if(p&&TryGetNativeSourcePlantTags41(p,tags)&&(tags&Source41Generated::Tag41_snowPlant))(void)AddNativeSourcePlantShield41(p,100);continue;}
   // Source137 Damage5 is Firnurse recovery only; ordinary0 also grants107.
   if(recoverMode==5)continue;
   if(!live())return true;p=ResolveNativeAttributePlant41(key);if(!p)continue;
@@ -90,5 +91,6 @@ bool ApplyNativeSourceLotusRecover137Land41(Projectile*shot)
   if(TrySetSourceLotusFastShoot107_41(next))GetNativePlantData(p)->sourceAttack41=std::move(next);
   float x=0,y=0;if(p->GetShadowCenter(x,y))(void)SpawnNativeSourceEffect269(b,103,x,y,p->mRenderOrder,true);
  }
+ if(recoverMode==10)for(const auto&key:refs){if(!live())return true;p=ResolveNativeAttributePlant41(key);if(p&&NativeSourcePlantAnimatorStopped36341(p)){(void)ForceActivateNativeSourcePlant36341(p);break;}}
  if((shot=live()))shot->Die();return true;
 }

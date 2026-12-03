@@ -782,8 +782,10 @@ const FusionRecipe kRecipes[] =
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {940, 28, 991}, // Fusion4.1 source acquisition
     {941, 250, 5003}, // Fusion4.1 source acquisition
+    {942, 22, 961}, // Fusion4.1 source acquisition
     {944, 1, 974}, // Fusion4.1 source acquisition
     {945, 28, 943}, // Fusion4.1 source acquisition
+    {947, 39, 980}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
     {952, 32, 914}, // Fusion4.1 source acquisition
     {953, 26, 966}, // Fusion4.1 source acquisition

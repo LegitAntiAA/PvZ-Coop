@@ -165,11 +165,13 @@ bool HasNativeFrozenPlant41(const Board* b,int col,int row) {
 GridItem* CreateNativeSourceFrozenPlant41(Board* b,int col,int row,uint16_t kind,bool fire) {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(b)||
    !b->IsValidGridCell(col,row)||!FusionFindPlant(kind)||b->mGridItems.mSize>=b->mGridItems.mMaxSize)return nullptr;
+ uint32_t frozenOrder=0;GridItem*prior=nullptr;while(b->IterateGridItems(prior))if(!prior->mDead&&prior->mGridItemType==GRIDITEM_FUSION_FREEZED)frozenOrder=(std::max)(frozenOrder,prior->mFusionFrozen41.birthOrder);
+ if(frozenOrder==UINT32_MAX)return nullptr; // Finite wire domain; never wrap or reorder surviving source entries.
  auto*g=b->mGridItems.DataArrayAlloc();if(!g)return nullptr;
  g->mBoard=b;g->mApp=b->mApp;g->mGridItemType=GRIDITEM_FUSION_FREEZED;g->mGridItemState=GRIDITEM_STATE_NORMAL;
  g->mGridX=col;g->mGridY=row;g->mPosX=float(b->GetCellCenterX(col,row));g->mPosY=float(b->GridToPixelY(col,row)+50);
  g->mRenderOrder=Board::MakeRenderOrder(RENDER_LAYER_PLANT,row,0);g->mNetId=b->NetAllocId();
- g->mFusionFrozen41={};auto& f=g->mFusionFrozen41;f.kind=kind;f.fired=fire;f.team=fire?1:0;f.fireCount=fire?25:0;
+ g->mFusionFrozen41={};auto& f=g->mFusionFrozen41;f.kind=kind;f.birthOrder=frozenOrder+1;f.fired=fire;f.team=fire?1:0;f.fireCount=fire?25:0;
  if(fire){Zombie*z=nullptr;while(b->IterateZombies(z))if(!z->mDead){const auto*d=GetNativeSourceZombieData(z);if(d&&d->kind==259){
    // Source uses the first259's Int64 maximum health, not its level.
    f.fireCount=(int(std::pow(float(z->mBodyMaxHealth),.33000001311302185f))+50)*5;break;
@@ -191,7 +193,7 @@ bool ThawNativeFrozenPlant41(GridItem* g,uint8_t team) {
  if(!Frozen41Host(g)||team>1||g->mFusionFrozen41.set)return false;
  auto&f=g->mFusionFrozen41;f.set=true;const auto saved=f;Board*b=g->mBoard;if(saved.deathTeam==0)AddNativeSourceStarMissionCount41(b,61);const int col=g->mGridX,row=g->mGridY;const float x=g->mPosX;
  if(NativeFrozenPlant41Bamboo(saved.kind))team=0;
- Plant*p=nullptr;while(b->IteratePlants(p))if(!p->mDead){const auto*d=GetNativePlantData(p);if(d&&d->kind==1234&&std::abs(p->mPlantCol-col)<=1&&std::abs(p->mRow-row)<=1){team=0;break;}}
+ Plant*p=nullptr;while(b->IteratePlants(p))if(!p->mDead){const auto*d=GetNativePlantData(p);if(d&&(d->kind==1234||d->kind==5004)&&std::abs(p->mPlantCol-col)<=1&&std::abs(p->mRow-row)<=1){team=0;break;}}
  g->GridItemDie();
  if(team){NativeSourceZombieSpawnRequest request;request.kind=saved.fired?73:(Sexy::Rand(4)==0?85:55);request.row=row;request.positioned=true;request.shadowX=x;return SpawnNativeSourceZombie(b,request)!=nullptr;}
  NativePlantData data;data.kind=saved.kind;data.owner=saved.owner;data.packetId=saved.packet;data.randomOrigin=saved.randomOrigin;
@@ -488,6 +490,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41&&TryNativeSourceUltimateBamboo980Damage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951))damage=(std::min)(damage,8000); // Actual594540 self maker/report-1/fixfalse; incoming DamageType is retained.
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==33&&FusionUsesSource41Plant(33)&&BoundPlantDamage41(p)){
         // Actual Shulkflower.TakeDamage: raw positive amount only; no base HP debit.
@@ -603,6 +606,7 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 }
 void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==980&&FusionUsesSource41Plant(980)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Explicit self-maker override.
  if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Own virtual replaces the external maker with self; no Zombie-maker callback.
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;}
  if(NativeSourceShield43Guarding41(p)){
