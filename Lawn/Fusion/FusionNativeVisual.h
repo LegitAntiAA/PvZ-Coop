@@ -47,6 +47,10 @@ public:
     // deliberately require no source model; an unknown binding fails closed.
     bool Ensure(std::span<const uint16_t> plantKinds, std::span<const uint16_t> projectileKinds, std::string& error);
     bool EnsurePlant(uint16_t kind, std::string& error);
+    bool EnsureSourcePlantImage41(uint16_t kind,std::string& error);
+    bool DrawSourcePlantImage41(Sexy::Graphics*,uint16_t kind,float x,float y,float scale,float alpha,float seconds,bool materialPreview) const;
+    void PrepareSourcePlantImages41(Board*);
+    void DrawSourceVisualPlantPairImages41(Sexy::Graphics*,Plant*) const;
     bool EnsureProjectile(uint16_t kind, std::string& error);
     float SourceProjectileAnimationDuration41(uint16_t kind) const;
     bool SourceProjectileRect41(const Projectile*,Sexy::Rect&) const;

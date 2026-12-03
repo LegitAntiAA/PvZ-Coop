@@ -29,6 +29,7 @@
 #include "../Net/NetPresentation.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativePlantDamage.h"
+#include "FusionNativeVisualPlantPair41.h"
 #include "FusionNativeCornFume41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeShooterTiming.h"
@@ -493,6 +494,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41&&TryNativeSourceVisualPlantDamage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41&&TryNativeSourceUltimateGloom910Damage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41&&TryNativeSourceUltimateBamboo980Damage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951))damage=(std::min)(damage,8000); // Actual594540 self maker/report-1/fixfalse; incoming DamageType is retained.
@@ -612,6 +614,7 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 }
 void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
 {
+ if(TryNativeSourceVisualPlantDamage41(p,damage,sourceType,maker))return;
  if(IsNativeSourceUltimateGloom910_41(p)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Actual own virtual substitutes self before maker listeners.
  if(const auto*d=GetNativePlantData(p);d&&d->kind==980&&FusionUsesSource41Plant(980)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Explicit self-maker override.
  if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Own virtual replaces the external maker with self; no Zombie-maker callback.

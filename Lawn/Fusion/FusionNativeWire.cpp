@@ -344,6 +344,11 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
       io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.flashEvents);
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}if(!SourceTreasure1296Shape41(s))io.valid=false;
     }else if(!SourceTreasure1296Fresh41(v.sourceTreasureMine1296_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&SourceVisualPlantPair41Kind(v.kind)){auto&s=v.sourceVisualPlantPair41;if constexpr(std::is_same_v<IO,Reader>)s={};io.Bool(s.started);
+      if(v.kind==217){io.I32(s.holographicType);if(s.holographicImages.size()>65535){io.valid=false;return;}uint16_t n=uint16_t(s.holographicImages.size());io.U16(n);if constexpr(std::is_same_v<IO,Reader>){if(size_t(n)>io.b.Remaining()/2){io.valid=false;return;}s.holographicImages.resize(n);}for(auto&k:s.holographicImages)io.U16(k);}
+      else{io.F32(s.mixedElapsed);io.F32(s.centerX);io.F32(s.centerY);io.I32(s.column);io.I32(s.row);io.I32(s.result);if(s.materials.size()>65535){io.valid=false;return;}uint16_t n=uint16_t(s.materials.size());io.U16(n);if constexpr(std::is_same_v<IO,Reader>){if(size_t(n)>io.b.Remaining()/10){io.valid=false;return;}s.materials.resize(n);}for(auto&m:s.materials){io.U16(m.kind);io.F32(m.angle);io.F32(m.radius);}}
+      if(!SourceVisualPlantPairShape41(v.kind,s))io.valid=false;
+    }else if(!SourceVisualPlantPairFresh41(v.sourceVisualPlantPair41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourcePumpinerChest41Kind(v.kind)){auto&s=v.sourcePumpinerChest41;io.I32(s.maxGridCount);io.Bool(s.gambling);if(s.contains.size()>65535){io.valid=false;return;}uint16_t count=uint16_t(s.contains.size());io.U16(count);
       if constexpr(std::is_same_v<IO,Reader>){if(size_t(count)>io.b.Remaining()/2){io.valid=false;return;}s.contains.resize(count);}for(auto&kind:s.contains)io.U16(kind);
       if(v.kind==1410)FieldsSourcePumpinerDictionary41(io,s.local);else {io.F32(s.collectRemaining);io.I32(s.lastPlacedPlant);if(!SourcePumpinerDictionaryFresh41(s.local))io.valid=false;}

@@ -1,0 +1,28 @@
+{
+  "domain": "plant",
+  "kind": 14,
+  "role": "runtime",
+  "prefab": "Resources/Plants/ThreePeater/ThreePeaterprefab.prefab",
+  "output": "models/bf4a95ea5e1d2f6a6e4d7557",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 32,
+    "4": 32,
+    "61": 2,
+    "50": 1,
+    "114": 1,
+    "95": 1,
+    "212": 28
+  },
+  "status": "StrictArt",
+  "modelSha256": "34266f3ac8a9a2561eeed2b02badf831f29bcb93fd2c6cef106b8e34f4fa5b75",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 32,
+  "sprites": 28,
+  "clips": 7,
+  "sourceInputs": 75,
+  "textureLinks": 1,
+  "seconds": 0.9296299000270665
+}

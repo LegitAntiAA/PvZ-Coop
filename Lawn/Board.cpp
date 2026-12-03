@@ -2,6 +2,7 @@
 #include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTower41.h"
 #include "Fusion/FusionNativePumpinerChest41.h"
+#include "Fusion/FusionNativeVisualPlantPair41.h"
 #include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeUltimateSword24441.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
@@ -6728,6 +6729,7 @@ void Board::UpdateGameObjects()
     LawnFusion::UpdateNativePlantDisables363(this);
     LawnFusion::UpdateNativeFurnaceAwards41(this,.01f);
     LawnFusion::StepNativeSourcePumpinerChestWaits41(this);
+    if(LawnFusion::IsNativeFusionBoard(this)){auto*sourceImagePairApp41=mApp;const auto sourceImagePairLifetime41=LawnFusion::GetNativeContextLifetimeSerial41(this);const auto*sourceImagePairContext41=LawnFusion::GetNativeContext(this);const auto sourceImagePairEpoch41=sourceImagePairContext41?sourceImagePairContext41->epoch:0;LawnFusion::StepNativeSourceVisualPlantPair41(this);if(sourceImagePairApp41->mBoard!=this||LawnFusion::GetNativeContextLifetimeSerial41(this)!=sourceImagePairLifetime41||!LawnFusion::GetNativeContext(this)||LawnFusion::GetNativeContext(this)->epoch!=sourceImagePairEpoch41)return;}
     LawnFusion::UpdateNativeSourcePotBuffs41(this);
     LawnFusion::UpdateNativeSourceDelayedActions41(this);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);

@@ -413,12 +413,28 @@
       "sourceFieldsSha256": "989416f4bc1f4909e7292b5cf366ff45ca529dfcb03a4d87d15ff84335a21bd7"
     },
     {
+      "id": 217,
+      "name": "Holographic Obsidian Tall-nut",
+      "introduce": "<align=left><color=black>As a deep-rooted plant, Obsidian Tall-nut hates being constantly moved around. To avoid this, he spent a fortune to obtain a holographic projection device from Grim Arbiter; allowing him to make his holographic projections to help defend the lawn instead. Yet, he still remains puzzled: why does he feel pain whenever these holograms take damage?</color>",
+      "info": "A holographic projection of Obsidian Tall-nut.\n\n<color=black>Toughness: </color><color=#8B0000>20000</color>\n<color=black>Special:\n </color><color=#8B0000><color=black>•</color> Tall plant, anti-crush.\n<color=black>•</color> Redirects all damage to the main Obsidian Tall-nut that is being projected.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "15c84cfa08039897e79660b841a030196207ce0a5baa2f5b08f5f4e035983ec8"
+    },
+    {
       "id": 218,
       "name": "Prickly Bear",
       "introduce": "<align=left><color=black>\"If one were to go travelling, where would be a good place to go?\"\nPrickly Bear often pondered this question, although he himself laid lazily in place. He was rather delighted to help dutiful bullets fly off in all directions to seek out unique scenery themselves.",
       "info": "Prickly Bear reflects plant projectiles with a resilient body.\n\n<color=black>Special:\n</color><color=#8B0000><color=black>•</color> Alternates the direction of projectiles that come in contact with itself (left -> right, right -> left, all other directions -> left).\n<color=black>•</color> A maximum of 29 projectiles can be alternated in each 1.5s.</color>",
       "cost": "",
       "sourceFieldsSha256": "577754bea36947c64cc89bfbbe40ff7586ae69acf180978478c9a03328bd2cca"
+    },
+    {
+      "id": 221,
+      "name": "Fusion Animation",
+      "introduce": "<align=left><color=black></color>",
+      "info": "Not a plant. It's an animation of base plants fusing into an Odyssey plant. You must have the setting \"Easier Odyssey\" enabled.",
+      "cost": "",
+      "sourceFieldsSha256": "f78db97370ee38bf14945355286a573436c7c928a5e876b05acb4bf4e0b3a843"
     },
     {
       "id": 222,

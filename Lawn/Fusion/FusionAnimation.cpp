@@ -1333,6 +1333,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             ambiguous(options->maskSortingOverrides)||ambiguous(options->spriteEnabledOverrides)||
             ambiguous(options->nodeWorldTransforms41)||ambiguous(options->spriteColorOverrides)||ambiguous(options->nodeLocalRotations)||ambiguous(options->nodeLocalScales))return false;
     }
+    if(options&&options->spriteAlphaOverride41&&(!std::isfinite(*options->spriteAlphaOverride41)||*options->spriteAlphaOverride41<0||*options->spriteAlphaOverride41>1))return false;
     if(options)for(const auto& color:options->spriteColorOverrides)
         for(float value:color.rgba)if(!std::isfinite(value))return false;
     if(options)for(const auto& scale:options->nodeLocalScales)
@@ -1440,6 +1441,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
         for (const auto& color : options->spriteColorOverrides)
             if (auto* node = target(color.nodePath.c_str()))
             {node->colorRGB={color.rgba[0],color.rgba[1],color.rgba[2]};node->colorRGBChanged={true,true,true};node->alpha=color.rgba[3];node->alphaChanged=true;}
+        if(options->spriteAlphaOverride41)for(auto&node:pose){node.alpha=*options->spriteAlphaOverride41;node.alphaChanged=true;}
         for (const auto& rotation : options->nodeRotations)
             if (auto* node = target(rotation.nodePath.c_str()); node && std::isfinite(rotation.radiansZ))
             {

@@ -70,6 +70,7 @@
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativePumpinerChest41.h"
+#include "FusionNativeVisualPlantPair41.h"
 #include "FusionNativeTreasureMine1296_41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeVisual.h"
@@ -401,6 +402,8 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; bool cosmeticParticlesDeferred=false; };
 const PlantPackage plantPackages[] = {
 PlantPackage{944,"plant-source41-944","portrait-source41-944",true},
+PlantPackage{217,"plant-source41-217","portrait-source41-217"},
+PlantPackage{221,"plant-source41-221","portrait-source41-221"},
 PlantPackage{961,"plant-source41-961","portrait-source41-961"},
 PlantPackage{1244,"plant-source41-1244","portrait-source41-1244"},
 PlantPackage{300,"plant-source41-300","portrait-source41-300",true},
@@ -1593,6 +1596,11 @@ struct NativeVisuals::Impl
     static std::unique_ptr<Sexy::MemoryImage> BakePortrait(LawnApp* app, const std::filesystem::path& root, const PlantPackage& package);
     std::map<uint16_t, std::unique_ptr<Sexy::MemoryImage>> portraits;
     std::map<uint16_t, std::unique_ptr<PlantVisual>> plants;
+    struct SourcePlantImage41 {FusionAnimation animation;std::string state,axisPath;float shadowX=0,shadowY=0;std::vector<std::string>spritePaths,previewHidden;std::vector<FusionAnimationDrawOptions::ExtraState>layers;};
+    std::map<uint16_t,std::unique_ptr<SourcePlantImage41>>sourcePlantImages41;
+    struct SourceHoloImageClock41 {uint32_t token=0,epoch=0;uint64_t lifetime=0;std::vector<uint64_t>startMs;};
+    std::map<uint32_t,SourceHoloImageClock41>sourceHoloImageClock41; // LOCAL UnscaledTime presentation only.
+    std::set<uint16_t>sourceImageErrors41;
     std::map<uint16_t,size_t> capturePins314;
     std::map<uint8_t,std::unique_ptr<FusionAnimation>> equipment;
     std::unique_ptr<FusionAnimation> fertilize269,sourceRedLine41;
@@ -3264,6 +3272,7 @@ void NativeVisuals::UpdatePrewarm(Board* board)
     // Network/simulation catch-up may call this several times before the next draw.
     if (mImpl->prewarmLastDraw == board->mApp->mDrawCount) return;
     mImpl->prewarmLastDraw = board->mApp->mDrawCount;
+    PrepareSourcePlantImages41(board); // Actual referenced images, independent of speculative prewarm jobs.
     try
     {
         std::set<uint16_t> bank,live;
@@ -4909,6 +4918,7 @@ bool NativeVisuals::DrawPlant(Sexy::Graphics* graphics, Plant* plant) const
         groundY+visual.shadowY*kNativePixelsPerWorldUnit,
         kNativePixelsPerWorldUnit/100.0f, pose.baseState, pose.baseSeconds,
         pose.actionState, pose.actionSeconds, data->animationSpeed, &pose.options);
+    DrawSourceVisualPlantPairImages41(graphics,plant);
     return true;
 }
 
@@ -5664,6 +5674,7 @@ bool QueryNativeFusionField277(const Board* board,NativeFieldView277& out)
 
 namespace LawnFusion
 {
+#include "FusionSourcePlantImageVisual41.inc"
 bool NativeVisuals::CapturePlant314(Plant* p,FrozenSourcePose314& out,uint16_t& modelKind,bool& nativeArtwork,CapturedMatrix314& world,std::string& error)
 {
  const auto* data=GetNativePlantData(p);if(!mImpl||!data||p->mDead)return false;

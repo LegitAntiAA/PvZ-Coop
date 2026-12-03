@@ -73,6 +73,7 @@ struct FusionAnimationDrawOptions
     bool boxCollidersDisabled41 = false; // Actual all-Collider2D enable writer, shared by every pose/geometry query.
     bool restPoseOnly = false; // Explicit read-only pre-Animator query. DrawPose refuses it.
     std::array<int,4> colorMultiplierRGBA{255,255,255,255};
+    std::optional<float> spriteAlphaOverride41; // Image-only runtime SpriteRenderer alpha assignment, preserving sampled RGB.
     float brightnessGain = 1.0f; // Source material gain, per sprite before the next sprite.
     std::optional<float> nativeMaskClipBottom; // Explicit Miner28 native ground-plane adaptation; interaction2 only.
     float shootSpeed = 1.0f; // Source ShootSpeed, independent of Speed/attackSpeed.
