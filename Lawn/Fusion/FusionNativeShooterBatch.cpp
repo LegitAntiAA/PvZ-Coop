@@ -1226,6 +1226,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceNutGatling1423_41.inc"
 #include "FusionSourceBloverGatling41.inc"
 #include "FusionSourcePeaMineGatling41.inc"
+#include "FusionSourceIronPeaAir116_41.inc"
 #include "FusionSourceProjectileMotion41.inc"
 #include "FusionSourceGloomGatling41.inc"
 #include "FusionSourceSPThree41.inc"
@@ -1794,6 +1795,7 @@ bool LaunchNativePotatoPuff(Plant* p,int damage)
 }
 bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
+    if(IsNativeSourceIronPeaAir116_41(p))return true;
     if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind))return false;
     if(Hamburger243Projectile41(p))return true;
     if(Jala312Projectile41(p))return true;
@@ -1891,6 +1893,7 @@ bool NativeShooterBatchProjectileExpired(const Projectile* p)
 }
 bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
+    if(MoveNativeSourceIronPeaAir116_41(p))return true;
     if(MoveNativeSourceIFVIronPea90_41(p))return true;
     if(MoveHamburger243Projectile41(p))return true;
     if(MoveJala312Projectile41(p))return true;
@@ -1963,6 +1966,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 float GetNativeSourceBulletLandY41(Board*b,float x,int row){return Shooter33LandY41(b,x,row);}
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(ApplyNativeSourceIronPeaAir116Impact41(p,z))return true;
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
  NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
 
@@ -2218,6 +2222,7 @@ bool ApplyNativeSuperCherryProjectileImpact(Projectile* p,Plant* attacked,bool p
 
 bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
 {
+    if(CollideNativeSourceIronPeaAir116_41(p))return true;
     if(CollideNativeSourceIFVIronPea90_41(p))return true;
     if(CollideHamburger243Projectile41(p))return true;
     if(CollideJala312Projectile41(p))return true;

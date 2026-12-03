@@ -823,6 +823,7 @@ static constexpr FusionEntityName kFusionSource41FirstBullets[] = {
     {110, "Bullet_firePea_purple", "Bullet_firePea_purple"},
     {111, "Bullet_springMelon", "Bullet_springMelon"},
     {112, "Bullet_smallKernal", "Bullet_smallKernal"},
+    {116, "Bullet_ironPea_air", "Bullet_ironPea_air"},
     {117, "Bullet_kernal_magnet", "Bullet_kernal_magnet"},
     {118, "Bullet_butter_magnet", "Bullet_butter_magnet"},
     {119, "Bullet_kernal_portal", "Bullet_kernal_portal"},

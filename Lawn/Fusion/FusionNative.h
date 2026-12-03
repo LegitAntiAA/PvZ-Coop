@@ -1218,7 +1218,7 @@ inline bool NativeProjectileSource41FieldsValidRaw(const NativeProjectileData& d
     if(!std::isfinite(d.sourceProjectileScale41)||
        (d.sourceRevision41&&SourceUltimateMelon914Bullet41(d.kind)?d.sourceProjectileScale41!=(d.sourceBulletStatus41==9?.8f:.4f):d.sourceRevision41&&d.kind==176?(d.sourceProjectileScale41<.16f||d.sourceProjectileScale41>.4f):d.sourceRevision41&&(SourceUltimateTorchFlat41(d.kind)||SourceSquashDoomClass41(d.kind))&&(d.lastTorchId&&d.lastTorchToken||d.sourceProjectileScale41!=1.f)?d.sourceProjectileScale41<=0:d.sourceProjectileScale41!=1.f))return false;
     if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
-       ((!d.sourceRevision41||(d.kind!=8&&d.kind!=20&&d.kind!=34&&d.kind!=198&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=210&&d.kind!=234&&d.kind!=253&&d.kind!=257))&&d.sourceTrackSpeed41!=5.f))return false;
+       ((!d.sourceRevision41||(d.kind!=8&&d.kind!=20&&d.kind!=34&&d.kind!=198&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=116&&d.kind!=210&&d.kind!=234&&d.kind!=253&&d.kind!=257))&&d.sourceTrackSpeed41!=5.f))return false;
     if(d.sourceRevision41&&d.kind==210&&d.sourceTrackSpeed41>8)return false;
     if(d.sourceRevision41&&d.kind==257&&d.sourceTrackSpeed41!=10.f)return false;
     if(d.sourceAttributeCount41<0||((!d.sourceRevision41||d.kind!=97)&&d.sourceAttributeCount41))return false;
