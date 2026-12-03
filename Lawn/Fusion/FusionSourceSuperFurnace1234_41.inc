@@ -61,16 +61,16 @@ bool InitializeNativeSourceSuperFurnace1234_41(Plant*p){
  p->mState=STATE_READY;p->mStateCountdown=p->mLaunchCounter=p->mShootingCounter=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;
  return true;
 }
+bool StartNativeSourceSuperFurnace1234_41(Plant*p){
+ using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p)||!Host(p))return true;
+ auto*d=GetNativePlantData(p);if(!d->sourceFurnaceStartPending1234_41)return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
+ d->sourceFurnaceStartPending1234_41=false;NativeSourceSuperFurnace1234Moved41(p);return ResolveNativeAttributePlant41(key)!=nullptr;
+}
 bool UpdateNativeSourceSuperFurnace1234_41(Plant*p){
  using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p))return false;
  if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
- if(GetNativePlantData(p)->sourceFurnaceStartPending1234_41){
-  // Unity Start runs before the first Update, after SetPlant has returned.
-  GetNativePlantData(p)->sourceFurnaceStartPending1234_41=false;NativeSourceSuperFurnace1234Moved41(p);
-  p=ResolveNativeAttributePlant41(key);if(!p)return true;
- }
- if(!StepNativeSourceAttack41(p,.01f,1,false))return true;
+ // UpdateNativePlant already spent the common DamageOnly modifier delta.
  if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished||p->mOnBungeeState!=PlantOnBungeeState::NOT_ON_BUNGEE)return true;
  (void)AdvanceNativeAttributeClock41(p,.01f,Attribute);p=ResolveNativeAttributePlant41(key);if(!p)return true;
  auto*d=GetNativePlantData(p);d->sourceFurnaceShootTimer1234_41-=.01f;

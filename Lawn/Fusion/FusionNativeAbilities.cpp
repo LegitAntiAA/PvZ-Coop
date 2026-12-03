@@ -384,6 +384,8 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    // Real Unity Start precedes the shared Plant.Update prefix exactly once.
+    if(IsNativeSourceSuperFurnace1234_41(plant)&&!StartNativeSourceSuperFurnace1234_41(plant))return;
     UpdateNativeSourcePlantFlash41(plant);
     if(UpdateNativeSourceSpread41(plant))return;
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
