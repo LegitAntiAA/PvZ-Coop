@@ -10,7 +10,9 @@ template<bool Reading,class IO> void FieldsSourcePlantAttack41(IO& io,SourcePlan
     io.F32(s.interval);io.F32(s.speedAdder);io.F32(s.attributeSpeed);io.F32(s.countdown);io.F32(s.externalSpeed);io.F32(s.cherryFastRemaining106);io.F32(s.portalBalloonRemaining102);io.F32(s.lotusFastRemaining107);
     io.Bool(s.shootSpeedWritten);io.F32(s.shootSpeed);
     io.Bool(s.selfSpeedPresent);io.F32(s.selfSpeed);io.U8(s.damageCount);
-    for(auto& e:s.damageEntries){io.U8(e.key);io.F32(e.value);}
+    if(s.damageCount>s.damageEntries.size()){io.valid=false;return;}
+    if constexpr(Reading){if(size_t(s.damageCount)>io.b.Remaining()/5){io.valid=false;return;}s.damageEntries={};}
+    for(unsigned i=0;i<s.damageCount;++i){auto&e=s.damageEntries[i];io.U8(e.key);io.F32(e.value);}
     if(s.jalaRemaining.size()>65535){io.valid=false;return;}
     uint16_t count=uint16_t(s.jalaRemaining.size());io.U16(count);if(!io.valid)return;
     if constexpr(Reading){if(size_t(count)>io.b.Remaining()/4){io.valid=false;return;}s.jalaRemaining.resize(count);}

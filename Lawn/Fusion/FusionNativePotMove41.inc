@@ -63,7 +63,7 @@ bool PotMove41Lobber(Plant*p,const std::vector<NativePlant41Key>&cell)
 bool PotMove41ResetCabbage(const NativePlant41Key&owner,Plant*q)
 {
  // Actual type checks are PeaCabbage OR ThreeCabbage, not the Cabbage base.
- if(owner.kind!=1112||GetNativePlantData(q)->kind!=1439)return true;
+ if(owner.kind!=1112||(GetNativePlantData(q)->kind!=1439&&GetNativePlantData(q)->kind!=1499))return true;
  const auto*def=FusionFindPlant(GetNativePlantData(q)->kind);return def&&def->hasStats&&PotMove41Interval(q,def->attackIntervalSeconds);
 }
 bool PotMove41Shift(const NativePlant41Key&owner,const std::vector<NativePlant41Key>&cell,float offset,bool reset)

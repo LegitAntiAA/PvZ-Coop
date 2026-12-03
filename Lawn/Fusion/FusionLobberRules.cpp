@@ -204,6 +204,8 @@ constexpr FusionShooterTimingProfile extendedTiming[]={
     {1126,5,superEvent,1,static_cast<double>(1.1666666f),true,71},
     {1135,3,cabbageEvent,1,1,true,75}, {1135,3,cabbageEvent,1,1,true,75,"supershoot"}};
 constexpr FusionLobberProjectileTraits source41Traits[]={
+    {265,1,FusionLobberBounce::None,true,false,false,false,false,.64*2.5,.64*2.5,0,0},
+    {267,1,FusionLobberBounce::None,true,false,false,false,false,.64*2.5,.64*2.5,0,0},
     {264,1,FusionLobberBounce::None,true,false,false,false,false,.36*2.5,.36*2.5,0,0},
     {266,1,FusionLobberBounce::None,false,false,false,false,false,.36*2.5,.36*2.5,0,0},
     {268,1,FusionLobberBounce::None,true,false,false,false,false,2.2239718,1.7006075,-.003484249,-.07547948},
@@ -256,7 +258,7 @@ bool FusionSource41LobberProjectile(uint16_t kind)
 const FusionLobberProfile* FindFusionSource41LobberProfile(uint16_t kind,bool alternate)
 {for(const auto& p:source41Profiles)if(p.kind==kind&&p.alternate==alternate)return &p;return nullptr;}
 const FusionLobberProfile* FindFusionSource41LobberProjectileProfile(uint16_t kind)
-{for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
+{static constexpr FusionLobberProfile heads[]={{1496,265,PROJECTILE_MELON,300,0,0},{1499,267,PROJECTILE_CABBAGE,200,0,0}};for(const auto&p:heads)if(p.projectileKind==kind)return &p;for(const auto& p:source41Profiles)if(p.projectileKind==kind)return &p;return nullptr;}
 const FusionShooterTimingProfile* FindFusionSource41LobberTiming(uint16_t kind,const char* state)
 {if(state)for(const auto& p:source41Timing)if(p.kind==kind&&!std::strcmp(p.visualState,state))return &p;return nullptr;}
 bool FusionSource41LobberMetadataValid(uint16_t kind,int damage,int sunOnHit,ProjectileType type)

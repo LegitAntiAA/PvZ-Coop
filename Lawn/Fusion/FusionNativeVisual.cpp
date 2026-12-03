@@ -1,5 +1,6 @@
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
+#include "FusionNativePeaPult41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
@@ -344,7 +345,9 @@ PlantPackage{1293,"plant-source41-1293","portrait-source41-1293",true},
 PlantPackage{997,"plant-source41-997","portrait-source41-997"},
 PlantPackage{4000,"plant-source41-4000","portrait-source41-4000",true},
  PlantPackage{4001,"plant-source41-4001","portrait-source41-4001"},
-PlantPackage{1500,"plant-source41-1500","portrait-source41-1500"},
+PlantPackage{1496,"plant-source41-1496","portrait-source41-1496"},
+ PlantPackage{1499,"plant-source41-1499","portrait-source41-1499"},
+ PlantPackage{1500,"plant-source41-1500","portrait-source41-1500"},
 PlantPackage{1401,"plant-source41-1401","portrait-source41-1401"},
 PlantPackage{211,"plant-source41-211","portrait-source41-211"},
 PlantPackage{1250,"plant-source41-1250","portrait-source41-1250",true},
@@ -1139,6 +1142,8 @@ ProjectilePackage{71,"projectile-source41-71","idle",0.0f},
 ProjectilePackage{75,"projectile-source41-75","idle",0.0f},
 ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
 ProjectilePackage{264,"projectile-source41-264","idle",0.0f},
+ProjectilePackage{265,"projectile-source41-265","idle",0.0f},
+ProjectilePackage{267,"projectile-source41-267","idle",0.0f},
 ProjectilePackage{266,"projectile-source41-266","idle",0.0f},
 ProjectilePackage{268,"projectile-source41-268","idle",0.0f},
 ProjectilePackage{100,"projectile-source41-100","idle",0.0f,true},
@@ -3326,7 +3331,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3617,6 +3622,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.baseState=phase.state;out.baseSeconds=phase.seconds;
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
+    }
+    if(IsNativeSourcePeaPult41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourcePeaPult41Pose(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        out.options.nodeActivityOverrides.push_back({"Body/PeaHead",!data->sourcePeaPult41.headThrown});
     }
     if(IsNativeSourceMelonScaredy1500_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceMelonScaredy1500Pose41(plant,phase))return false;
@@ -4138,6 +4149,12 @@ bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) 
 }
 bool GetNativeSource41ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
+    const auto*d=GetNativeProjectileData(p);
+    if(p&&d&&d->sourceRevision41&&(d->kind==265||d->kind==267)){
+        const float radius=.32f*(std::max)(d->sourcePultSprite41.x,d->sourcePultSprite41.y);const float py=float(GetNativeFusionPixelsY(p->mBoard));
+        const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const int left=int(std::floor(x-radius*kFusionBasePixelsX)),top=int(std::floor(y-radius*py));
+        out=Sexy::Rect(left,top,int(std::ceil(x+radius*kFusionBasePixelsX))-left,int(std::ceil(y+radius*py))-top);return true;
+    }
     const auto* context=GetNativeContext(p?p->mBoard:nullptr);
     return context&&context->visuals&&context->visuals->SourceProjectileRect41(p,out);
 }
@@ -4211,6 +4228,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).
+    if(data->sourceRevision41&&(data->kind==265||data->kind==267))options.nodeLocalScales.push_back({"",{data->sourcePultSprite41.x,data->sourcePultSprite41.y,1.f}});
     if(data->sourceRevision41&&data->kind==268){options.nodeLocalScales.push_back({"Sprite",{data->sourcePultSprite41.x,data->sourcePultSprite41.y,1.f}});options.nodeRotations.push_back({"Sprite",data->sourcePultSprite41.angle+projectile->mRotation,true});}
     else if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)||(data->sourceRevision41&&FindGeneratedLobber41(data->kind))) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
     if(IsNativeCannon268Projectile(projectile))

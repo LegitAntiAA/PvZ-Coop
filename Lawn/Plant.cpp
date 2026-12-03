@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeBloverUmbrella1204_41.h"
+#include "Fusion/FusionNativePeaPult41.h"
 #include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTemporalWallNut41.h"
 #include "Fusion/FusionNativePlantwalker41.h"
@@ -1369,6 +1370,7 @@ void Plant::StarFruitFire()
 //0x45F8A0
 void Plant::UpdateShooter()
 {
+    if(LawnFusion::IsNativeSourcePeaPult41(this))return;
     if(LawnFusion::NativePlantDisabled363(this))return;
     if(LawnFusion::UpdateNativeSourceMelonFume1196(this))return;
     LawnFusion::AdvanceNativeSourceAttackCounter41(this);
@@ -3218,6 +3220,7 @@ void Plant::UpdateBowling()
 //0x463150
 void Plant::UpdateAbilities()
 {
+    if(LawnFusion::IsNativeSourcePeaPult41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if (!IsInPlay() || mBurnedCounter != -1)
         return;
 

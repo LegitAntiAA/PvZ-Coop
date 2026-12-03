@@ -1,4 +1,5 @@
 #include "FusionNativeBloverUmbrella1204_41.h"
+#include "FusionNativePeaPult41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
@@ -151,6 +152,7 @@ void NativePlantInitializedController41(Plant* plant)
         return;
     }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==935){InitializeNativeDefender(plant);return;}
+    if(IsNativeSourcePeaPult41(plant)){if(!InitializeNativeSourcePeaPult41(plant))plant->Die(255);return;}
     if(InitializeNativeSourceSpruce41(plant))return;
     if(InitializeNativeSourceSquashDrone41(plant))return;
     if(InitializeNativeBamboo41(plant))return;
@@ -352,6 +354,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceBloverUmbrella1204_41(plant))return;
     if(UpdateNativeSourceCornUmbrella41(plant))return;
     if(IsNativeSourceLanternController41(plant)){(void)UpdateNativeSourceLanternController41(plant);return;}
+    if(UpdateNativeSourcePeaPult41(plant))return;
     if(IsNativeSourceShooterController41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeShooterBatch(plant);

@@ -1,3 +1,7 @@
+#include <bit>
+#include "FusionNativePeaPult41.h"
+#include "FusionNativeWire.h"
+#include "FusionNativePlacement.h"
 #include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativePotMove41.h"
@@ -191,7 +195,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
-    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=264&&kind!=266&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
+    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=264&&kind!=265&&kind!=266&&kind!=267&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&(fromType==-1||fromType==1343))))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
@@ -258,6 +262,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 #include "FusionSourceWinterMelon957_41.inc"
 #include "FusionSourceThrower8_41.inc"
 #include "FusionSourceMelonScaredy1500_41.inc"
+#include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
@@ -311,6 +316,7 @@ const FusionShooterTimingProfile* GetNativeLobberTimingProfile(const Plant* plan
 void InitializeNativeLobber(Plant* plant)
 {
     if (!LivePlant(plant)) return;
+    if(IsNativeSourcePeaPult41(plant)){if(!InitializeNativeSourcePeaPult41(plant))plant->Die(255);return;}
     if(SourceThrower8_41(plant)){if(!InitializeNativeSourceThrower8_41(plant))plant->Die(255);return;}
     if(Winter957(plant)){if(!InitializeNativeSourceWinterMelon95741(plant))plant->Die(255);return;}
     const auto* data = GetNativePlantData(plant);
@@ -514,6 +520,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 }
 bool FireNativeLobberProjectile(Plant* plant)
 {
+    if(IsNativeSourcePeaPult41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourcePeaPult41(plant,false,q);return true;}
     if(IsNativeSourceMelonScaredy1500_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceMelonScaredy1500_41(plant,false,q);return true;}
     if (!IsNativeLobber(plant)) return false;
     if(SourceThrower8_41(plant)){(void)ShootNativeSourceThrower8_41(plant);return true;}
@@ -734,6 +741,7 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
     if(IsNativeSourcePlanarProjectile(projectile))return false; // Actual source-planar58/59 owns its movement step.
     if (!Host(projectile) || projectile->mDead) return true;
     if((IsNativeGeneratedKernel41(projectile)||IsNativeGeneratedLobber41(projectile))&&!NativeSourceDamage41WorldSupported(projectile->mBoard))return true;
+    bool peaReceiver=false;if(GetNativeProjectileData(projectile)->kind==267){SourceThrowerChild41Ref before(projectile);peaReceiver=StepNativeSourcePeaPultReceiver267_41(projectile);if(!(projectile=before.Get()))return true;}
     float x = 0, y = 0;
     if (!AdvanceFusionLobberMotion(projectile->mVelX,projectile->mAccZ,projectile->mPosX,projectile->mPosZ,projectile->mVelZ) ||
         !GetNativeLobberProjectileCenter(projectile,x,y)) { Retire(projectile); return true; }
@@ -772,6 +780,7 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
             }
         }
     }
+    if(peaReceiver)return true;
     if(kernel41)return NativeGeneratedKernel41Contact(projectile);
     if(generated41)return NativeGeneratedLobber41Contact(projectile);
     if (traits->fixedPierceLimit != 1||FusionSource41LobberProjectile(GetNativeProjectileData(projectile)->kind))

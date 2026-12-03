@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <bit>
 namespace LawnFusion
 {
 namespace
@@ -20,15 +21,21 @@ int SourceTruncate(float v)
 int Damage(const SourcePlantAttack41State& s)
 {
     if(!s.damageCount)return s.baseDamage;
-    float sum=1.f;
-    for(unsigned i=0;i<s.damageCount;++i)sum=sum+s.damageEntries[i].value;
-    return (std::max)(1,SourceTruncate(float(s.baseDamage)*sum));
+    float sum=1.f,multiply=1.f;int extra=0;
+    for(unsigned i=0;i<s.damageCount;++i){const auto&e=s.damageEntries[i];
+        if(e.key==24||e.key==38)extra=std::bit_cast<int32_t>(uint32_t(extra)+uint32_t(SourceTruncate(e.value)));
+        else if(e.key>=62&&e.key<=65)multiply=multiply*(e.value+1.f);
+        else sum=sum+e.value;}
+    const int additive=std::bit_cast<int32_t>(uint32_t(SourceTruncate(float(s.baseDamage)*sum))+uint32_t(extra));
+    return (std::max)(1,SourceTruncate(float(additive)*multiply));
 }
+bool SourceDictionaryDamageKey41(uint8_t key){return key<=7||key==12||(key>=14&&key<=65);}
 bool GenericModifier41Key(uint8_t key){return key==0||key==15||key==20||key==55||key==56||key==58||key==61;}
 bool ModifyDamage(SourcePlantAttack41State& s,uint8_t key,float value,bool add,std::optional<float> maximum={})
 {
-    if(!Finite(value)||(maximum&&!Finite(*maximum))||(!GenericModifier41Key(key)&&key!=28&&key!=29&&key!=48&&key!=54&&key!=27&&key!=18&&key!=19&&key!=31&&key!=52&&key!=51&&key!=53))return false;
+    if(!Finite(value)||(maximum&&!Finite(*maximum))||!SourceDictionaryDamageKey41(key))return false;
     if(!s.baseDamage)return true; // Actual source early return before dictionary mutation.
+    if(key==3)value=(std::min)(3.f,value); // Actual RefMin before add/overwrite, PE CB6C.
     unsigned i=0;while(i<s.damageCount&&s.damageEntries[i].key!=key)++i;
     if(i==s.damageCount){if(i==s.damageEntries.size())return false;s.damageEntries[i].key=key;++s.damageCount;}
     s.damageEntries[i].value=add?s.damageEntries[i].value+value:value;
@@ -67,33 +74,13 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
     for(const auto& w:s.potSpeed41)if((w.value!=.05f&&w.value!=.1f&&w.value!=.5f)||!Finite(w.remaining)||w.remaining<0||w.remaining>5||w.initialNativeTick<0)return false;
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
     if(s.selfSpeed<0||s.selfSpeed>(s.policy==SourcePlantAttack41Policy::Shooter?2.f:1.5f))return false;
-    bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false,seen51=false;
-    bool seen19=false,seen53=false,seen28=false,seen29=false;
-    bool seen0=false,seen15=false,seen20=false,seen55=false,seen56=false,seen58=false,seen61=false;
-    for(unsigned i=0;i<s.damageEntries.size();++i)
-    {
-        const auto& e=s.damageEntries[i];if(!Finite(e.value))return false;
+    // A copied/shared managed Dictionary is independent of this owner's
+    // async waiters; the copy must preserve finite values and insertion order.
+    std::array<bool,66> seen{};
+    for(unsigned i=0;i<s.damageEntries.size();++i){const auto&e=s.damageEntries[i];if(!Finite(e.value))return false;
         if(i>=s.damageCount){if(e.key||e.value!=0)return false;continue;}
-        if(e.key==48){if(seen48||e.value!=float(s.jalaRemaining.size())*.5f)return false;seen48=true;}
-        else if(e.key==54){if(seen54||(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||e.value<0||e.value>11||std::floor(e.value)!=e.value)))return false;seen54=true;}
-        else if(e.key==27){if(seen27||e.value<0||e.value>.6000001f)return false;seen27=true;}
-        else if(e.key==18){if(seen18||e.value<1.f||e.value>1.f+float((std::numeric_limits<int32_t>::max)())*.3f)return false;seen18=true;}
-        else if(e.key==31){if(seen31)return false;seen31=true;}
-        else if(e.key==51){if(seen51||(e.value!=-.9f&&e.value!=0.f))return false;seen51=true;}
-        else if(e.key==53){if(seen53||e.value!=0)return false;seen53=true;}
-        else if(e.key==52){if(seen52||e.value<0)return false;seen52=true;}
-        else if(e.key==0){if(seen0)return false;seen0=true;}
-        else if(e.key==15){if(seen15)return false;seen15=true;}
-        else if(e.key==19){if(seen19||(e.value!=0.f&&e.value!=.1f))return false;seen19=true;}
-        else if(e.key==28){if(seen28||(e.value!=0.f&&e.value!=1.f))return false;seen28=true;}
-        else if(e.key==29){if(seen29||e.value<0.f)return false;seen29=true;}
-        else if(e.key==20){if(seen20)return false;seen20=true;}
-        else if(e.key==55){if(seen55)return false;seen55=true;}
-        else if(e.key==56){if(seen56)return false;seen56=true;}
-        else if(e.key==58){if(seen58)return false;seen58=true;}
-        else if(e.key==61){if(seen61)return false;seen61=true;}
-        else return false;
-    }
+        if(!SourceDictionaryDamageKey41(e.key)||seen[e.key])return false;seen[e.key]=true;}
+    const bool seen0=seen[0],seen15=seen[15],seen20=seen[20],seen55=seen[55],seen56=seen[56],seen58=seen[58],seen61=seen[61],seen48=seen[48],seen31=seen[31],seen51=seen[51];
     bool refresh0=false,refresh15=false,refresh20=false,refresh55=false,refresh56=false,refresh58=false,refresh61=false;
     for(const auto& w:s.tempDamage41){
         if(!GenericModifier41Key(w.key)||(w.key==0&&!seen0)||(w.key==15&&!seen15)||(w.key==20&&!seen20)||(w.key==55&&!seen55)||(w.key==56&&!seen56)||(w.key==58&&!seen58)||(w.key==61&&!seen61)||!Finite(w.value)||!Finite(w.remaining)||w.remaining<0||w.remaining>float((std::numeric_limits<int>::max)())/1000.f||!Finite(w.refreshDeadline)||w.refreshDeadline<0||w.initialNativeTick<0||w.deadlineWrittenTick<0)return false;
@@ -199,7 +186,7 @@ bool TryGrowSourceSeaShroom54_41(SourcePlantAttack41State& s)
     float value=0;for(unsigned i=0;i<s.damageCount;++i)if(s.damageEntries[i].key==54)value=s.damageEntries[i].value;
     auto next=s;return ModifyDamage(next,54,(std::min)(11.f,value+1.f),false)&&Finalize(next,s);
 }
-bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State& s,const std::array<SourceAttackContribution41,16>& entries,uint8_t count)
+bool TryUseSourcePlantDamageDictionary41(SourcePlantAttack41State& s,const std::array<SourceAttackContribution41,66>& entries,uint8_t count)
 {
  if(!SourcePlantAttack41StateValid(s)||s.policy==SourcePlantAttack41Policy::Unbound||!s.baseDamage||count>entries.size())return false;
  auto next=s;next.damageEntries=entries;next.damageCount=count;next.damage=Damage(next);return Finalize(next,s);

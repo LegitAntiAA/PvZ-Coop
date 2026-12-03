@@ -25,7 +25,9 @@ const FusionRecipe kRecipes[] =
     {0, 20, 1373}, // Fusion4.1 source acquisition
     {0, 22, 1216}, // Fusion4.1 source acquisition
     {0, 23, 1412}, // Reviewed Fusion4.1 acquisition
+    {0, 26, 1499}, // Fusion4.1 source acquisition
     {0, 29, 1385}, // Reviewed Fusion4.1 acquisition
+    {0, 32, 1496}, // Fusion4.1 source acquisition
     {0, 214, 1208}, // Fusion4.1 source acquisition
     {0, 224, 1020}, // Fusion4.1 source acquisition
     {0, 1001, 1008}, // Peashooter + Cherryshooter -> DoubleCherry
@@ -520,6 +522,7 @@ const FusionRecipe kRecipes[] =
     {25, 31, 1150}, // Magnetshroom + Marigold -> GoldMagnet
     {25, 32, 1314}, // Reviewed Fusion4.1 ordinary lobber acquisition
     {25, 1081, 1104}, // Magnetshroom + LanternStar -> SuperStar
+    {26, 0, 1499}, // Fusion4.1 source acquisition
     {26, 1, 1111}, // Cabbagepult + SunFlower -> SunCabbage
     {26, 3, 1262}, // Fusion4.1 source acquisition
     {26, 10, 1375}, // Fusion4.1 source acquisition
@@ -617,6 +620,7 @@ const FusionRecipe kRecipes[] =
     {31, 30, 1143}, // Marigold + Umbrellaleaf -> SilverUmbrella
     {31, 31, 1140}, // Marigold + Marigold -> TwinMarigold
     {31, 32, 1141}, // Marigold + Melonpult -> SilverMelon
+    {32, 0, 1496}, // Fusion4.1 source acquisition
     {32, 3, 1261}, // Fusion4.1 source acquisition
     {32, 7, 1196}, // Fusion4.1 source acquisition
     {32, 8, 1286}, // Fusion4.1 source acquisition

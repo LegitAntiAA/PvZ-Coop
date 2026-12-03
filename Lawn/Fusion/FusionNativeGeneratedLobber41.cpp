@@ -1,3 +1,4 @@
+#include "FusionNativePeaPult41.h"
 #include "FusionNativeReactive41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
@@ -430,7 +431,8 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
  if(GetNativeProjectileData(p)->kind==176)return Winter176Contact41(p);
  if(Lobber8Leaf41Kind(GetNativeProjectileData(p)->kind))return Lobber8Leaf41Contact(p);
  const auto* data=GetNativeProjectileData(p);GeneratedKernel41Rect rect{};
- if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect))return true;
+ const float headScale=(data->kind==265||data->kind==267)?(std::max)(data->sourcePultSprite41.x,data->sourcePultSprite41.y):1.f;
+ if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect,headScale))return true;
  const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);auto* c=GetNativeContext(p->mBoard);
  std::vector<std::pair<float,Ref41>> targets;Zombie* z=nullptr;
  while(p->mBoard->IterateZombies(z))
@@ -444,7 +446,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
   if(!QueryNativeSourceRawRootCollider41(z,points,count,active)||!active)continue;
   if(const auto*shape=FindGeneratedLobber41Shape(data->kind);shape&&shape->circleRadius>0){
    for(uint8_t i=0;i<count;++i)points[i]={(points[i].x-p->mPosX-20)/float(kFusionLobberPixelsX),(points[i].y-p->mPosY-p->mPosZ-20)/float(GetNativeFusionPixelsY(p->mBoard))};
-   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,shape->circleRadius,{points.data(),count},hit)||!hit)continue;
+   bool hit=false;if(!TryMiasmaCirclePolygon41(0,0,shape->circleRadius*headScale,{points.data(),count},hit)||!hit)continue;
   }else if(!GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))continue;
   targets.push_back({z->mPosX,{zuid,z->mNetId}});
  }

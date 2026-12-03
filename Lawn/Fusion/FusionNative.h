@@ -1,4 +1,5 @@
 #include "FusionSourceBloverUmbrella1204_41Rules.h"
+#include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativeSnowMap41.h"
 #include "FusionSourceSeedLibraryCost41Data.h"
@@ -317,6 +318,7 @@ struct NativePlantData
     SourceMelonScaredy1500State41 sourceMelonScaredy1500_41;
     SourceDirectShooterTail8_41State sourceDirectShooterTail8_41;
     SourceJalaGatling312_41State sourceJalaGatling312_41;
+    SourcePeaPult41State sourcePeaPult41;SourcePeaPultCarry41 sourcePeaPultCarry41;
     SourcePlantwalker41State sourcePlantwalker41;
     bool sourceSnowBird4001Be41=false; // Actual Plant_snowBird.be +640.
     SourceSeaMine41State sourceSeaMine41;
@@ -447,6 +449,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSea960_41Fresh(d.sourceSea960_41)&&
        ((!FusionUsesSource41Plant(d.kind)||d.kind!=960)||!SourceSea960_41ExactValid(d.sourceSea960_41)))return false;
     if((!FusionUsesSource41Plant(d.kind)||d.kind!=4001)&&d.sourceSnowBird4001Be41)return false;
+    if(!SourcePeaPult41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaPult41))return false;
+    if((!FusionUsesSource41Plant(d.kind)||!SourcePeaPultCarry41Kind(d.kind))&&!SourcePeaPultCarryFresh41(d.sourcePeaPultCarry41))return false;
     if(!SourcePlantwalker41Fresh(d.sourcePlantwalker41)&&(!FusionUsesSource41Plant(d.kind)||!SourcePlantwalker41Valid(d.kind,d.sourcePlantwalker41)))return false;
     if(!SourceDirectShooterTail8FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceDirectShooterTail8_41))return false;
     if(FusionUsesSource41Plant(d.kind)&&SourceDirectShooterTail8Kind41(d.kind)&&
@@ -542,6 +546,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(s.policy==SourcePlantAttack41Policy::Shooter){
+        if(SourcePeaPult41Kind(d.kind))return (s.timeline.ready||SourcePeaPult41Fresh(d.sourcePeaPult41))&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&d.sourcePlantStage41>=0&&d.sourcePlantStage41<=15&&SourcePeaPult41AttackValid(d.kind,s,d.batchShotCount);
         if(d.kind==1500)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
             !d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceMelonScaredy1500AttackValid41(s,d.batchShotCount);
         if(d.kind==1170)return d.batchMode<=1&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&
@@ -663,6 +668,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
         return neutral&&d.sourceAttributeCount41>=0&&c.maximum==-1&&!c.completionPending&&
             c.remaining>=0&&c.remaining<=1&&c.last>=0&&c.last<=1&&
             (c.ready||(!c.remaining&&!c.last&&!c.revision&&!d.sourceAttributeCount41));}
+    if(FusionUsesSource41Plant(d.kind)&&SourcePeaPult41Kind(d.kind))return neutral&&!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining&&d.sourceAttribute41.maximum==-1&&!d.sourceAttribute41.last&&!d.sourceAttribute41.completionPending&&!d.sourceAttribute41.revision;
     if(FusionUsesSource41Plant(d.kind)&&(SourceTumble41Kind(d.kind)||d.kind==4000||d.kind==4001))return neutral&&!d.sourceAttributeCount41&&SourceReactive41ClockValid(d.kind,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&(SourceShooterTail5Kind41(d.kind)||d.kind==312||d.kind==979))return
         neutral&&!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining&&d.sourceAttribute41.maximum==-1&&!d.sourceAttribute41.last&&
@@ -866,6 +872,7 @@ struct NativeProjectileData
     int32_t sourcePeaFumeBaseDamage41=0;uint32_t sourcePeaFumeBoosts41=0; // Actual PeaFume additive damage ledger; native velocity is canonical.
     bool sourcePeaCabbageBounced41=false; // Actual Bullet_peaCabbage.hasBounced168.
     SourcePultSprite41 sourcePultSprite41;
+    SourcePeaPultReceiver267_41 sourcePeaPultReceiver267_41;
     bool sourceCapturedAttack41=false; // Actual currentAttack damage domain; does not retain a parent.
     bool sourceCactusFromPlant41=false; // Actual Bullet.fromPlant presence, only100/102; full ref is the same captured parent pair.
     int32_t sourcePierceMaxHits41=0; // Actual Bullet.maxHitCount; Nut InitData sets INT_MAX.
@@ -900,6 +907,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaCabbageBounced41&&(!d.sourceRevision41||d.kind!=266))return false;
+    if(!SourcePeaPultReceiverValid267_41(d.sourceRevision41,d.kind,d.sourcePeaPultReceiver267_41))return false;
     if(!SourcePultSpriteValid41(d.kind,d.sourceRevision41,d.sourcePultSprite41))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
     if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=209&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
@@ -1024,7 +1032,8 @@ struct NativeContext
     std::vector<uint32_t> sourcePlantListOrder41; // Actual host source-list insertion order; opaque UIDs are never sorted.
     std::unordered_map<uint32_t,SourceBigSniper946LineList41> sourceBigSniper946Lines41; // Host-only actual live LineRenderer list.
     std::unordered_map<uint32_t,NativeBigNutFixedCrash41Ref> sourceBigNutFixedCrash41; // Host delegate refs; no client simulation/wire.
-    std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41; // Host-only actual Dictionary references.
+    std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41;
+    std::unordered_map<uint32_t,SourcePlantModifierBook41> sourcePlantModifierBooks41; // Host-only actual Dictionary references.
     std::unordered_map<uint32_t,std::shared_ptr<SourceCornUmbrellaHost41>> sourceCornUmbrella41;
     int32_t sourceIceMineNext41=0; // Host-only async invocation identity.
     std::unordered_map<int32_t,std::shared_ptr<SourceIceMineHost41>> sourceIceMineJobs41;

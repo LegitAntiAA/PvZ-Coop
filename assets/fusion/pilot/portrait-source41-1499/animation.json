@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/Plants/Cabbagepult/PeaCabbage/PeaCabbagepreview.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": true,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "PeaCabbagepreview",
+      "active": true,
+      "tag": "Preview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.33993134,
+        "y": 0.33993134,
+        "z": 0.33993134
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/a1fe8c3e1b36.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: PeaCabbage\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 380\n    height: 376\n  m_Offset: {x: 21.011213, y: 19.049084}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.55529267, y: 0.55066246}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    858033535952481482d24bd5a36a3b5f: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 9be13b1464f4c6c428d36308bae91f20, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 140c07c0d641d83f000000003f4ed83fd641d83f00000000140c07c0ec8204c0000000003f4ed83fec8204c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 380\n      height: 376\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 211.01122, z: 100, w: 207.04909}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.8698878, y: -1.9904908}\n    - {x: 1.0598878, y: -1.8704908}\n    - {x: 1.1598878, y: -1.8104908}\n    - {x: 1.2798878, y: -1.8604908}\n    - {x: 1.1298878, y: -1.8304908}\n    - {x: 1.1098878, y: -1.9404908}\n    - {x: 1.2298878, y: -2.0304909}\n    - {x: 1.3698878, y: -2.010491}\n    - {x: 1.4698879, y: -1.9204909}\n    - {x: 1.5598878, y: -1.7604909}\n    - {x: 1.5198878, y: -1.6204908}\n    - {x: 1.5798879, y: -1.5804908}\n    - {x: 1.6498878, y: -1.4204909}\n    - {x: 1.6498878, y: -1.2904909}\n    - {x: 1.6398878, y: -1.2604909}\n    - {x: 1.4998878, y: -1.0604908}\n    - {x: 1.4998878, y: -0.7204909}\n    - {x: 1.4598879, y: -0.62049085}\n    - {x: 1.2898878, y: -0.33049086}\n    - {x: 1.1098878, y: -0.11049087}\n    - {x: 1.0298878, y: 0.039509125}\n    - {x: 1.1798878, y: 0.23950912}\n    - {x: 1.2498878, y: 0.34950912}\n    - {x: 1.3198879, y: 0.5695091}\n    - {x: 1.3198879, y: 0.9895091}\n    - {x: 1.2898878, y: 1.1495091}\n    - {x: 1.2398878, y: 1.3195091}\n    - {x: 1.1898878, y: 1.439509}\n    - {x: 0.97988784, y: 1.6295091}\n    - {x: 0.77988786, y: 1.6295091}\n    - {x: 0.48988783, y: 1.3495091}\n    - {x: 0.41988784, y: 1.3195091}\n    - {x: 0.19988784, y: 1.309509}\n    - {x: 0.029887848, y: 1.439509}\n    - {x: -0.19011214, y: 1.4895091}\n    - {x: -0.44011214, y: 1.5795091}\n    - {x: -0.6301121, y: 1.5795091}\n    - {x: -0.83011216, y: 1.559509}\n    - {x: -0.96011215, y: 1.4895091}\n    - {x: -1.1101121, y: 1.3995091}\n    - {x: -1.2901121, y: 1.2595091}\n    - {x: -1.4801121, y: 1.169509}\n    - {x: -1.6201121, y: 1.2295091}\n    - {x: -1.7201121, y: 1.2195091}\n    - {x: -1.7701122, y: 1.1895092}\n    - {x: -1.9101121, y: 1.039509}\n    - {x: -2.010112, y: 0.9795091}\n    - {x: -2.010112, y: 0.8495091}\n    - {x: -1.8201121, y: 0.76950914}\n    - {x: -1.9201121, y: 0.6995091}\n    - {x: -1.9001122, y: 0.6095091}\n    - {x: -1.8201121, y: 0.49950913}\n    - {x: -1.7401121, y: 0.4495091}\n    - {x: -1.6601121, y: 0.4295091}\n    - {x: -1.7101121, y: 0.27950913}\n    - {x: -1.750112, y: 0.12950912}\n    - {x: -1.750112, y: -0.060490873}\n    - {x: -1.7301121, y: -0.13049087}\n    - {x: -1.6901121, y: -0.24049087}\n    - {x: -1.5501121, y: -0.45049086}\n    - {x: -1.6901121, y: -0.48049086}\n    - {x: -1.7701122, y: -0.56049085}\n    - {x: -1.7301121, y: -0.7204909}\n    - {x: -1.8001121, y: -0.9104909}\n    - {x: -1.8101121, y: -0.9704909}\n    - {x: -1.6701121, y: -1.0404909}\n    - {x: -1.6201121, y: -0.99049085}\n    - {x: -1.5201122, y: -1.0304909}\n    - {x: -1.4901121, y: -1.1304909}\n    - {x: -1.3101121, y: -1.1604909}\n    - {x: -1.1701121, y: -1.1004908}\n    - {x: -1.0801121, y: -1.0604908}\n    - {x: -1.0201122, y: -1.1904908}\n    - {x: -1.0501121, y: -1.4304909}\n    - {x: -0.96011215, y: -1.5404909}\n    - {x: -0.8201121, y: -1.6204908}\n    - {x: -0.83011216, y: -1.8304908}\n    - {x: -0.7601121, y: -1.9004909}\n    - {x: -0.64011216, y: -1.9704908}\n    - {x: -0.57011217, y: -1.9704908}\n    - {x: -0.49011216, y: -1.9204909}\n    - {x: -0.40011215, y: -1.8404908}\n    - {x: -0.11011215, y: -1.9904908}\n    - {x: 0.06988785, y: -2.0404909}\n    - {x: 0.24988784, y: -2.0404909}\n    - {x: 0.51988786, y: -1.9904908}\n    - {x: 0.58988786, y: -2.0404909}\n    - {x: 0.65988785, y: -2.0404909}\n  - - {x: -0.7401121, y: -1.4304909}\n    - {x: -0.77011216, y: -1.4404908}\n    - {x: -0.71011215, y: -1.4404908}\n    - {x: -0.6901121, y: -1.4304909}\n    - {x: -0.6801121, y: -1.4404908}\n    - {x: -0.67011213, y: -1.4304909}\n    - {x: -0.71011215, y: -1.4504908}\n    - {x: -0.71011215, y: -1.4404908}\n  - - {x: 0.65988785, y: 0.079509124}\n    - {x: 0.5798878, y: 0.12950912}\n    - {x: 0.51988786, y: 0.12950912}\n    - {x: 0.47988784, y: 0.14950912}\n    - {x: 0.45988783, y: 0.13950913}\n    - {x: 0.5098878, y: 0.13950913}\n    - {x: 0.5598878, y: 0.14950912}\n    - {x: 0.6898878, y: 0.16950913}\n    - {x: 0.73988783, y: 0.14950912}\n    - {x: 0.7098878, y: 0.11950912}\n    - {x: 0.6998878, y: 0.079509124}\n    - {x: 0.7098878, y: 0.039509125}\n  - - {x: 0.36988783, y: 0.079509124}\n    - {x: 0.37988785, y: 0.079509124}\n    - {x: 0.41988784, y: 0.11950912}\n    - {x: 0.40988785, y: 0.11950912}\n    - {x: 0.40988785, y: 0.059509125}\n    - {x: 0.34988785, y: 0.059509125}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -2.110112190246582,
+            "y": 1.6895091533660889,
+            "z": 0.0,
+            "u": 2.5666889619539068e-09,
+            "v": -1.419310868833179e-08
+          },
+          {
+            "x": 1.6898878812789917,
+            "y": 1.6895091533660889,
+            "z": 0.0,
+            "u": 1.0000000213892082,
+            "v": -1.419310868833179e-08
+          },
+          {
+            "x": -2.110112190246582,
+            "y": -2.070490837097168,
+            "z": 0.0,
+            "u": 2.5666889619539068e-09,
+            "v": 0.9999999832705234
+          },
+          {
+            "x": 1.6898878812789917,
+            "y": -2.070490837097168,
+            "z": 0.0,
+            "u": 1.0000000213892082,
+            "v": 0.9999999832705234
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/cabbagepult/peacabbage/PeaCabbage.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 380.0,
+        "height": 376.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 380.0,
+        "height": 376.0
+      },
+      "pivot": {
+        "x": 0.55529267,
+        "y": 0.55066246
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "2661a53b304f9704e94a75d82a84d0bd",
+      "node": 0,
+      "sortingOrder": 30000,
+      "sortingLayerId": -865901671,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "2661a53b304f9704e94a75d82a84d0bd": {
+      "texture": "textures/a1fe8c3e1b36.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: PeaCabbage\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 380\n    height: 376\n  m_Offset: {x: 21.011213, y: 19.049084}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.55529267, y: 0.55066246}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    858033535952481482d24bd5a36a3b5f: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 9be13b1464f4c6c428d36308bae91f20, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 140c07c0d641d83f000000003f4ed83fd641d83f00000000140c07c0ec8204c0000000003f4ed83fec8204c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 380\n      height: 376\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 211.01122, z: 100, w: 207.04909}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.8698878, y: -1.9904908}\n    - {x: 1.0598878, y: -1.8704908}\n    - {x: 1.1598878, y: -1.8104908}\n    - {x: 1.2798878, y: -1.8604908}\n    - {x: 1.1298878, y: -1.8304908}\n    - {x: 1.1098878, y: -1.9404908}\n    - {x: 1.2298878, y: -2.0304909}\n    - {x: 1.3698878, y: -2.010491}\n    - {x: 1.4698879, y: -1.9204909}\n    - {x: 1.5598878, y: -1.7604909}\n    - {x: 1.5198878, y: -1.6204908}\n    - {x: 1.5798879, y: -1.5804908}\n    - {x: 1.6498878, y: -1.4204909}\n    - {x: 1.6498878, y: -1.2904909}\n    - {x: 1.6398878, y: -1.2604909}\n    - {x: 1.4998878, y: -1.0604908}\n    - {x: 1.4998878, y: -0.7204909}\n    - {x: 1.4598879, y: -0.62049085}\n    - {x: 1.2898878, y: -0.33049086}\n    - {x: 1.1098878, y: -0.11049087}\n    - {x: 1.0298878, y: 0.039509125}\n    - {x: 1.1798878, y: 0.23950912}\n    - {x: 1.2498878, y: 0.34950912}\n    - {x: 1.3198879, y: 0.5695091}\n    - {x: 1.3198879, y: 0.9895091}\n    - {x: 1.2898878, y: 1.1495091}\n    - {x: 1.2398878, y: 1.3195091}\n    - {x: 1.1898878, y: 1.439509}\n    - {x: 0.97988784, y: 1.6295091}\n    - {x: 0.77988786, y: 1.6295091}\n    - {x: 0.48988783, y: 1.3495091}\n    - {x: 0.41988784, y: 1.3195091}\n    - {x: 0.19988784, y: 1.309509}\n    - {x: 0.029887848, y: 1.439509}\n    - {x: -0.19011214, y: 1.4895091}\n    - {x: -0.44011214, y: 1.5795091}\n    - {x: -0.6301121, y: 1.5795091}\n    - {x: -0.83011216, y: 1.559509}\n    - {x: -0.96011215, y: 1.4895091}\n    - {x: -1.1101121, y: 1.3995091}\n    - {x: -1.2901121, y: 1.2595091}\n    - {x: -1.4801121, y: 1.169509}\n    - {x: -1.6201121, y: 1.2295091}\n    - {x: -1.7201121, y: 1.2195091}\n    - {x: -1.7701122, y: 1.1895092}\n    - {x: -1.9101121, y: 1.039509}\n    - {x: -2.010112, y: 0.9795091}\n    - {x: -2.010112, y: 0.8495091}\n    - {x: -1.8201121, y: 0.76950914}\n    - {x: -1.9201121, y: 0.6995091}\n    - {x: -1.9001122, y: 0.6095091}\n    - {x: -1.8201121, y: 0.49950913}\n    - {x: -1.7401121, y: 0.4495091}\n    - {x: -1.6601121, y: 0.4295091}\n    - {x: -1.7101121, y: 0.27950913}\n    - {x: -1.750112, y: 0.12950912}\n    - {x: -1.750112, y: -0.060490873}\n    - {x: -1.7301121, y: -0.13049087}\n    - {x: -1.6901121, y: -0.24049087}\n    - {x: -1.5501121, y: -0.45049086}\n    - {x: -1.6901121, y: -0.48049086}\n    - {x: -1.7701122, y: -0.56049085}\n    - {x: -1.7301121, y: -0.7204909}\n    - {x: -1.8001121, y: -0.9104909}\n    - {x: -1.8101121, y: -0.9704909}\n    - {x: -1.6701121, y: -1.0404909}\n    - {x: -1.6201121, y: -0.99049085}\n    - {x: -1.5201122, y: -1.0304909}\n    - {x: -1.4901121, y: -1.1304909}\n    - {x: -1.3101121, y: -1.1604909}\n    - {x: -1.1701121, y: -1.1004908}\n    - {x: -1.0801121, y: -1.0604908}\n    - {x: -1.0201122, y: -1.1904908}\n    - {x: -1.0501121, y: -1.4304909}\n    - {x: -0.96011215, y: -1.5404909}\n    - {x: -0.8201121, y: -1.6204908}\n    - {x: -0.83011216, y: -1.8304908}\n    - {x: -0.7601121, y: -1.9004909}\n    - {x: -0.64011216, y: -1.9704908}\n    - {x: -0.57011217, y: -1.9704908}\n    - {x: -0.49011216, y: -1.9204909}\n    - {x: -0.40011215, y: -1.8404908}\n    - {x: -0.11011215, y: -1.9904908}\n    - {x: 0.06988785, y: -2.0404909}\n    - {x: 0.24988784, y: -2.0404909}\n    - {x: 0.51988786, y: -1.9904908}\n    - {x: 0.58988786, y: -2.0404909}\n    - {x: 0.65988785, y: -2.0404909}\n  - - {x: -0.7401121, y: -1.4304909}\n    - {x: -0.77011216, y: -1.4404908}\n    - {x: -0.71011215, y: -1.4404908}\n    - {x: -0.6901121, y: -1.4304909}\n    - {x: -0.6801121, y: -1.4404908}\n    - {x: -0.67011213, y: -1.4304909}\n    - {x: -0.71011215, y: -1.4504908}\n    - {x: -0.71011215, y: -1.4404908}\n  - - {x: 0.65988785, y: 0.079509124}\n    - {x: 0.5798878, y: 0.12950912}\n    - {x: 0.51988786, y: 0.12950912}\n    - {x: 0.47988784, y: 0.14950912}\n    - {x: 0.45988783, y: 0.13950913}\n    - {x: 0.5098878, y: 0.13950913}\n    - {x: 0.5598878, y: 0.14950912}\n    - {x: 0.6898878, y: 0.16950913}\n    - {x: 0.73988783, y: 0.14950912}\n    - {x: 0.7098878, y: 0.11950912}\n    - {x: 0.6998878, y: 0.079509124}\n    - {x: 0.7098878, y: 0.039509125}\n  - - {x: 0.36988783, y: 0.079509124}\n    - {x: 0.37988785, y: 0.079509124}\n    - {x: 0.41988784, y: 0.11950912}\n    - {x: 0.40988785, y: 0.11950912}\n    - {x: 0.40988785, y: 0.059509125}\n    - {x: 0.34988785, y: 0.059509125}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -2.110112190246582,
+            "y": 1.6895091533660889,
+            "z": 0.0,
+            "u": 2.5666889619539068e-09,
+            "v": -1.419310868833179e-08
+          },
+          {
+            "x": 1.6898878812789917,
+            "y": 1.6895091533660889,
+            "z": 0.0,
+            "u": 1.0000000213892082,
+            "v": -1.419310868833179e-08
+          },
+          {
+            "x": -2.110112190246582,
+            "y": -2.070490837097168,
+            "z": 0.0,
+            "u": 2.5666889619539068e-09,
+            "v": 0.9999999832705234
+          },
+          {
+            "x": 1.6898878812789917,
+            "y": -2.070490837097168,
+            "z": 0.0,
+            "u": 1.0000000213892082,
+            "v": 0.9999999832705234
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/plants/cabbagepult/peacabbage/PeaCabbage.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 380.0,
+        "height": 376.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 380.0,
+        "height": 376.0
+      },
+      "pivot": {
+        "x": 0.55529267,
+        "y": 0.55066246
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -0.7172932643808556,
+    "maxX": 0.5744458519329286,
+    "minY": -0.7038247247121621,
+    "maxY": 0.5743171104460001
+  },
+  "clips": {},
+  "controller": {
+    "states": [],
+    "layers": [],
+    "serializedController": ""
+  },
+  "nonRenderingComponents": [],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/plants/cabbagepult/peacabbage/PeaCabbage.asset",
+      "sha256": "48c2b71dd3d4b7b96069d180710a44a301244682a5b14700d646c86f43220835"
+    },
+    {
+      "path": "Resources/plants/cabbagepult/peacabbage/PeaCabbage.asset.meta",
+      "sha256": "78b488d6045bd63a165914012d77e5f12e6675ed30744f11b0a7902d432b461c"
+    },
+    {
+      "path": "Resources/plants/cabbagepult/peacabbage/PeaCabbage_0.png",
+      "sha256": "a1fe8c3e1b36d7d6b6fb44186c77ade891ca80626b1d946afbac880cbb04e721"
+    },
+    {
+      "path": "Resources/plants/cabbagepult/peacabbage/PeaCabbage_0.png.meta",
+      "sha256": "a699f530db123e96df303f46359a1a97ea31af3338d6090606606e2361e0db2c"
+    },
+    {
+      "path": "Resources/Plants/Cabbagepult/PeaCabbage/PeaCabbagepreview.prefab",
+      "sha256": "69f19cd5a03390f90452e9e9bfe99cff5e76f61284c9e41fd3ce33bc89e13a4e"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [],
+  "sourceSkins": []
+}

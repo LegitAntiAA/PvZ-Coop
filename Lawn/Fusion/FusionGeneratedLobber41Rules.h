@@ -19,6 +19,8 @@ struct GeneratedLobber41Profile
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
     {137,0,24,4,255,false,false},
     {264,55,55,1,0,false,false},
+    {265,55,55,1,0,false,false},
+    {267,0,0,1,0,false,false},
     {266,0,0,1,255,false,false},
     {268,55,55,1,0,false,false},
     {120,65535,65535,4,255,false,false},
@@ -134,7 +136,7 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==219)return ready(70);
  if(kind==221)return ready(100);
- if(kind==137||kind==266||kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
+ if(kind==137||kind==267||kind==266||kind==52||kind==53||kind==56||kind==57||kind==74||kind==75||kind==157||kind==200||kind==242||kind==260){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==61||kind==76||kind==77)return ready(98)&&ready(99);
  if(kind==62||kind==78||kind==79)return ready(100);
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
@@ -143,6 +145,8 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
 struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
     {137,1.f,.4067508f,.3553408f,-.011647761f,.0046491474f,"Resources/bullet/prefabs/Bullet_iceBlock_recover.prefab"},
+    {265,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaMelonHead.prefab",.32f},
+    {267,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbageHead.prefab",.32f},
     {264,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaMelon.prefab",.18f},
     {266,1.f,.36f,.36f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbage.prefab",.18f},
     {268,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_scaredyMelon.prefab"},
@@ -214,7 +218,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
- if(kind==264||kind==266||kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
+ if(kind==264||kind==265||kind==266||kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
  if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }

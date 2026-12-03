@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativePeaPult41.h"
 #include "../Fusion/FusionNativeWater268.h"
 #include "../Fusion/FusionNativeTower41.h"
 #include "../Fusion/FusionPerf377.h"
@@ -486,6 +487,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
     LawnFusion::ProjectNativeSourceTentacle960Frame41(frame);
     LawnFusion::ProjectNativeSourcePlantwalker41Frame(frame);
+    LawnFusion::ProjectNativeSourcePeaPult41Frame(frame);
 	return true;
 }
 

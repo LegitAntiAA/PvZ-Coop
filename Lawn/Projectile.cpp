@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativePeaPult41.h"
 #include "Fusion/FusionNativeSpruce41.h"
 #include "Fusion/FusionNativePortalPea114.h"
 #include "Fusion/FusionNativeCursePea22941.h"
@@ -1998,6 +1999,7 @@ void Projectile::DrawShadow(Graphics* g)
 //0x46EB20
 void Projectile::Die()
 {
+    if(LawnFusion::NativeSourcePeaPultBeforeProjectileDie41(this))return;
     LawnFusion::NativeSourceFlyingDragon979Removing41(this);
     LawnFusion::NativeSourcePortalCornHoleRemoving41(this);
     LawnFusion::NativeSourceObstacle313Removing(this);

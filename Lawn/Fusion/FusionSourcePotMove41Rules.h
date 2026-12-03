@@ -13,6 +13,7 @@ inline bool SourceCabbagePot41Values(uint16_t k,float&original,float&enhanced)
  case 1399:original=15.f;enhanced=10.f;return true;
  case 1439:original=2.25f;enhanced=1.5f;return true;
  case 1491:original=1.f;enhanced=.67f;return true;
+ case 1499:original=1.5f;enhanced=1.f;return true;
  default:return false;
  }
 }
@@ -26,12 +27,12 @@ inline bool SourceCornPot41Kind(uint16_t k)
 }
 inline bool SourceMelonPot41Kind(uint16_t k)
 {
- switch(k){case 32:case 1500:case 957:case 1116:case 1119:case 1121:case 1124:case 1126:case 1141:case 1142:
+ switch(k){case 32:case 1496:case 1500:case 957:case 1116:case 1119:case 1121:case 1124:case 1126:case 1141:case 1142:
  case 1149:case 1196:case 1314:case 1315:case 1316:case 1343:case 1408:case 1433:return true;
  default:return false;}
 }
 inline bool SourcePotPlainLobber41Kind(uint16_t k)
-{return SourceCabbagePot41Kind(k)&&k!=1375&&k!=1378&&k!=1439&&k!=1491;}
+{return SourceCabbagePot41Kind(k)&&k!=1375&&k!=1378&&k!=1439&&k!=1491&&k!=1499;}
 inline bool SourcePotMovedBase41Kind(uint16_t k)
 {
  switch(k){case 27:case 1112:case 1114:case 1125:case 1130:case 1133:case 1136:case 1137:
@@ -44,6 +45,6 @@ inline bool SourcePotUniqueCabbage41Interval(uint16_t k,float&v)
  case 1375:case 1378:case 1398:v=2.f;return true;
  case 914:case 934:case 955:case 1439:v=1.5f;return true;
  case 1111:case 1126:v=3.33f;return true;
- case 1399:v=10.f;return true;case 1491:v=.67f;return true;default:return false;}
+ case 1499:v=1.f;return true;case 1399:v=10.f;return true;case 1491:v=.67f;return true;default:return false;}
 }
 }

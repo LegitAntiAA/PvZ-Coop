@@ -4981,12 +4981,28 @@
       "sourceFieldsSha256": "947a93be145c017aec872bca0b71410e89a39e6e87aa8da5e37c0570c77b7017"
     },
     {
+      "id": 1496,
+      "name": "Гороховая дыня",
+      "introduce": "«Все говорят: что посеешь, то и пожнёшь. А я не согласен, — заявил Гороховый арбуз. — Я докажу: посеешь арбузы — соберёшь горох!» Он очень гордился тем, что опроверг основы биологии. Впрочем, недолго: вскоре выяснилось, что привитые признаки не передаются по наследству.",
+      "info": "Подбрасывает пусковую установку и выпускает четыре арбузных снаряда за залп.\n\n• Первые 15 залпов состоят из четырёх снарядов.\n• На 16-м залпе бросает пусковую установку с пятикратным уроном и превращается в обычную арбузную катапульту.\n• Снаряды и пусковая установка наносят урон по области.\n• При превращении переносит записи модификаторов урона, скорости и здоровья.",
+      "cost": "Скрещивание: Арбузная катапульта + Горохострел.",
+      "sourceFieldsSha256": "f54f7741572b2d02b0e2bb57bab5941d4c5bbcafa875af27abe058107ca2249a"
+    },
+    {
       "id": 1497,
       "name": "Triple Scaredy-shroom",
       "info": "Shoots across 3 lanes with rapidly rising attack speed; makes a desperate stand when overwhelmed.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Gains 5% attack speed boost per attack round (up to 150%).</color>\n<color=black>② </color><color=#8B0000>For each zombie within a 3×3 area, ducks the bottom, top, and middle head in order; when all are ducked, fires 20 peas into each of the 3 lanes, then resets the attack speed boost.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Scaredy-shroom + Threepeater</color>",
       "introduce": "<align=left><color=black>Triple Scaredy-shroom won the Scaredy-shroom division champion in the 6th Courage Competition. Even though they couldn't pass a single test stage, at least they weren't afraid of the other two heads right beside them.</color>",
       "cost": "",
       "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
+    },
+    {
+      "id": 1499,
+      "name": "Гороховая капуста",
+      "introduce": "Гороховая капуста когда-то работала агентом Горохострела: планировала поездки и интервью, а также управляла гороховыми фермами. Со всем этим она отлично справлялась, но всё-таки была уволена, когда выяснилось, что она тайком делала и продавала сувенирные гороховые пушки из капустных листьев.",
+      "info": "Подбрасывает пусковую установку и выпускает четыре рикошетящих капустных снаряда за залп.\n\n• Первые 15 залпов состоят из четырёх снарядов.\n• На 16-м залпе бросает установку вперёд: стоящая в том же ряду обычная капуста получает её для повторного использования. Если подходящей капусты нет, установка наносит зомби пятикратный урон.\n• Прежнее растение превращается в обычную капусту, сохраняя записи модификаторов.",
+      "cost": "Скрещивание: Капустная катапульта + Горохострел.",
+      "sourceFieldsSha256": "834cc366e7361c03ee642c037f14460097e742ddc6d6e522cdd064a9ae35afca"
     },
     {
       "id": 1500,

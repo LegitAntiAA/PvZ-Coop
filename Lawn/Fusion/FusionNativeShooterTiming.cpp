@@ -1,3 +1,5 @@
+#include <limits>
+#include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionSourceShooter33Rules.h"
@@ -105,7 +107,7 @@ bool InitializeNativeSourceAttack41(Plant* p,SourcePlantAttack41Policy policy,fl
         policy==SourcePlantAttack41Policy::PeaScaredy1425?d->kind!=1425:
         policy==SourcePlantAttack41Policy::PlainPlant?(d->kind!=1007&&d->kind!=975):
         policy==SourcePlantAttack41Policy::Thrower?!FindSourceThrower41(d->kind):
-        policy==SourcePlantAttack41Policy::Shooter?d->kind!=1500&&!SourceCactus4Kind41(d->kind)&&d->kind!=1170&&d->kind!=243&&!SourceShooterTail5Kind41(d->kind)&&d->kind!=312&&d->kind!=979&&!SourceLanternPea41Kind(d->kind)&&!FindSourceDirectShooterTail8Profile41(d->kind)&&!FindSourceSniperLeaves41Profile(d->kind)&&!FindSourceSeaMelee5_41Profile(d->kind)&&!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind)&&!FindSourceShooterGrowth3_41Profile(d->kind):
+        policy==SourcePlantAttack41Policy::Shooter?!SourcePeaPult41Kind(d->kind)&&d->kind!=1500&&!SourceCactus4Kind41(d->kind)&&d->kind!=1170&&d->kind!=243&&!SourceShooterTail5Kind41(d->kind)&&d->kind!=312&&d->kind!=979&&!SourceLanternPea41Kind(d->kind)&&!FindSourceDirectShooterTail8Profile41(d->kind)&&!FindSourceSniperLeaves41Profile(d->kind)&&!FindSourceSeaMelee5_41Profile(d->kind)&&!FindSourceShooter33Profile41(d->kind)&&!FindSourceShooterGraphLeaf41Profile(d->kind)&&!FindSourceShooterGrowth3_41Profile(d->kind):
         policy!=SourcePlantAttack41Policy::DamageOnly||d->kind==930||d->kind==1425))return false;
     const auto* def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
     SourcePlantAttack41State next;
@@ -171,7 +173,7 @@ bool SourceModifierOwner41(Plant* p)
 }
 bool ModifyNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,bool add,std::optional<float> maximum)
 {
-    if((key!=0&&key!=15&&key!=19&&key!=20&&key!=28&&key!=29&&key!=53&&key!=55&&key!=56&&key!=58&&key!=61)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
+    if((key>65||(key>=8&&key<=11)||key==13)||!std::isfinite(value)||(maximum&&!std::isfinite(*maximum))||!SourceModifierOwner41(p))return false;Attack41Key owner(p);auto next=GetNativePlantData(p)->sourceAttack41;
     return PrepareSourceDictionaryWrite41(owner,next)&&TryModifySourcePlantDamage41(next,key,value,add,maximum)&&CommitSourceModifier41(owner,std::move(next),true);
 }
 bool ModifyTempNativeSourcePlantDamage41(Plant* p,uint8_t key,float value,float seconds,bool stack)

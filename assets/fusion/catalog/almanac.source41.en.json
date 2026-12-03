@@ -4981,12 +4981,28 @@
       "sourceFieldsSha256": "947a93be145c017aec872bca0b71410e89a39e6e87aa8da5e37c0570c77b7017"
     },
     {
+      "id": 1496,
+      "name": "Melon Peashooter",
+      "introduce": "<align=left><color=black>\"Everyone says you reap what you sow, but I beg to differ,\" Melon Peashooter said. \"I shall prove: sow melons, reap peas.\" He was immensely proud, believing he had overturned the foundation of biology. Yet his pride lasted only briefly; he soon realized grafted traits cannot be inherited.</color>",
+      "info": "Lobs launcher upward to rapid-fire melons, switching back to the basket when ammo is depleted.\n\n<color=black>Damage: </color><color=#8B0000>60×4/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Lobs launcher upward for the first 15 rounds, firing 4 lobbed projectiles per round.</color>\n<color=black>② </color><color=#8B0000>On the 16th round, hurls the launcher for 5x damage, then reverts to Melon-pult.</color>\n<color=black>③ </color><color=#8B0000>Both projectiles and the launcher deal melon splash damage.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Melon-pult + Peashooter</color>",
+      "cost": "",
+      "sourceFieldsSha256": "f54f7741572b2d02b0e2bb57bab5941d4c5bbcafa875af27abe058107ca2249a"
+    },
+    {
       "id": 1497,
       "name": "Triple Scaredy-shroom",
       "info": "Shoots across 3 lanes with rapidly rising attack speed; makes a desperate stand when overwhelmed.\n\n<color=black>Damage: </color><color=#8B0000>20×3/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Gains 5% attack speed boost per attack round (up to 150%).</color>\n<color=black>② </color><color=#8B0000>For each zombie within a 3×3 area, ducks the bottom, top, and middle head in order; when all are ducked, fires 20 peas into each of the 3 lanes, then resets the attack speed boost.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Scaredy-shroom + Threepeater</color>",
       "introduce": "<align=left><color=black>Triple Scaredy-shroom won the Scaredy-shroom division champion in the 6th Courage Competition. Even though they couldn't pass a single test stage, at least they weren't afraid of the other two heads right beside them.</color>",
       "cost": "",
       "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
+    },
+    {
+      "id": 1499,
+      "name": "Cabbage Peashooter",
+      "introduce": "<align=left><color=black>Cabbage Peashooter once served as Peashooter's agent, managing travel and interview schedules as well as pea farm enterprises. Admittedly he did a fine job, but was ultimately fired after being caught privately crafting and selling Pea Cannon merchandise out of cabbage leaves.</color>",
+      "info": "Lobs launcher upward to rapid-fire cabbages; empty launcher can be tossed to a pult ahead for reuse.\n\n<color=black>Damage: </color><color=#8B0000>40×4/1.5s</color>\n<color=black>Special: ① </color><color=#8B0000>Lobs launcher upward for the first 15 rounds, firing 4 ricocheting projectiles per round.</color>\n<color=black>② </color><color=#8B0000>On the 16th round, hurls the launcher forward to fuse if a Cabbage-pult is ahead; otherwise hits zombies for 5x damage, then reverts to Cabbage-pult.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Cabbage-pult + Peashooter</color>",
+      "cost": "",
+      "sourceFieldsSha256": "834cc366e7361c03ee642c037f14460097e742ddc6d6e522cdd064a9ae35afca"
     },
     {
       "id": 1500,
