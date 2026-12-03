@@ -103,7 +103,8 @@ def read_clip(path, source_skin=False):
                 curve["attribute"] = required(block, "attribute")
                 curve["classID"] = int(required(block, "classID"))
                 supported = {(61, "m_Offset.y"), (61, "m_Size.y"), (61, "m_Enabled"), (1, "m_IsActive"), (212, "m_Color.r"), (212, "m_Color.g"), (212, "m_Color.b"),
-                             (212, "m_Color.a"), (212, "m_Enabled"), (212, "m_FlipX"), (212, "m_FlipY"), (212, "m_SortingOrder")}
+                             (212, "m_Color.a"), (212, "m_Enabled"), (212, "m_FlipX"), (212, "m_FlipY"), (212, "m_SortingOrder"),
+                             (212, "m_Size.x"), (212, "m_Size.y")}
                 if source_skin and curve["classID"]==114 and curve["attribute"]=="m_AutoRebind":
                     script=required(block,"script")
                     if reference(block,"script")!=-972417856 or "f68e4d9210748575b7313c5ba1460876" not in script or any(key["value"]!=0 for key in keys):
@@ -779,6 +780,23 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
             if curve["kind"]=="float" and curve["classID"]==61:
                 matches=[box for box in colliders if nodes[box["node"]]["path"]==curve["path"]]
                 if len(matches)!=1:raise ValueError("BoxCollider2D animation requires one exact component: "+curve["path"])
+    # Unity uses SpriteRenderer.size only for Sliced/Tiled draw modes. Keep
+    # those authored curves as source evidence when the exact target is Simple;
+    # applying them as Transform scale would incorrectly deform the artwork.
+    simple_size_bindings = []
+    for clip_name, clip in clips.items():
+        retained = []
+        for curve in clip["curves"]:
+            if curve["kind"] != "float" or curve["classID"] != 212 or curve["attribute"] not in ("m_Size.x", "m_Size.y"):
+                retained.append(curve)
+                continue
+            matches = [(ident,text) for kind,ident,text in docs if kind == 212 and
+                       nodes[object_to_node[reference(text,"m_GameObject")]]["path"] == curve["path"]]
+            if len(matches) != 1 or int(required(matches[0][1], "m_DrawMode")) != 0:
+                raise ValueError("SpriteRenderer size animation needs a Sliced/Tiled evaluator: " + curve["path"])
+            simple_size_bindings.append({"clip": clip_name, "rendererFileId": matches[0][0], "drawMode": 0,
+                                         "effect": "Simple draw mode does not use SpriteRenderer.size", "curve": curve})
+        clip["curves"] = retained
     _validate_box_targets303(clips,nodes,colliders)
     omitted_nodes = []
     if active_only:
@@ -901,6 +919,8 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
                "sources": [{"path": path.relative_to(assets).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in sorted(used)],
                "deferredComponents": sorted({kind for kind, _, _ in docs if kind in ((198,199) if masks_enabled else (198,199,331))}),
                "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps."}
+    if simple_size_bindings:
+        package["sourceInertSpriteSizeBindings"] = simple_size_bindings
     if colliders:package["physicsFeatures"]=["boxY303"]
     if masks_enabled:
         package["rendererFeatures"]=["spriteMaskV1"]
