@@ -4,6 +4,8 @@
 class Board;
 namespace LawnFusion {
 bool IsNativeSourceFurnace41Plant(const Plant*);
+// Actual Plant.FindPineFunrce4CCF30: AdvancedFurnuce3x3, or35samecell.
+bool NativeSourcePlantFurnaceProtected41(const Plant*);
 // Exact NativePlantData member accessors. No pointer survives a callback.
 int32_t* EditNativeAttributeCount41(Plant*);
 SourceFurnace41State* EditNativeFurnace41State(Plant*);

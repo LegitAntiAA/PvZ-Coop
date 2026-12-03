@@ -34,6 +34,18 @@ bool IsNativeSourceFurnace41Plant(const Plant* p)
     const auto* d=GetNativePlantData(p);
     return d&&FusionUsesSource41Plant(d->kind)&&FindSourceFurnace41Profile(d->kind);
 }
+bool NativeSourcePlantFurnaceProtected41(const Plant*p)
+{
+ if(!p||!p->mBoard||!GetNativePlantData(p))return false;
+ Plant*q=nullptr;while(p->mBoard->IteratePlants(q)){
+  const auto*d=GetNativePlantData(q);if(!q->mDead&&d&&FusionUsesSource41Plant(d->kind)){
+   const auto*profile=FindSourceFurnace41Profile(d->kind);
+   if(profile&&((profile->advanced&&std::abs(q->mPlantCol-p->mPlantCol)<=1&&std::abs(q->mRow-p->mRow)<=1)||
+       (d->kind==35&&q->mPlantCol==p->mPlantCol&&q->mRow==p->mRow)))return true;
+  }
+ }
+ return false;
+}
 int32_t* EditNativeAttributeCount41(Plant* p)
 {
     NativePlant41Key key;

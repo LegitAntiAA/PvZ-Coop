@@ -13,6 +13,8 @@ bool NativePlantDisabled363(const Plant*);
 bool CanDisableNativeManualPlant363(const Plant*);
 bool DisableNativeManualPlant363(Plant*); // Actual TryBeDisable(0,false).
 bool ActivateNativeManualPlant363(Plant*); // Matching TryBeActive(false), shared total count.
+// Actual caller disableCount=1; TryBeActive(true). Outstanding waits become noops.
+bool ForceActivateNativeSourcePlant36341(Plant*);
 bool CanDisableNativePlant363(const Plant*);
 bool DisableNativePlant363(Plant*,uint16_t ticks=kFusionSnowBallDisable363Ticks);
 void UpdateNativePlantDisables363(Board*);

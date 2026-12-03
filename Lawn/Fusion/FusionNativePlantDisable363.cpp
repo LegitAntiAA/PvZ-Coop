@@ -3,6 +3,7 @@
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
+#include "FusionNativeFurnace41.h"
 #include "FusionNativeCabbageCannon41.h"
 #include "FusionNative.h"
 #include "FusionNativeSourceClock313.h"
@@ -112,6 +113,14 @@ bool ActivateNativeManualPlant363(Plant*p)
  --d->sourceManualDisableCount41;
  if(!d->sourceManualDisableCount41&&d->disable363.empty()){RestoreIntervals(p);ApplyNativePlantDisable363Color(p);}return true;
 }
+bool ForceActivateNativeSourcePlant36341(Plant*p)
+{
+ if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;
+ auto*d=GetNativePlantData(p);if(!FusionUsesSource41Plant(d->kind))return false;
+ if(!NativePlantDisabled363(p))return true;
+ d->sourceManualDisableCount41=0;d->disable363.clear();
+ RestoreIntervals(p);ApplyNativePlantDisable363Color(p);ReconcileNativePlantDisables363(p->mBoard);return true;
+}
 bool CanDisableNativePlant363(const Plant* p)
 {
  if(!World(p)||p->mNetGhost||p->mApp->NetIsClient())return false;const auto* d=GetNativePlantData(p);
@@ -122,6 +131,8 @@ bool DisableNativePlant363(Plant* p,uint16_t ticks)
 {
  NativeSource41DefenderTryDisabled(p); // Pot virtual TryBeDisable always resets AttributeCountdown after the base attempt.
  if(!ticks||ticks>kFusionSnowBallDisable363Ticks||!CanDisableNativePlant363(p))return false;(void)ChargeNativeSourceThornsAloes1409_41(p);auto* d=GetNativePlantData(p);if(IsNativeSourceThornsAloes1409_41(p)||FusionSourcePlantDisable363Immune(d->kind))return true;
+ // Source TryBeDisable multiplies its delay by.25 when FindPineFunrce is true.
+ if(FusionUsesSource41Plant(d->kind)&&NativeSourcePlantFurnaceProtected41(p))ticks=uint16_t((uint32_t(ticks)+3u)/4u);
  std::vector<uint16_t> next;if(!TryAddFusionPlantDisable363(d->disable363,next,ticks))return false;
  auto* c=GetNativeContext(p->mBoard);if(!c)return false;auto& state=c->plantDisables363[UID(p)];state.epoch=c->epoch;state.lastTick=p->mBoard->mMainCounter;state.clocks=Clocks(p);d->disable363=std::move(next);ApplyNativePlantDisable363Color(p);return true;
 }
