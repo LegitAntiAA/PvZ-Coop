@@ -318,6 +318,7 @@ struct NativePlantData
     SourceCornUmbrellaLayer41State sourceCornUmbrellaLayer41;
     SourceUltimateCannon915Layer41State sourceCannon915Layer41;
     SourceHolyStar311Layer41 sourceHolyStar311Skill41;
+    SourceUltimateStar909Layer41 sourceUltimateStar909Summon41;
     SourceTower41State sourceTower41; // Actual TowerPlant own fields; conditional14B.
     SourceCabbageCaltrop1417Payload41 sourceCabbageCaltrop1417_41;
     SourcePuffChomper1459_41State sourcePuffChomper1459_41;
@@ -586,6 +587,8 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        (FusionUsesSource41Plant(d.kind)&&d.kind==915&&d.sourceAttack41.timeline.ready!=d.sourceCannon915Layer41.timeline.ready))return false;
     if(!SourceHolyStar311LayerValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHolyStar311Skill41)||
        (FusionUsesSource41Plant(d.kind)&&d.kind==311&&d.sourceAttack41.timeline.ready!=d.sourceHolyStar311Skill41.timeline.ready))return false;
+    if(!SourceUltimateStar909LayerValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceUltimateStar909Summon41)||
+       (FusionUsesSource41Plant(d.kind)&&d.kind==909&&d.sourceAttack41.timeline.ready!=d.sourceUltimateStar909Summon41.timeline.ready))return false;
     const auto& s=d.sourceAttack41;
     if(s.policy==SourcePlantAttack41Policy::Shooter&&(!FusionUsesSource41Plant(d.kind)||d.kind!=1500)&&(s.selfSpeedPresent||s.selfSpeed))return false;
 

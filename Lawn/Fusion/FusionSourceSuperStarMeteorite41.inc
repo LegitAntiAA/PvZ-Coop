@@ -6,8 +6,8 @@ bool ImpactSourceSuperStarMeteorite41(Projectile*p,NativeWorldRemainder269AuxSta
  if(!FusionUsesSource41Plant(1104)||(s.type!=0&&s.type!=1))return false;
  if(s.impacted)return true;s.impacted=true;const auto shot=s;
  DoomMeteoriteWorld41 w(p,shot.type);const float x=p->mPosX+20,y=p->mPosY+20;
- const int row=p->mRow;const float radius=shot.type==1?7.f:5.f;
- // Crash49F340: radius5 (normal),7 (active), real raw baseDamage1800;
+ const int row=p->mRow;const float radius=shot.type==1?7.f:5.f;const int raw=shot.sun?3600:1800;
+ // Crash49F340: radius5 (normal),7 (active), real raw baseDamage1800 (Solar doubles the impact to3600);
  // ordinary profile has no TravelAdvanced1017 damage contribution.
  std::vector<uint32_t> targets;Zombie*z=nullptr;
  while(w.b->IterateZombies(z)){
@@ -16,10 +16,10 @@ bool ImpactSourceSuperStarMeteorite41(Projectile*p,NativeWorldRemainder269AuxSta
   if(!QueryNativeMiasmaRootCollider41(z,polygon,count,active)||!active)continue;
   for(unsigned i=0;i<count;++i){polygon[i].x=float((polygon[i].x-x)/kFusionBasePixelsX);polygon[i].y=float((polygon[i].y-y)/GetNativeFusionPixelsY(w.b));}
   if(TryMiasmaCirclePolygon41(0,0,radius,{polygon.data(),count},hit)&&hit){
-   if(!CanApplyNativeSourceTypedDamage41(z,10,1800,0,false))return true;targets.push_back(w.b->mZombies.DataArrayGetID(z));}
+   if(!CanApplyNativeSourceTypedDamage41(z,10,raw,0,false))return true;targets.push_back(w.b->mZombies.DataArrayGetID(z));}
  }
  for(auto uid:targets){if(!w.Owner())return true;z=w.b->mZombies.DataArrayTryToGet(uid);
-  if(z&&!z->mDead)(void)ApplyNativeSourceTypedDamage41(z,10,1800,0,false);}
+  if(z&&!z->mDead)(void)ApplyNativeSourceTypedDamage41(z,10,raw,0,false);}
  if(!w.Owner())return true;
  if(shot.sun)(void)EmitNativeWorldRemainder269MeteoriteSun(w.b,x,y,10);
  if(!w.Owner())return true;LawnNet::NetPlaySourceSound284(w.app,41,1.f,1.f);

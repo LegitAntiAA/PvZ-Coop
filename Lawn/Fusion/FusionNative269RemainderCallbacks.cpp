@@ -1,4 +1,5 @@
 #include "FusionNativeIFVBlover961_41.h"
+#include "FusionNativeStar269.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "../ModText.h"
@@ -69,6 +70,10 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
         return type==0&&EnsureNativeProjectileVisuals(b,91);
     if(family==NativeWorldRemainder269Family::ConnectPortal41)
         return type<=1&&EnsureNativeWorldRemainder269AuxVisual(b,NativeWorldRemainder269Family::ConnectPortal41,uint8_t(1-type));
+    if(family==NativeWorldRemainder269Family::Meteorite&&type==2&&FusionUsesSource41Plant(909)&&NativeSourceStar41WorldSupported(b)){
+        for(uint16_t sound:{uint16_t(41),uint16_t(83),uint16_t(95)})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
+        return EnsureNativeProjectileVisuals(b,49); // Both genuine PS51 namespaces are explicit cosmetic debt.
+    }
     if(family==NativeWorldRemainder269Family::Meteorite&&type==6)
         return EnsureNativeProjectileVisuals(b,41); // Exact DoomStar6 Sprite; its PS trail/flash are explicit visual debt.
     if(family!=NativeWorldRemainder269Family::Meteorite||(type!=0&&type!=1&&type!=2&&type!=5))return false;

@@ -1,4 +1,5 @@
 #include "FusionNativeIFVBlover961_41.h"
+#include "FusionNativeUltimateStar909_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeSolarLunar41.h"
@@ -200,9 +201,11 @@ bool ImpactSourceSniperMeteorite41(Projectile* p,NativeWorldRemainder269AuxState
  if(auto*q=carrier())q->Die();return true;
 }
 bool ImpactSourceDoomMeteorite41(Projectile*,NativeWorldRemainder269AuxState&);
+bool ImpactSourceUltimateMeteorite909_41(Projectile*,NativeWorldRemainder269AuxState&);
 bool ImpactSourceSuperStarMeteorite41(Projectile*,NativeWorldRemainder269AuxState&);
 void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 {
+    if(ImpactSourceUltimateMeteorite909_41(p,s))return;
     if(ImpactSourceDoomMeteorite41(p,s))return;
     if(ImpactSourceSuperStarMeteorite41(p,s))return;
     if(ImpactSourceSniperMeteorite41(p,s))return;
@@ -229,6 +232,7 @@ void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 }
 #include "FusionSourceDoomMeteorite41.inc"
 #include "FusionSourceSuperStarMeteorite41.inc"
+#include "FusionSourceUltimateMeteorite909_41.inc"
 bool IsNativeWorldRemainder269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&((d->kind==909&&!FusionUsesSource41Plant(909))||(d->kind==926&&!FusionUsesSource41Plant(926))||d->kind==918);}
 bool InitializeNativeWorldRemainder269Plant(Plant* p)
@@ -294,7 +298,16 @@ void UpdateNativeWorldRemainder269Board(Board* b)
     if(now>=s->passiveDeadline)
     {const int count=Count(b,1104);s->passiveDeadline=now+int(FusionWorldRemainder269PassiveSeconds(count)*100);if(count){SummonPose(b,1104);s->pending.push_back({now+50,0});}}
     if(now>=s->ultimateDeadline)
-    {s->ultimateDeadline=now+1500;if(Count(b,909)){SummonPose(b,909);const bool special=HasNativeWorldRemainder269Trait(b,NativeWorldRemainder269Trait::Advanced45)&&Count(b,909)+Count(b,920)>9&&Count(b,934)>9;s->pending.push_back({now+50,uint8_t(special?5:2)});}}
+    {s->ultimateDeadline=now+1500;
+     if(FusionUsesSource41Plant(909)&&NativeSourceStar41WorldSupported(b)){
+      // Actual PassiveUltimateMeteorite47BC80 visits PlantList in order;
+      // every live909 receives its own summon trigger. Ordinary skin0.
+      std::vector<NativePlant41Key>plants;bool found=false;
+      if(CaptureNativeSourcePlantListOrder41(b,plants))for(const auto&key:plants)if(key.kind==909){NativePlant41Facts facts;
+       auto*p=TryReadNativePlant41(key,facts)&&!facts.dead?b->mPlants.DataArrayTryToGet(key.fullUid):nullptr;
+       if(p){(void)TriggerNativeSourceUltimateStar909Summon41(p);found=true;}}
+      if(found){s=EditNativeWorldRemainder269BoardState(b);s->pending.push_back({now+50,2});LawnNet::NetPlaySourceSound284(b->mApp,83,.5f,1.f);}
+     }else if(Count(b,909)){SummonPose(b,909);const bool special=HasNativeWorldRemainder269Trait(b,NativeWorldRemainder269Trait::Advanced45)&&Count(b,909)+Count(b,920)>9&&Count(b,934)>9;s->pending.push_back({now+50,uint8_t(special?5:2)});}}
     for(size_t i=0;i<s->pending.size();)
     {const auto pending=s->pending[i];if(pending.deadline<=now&&CreateNativeWorldRemainder269Meteorite(b,pending.type)){s=EditNativeWorldRemainder269BoardState(b);s->pending.erase(s->pending.begin()+i);}else ++i;}
 }
@@ -309,12 +322,14 @@ Projectile* CreateNativeWorldRemainder269Meteorite(Board* b,uint8_t type)
 {
     bool sun=false;if(!b||!b->mApp||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||(type!=0&&type!=1&&type!=2&&type!=5)||!EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::Meteorite,type)||!QueryNativeWorldRemainder269Solar(b,sun))return nullptr;
     const int rows=GetNativeFusionRowCount(b);float minY=rows%2?float(b->GridToPixelY(0,rows/2)+50):float((b->GridToPixelY(0,rows/2-1)+b->GridToPixelY(0,rows/2))*.5+50);
-    if(FusionUsesSource41Plant(1104)&&type<=1)minY-=.5f*float(GetNativeFusionPixelsY(b));
+    const bool ultimateSource=type==2&&FusionUsesSource41Plant(909)&&NativeSourceStar41WorldSupported(b);
+    if((FusionUsesSource41Plant(1104)&&type<=1)||ultimateSource)minY-=.5f*float(GetNativeFusionPixelsY(b));
     auto* p=CreateNativeAuxiliary269Carrier(b,rows/2,BoardX(b,-5.7f),BoardY(b,9));if(!p)return nullptr;
     auto* s=EditNativeWorldRemainder269AuxState(p,true);if(!s){p->Die();return nullptr;}
     *s={};s->family=NativeWorldRemainder269Family::Meteorite;s->instanceToken=b->mProjectiles.DataArrayGetID(p);s->targetY=minY;s->type=type;s->sun=sun;
     p->mVelX=float(.07*kFusionBasePixelsX);p->mVelY=0;p->mVelZ=p->mAccZ=0;p->mRotation=0;p->mRotationSpeed=-pi*.01f;
-    if(FusionUsesSource41Plant(1104)&&type<=1)LawnNet::NetPlaySourceSound284(b->mApp,95,1.f,1.f);return p;
+    if(ultimateSource)s->sourceMeteoriteFromType41=909; // Actual BigStar.fromType50 writer476E60.
+    if((FusionUsesSource41Plant(1104)&&type<=1)||ultimateSource)LawnNet::NetPlaySourceSound284(b->mApp,95,1.f,1.f);return p;
 }
 bool CanCreateNativeSourceSniperMeteorite41(Board*b,int damage)
 {

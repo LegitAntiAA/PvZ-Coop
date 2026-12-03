@@ -45,7 +45,7 @@ bool Search(Plant*p)
  return NativeGoldMagnet269CanTrigger(p);
 }
 bool Raw(Plant*p,int&out)
-{int light=0,attack=0;if(!GetNativeSourcePlantLight31641(p,light)||!GetNativeSourceAttackDamage41(p,attack))return false;out=SourceUltimateStar909Raw41(attack,light,GetNativeStar269MagnetCount(p));return out>=0;}
+{int light=0;if(!GetNativeSourcePlantLight31641(p,light))return false;const int attack=GetNativePlantData(p)->sourceAttack41.damage;out=SourceUltimateStar909Raw41(attack,light,GetNativeStar269MagnetCount(p));return out>=0;}
 bool Emit(const NativePlant41Key&key,uint16_t kind,int raw,float x,float y,float angle,uint8_t way,bool fromSelf)
 {
  auto*p=Owner(key,false);if(!p||raw<0||(key.kind==909?(kind!=49&&kind!=199):kind!=249)||(fromSelf&&key.kind!=909)||!EnsureNativeProjectileVisuals(key.board,kind)||key.board->mProjectiles.mSize>=key.board->mProjectiles.mMaxSize)return false;
@@ -88,7 +88,7 @@ bool Event(Plant*p,FusionSourceGraph313Event event,int32_t)
 bool IsNativeSourceUltimateStar909_41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&d->kind==909&&FusionUsesSource41Plant(909);}
 bool CanInvokeNativeSourceUltimateStar909_41(const Plant*p)
-{const auto*d=GetNativePlantData(p);return IsNativeSourceUltimateStar909_41(p)&&d->sourceAttack41.timeline.ready&&SourceUltimateStar909Attack41Valid(d->sourceAttack41,d->batchShotCount)&&NativeSourceStar41WorldSupported(p->mBoard);}
+{const auto*d=GetNativePlantData(p);return IsNativeSourceUltimateStar909_41(p)&&d->sourceAttack41.timeline.ready&&SourceUltimateStar909Attack41Valid(d->sourceAttack41,d->batchShotCount)&&NativeSourceStar41WorldSupported(p->mBoard)&&SourceUltimateStar909LayerValid41(909,true,d->sourceUltimateStar909Summon41);}
 bool ShootNativeSourceUltimateStar909_41(Plant*p,bool animShoot)
 {NativePlant41Key key;if(!CanInvokeNativeSourceUltimateStar909_41(p)||!TryBindNativePlant41(p,key))return false;if(animShoot&&!DispatchNativeSourcePlantOnShoot41(p))return false;p=SourceStarRemainderNative41::Owner(key,false);return !p||SourceStarRemainderNative41::Shoot1(p);}
 bool InitializeNativeSourceUltimateStar909_41(Plant*p)
@@ -96,6 +96,7 @@ bool InitializeNativeSourceUltimateStar909_41(Plant*p)
  if(!IsNativeSourceUltimateStar909_41(p)||!Host(p)||!NativeSourceStar41WorldSupported(p->mBoard))return false;auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;
  const float origin=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);const float countdown=RandRangeFloat(.2f,.8f);
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,countdown))return false;d=GetNativePlantData(p);d->sourceAttack41.interval=1;d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+ d->sourceUltimateStar909Summon41={};d->sourceUltimateStar909Summon41.timeline.ready=true;d->sourceUltimateStar909Summon41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->animationSpeed=origin;d->idleSeconds=0;d->shootSeconds=-1;d->batchMode=d->batchShotCount=d->batchBagCount=d->batchRageTicks=d->damageStage=0;d->productionTicks=d->pendingProductionTicks=0;d->waterTargetId=d->waterTargetToken=0;
  p->mState=STATE_READY;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;
  return InitializeNativeSourcePlantLight31641(p)&&NativePlantSourceAttack41Valid(*d);
@@ -109,11 +110,11 @@ bool UpdateNativeSourceUltimateStar909_41(Plant*p)
   if(direct&&!ShootNativeSourceUltimateStar909_41(p,true))return true;p=Owner(key);if(!p)return true;d=GetNativePlantData(p);if(!TryFinishSourceShooterFixed41(d->sourceAttack41.parent,.02f,true))return true;}
  auto&s=d->sourceAttack41;s.countdown-=.01f*GetNativeSourceAttackSpeedFactor41(p);
  if(s.countdown<0){s.countdown=s.interval;if(Search(p))s.timeline.shootQueued=true;} // Own657380 has no .95..1.05 RNG reset.
- s.interval=1.f;d->idleSeconds+=.01f*d->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(key,SourceUltimateStar909Profile41(),.01f,false,Event);return true;
+ s.interval=1.f;d->idleSeconds+=.01f*d->animationSpeed;const SourcePlantGraph41Profile*profiles[]={&SourceUltimateStar909Profile41(),&SourceUltimateStar909Profile41(true)};const bool second[]={true,false};(void)AdvanceNativeSourcePlantGraphs41(key,profiles,2,.01f,second,Event);return true;
 }
-bool GetNativeSourceUltimateStar909Pose41(const Plant*p,SourceAttackTimelinePose41&out)
+bool GetNativeSourceUltimateStar909Pose41(const Plant*p,SourceAttackTimelinePose41&out,bool summon)
 {
- if(!CanInvokeNativeSourceUltimateStar909_41(p))return false;const auto*d=GetNativePlantData(p);const auto&t=d->sourceAttack41.timeline;const auto&profile=SourceUltimateStar909Profile41();out={};
+ if(!CanInvokeNativeSourceUltimateStar909_41(p))return false;const auto*d=GetNativePlantData(p);const auto&t=summon?d->sourceUltimateStar909Summon41.timeline:d->sourceAttack41.timeline;const auto&profile=SourceUltimateStar909Profile41(summon);out={};
  const auto sample=[&](SourceAttackPhase41 phase,uint32_t loops,float seconds,const char*&state,float&time){const auto&s=profile.graph->states[SourcePlantGraph41Index(profile,phase)];state=s.nullMotion?nullptr:s.nativeTrack;const float rate=FusionSourceGraph313Rate(s,d->animationSpeed);time=rate>0?float((double(loops)*s.duration+seconds)/rate):0;};
  sample(t.phase,t.loops,t.seconds,out.state,out.seconds);if(t.blending){sample(t.outgoing,t.outgoingLoops,t.outgoingSeconds,out.outgoing,out.outgoingSeconds);out.incomingWeight=t.fadeElapsed/t.fadeDuration;}return true;
 }
@@ -129,4 +130,24 @@ bool CollideNativeSourceStarAirTargets41(Projectile*p)
   if(!hit)continue;const int raw=GetNativeProjectileData(p)->damage,maxHits=1;if(p->mNumPierced>=maxHits)return true;
   (void)DamageNativeSourceAirProjectile41(target,raw);p=owner.P();if(!p)return true;p->mNumPierced=maxHits;p->DoImpact(nullptr);if((p=owner.P()))p->Die();return true;
  }return true;
+}
+
+bool ReadNativeSourceUltimateStar909Summon41(const Plant*p,SourceAttackTimeline41&t,uint32_t&events)
+{const auto*d=GetNativePlantData(p);if(!IsNativeSourceUltimateStar909_41(p))return false;t=d->sourceUltimateStar909Summon41.timeline;events=d->sourceUltimateStar909Summon41.events;return true;}
+bool WriteNativeSourceUltimateStar909Summon41(Plant*p,const SourceAttackTimeline41&t,uint32_t events)
+{auto*d=GetNativePlantData(p);if(!IsNativeSourceUltimateStar909_41(p))return false;d->sourceUltimateStar909Summon41={t,events};return true;}
+bool ReadNativeSourceUltimateStar909Parameters41(const Plant*p,FusionSourceGraph313Parameters&input)
+{const auto*d=GetNativePlantData(p);if(!IsNativeSourceUltimateStar909_41(p))return false;if(d->sourceAttack41.timeline.shoot2Queued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantSummon41);return true;}
+bool TriggerNativeSourceUltimateStar909Summon41(Plant*p)
+{if(!CanInvokeNativeSourceUltimateStar909_41(p)||!Host(p)||p->mDead)return false;GetNativePlantData(p)->sourceAttack41.timeline.shoot2Queued=true;return true;}
+bool EmitNativeSourceUltimateMeteorite49_41(Board*b,float x,float y,float angle)
+{
+ if(!b||!b->mApp||b->mApp->NetIsClient()||!NativeSourceStar41WorldSupported(b)||!FusionUsesSource41Plant(909)||!EnsureNativeProjectileVisuals(b,49)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
+ NativeProjectileData data;data.kind=49;data.damage=100;data.specialType=2;
+ if(!PrepareNativeProjectileSource41(data,909,5))return false;data.sourceCapturedAttack41=true; // Actual BigStar.CreateStars local raw100, from=null.
+ if(!NativeProjectileMetadataValid(data,PROJECTILE_STAR,MOTION_STAR))return false;
+ auto*p=b->AddProjectile(int(x-20),int(y-20),0,2,PROJECTILE_STAR);if(!p)return false;
+ p->mMotionType=MOTION_STAR;p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=p->mVelZ=p->mAccZ=0;p->mShadowY=y;p->mRotation=angle;p->mRotationSpeed=0;
+ p->mVelX=std::cos(angle)*.06f*float(kFusionBasePixelsX);p->mVelY=-std::sin(angle)*.06f*float(GetNativeFusionPixelsY(b));p->mX=int(p->mPosX);p->mY=int(p->mPosY);
+ if(!AttachNativeProjectile(b,p,data)||!NativeStar269ProjectileCreated(p)){p->Die();return false;}return true;
 }

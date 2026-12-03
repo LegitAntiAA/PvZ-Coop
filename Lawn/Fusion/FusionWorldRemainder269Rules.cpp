@@ -1,5 +1,6 @@
 #include "FusionWorldRemainder269Rules.h"
 #include "FusionNativeWorldRemainder269.h"
+#include "FusionCatalog.h"
 #include <cmath>
 #include <limits>
 namespace LawnFusion
@@ -172,7 +173,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
     }
     if(!SourceTentacle960_41Fresh(s.tentacle960_41))return false;
     if(s.sourceSniperMeteorite41){if(s.family!=NativeWorldRemainder269Family::Meteorite||s.type!=0||s.sourceMeteoriteFromType41!=1429||s.parentDamage<0||s.parentDamage>(std::numeric_limits<int>::max)()/18)return false;}
-    else if(s.sourceMeteoriteFromType41!=-1)return false;
+    else if(s.sourceMeteoriteFromType41!=-1&&!(s.sourceMeteoriteFromType41==909&&FusionUsesSource41Plant(909)&&s.family==NativeWorldRemainder269Family::Meteorite&&s.type==2&&!s.parentDamage))return false;
     if(!SourcePortalCornHole41Valid(s.portalCornHole41))return false;
     if(s.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
         return s.portalCornHole41.ready&&(s.type==1?SourceGoldBlackHole141Valid41(s.goldBlackHole141_41)&&s.ageTicks<=802:s.type==0&&s.ageTicks<=kSourcePortalCornHole41DamageAge)&&!s.parent.id&&!s.parent.token&&!s.targetX&&!s.targetY&&!s.parentDamage&&!s.nextShotAge&&!s.shots&&s.type<=1&&!s.ready&&!s.sun&&!s.impacted&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&!s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&!s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41)&&SourceLittleCabbage41Fresh(s.littleCabbage41);
