@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 5008,
+  "role": "preview",
+  "prefab": "Resources/Plants/WallNut/SquashNut/MagnetSquashNut/MagnetSquashNutpreview.prefab",
+  "output": "models/846d870494768e2c1b2ce2c7",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "49ffa095e65af38cde2ea440df2a27b878f46df2e97f9bfaf09b636c809265b7",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.30062510003335774
+}

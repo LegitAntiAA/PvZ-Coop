@@ -4,7 +4,7 @@
 #include "FusionShooterParent41Rules.h"
 namespace LawnFusion {
 inline bool SourceWallNut41Kind(uint16_t k){return k==307||k==905||k==963||k==968||k==969;}
-inline bool SourceWallNut41SpeedKind(uint16_t k){return SourceWallNut41Kind(k)||k==1256||k==1261||k==1262||k==1215||k==1250||k==997||k==1293;}
+inline bool SourceWallNut41SpeedKind(uint16_t k){return k==5008||SourceWallNut41Kind(k)||k==1256||k==1261||k==1262||k==1215||k==1250||k==997||k==1293;}
 inline bool SourceWallNut41TargetKind(uint16_t k){return k==905||k==963||k==968||k==969;}
 inline bool SourceWallNut41JalaKind(uint16_t k){return k==968||k==969;}
 bool ReadNativeSourceWallNut41Parameters(const Plant*,FusionSourceGraph313Parameters&);

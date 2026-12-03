@@ -1,6 +1,8 @@
 #ifndef LAWN_FUSION_NATIVE_EQUIPMENT_H
 #define LAWN_FUSION_NATIVE_EQUIPMENT_H
 #include "FusionEquipmentRules.h"
+#include "FusionCatalog.h"
+#include "FusionSourceIronStrike41Rules.h"
 #include <cmath>
 #include <cstdint>
 #include <array>
@@ -9,7 +11,7 @@ class Coin;
 class Plant;
 namespace LawnFusion
 {
-enum class NativeEquipmentPhase : uint8_t {Falling,World,Pulling,Attached,Cursor};
+enum class NativeEquipmentPhase : uint8_t {Falling,World,Pulling,Attached,Cursor,IronStrike41=5};
 // Metadata extends one real Board.Coin. Coin owns position, velocity, age and
 // the disappearance counter; clients adopt the host, never run item RNG.
 struct NativeEquipmentData
@@ -28,14 +30,17 @@ struct NativeEquipmentData
     int phaseStartAge=0;
     bool disappear=true,flashing=false;
     bool weapon=false; // Source CherryMagnet removes the Bucket component and launches this same native Coin.
+    SourceIronStrike41State sourceIronStrike41;
     std::array<float,4> attachmentBasis{1,0,0,1};
 };
 inline bool NativeEquipmentDataValid(const NativeEquipmentData& d)
 {
     if(!FusionEquipmentTypeValid(int(d.type))||!FusionEquipmentTypeValid(int(d.factoryType))||
         (d.type!=d.factoryType&&!(d.factoryType==FusionEquipmentType::Door&&d.type==FusionEquipmentType::Bucket))||
-        uint8_t(d.phase)>uint8_t(NativeEquipmentPhase::Cursor)||!d.instanceToken||
-        ((d.sourcePlantId==0)!=(d.sourcePlantToken==0))||d.phaseStartAge<0||d.gravity!=(d.weapon?0.f:9.8f))return false;
+        uint8_t(d.phase)>uint8_t(NativeEquipmentPhase::IronStrike41)||!d.instanceToken||
+        ((d.sourcePlantId==0)!=(d.sourcePlantToken==0))||d.phaseStartAge<0||d.gravity!=((d.weapon||d.phase==NativeEquipmentPhase::IronStrike41)?0.f:9.8f))return false;
+    if(d.phase==NativeEquipmentPhase::IronStrike41){if(!FusionUsesSource41Plant(1494)||!SourceIronStrike41Valid(d.sourceIronStrike41)||d.disappear||d.weapon||d.sourcePlantId||d.sourcePlantToken)return false;}
+    else if(!SourceIronStrike41Fresh(d.sourceIronStrike41))return false;
     if(d.phase==NativeEquipmentPhase::Cursor?d.claimSlot>=4:d.claimSlot!=255)return false;
     if(d.weapon&&(d.phase!=NativeEquipmentPhase::Attached||d.disappear||d.claimSlot!=255))return false;
     if((d.phase==NativeEquipmentPhase::Pulling||d.phase==NativeEquipmentPhase::Attached)&&!d.sourcePlantId)return false;
@@ -55,12 +60,15 @@ Coin* GetNativeEquipmentHeldBy(const Plant* source);
 // Capacity, actual source package and full identities are checked before
 // allocation. Null means no item and no source Zombie mutation is permitted.
 bool CanCreateNativeEquipment(Board* board,FusionEquipmentType type);
-bool CanCreateNativeEquipmentVisual(Board* board,FusionEquipmentType factoryType);
+bool CanCreateNativeEquipmentVisual(Board* board,FusionEquipmentType factoryType,bool source41=false);
+bool CanCreateNativeDisabledBucket41(Board*,FusionEquipmentType);
 void ClearNativeEquipmentLease(Board* board,uint16_t id,uint32_t token);
 Coin* CreateNativeEquipment(Board* board,FusionEquipmentType type,float x,float y,bool disappear=true);
 Coin* CreateNativeEquipmentForCapture(Plant* source,FusionEquipmentType type,
     float startX,float startY,float endX,float endY);
 bool BeginNativeEquipmentPull(Coin* coin,Plant* source,float endX,float endY);
+// Actual Instantiate followed by disabling Bucket BEFORE Start: no impulse/RNG/clamp.
+Coin* CreateNativeDisabledBucket41(Board*,FusionEquipmentType,float x,float y);
 // Source PutDown uses the stored anchor, independent of current cursor XY.
 bool PutDownNativeEquipment(Coin* coin);
 bool DropNativeEquipmentFromPlant(Coin* coin);

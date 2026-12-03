@@ -1,3 +1,4 @@
+#include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeGoldSquashShadow41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionShulk268Rules.h"
@@ -449,6 +450,7 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
+    if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return UpdateNativeSourceMagnetNutVisual5008_41(p);
     if(s->family==NativeWorldRemainder269Family::FireOcean41)return UpdateNativeSourceFireOcean41(p);
     if(s->family==NativeWorldRemainder269Family::GoldSquashShadow41)return UpdateNativeSourceGoldSquashShadow41(p);
     if(s->family==NativeWorldRemainder269Family::SubMelon41)return UpdateNativeSourceSubMelon41(p);

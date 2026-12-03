@@ -1,3 +1,4 @@
+#include "FusionNativeIronStrike41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeEquipment268.h"
@@ -147,9 +148,9 @@ bool CanCreateNativeEquipment(Board* b,FusionEquipmentType type)
     return Host(b)&&FusionEquipmentTypeValid(int(type))&&b->mCoins.mBlock&&b->mCoins.mSize<b->mCoins.mMaxSize&&
         CanCreateNativeEquipmentVisual(b,type);
 }
-Coin* CreateNativeEquipment(Board* b,FusionEquipmentType type,float x,float y,bool disappear)
+static Coin* CreateNativeEquipmentCore41(Board* b,FusionEquipmentType type,float x,float y,bool disappear,bool sourceStart)
 {
-    if(!Point(x,y)||!CanCreateNativeEquipment(b,type))return nullptr;
+    if(!Point(x,y)||(sourceStart?!CanCreateNativeEquipment(b,type):!CanCreateNativeDisabledBucket41(b,type)))return nullptr;
     auto* c=b->mCoins.DataArrayAlloc();c->mApp=b->mApp;c->mBoard=b;
     // This initializer has no gameplay RNG, no vanilla Coin spawn event and no
     // ordinary fall impulse. Snapshot birth publishes the complete typed Coin.
@@ -162,20 +163,27 @@ Coin* CreateNativeEquipment(Board* b,FusionEquipmentType type,float x,float y,bo
     // Bucket.Start captures its anchor BEFORE clamping, and always draws VX,
     // including a captured/non-disappearing Bucket. Velocity survives landing.
     const auto bounds=BoardBounds(b);
-    Position(c,(std::max)(bounds.left,(std::min)(x,bounds.right)),(std::max)(bounds.top,(std::min)(y,bounds.bottom)));
+    if(sourceStart){Position(c,(std::max)(bounds.left,(std::min)(x,bounds.right)),(std::max)(bounds.top,(std::min)(y,bounds.bottom)));
     c->mVelX=RandRangeFloat(-1.5f,1.5f)*float(kFusionBasePixelsX)*.01f;
-    c->mVelY=-4.f*float(GetNativeFusionPixelsY(b))*.01f;c->mGroundY=int(bounds.landing-20);
+    c->mVelY=-4.f*float(GetNativeFusionPixelsY(b))*.01f;c->mGroundY=int(bounds.landing-20);}
+    else {Position(c,x,y);c->mVelX=c->mVelY=0;data.type=type;}
     GetNativeContext(b)->equipmentCoins.emplace(data.instanceToken,data);
     LawnNet::NetTrace("Fusion equipment birth coin=%u token=%u factory=%u type=%u anchor=%.4f,%.4f pos=%.4f,%.4f vx=%.6f vy=%.6f tick=%d",
         c->mNetId,data.instanceToken,unsigned(type),unsigned(data.type),x,y,c->mPosX+20,c->mPosY+20,c->mVelX,c->mVelY,b->mMainCounter);
     return c;
 }
+Coin* CreateNativeEquipment(Board*b,FusionEquipmentType type,float x,float y,bool disappear)
+{return CreateNativeEquipmentCore41(b,type,x,y,disappear,true);}
+bool CanCreateNativeDisabledBucket41(Board*b,FusionEquipmentType type)
+{return Host(b)&&NativeSourcePlantDamage41WorldSupported(b)&&FusionEquipmentTypeValid(int(type))&&b->mCoins.mBlock&&b->mCoins.mSize<b->mCoins.mMaxSize&&CanCreateNativeEquipmentVisual(b,type,true);}
+Coin* CreateNativeDisabledBucket41(Board*b,FusionEquipmentType type,float x,float y)
+{return CreateNativeEquipmentCore41(b,type,x,y,false,false);}
 bool BeginNativeEquipmentPull(Coin* c,Plant* p,float x,float y)
 {
     if(!CanMutate(c)||!SourcePlant(p)||p->mBoard!=c->mBoard||!Point(x,y))return false;
     std::array<float,6> matrix;if(!ParentTransform(p,matrix))return false;
     auto* d=GetNativeEquipmentData(c);const auto* source=GetNativePlantData(p);
-    if(d->phase==NativeEquipmentPhase::Cursor||d->sourcePlantId||GetNativeEquipmentHeldBy(p))return false;
+    if(d->phase==NativeEquipmentPhase::IronStrike41||d->phase==NativeEquipmentPhase::Cursor||d->sourcePlantId||GetNativeEquipmentHeldBy(p))return false;
     const float k=GetNativeSourcePixelsPerWorldUnit();
     const double det=double(matrix[0])*matrix[3]-double(matrix[1])*matrix[2];
     d->attachmentBasis={float(matrix[3]*k/det),float(-matrix[1]*k/det),
@@ -295,6 +303,7 @@ bool UpdateNativeEquipmentCoin(Coin* c)
     // Coin::Update already advanced its sole age; client snapshots alone own
     // every typed field and all motion on remote peers.
     if(!CanMutate(c)||!CanApplyNativeFusionGameplay(c->mBoard))return true;
+    if(d->phase==NativeEquipmentPhase::IronStrike41)return UpdateNativeSourceIronStrike41(c);
     if(d->phase==NativeEquipmentPhase::Falling)
     {
         const float py=float(GetNativeFusionPixelsY(c->mBoard));

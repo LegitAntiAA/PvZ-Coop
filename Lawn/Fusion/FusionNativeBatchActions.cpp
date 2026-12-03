@@ -33,6 +33,7 @@
 #include "FusionNativeMoney.h"
 #include "../Coin.h"
 #include "FusionNativeVisual.h"
+#include "FusionNativeIronStrike41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionSourceZombieBossCategories41.h"
 #include "FusionNativeWorldRemainder269.h"

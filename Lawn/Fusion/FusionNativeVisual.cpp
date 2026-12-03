@@ -10,6 +10,9 @@
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateChomper41.h"
 #include "FusionNativeUltimateMelon964_41.h"
+#include "FusionNativeIronStrike41.h"
+#include "FusionNativeMagnetSquashNut5008_41.h"
+#include "FusionSourceFrozenBulletVisual41.h"
 #include "FusionNativeLittleSquash41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
@@ -365,6 +368,8 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{5008,"plant-source41-5008","portrait-source41-5008"},
+PlantPackage{1494,"plant-source41-1494","portrait-source41-1494"},
 PlantPackage{1492,"plant-source41-1492","portrait-source41-1492"},
 PlantPackage{1372,"plant-source41-1372","portrait-source41-1372"},
 PlantPackage{943,"plant-source41-943","portrait-source41-943"},
@@ -1472,7 +1477,7 @@ struct NativeVisuals::Impl
         std::string variantNodePath;
         std::vector<std::string> variantSprites;
         std::string heatedSprite;
-        int64_t sourceBox41=0;
+        int64_t sourceBox41=0;bool nonBoxCollider41=false;
     };
     LawnApp* app = nullptr;
     std::filesystem::path root;
@@ -1940,6 +1945,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
         for(const auto& c:source.at("deferredComponents"))if(c!=198&&c!=199)throw std::runtime_error("noncosmetic source243 deferred component");
     }
     LoadAnimation(visual->animation, app, path,particleProof,&source);
+    for(const auto&component:source.at("nonRenderingComponents")){const int type=component.at("typeId").get<int>();if(type==58||type==60||type==66||type==68||type==70)visual->nonBoxCollider41=true;}
     if(package.kind==114)
     {
         const auto&n=source.at("nodes").at(source.at("root").get<int>());const auto&boxes=source.at("colliders");
@@ -2167,23 +2173,23 @@ bool NativeVisuals::DrawSourceTimeBomb41(Sexy::Graphics*g,Zombie*z) const {
  mImpl->sourceTimeBomb41->DrawPose(g,m[4]-z->mX,m[5]-z->mY,1,state,seconds,nullptr,-1,1,&options);return true;
 }
 
-bool NativeVisuals::EnsureEquipment(uint8_t factory,std::string& error)
+bool NativeVisuals::EnsureEquipment(uint8_t factory,std::string& error,bool source41)
 {
     if(!mImpl||factory>11){error="unsupported source equipment visual";return false;}
-    if(mImpl->equipment.contains(factory)){error.clear();return true;}
+    const uint8_t key=uint8_t(factory+(source41?32:0));if(mImpl->equipment.contains(key)){error.clear();return true;}
     try
     {
         auto visual=std::make_unique<FusionAnimation>();
-        LoadAnimation(*visual,mImpl->app,mImpl->root/("equipment-bucket-"+std::to_string(factory))/"animation.json");
-        mImpl->equipment.emplace(factory,std::move(visual));error.clear();return true;
+        LoadAnimation(*visual,mImpl->app,mImpl->root/((source41?"equipment-source41-bucket-":"equipment-bucket-")+std::to_string(factory))/"animation.json");
+        mImpl->equipment.emplace(key,std::move(visual));error.clear();return true;
     }
     catch(const std::exception& ex){error=ex.what();return false;}
 }
 
-bool CanCreateNativeEquipmentVisual(Board* board,FusionEquipmentType factory)
+bool CanCreateNativeEquipmentVisual(Board* board,FusionEquipmentType factory,bool source41)
 {
     auto* context=GetNativeContext(board);std::string error;
-    return context&&context->visuals&&context->visuals->EnsureEquipment(static_cast<uint8_t>(factory),error);
+    return context&&context->visuals&&context->visuals->EnsureEquipment(static_cast<uint8_t>(factory),error,source41);
 }
 
 bool NativeVisuals::DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const
@@ -2191,7 +2197,7 @@ bool NativeVisuals::DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const
     const auto* data=GetNativeEquipmentData(coin);
     if(!data)return false;
     if(!mImpl||!graphics||coin->mDead)return true;
-    const auto found=mImpl->equipment.find(static_cast<uint8_t>(data->factoryType));
+    const auto found=mImpl->equipment.find(uint8_t(data->factoryType)+(data->phase==NativeEquipmentPhase::IronStrike41?32:0));
     if(found==mImpl->equipment.end())return true;
     float x=coin->mPosX+20,y=coin->mPosY+20;
     if(data->phase==NativeEquipmentPhase::Cursor)
@@ -2216,6 +2222,7 @@ bool NativeVisuals::DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const
                 }
     }
     if(data->weapon){options.boardBasis={k,0,0,-k};options.colorMultiplierRGBA={255,0,0,255};}
+    options.colorMultiplierRGBA[3]=int(255*NativeSourceIronStrike41Alpha(coin));
     const auto& animation=*found->second;
     animation.DrawPose(graphics,x,y,k/100,animation.GetDefaultStateName(),coin->mCoinAge*.01f,nullptr,-1,1,&options);
     return true;
@@ -2501,6 +2508,7 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
 bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
 {
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!state)return false;
+ if(state->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41){const auto&v=state->magnetNutVisual5008_41;return DrawFrozenProjectileVisual41(g,v.frozen,p->mPosX+20-p->mX,p->mPosY+20-p->mY,v.shape.x,v.shape.y,v.alpha);}
  if(state->family==NativeWorldRemainder269Family::SubMelon41){
   if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(72);if(found==mImpl->worldAux.end())return true;
   auto options=CompanionOptions(p);options.extraStates.clear();options.nodeRotations.push_back({"",0,true});
@@ -2637,7 +2645,7 @@ bool NativeVisuals::GetWorldRemainderNodeActivity(const Projectile* p,const char
  return found->second->TryGetNodeActivity(node,active,nullptr,0);
 }
 bool EnsureNativeWorldRemainder269AuxVisual(Board* b,NativeWorldRemainder269Family family,uint8_t type,std::string* error)
-{if(family==NativeWorldRemainder269Family::FireOcean41)return type==0;auto* c=GetNativeContext(b);std::string failure;const bool okay=c&&c->visuals&&c->visuals->EnsureWorldRemainderAux(family,type,failure);
+{if(family==NativeWorldRemainder269Family::FireOcean41||family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return type==0;auto* c=GetNativeContext(b);std::string failure;const bool okay=c&&c->visuals&&c->visuals->EnsureWorldRemainderAux(family,type,failure);
  if(!okay)LawnNet::NetTrace("Fusion World269 AUX resource unavailable family=%d type=%u error=%s",int(family),type,failure.c_str());
  if(error)*error=failure;return okay;}
 bool DrawNativeWorldRemainder269Aux(Sexy::Graphics* g,Projectile* p)
@@ -2647,7 +2655,7 @@ bool GetNativeWorldRemainder269AuxNodePoint(const Projectile* p,const char* node
 bool GetNativeSourceLittleCabbage41NodePoint(const Projectile* p,const char* node,float clipSeconds,float& x,float& y)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->GetSourceLittleCabbage41NodePoint(p,node,clipSeconds,x,y);}
 uint16_t GetNativeEmbedded269ProjectileModelKey(const Projectile* p)
-{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::FireOcean41||s->family==NativeWorldRemainder269Family::GoldSquashShadow41)return 0;if(s->family==NativeWorldRemainder269Family::SubMelon41||s->family==NativeWorldRemainder269Family::LittleSquash41||s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
+{if(const auto* s=GetNativeWorldRemainder269AuxState(p)){if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41||s->family==NativeWorldRemainder269Family::FireOcean41||s->family==NativeWorldRemainder269Family::GoldSquashShadow41)return 0;if(s->family==NativeWorldRemainder269Family::SubMelon41||s->family==NativeWorldRemainder269Family::LittleSquash41||s->family==NativeWorldRemainder269Family::LoonNut41||s->family==NativeWorldRemainder269Family::FlyingDragon979_41||s->family==NativeWorldRemainder269Family::Tentacle960_41||s->family==NativeWorldRemainder269Family::ConnectPortal41||s->family==NativeWorldRemainder269Family::SquashResidue41||s->family==NativeWorldRemainder269Family::LittleCabbageSquash41||s->family==NativeWorldRemainder269Family::PortalCornBlackHole41||(s->family==NativeWorldRemainder269Family::Meteorite&&s->type==6))return 0;const int key=WorldAuxVisualKey(s->family,s->type);return key>0?uint16_t(4000+key):0;}
  const auto* d=GetNativeProjectileData(p);return d?EmbeddedProjectileModelKey(d->kind):0;}
 bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out) const
 {
@@ -2657,16 +2665,30 @@ bool NativeVisuals::SnowBall363Box(const Projectile* p,FusionAnimationBoxCollide
 }
 bool GetNativeSnowBall363Box(const Projectile* p,FusionAnimationBoxCollider303& out)
 {const auto* c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->SnowBall363Box(p,out);}
-bool NativeVisuals::SourceProjectileBox41(const Projectile* p,FusionAnimationBoxCollider303& out) const
+bool NativeVisuals::SourceProjectileBoxById41(const Projectile* p,int64_t id,FusionAnimationBoxCollider303& out) const
 {
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
- const auto&v=*found->second;auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;if(!id)return false;auto options=v.options;
+ const auto&v=*found->second;if(!id)return false;auto options=v.options;
  if(SourceUltimateMelon914Bullet41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/((d->kind==159||d->kind==216)?.3f:.4f);
  options.nodeRotations.push_back({FindGeneratedLobber41Shape(d->kind)?FindGeneratedLobber41Shape(d->kind)->rotatingNode:d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});
  const bool okay=v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
  if(okay&&(d->kind==182||NativeSourceHamburger243ProjectileTuple41(*d)&&d->kind==28)&&d->sourceMovingWay41==15)out.enabled=false;return okay;
+}bool NativeVisuals::SourceProjectileBox41(const Projectile*p,FusionAnimationBoxCollider303&out)const
+{
+ const auto*d=GetNativeProjectileData(p);if(!mImpl||!d)return false;const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;const auto&v=*found->second;const auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;return SourceProjectileBoxById41(p,id,out);
 }
+bool NativeVisuals::SourceProjectileCircle41(const Projectile*p,float x,float y,float radius,bool&hit)const
+{
+ const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end()||found->second->nonBoxCollider41)return false;
+ const auto ids=found->second->animation.RootBoxColliderIds303();bool pending=false;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));
+ // The source GetComponent<Bullet> is on the collider's own GameObject. An
+ // actual source root with no Collider2D cannot enter this overlap query.
+ for(auto id:ids){FusionAnimationBoxCollider303 box;if(!SourceProjectileBoxById41(p,id,box))return false;if(!box.enabled||!box.nodeActive)continue;std::array<MiasmaPoint41,4>poly;
+  for(unsigned i=0;i<4;++i)poly[i]={(p->mPosX+20+box.corners[i][0]*px-x)/px,(p->mPosY+p->mPosZ+20-box.corners[i][1]*py-y)/py};bool touches=false;if(!TryMiasmaCirclePolygon41(0,0,radius,poly,touches))return false;pending|=touches;
+ }hit=pending;return true;
+}
+
 bool GetNativeSourceProjectileBox41(const Projectile* p,FusionAnimationBoxCollider303& out)
 {const auto*c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->SourceProjectileBox41(p,out);}
 bool NativeVisuals::GetSourceProjectileNodePoint(const Projectile* p,const char* node,float& x,float& y) const
@@ -3112,6 +3134,7 @@ void NativeVisuals::ReleaseUnused(Board* board)
         // allocation. Keep the same bank demand that admission preloads.
         for (const auto& item : context->packets)
             if (item.second.kind != kFusionNoPlant) plants.push_back(item.second.kind);
+        for(const auto&[uid,s]:context->worldRemainder269Aux)if(board->mProjectiles.DataArrayTryToGet(uid)&&s.family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)for(const auto&l:s.magnetNutVisual5008_41.frozen.layers)projectiles.push_back(l.modelKind);
         auto needs = CollectVisualNeeds(plants,projectiles);
         needs.plants.insert(mImpl->prewarmPlants.begin(),mImpl->prewarmPlants.end());
         needs.projectiles.insert(mImpl->prewarmProjectiles.begin(),mImpl->prewarmProjectiles.end());
@@ -3490,7 +3513,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=5008&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3818,6 +3841,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         constexpr const char*paths[]={"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"};
         for(unsigned i=0;i<3;++i)out.options.nodeActivityOverrides.push_back({paths[i],data->damageStage==i});
         out.options.boxCollidersDisabled41=!NativeSourceSquashNut1250CollidersEnabled41(plant);
+    }
+    if(IsNativeSourceMagnetNut5008_41(plant)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceMagnetNut5008Pose41(plant,phase))return false;out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        out.options.boxCollidersDisabled41=!data->sourceMagnetNut5008_41.collidersEnabled;out.options.extraStates.push_back({"electric",data->idleSeconds/data->animationSpeed,1,1.f});
+        out.options.spriteEnabledOverrides.push_back({"Wallnut_body/Wallnut_body_1",data->damageStage==0});out.options.nodeActivityOverrides.push_back({"Wallnut_body/Wallnut_body_1/Wallnut_body_2",data->damageStage==1});out.options.nodeActivityOverrides.push_back({"Wallnut_body/Wallnut_body_1/Wallnut_body_3",data->damageStage==2});
     }
     if(IsNativeSourceWallNut41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceWallNut41Pose(plant,phase))return false;
@@ -4448,10 +4477,20 @@ bool GetNativeSource41ProjectileRect(const Projectile* p,Sexy::Rect& out)
     const auto* context=GetNativeContext(p?p->mBoard:nullptr);
     return context&&context->visuals&&context->visuals->SourceProjectileRect41(p,out);
 }
-bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const
+namespace {
+SourceFrozenBulletLayer41 OwnProjectileLayer41(uint16_t model,const char*state,float seconds,const FusionAnimationDrawOptions&o,float x,float y,float pixels)
 {
-    if (!mImpl || !graphics || !projectile) return false;
-    if(GetNativeWorldRemainder269AuxState(projectile))return DrawWorldRemainderAux(graphics,projectile);
+ SourceFrozenBulletLayer41 l;l.modelKind=model;l.pose.baseState=state?state:"";l.pose.baseSeconds=seconds;l.pose.options=OwnCapturedSourceOptions314(o);l.placement={pixels,0,0,-pixels,x,y};
+ if(o.useBoardBasis)for(size_t i=0;i<4;++i)l.placement[i]=o.boardBasis[i];l.localScales=o.nodeLocalScales;l.localRotations=o.nodeLocalRotations;l.spriteColors=o.spriteColorOverrides;
+ l.brightness=o.brightnessGain;l.shootSpeed=o.shootSpeed;l.potShootSpeed=o.potShootSpeed;l.rollSpeed=o.rollSpeed;l.maskInteraction=o.spriteMaskInteraction41;return l;
+}
+FusionAnimationDrawOptions ProjectileLayerOptions41(const SourceFrozenBulletLayer41&l)
+{auto o=DrawCapturedSourceOptions314(l.pose.options);o.nodeLocalScales=l.localScales;o.nodeLocalRotations=l.localRotations;o.spriteColorOverrides=l.spriteColors;o.brightnessGain=l.brightness;o.shootSpeed=l.shootSpeed;o.potShootSpeed=l.potShootSpeed;o.rollSpeed=l.rollSpeed;o.spriteMaskInteraction41=l.maskInteraction;return o;}
+}
+bool NativeVisuals::BuildProjectilePose41(Projectile* projectile,SourceFrozenBulletVisual41&out,float&centerX,float&centerY) const
+{
+    out={};if (!mImpl || !projectile) return false;
+    if(GetNativeWorldRemainder269AuxState(projectile))return false;
     const auto* data = GetNativeProjectileData(projectile);
     if (!data) return false;
     const bool typedStar=GetNativeStar269ProjectileState(projectile)!=nullptr;
@@ -4459,7 +4498,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     const auto found = mImpl->projectiles.find(hotPea?uint16_t(24+data->fireState):data->kind);
     if (found == mImpl->projectiles.end()) return false;
     const auto& visual = *found->second;
-    float centerX = 0.0f, centerY = 0.0f;
+    centerX=centerY=0;
     const auto* lobber = FindFusionLobberProjectileTraits(data->kind);
     const bool planar=((data->kind==58||data->kind==59)&&data->specialType==13)||(data->kind==101&&data->specialType==17);
     const bool squashImage=data->kind==28||data->kind==32||data->kind==36;
@@ -4485,9 +4524,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if (hotPea)
     {
         auto options=visual.options; options.rootFlipX=data->specialType==1;
-        visual.animation.DrawPose(graphics,centerX-projectile->mX,centerY-projectile->mY,
-            kNativePixelsPerWorldUnit/100.0f*(data->effectVariant==1?.75f:1.0f),
-            visual.state,projectile->mProjectileAge*.01f,nullptr,-1.0f,1.0f,&options);
+        out.layers.push_back(OwnProjectileLayer41(uint16_t(24+data->fireState),visual.state,projectile->mProjectileAge*.01f,options,centerX,centerY,kNativePixelsPerWorldUnit*(data->effectVariant==1?.75f:1.f)));
         return true;
     }
     const bool source41Clock=data->kind==105||data->kind==109||data->kind==110;
@@ -4571,10 +4608,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
         if (data->effectVariant >= visual.variantSprites.size()) return true;
         options.spriteReplacements.push_back({visual.variantNodePath,visual.variantSprites[data->effectVariant],1.0f,1.0f,1.0f,false});
     }
-    visual.animation.DrawPose(graphics,
-        centerX-projectile->mX,
-        centerY-projectile->mY,
-        kNativePixelsPerWorldUnit/100.0f*(data->kind == 97 ? 1.7f/1.5062028f : 1.0f), visual.state, elapsed, nullptr, -1.0f, 1.0f, &options);
+    out.layers.push_back(OwnProjectileLayer41(data->kind,visual.state,elapsed,options,centerX,centerY,kNativePixelsPerWorldUnit*(data->kind==97?1.7f/1.5062028f:1.f)));
     const auto generation=projectile->mBoard->mProjectiles.DataArrayGetID(projectile);
     if(data->kind==87&&data->fireState==1)
     {
@@ -4588,12 +4622,40 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
             // First observed conversion is a presentation epoch. The native
             // projectile clock freezes with pause; late-join source phase is not serialized.
             const float seconds=(age-clock->second.firstAge)*.01f;
-            effect->second->animation.DrawPose(graphics,centerX-projectile->mX,centerY-projectile->mY,
-                kNativePixelsPerWorldUnit/100.f,effect->second->state,seconds,nullptr,-1,1,&effect->second->options);
+            out.layers.push_back(OwnProjectileLayer41(88,effect->second->state,seconds,effect->second->options,centerX,centerY,kNativePixelsPerWorldUnit));
         }
     }
     else mImpl->attachedClocks.erase(generation);
     return true;
+}
+
+bool NativeVisuals::DrawProjectile(Sexy::Graphics*g,Projectile*p)const
+{
+ if(!mImpl||!g||!p)return false;if(GetNativeWorldRemainder269AuxState(p))return DrawWorldRemainderAux(g,p);
+ SourceFrozenBulletVisual41 pose;float x=0,y=0;if(!BuildProjectilePose41(p,pose,x,y))return false;
+ for(const auto&l:pose.layers){const auto found=mImpl->projectiles.find(l.modelKind);if(found==mImpl->projectiles.end())return false;auto o=ProjectileLayerOptions41(l);o.useBoardBasis=true;o.boardBasis={l.placement[0],l.placement[1],l.placement[2],l.placement[3]};
+  found->second->animation.DrawPose(g,l.placement[4]-p->mX,l.placement[5]-p->mY,1,l.pose.baseState.c_str(),l.pose.baseSeconds,nullptr,-1,1,&o);}
+ return true;
+}
+bool NativeVisuals::CaptureProjectileVisual41(Projectile*p,SourceFrozenBulletVisual41&out,float&rootX,float&rootY)const
+{
+ SourceFrozenBulletVisual41 pose;float x=0,y=0;if(!BuildProjectilePose41(p,pose,x,y)||pose.layers.empty())return false;
+ const auto&first=pose.layers.front();const auto found=mImpl->projectiles.find(first.modelKind);if(found==mImpl->projectiles.end())return false;auto o=ProjectileLayerOptions41(first);std::array<float,6>root;
+ if(!found->second->animation.TryGetNodeTransform("",root,first.pose.baseState.c_str(),first.pose.baseSeconds,nullptr,-1,1,&o))return false;
+ const auto&a=first.placement;rootX=a[4]+a[0]*root[4]+a[2]*root[5];rootY=a[5]+a[1]*root[4]+a[3]*root[5];
+ pose.rootBasis={a[0]*root[0]+a[2]*root[1],a[1]*root[0]+a[3]*root[1],a[0]*root[2]+a[2]*root[3],a[1]*root[2]+a[3]*root[3]};
+ for(auto&l:pose.layers){l.placement[4]-=rootX;l.placement[5]-=rootY;l.pose.options.hiddenNodePaths.push_back("Shadow");}
+ if(!SourceFrozenBulletVisual41Valid(pose))return false;out=std::move(pose);return true;
+}
+bool NativeVisuals::DrawFrozenProjectileVisual41(Sexy::Graphics*g,const SourceFrozenBulletVisual41&pose,float x,float y,float sx,float sy,float alpha)const
+{
+ if(!mImpl||!g||!SourceFrozenBulletVisual41Valid(pose))return false;const auto&r=pose.rootBasis;const float det=r[0]*r[3]-r[1]*r[2];
+ // Conjugating the local scale about the retained root preserves its original
+ // current rotation/TRS, instead of rebuilding a frozen GO at prefab idle.
+ const std::array<float,4>e{(r[0]*sx*r[3]-r[2]*sy*r[1])/det,(r[1]*sx*r[3]-r[3]*sy*r[1])/det,(-r[0]*sx*r[2]+r[2]*sy*r[0])/det,(-r[1]*sx*r[2]+r[3]*sy*r[0])/det};
+ for(const auto&l:pose.layers){const auto found=mImpl->projectiles.find(l.modelKind);if(found==mImpl->projectiles.end())return false;auto o=ProjectileLayerOptions41(l);const auto&a=l.placement;o.useBoardBasis=true;o.boardBasis={e[0]*a[0]+e[2]*a[1],e[1]*a[0]+e[3]*a[1],e[0]*a[2]+e[2]*a[3],e[1]*a[2]+e[3]*a[3]};
+  o.colorMultiplierRGBA[3]=int(float(o.colorMultiplierRGBA[3])*alpha);found->second->animation.DrawPose(g,x+e[0]*a[4]+e[2]*a[5],y+e[1]*a[4]+e[3]*a[5],1,l.pose.baseState.c_str(),l.pose.baseSeconds,nullptr,-1,1,&o);}
+ return true;
 }
 
 bool NativeVisuals::DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint) const

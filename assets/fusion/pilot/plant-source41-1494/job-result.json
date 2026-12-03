@@ -1,0 +1,29 @@
+{
+  "domain": "plant",
+  "kind": 1494,
+  "role": "runtime",
+  "prefab": "Resources/Plants/Squash/MagnetSquash/MagnetSquashprefab.prefab",
+  "output": "models/c79c341148964c3733e6a4e0",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 8,
+    "4": 8,
+    "50": 1,
+    "61": 2,
+    "95": 1,
+    "114": 1,
+    "212": 7
+  },
+  "status": "StrictArt",
+  "modelSha256": "5de42f0e647fc0a1c120a63786394b134f41e1752503918d1d905973f5868cff",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 8,
+  "sprites": 7,
+  "clips": 5,
+  "sourceInputs": 29,
+  "textureLinks": 1,
+  "seconds": 0.2016179000493139
+}

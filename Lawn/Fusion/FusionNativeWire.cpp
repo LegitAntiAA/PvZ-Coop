@@ -92,6 +92,26 @@ struct Reader
 #include "FusionNative313Fields.inc"
 #include "FusionNativeCaptured314Fields.inc"
 
+template<class IO>void Fields(IO&io,FusionAnimationDrawOptions::NodeLocalScale&v){Fields(io,v.nodePath);for(auto&f:v.scale)io.F32(f);}
+template<class IO>void Fields(IO&io,FusionAnimationDrawOptions::NodeLocalRotation&v){Fields(io,v.nodePath);for(auto&f:v.quaternion)io.F32(f);}
+template<class IO>void Fields(IO&io,FusionAnimationDrawOptions::SpriteColor&v){Fields(io,v.nodePath);for(auto&f:v.rgba)io.F32(f);}
+template<class IO,class T,class F>void FrozenList41(IO&io,std::vector<T>&xs,uint16_t maximum,F fields)
+{uint16_t n=uint16_t(xs.size());if constexpr(std::is_same_v<IO,Writer>)if(xs.size()>maximum){io.valid=false;return;}io.U16(n);if(!io.valid||n>maximum){io.valid=false;return;}if constexpr(std::is_same_v<IO,Reader>)xs.resize(n);for(auto&x:xs){if(!io.valid)return;fields(x);}}
+template<class IO>void Fields(IO&io,SourceFrozenBulletLayer41&v)
+{
+ io.U16(v.modelKind);Fields(io,v.pose);for(auto&f:v.placement)io.F32(f);
+ FrozenList41(io,v.localScales,2048,[&](auto&x){Fields(io,x);});FrozenList41(io,v.localRotations,2048,[&](auto&x){Fields(io,x);});FrozenList41(io,v.spriteColors,2048,[&](auto&x){Fields(io,x);});
+ io.F32(v.brightness);io.F32(v.shootSpeed);io.F32(v.potShootSpeed);io.F32(v.rollSpeed);io.U8(v.maskInteraction);if(!FusionFindBullet(v.modelKind))io.valid=false;
+}
+template<class IO>void Fields(IO&io,SourceFrozenBulletVisual41&v)
+{for(auto&f:v.rootBasis)io.F32(f);FrozenList41(io,v.layers,2,[&](auto&l){Fields(io,l);});if(!SourceFrozenBulletVisual41Valid(v))io.valid=false;}
+template<class IO>void Fields(IO&io,SourceMagnetNutVisual5008_41&v)
+{
+ io.Bool(v.ready);io.Bool(v.launched);io.Bool(v.aimed);io.Bool(v.hit);io.U32(v.flight);io.U32(v.targetToken);io.U16(v.targetId);io.I32(v.damage);io.F32(v.angle);io.F32(v.retargetTime);io.F32(v.retargetEnd);io.F32(v.alpha);
+ SourceIronVector41*points[]={&v.start,&v.offset,&v.contact,&v.airOffset,&v.shape};for(auto*p:points){io.F32(p->x);io.F32(p->y);io.F32(p->z);}Fields(io,v.frozen);if(!SourceMagnetNutVisual5008Valid41(v))io.valid=false;
+}
+
+
 template<class IO>void Fields(IO& io,FusionBoss361View& v){FieldsBoss361(io,v);}
 
 template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
@@ -191,6 +211,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         io.Bool(s.ready);io.Bool(s.jumping);io.Bool(s.moving);io.Bool(s.invincible);io.Bool(s.summoning);io.Bool(s.superQueued);io.U8(s.shootRound);io.U32(s.targetTick);
         io.F32(s.originalTargetX);io.F32(s.rootX);io.F32(s.rootY);io.F32(s.startX);io.F32(s.startY);io.F32(s.endX);io.F32(s.endY);io.F32(s.elapsed);io.F32(s.duration);}
     if(FusionUsesSource41Plant(v.kind)&&(v.kind==1502||v.kind==1503))for(auto&ref:v.sourceSquashTail4_41.shadows){io.U16(ref.id);io.U32(ref.token);}
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==5008){auto&s=v.sourceMagnetNut5008_41;io.Bool(s.ready);io.Bool(s.jumping);io.Bool(s.launched);io.Bool(s.jumpQueued);io.Bool(s.collidersEnabled);io.U32(s.flight);FrozenList41(io,s.stored,10,[&](auto&r){io.U16(r.id);io.U32(r.token);});if(s.ready?!SourceMagnetNutState5008Valid41(s):!SourceMagnetNutState5008Fresh41(s))io.valid=false;}else if(!SourceMagnetNutState5008Fresh41(v.sourceMagnetNut5008_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1494)io.Bool(v.sourceSquashTail4_41.ironAttackStarted1494_41);
     if(!SourceSquashTail4FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceSquashTail4_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1232){auto&s=v.sourceKelpMine1232_41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.Bool(s.flashPlayed);io.Bool(s.grabbing);io.F32(s.grabSeconds);io.F32(s.grabX);io.F32(s.grabY);io.U8(s.grabRow);}
     if(!SourceKelpMine1232FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceKelpMine1232_41))io.valid=false;
@@ -407,7 +429,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourceSteelAttack370);io.F32(v.sourceSteelFactor370);io.U8(v.sourceSteelHits370);
     io.Bool(v.sourceShootByZombie41); // FNS proposal: one canonical byte; Root bumps identity jointly.
     io.I32(v.sourcePeaFumeBaseDamage41);io.U32(v.sourcePeaFumeBoosts41);
-    io.Bool(v.sourceRevision41);if(v.sourceRevision41&&v.kind==267){auto&s=v.sourcePeaPultReceiver267_41;io.U16(s.plant.id);io.U32(s.plant.token);io.F32(s.x);io.F32(s.y);io.F32(s.remaining);io.Bool(s.active);}
+    io.Bool(v.sourceRevision41);if(v.sourceRevision41)io.Bool(v.sourceBlocked41);else if(v.sourceBlocked41)io.valid=false;if(v.sourceRevision41&&v.kind==267){auto&s=v.sourcePeaPultReceiver267_41;io.U16(s.plant.id);io.U32(s.plant.token);io.F32(s.x);io.F32(s.y);io.F32(s.remaining);io.Bool(s.active);}
     if(!SourcePeaPultReceiverValid267_41(v.sourceRevision41,v.kind,v.sourcePeaPultReceiver267_41))io.valid=false;
     if(v.sourceRevision41&&v.kind==266)io.Bool(v.sourcePeaCabbageBounced41);else if(v.sourcePeaCabbageBounced41)io.valid=false;if(v.sourceRevision41&&(v.kind==268||v.kind==265||v.kind==267)){io.F32(v.sourcePultSprite41.x);io.F32(v.sourcePultSprite41.y);io.F32(v.sourcePultSprite41.angle);}else if(!SourcePultSpriteFresh41(v.sourcePultSprite41))io.valid=false;if(v.sourceRevision41&&(v.kind==100||v.kind==102))io.Bool(v.sourceCactusFromPlant41);else if(v.sourceCactusFromPlant41)io.valid=false;io.Bool(v.sourceCapturedAttack41);io.I32(v.sourcePierceMaxHits41);io.I32(v.sourceFromType41);io.U16(v.sourceParentId41);io.U32(v.sourceParentToken41);io.U8(v.sourceMovingWay41);io.U8(v.sourceBulletStatus41);if(v.sourceRevision41&&(v.kind==111||v.kind==141||v.kind==222))io.I32(v.sourceShootingLevel111_41);else if(v.sourceShootingLevel111_41)io.valid=false;if(v.sourceRevision41&&v.sourceMovingWay41==8){io.U16(v.sourceTargetPlant41.id);io.U32(v.sourceTargetPlant41.token);}else if(v.sourceTargetPlant41.id||v.sourceTargetPlant41.token)io.valid=false;
     io.U32(v.sourceNativeAge41);io.U32(v.sourceExistAnchorAge41);io.F32(v.sourceExistBaseSeconds41);
@@ -616,6 +638,7 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
     {auto& little=v.littleCabbage41;io.Bool(little.ready);io.I32(little.damage);io.I32(little.report);io.U8(little.small);io.U8(little.eventMask);io.F32(little.speed);io.F32(little.dy);if(!SourceLittleCabbage41Valid(little))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::PortalCornBlackHole41)
     {auto& hole=v.portalCornHole41;io.Bool(hole.ready);io.Bool(hole.started);io.Bool(hole.detonated);io.I32(hole.damage);io.I32(hole.report);if(!SourcePortalCornHole41Valid(hole))io.valid=false;}
+    if(v.family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)Fields(io,v.magnetNutVisual5008_41);else if(!SourceMagnetNutVisual5008Fresh41(v.magnetNutVisual5008_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::FireOcean41){auto&s=v.fireOcean41;io.Bool(s.ready);io.I32(s.damage);io.I32(s.report);io.F32(s.remaining);io.F32(s.soundRemaining);if(!SourceFireOcean41Valid(s))io.valid=false;}else if(!SourceFireOcean41Fresh(v.fireOcean41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::SubMelon41){io.I32(v.subMelon41.damage);io.Bool(v.subMelon41.doom);if(!SourceSubMelon41Valid(v.subMelon41))io.valid=false;}else if(!SourceSubMelon41Fresh(v.subMelon41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::GoldSquashShadow41){
@@ -714,6 +737,11 @@ template <typename IO> void Fields(IO& io, NativeEquipmentData& v)
     io.F32(v.gravity);io.I32(v.phaseStartAge);io.Bool(v.disappear);io.Bool(v.flashing);
     io.Bool(v.weapon);
     for(auto& element:v.attachmentBasis)io.F32(element);
+    if(v.phase==NativeEquipmentPhase::IronStrike41){auto&s=v.sourceIronStrike41;io.Bool(s.ready);io.Bool(s.aimed);io.Bool(s.impact);io.U8(s.attempts);io.U32(s.batch);io.U32(s.targetToken);io.U16(s.targetId);io.I32(s.damage);
+     io.F32(s.elapsed);io.F32(s.moveBegin);io.F32(s.moveDuration);io.F32(s.currentZ);io.F32(s.impactElapsed);
+     SourceIronVector41*points[]={&s.start,&s.moveStart,&s.moveVelocity,&s.aim,&s.aimVelocity,&s.velocity,&s.hitVelocity,&s.contact};for(auto*p:points){io.F32(p->x);io.F32(p->y);io.F32(p->z);}
+     for(auto&f:s.originalBasis)io.F32(f);for(auto&f:s.impactBasis)io.F32(f);if(!SourceIronStrike41Valid(s))io.valid=false;
+    }else if(!SourceIronStrike41Fresh(v.sourceIronStrike41))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativeEquipmentPlantState& v)
 {
@@ -1374,6 +1402,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                v.batchMode!=(SourceMelonNut41Kind(v.kind)&&v.sourceAttack41.timeline.phase==SourceAttackPhase41::ShooterShoot?33:0))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==5008){if(!v.sourceMagnetNut5008_41.ready||!SourceMagnetNutState5008Valid41(v.sourceMagnetNut5008_41)||!v.sourceAttack41.timeline.ready||!SourceMagnetNut5008Attack41Valid(v.sourceAttack41,v.batchShotCount)||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.damageStage>2||v.waterTargetId||v.waterTargetToken||v.animationSpeed<.9f||v.animationSpeed>1.1f)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceWallNut41Kind(v.kind)){
             if(!v.sourceAttack41.timeline.ready||!SourceWallNut41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
                v.productionTicks||v.pendingProductionTicks||v.batchBagCount||v.batchRageTicks||v.waterTargetId||v.waterTargetToken||

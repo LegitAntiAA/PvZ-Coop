@@ -21,6 +21,7 @@ namespace LawnFusion
 enum class FusionCompanion269Family:uint8_t;
 enum class NativeWorldRemainder269Family:uint8_t;
 struct FrozenSourcePose314;
+struct SourceFrozenBulletVisual41;
 struct FusionAnimationMask;
 struct FusionAnimationBoxCollider303;
 using CapturedMatrix314=std::array<float,6>;
@@ -50,7 +51,7 @@ public:
     float SourceProjectileAnimationDuration41(uint16_t kind) const;
     bool SourceProjectileRect41(const Projectile*,Sexy::Rect&) const;
     bool EnsurePortrait(uint16_t kind, std::string& error);
-    bool EnsureEquipment(uint8_t factoryType,std::string& error);
+    bool EnsureEquipment(uint8_t factoryType,std::string& error,bool source41=false);
     bool DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const;
     bool EnsureSourceTimeBomb41(std::string& error);
     bool DrawSourceTimeBomb41(Sexy::Graphics*,Zombie*) const;
@@ -93,8 +94,13 @@ public:
     bool GetPlantNodeTransform(const Plant* plant,const char* path,std::array<float,6>& out) const;
     bool DrawPumpkinBack(Sexy::Graphics* graphics, Plant* pumpkin) const;
     bool DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const;
+    bool BuildProjectilePose41(Projectile*,SourceFrozenBulletVisual41&,float&centerX,float&centerY) const;
+    bool CaptureProjectileVisual41(Projectile*,SourceFrozenBulletVisual41&,float&rootX,float&rootY) const;
+    bool DrawFrozenProjectileVisual41(Sexy::Graphics*,const SourceFrozenBulletVisual41&,float x,float y,float sx,float sy,float alpha) const;
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
+    bool SourceProjectileBoxById41(const Projectile*,int64_t,FusionAnimationBoxCollider303&) const;
+    bool SourceProjectileCircle41(const Projectile*,float x,float y,float sourceRadius,bool&hit) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
     bool EnsureGraveItem41(std::string&);
     bool DrawGraveItem41(Sexy::Graphics*,GridItem*) const;

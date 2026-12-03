@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeMagnetSquashNut5008_41.h"
 #include "Fusion/FusionNativeCornCaltrop1337_41.h"
 #include "Fusion/FusionNativeCabbageCaltrop1417_41.h"
 #include "Fusion/FusionNativePuffChomper1459_41.h"
@@ -3248,6 +3249,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourceElementWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceMagnetNut5008_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateCannon915_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceCornCaltrop1337_41(this)){LawnFusion::UpdateNativePlant(this);return;}
@@ -5069,6 +5071,7 @@ void Plant::Draw(Graphics* g)
 {
     if (LawnFusion::IsNativeFusionBoard(mBoard) && LawnFusion::DrawNativeFusionPlant(g, this))
     {
+        if(LawnFusion::IsNativeSourceMagnetNut5008_41(this)&&mIsOnBoard&&!mDead){float sx=0,sy=0;if(LawnFusion::GetNativeSourcePlantNodePoint(this,"Shadow",sx,sy)){const auto*d=LawnFusion::GetNativePlantData(this);g->PushState();g->SetFont(Sexy::FONT_DWARVENTODCRAFT12);g->SetColor(Color::Black);g->DrawString(StrFormat(_S("%u/10"),unsigned(d->sourceMagnetNut5008_41.stored.size())),int(sx-mX-13),int(sy-mY-55));g->PopState();}}
         DrawHealthBar(g);
         return;
     }

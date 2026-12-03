@@ -1,3 +1,14 @@
+#include "FusionNativeIronStrike41.h"
+#include "FusionNativeMagnetSquashNut5008_41.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionSourcePumpkin41Rules.h"
+#include "FusionSourcePlantGraph41.h"
+#include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeCompanions269.h"
+
+#include "../Projectile.h"
+#include "FusionSourceSquash41Rules.h"
+#include "FusionNativePoison.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeShooterTiming.h"
 #include "../Net/NetPresentation.h"
@@ -441,7 +452,7 @@ bool QueryNativeUniqueItemType41(const Zombie* z,uint8_t& out) {
  case 24:case 30:{const auto* state=GetNativeJackbox309(z);if(!state||!state->initialized||state->failed)return false;out=state->boxPresent?1:0;return true;}
  case 28:case 32:{const auto* state=GetNativeHeavyZombie313B(z);if(!state||!state->initialized||state->failed)return false;int first=0,second=0,unique=0;
   if(!GetNativeHeavyZombie313BEquipment(z,first,second,unique)||unique<0||unique>5)return false;out=uint8_t(unique);return true;}
- case 38:case 39:return false; // Pulse's independent source kind predicate already admits them; no invented mutable4/5 projection.
+ case 38:case 39:{const auto*s=GetNativeExtendedZombie313(z);const uint8_t expected=d->kind==38?4:5;if(!s||!s->initialized||s->failed||(s->uniqueType!=0&&s->uniqueType!=expected))return false;out=s->uniqueType;return true;}
  case 75:{const auto*s=GetNativeExtendedZombie313(z);if(!s||!s->initialized||s->failed||(s->uniqueType!=0&&s->uniqueType!=3))return false;out=s->uniqueType;return true;}
  default:out=0;return true; // Remaining pinned239 prefab/default ordinary native paths have no unique item.
  }
@@ -572,6 +583,7 @@ void NativeEquipmentPlantRemoving(Plant* p,int)
 }
 void NativeEquipmentCoinRemoving268(Coin* coin)
 {
+    RemoveNativeSourceIronStrikeCoin41(coin);
     const auto* data=GetNativeEquipmentData(coin);if(!data||!coin->mBoard||coin->mApp->NetIsClient())return;
     Plant* p=nullptr;while(coin->mBoard->IteratePlants(p))if(auto* state=GetNativeEquipmentPlantState(p))
         if(state->targetItemId==coin->mNetId&&state->targetItemToken==data->instanceToken){state->targetItemId=0;state->targetItemToken=0;}
@@ -584,7 +596,7 @@ bool TryUseNativeEquipmentOnPlant(Plant* p,FusionEquipmentType type,Coin* item)
 {
     if(!Host(p)||!CanUseNativeEquipmentOnPlant(p,type))return false;
     uint32_t itemToken=0;
-    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
+    if(item){const auto* data=GetNativeEquipmentData(item);if(!data||data->phase==NativeEquipmentPhase::IronStrike41||data->type!=type||item->mDead||item->mBoard!=p->mBoard)return false;
         itemToken=data->instanceToken;if(!itemToken||p->mBoard->mCoins.DataArrayTryToGet(itemToken)!=item)return false;}
     if(GetNativePlantData(p)->kind==924)return TryUseNativeHypno269Item(p,item);
     if(GetNativePlantData(p)->kind==1157||GetNativePlantData(p)->kind==1166)return TryUseNativeSummonPlants269Item(p,type,item);
@@ -607,4 +619,8 @@ bool GetNativeEquipmentPlantVisualPose(const Plant* p,const char*& state,float& 
     else if(d->batchMode==kEquipmentHolding||(d->kind==1101&&own&&own->seaGrown))state="idle2";
     return std::isfinite(elapsed)&&elapsed>=0;
 }
+#include "FusionSourceIronStrike41.inc"
+#include "FusionSourceMagnetIronCollect1494_41.inc"
+#include "FusionSourceMagnetSquashNut5008_41.inc"
+
 }

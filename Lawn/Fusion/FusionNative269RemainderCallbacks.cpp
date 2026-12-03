@@ -40,6 +40,7 @@ bool Point(float x,float y)
 }
 bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family family,uint8_t type)
 {
+    if(family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return BoardValid(b)&&type==0; // Dynamic current Bullet model is preflighted from the actual frozen layers.
     if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
     if(family==NativeWorldRemainder269Family::SubMelon41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
     if(family==NativeWorldRemainder269Family::GoldSquashShadow41){

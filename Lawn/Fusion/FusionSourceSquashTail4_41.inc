@@ -45,7 +45,7 @@ bool CactusSquash1463Shoot41(Plant*p)
   q->mVelY=-std::sin(angle)*24.f*float(GetNativeFusionPixelsY(key.board))*.01f;q->mVelZ=q->mAccZ=0;q->mProjectileAge=q->mNumPierced=0;q->mShadowY=y;
  }return true;
 }
-bool SquashTail4Attack41(Plant*p)
+bool SquashTail4Attack41(Plant*p,int* copiedRaw=nullptr)
 {
  NativePlant41Key key;float x=0,y=0;int raw=0;if(!TryBindNativePlant41(p,key)||!GetNativeSourcePlantNodePoint(p,key.kind==1463?"Squash_body":"Shadow",x,y)||!GetNativeSourceAttackDamage41(p,raw))return false;
  const float halfX=(key.kind==1463?2.5f:.5f)*float(kFusionBasePixelsX),halfY=(key.kind==1463?2.5f:1.5f)*float(GetNativeFusionPixelsY(key.board));
@@ -57,6 +57,7 @@ bool SquashTail4Attack41(Plant*p)
   NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;victims.push_back(ref);
  }
  if(GetNativeSourceStarMissionResult41(key.board,26,1)){const int32_t add=int32_t(float(raw)*.1f*float(victims.size()));raw=std::bit_cast<int32_t>(uint32_t(raw)+uint32_t(add));if(!SetNativeSourceAttackDamage41(p,raw))return false;}
+ if(copiedRaw)*copiedRaw=raw;
  for(const auto&ref:victims){auto*z=ResolveNativePoisonRecipient41(ref);if(z&&!CanApplyNativeSourceTypedDamage41(z,11,raw,key.kind,false))return false;}
  for(const auto&ref:victims){if(!SourceSquashBoardCurrent41(key))return true;if(auto*z=ResolveNativePoisonRecipient41(ref))(void)ApplyNativeSourceTypedDamage41(z,11,raw,key.kind,false);}
  if(!SourceSquashBoardCurrent41(key))return true;if(victims.size()>=5)AddNativeSourceStarMissionCount41(key.board,26);
@@ -71,7 +72,12 @@ bool SquashTail4Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
  case FusionSourceGraph313Event::PlantSquashFinishSuper41:GetNativePlantData(p)->sourceSquashTail4_41.summoning=false;return true;
  case FusionSourceGraph313Event::PlantSquashAnimMove41:return SquashTail4Move41(p);
  case FusionSourceGraph313Event::PlantAnimShoot41:return GetNativePlantData(p)->kind==1463&&CactusSquash1463Shoot41(p);
- case FusionSourceGraph313Event::PlantAttackZombie41:return SquashTail4Attack41(p);
+ case FusionSourceGraph313Event::PlantAttackZombie41:{if(GetNativePlantData(p)->kind!=1494)return SquashTail4Attack41(p);
+  auto&s=GetNativePlantData(p)->sourceSquashTail4_41;if(s.ironAttackStarted1494_41)return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;std::vector<NativeSourceIronItem41>items;
+  if(!CollectNativeSourceMagnetSquashIron1494_41(p,items))return false;p=ResolveNativeAttributePlant41(key);if(!p)return true;GetNativePlantData(p)->sourceSquashTail4_41.ironAttackStarted1494_41=true;int raw=0;
+  if(!SquashTail4Attack41(p,&raw))return false;if(!SourceSquashBoardCurrent41(key)||items.empty())return true;LawnNet::NetPlaySourceSound284(key.app,83,.5f,1.f);
+  return !SourceSquashBoardCurrent41(key)||LaunchNativeSourceMagnetSquashIron1494_41(key,raw,items);
+ }
  case FusionSourceGraph313Event::PlantSquashDie41:p->Die(0);return true;
  default:return false;
  }
@@ -87,7 +93,8 @@ bool InitializeNativeSourceSquashTail4_41(Plant*p)
 {
  if(!IsNativeSourceSquashTail4_41(p))return false;auto*d=GetNativePlantData(p);float x=0,y=0;
  if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;d->sourceSquashTail4_41={};auto&s=d->sourceSquashTail4_41;s.ready=true;s.rootX=x;s.rootY=y;
- auto&a=d->sourceAttack41;a.countdown=a.interval*RandRangeFloat(.2f,.8f);a.timeline.ready=true;a.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+ auto&a=d->sourceAttack41;(void)RandRangeFloat(.9f,1.1f);a.countdown=a.interval!=0?a.interval*RandRangeFloat(.2f,.8f):0; // Actual SetPlant current348 draw; interval0 skips attack RNG.
+ a.timeline.ready=true;a.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->batchMode=0;d->batchShotCount=d->batchBagCount=d->batchRageTicks=0;d->damageStage=0;d->shootSeconds=-1;d->idleSeconds=0;d->productionTicks=d->pendingProductionTicks=0;
  p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return true;
 }

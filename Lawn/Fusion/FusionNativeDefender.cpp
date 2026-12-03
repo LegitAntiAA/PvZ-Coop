@@ -1,3 +1,4 @@
+#include "FusionNativeMagnetSquashNut5008_41.h"
 #include <bit>
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
@@ -391,6 +392,7 @@ void InitializeNativeDefender(Plant* plant)
 }
 void NativeDefenderHealthChanged(Plant* plant)
 {
+    if(IsNativeSourceMagnetNut5008_41(plant)){ReplaceNativeSourceMagnetNut5008_41(plant);return;}
     if(IsNativeSourceElementWallNut41(plant))return; // Own ReplaceSprite is RET for both actual classes.
     const auto* profile = Profile(plant);
     if (!profile || !plant->mApp || !plant->mBoard || plant->mApp->mBoard != plant->mBoard ||

@@ -229,7 +229,7 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
     }
     if(!Playing(b,slot))return false;
     auto* coin=ResolveNativeEquipment(b,command.sourceId,command.sourceToken);auto* data=GetNativeEquipmentData(coin);
-    if(!coin||!data||data->weapon||coin->mType!=COIN_NONE)return false;
+    if(!coin||!data||data->weapon||data->phase==NativeEquipmentPhase::IronStrike41||coin->mType!=COIN_NONE)return false;
     if(command.action==FusionCommandKind::EquipmentPickup)
     {
         if(held)return held==coin;
@@ -316,7 +316,7 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
     Coin* coin=nullptr;while(b->IterateCoins(coin))
     {
         const auto* d=GetNativeEquipmentData(coin);HitResult hit;
-        if(!d||d->weapon||coin->mDead||d->phase==NativeEquipmentPhase::Cursor||!coin->MouseHitTest(x,y,&hit))continue;
+        if(!d||d->weapon||d->phase==NativeEquipmentPhase::IronStrike41||coin->mDead||d->phase==NativeEquipmentPhase::Cursor||!coin->MouseHitTest(x,y,&hit))continue;
         FusionCommand command;command.action=FusionCommandKind::EquipmentPickup;command.sourceId=coin->mNetId;command.sourceToken=d->instanceToken;
         b->ClearCursor();b->mApp->SubmitNativeFusionCommand(command);return true;
     }

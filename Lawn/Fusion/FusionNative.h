@@ -1,3 +1,4 @@
+#include "FusionSourceMagnetSquashNut5008_41Rules.h"
 #include "FusionSourceCornCaltrop1337_41Rules.h"
 #include "FusionSourceCabbageCaltrop1417_41Rules.h"
 #include "FusionSourcePuffChomper1459_41Rules.h"
@@ -351,6 +352,7 @@ struct NativePlantData
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
     SourceSquashTail4State41 sourceSquashTail4_41;
+    SourceMagnetNutState5008_41 sourceMagnetNut5008_41;
     SourceKelpMine1232State41 sourceKelpMine1232_41;
     SourcePotathisom41State sourcePotathisom41;
     float sourceGraveOffsetY41=0; // Actual Gravebuster root Transform displacement, source units/down.
@@ -505,6 +507,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
     if(!SourceKelpMine1232FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceKelpMine1232_41))return false;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==5008&&d.sourceMagnetNut5008_41.ready){if(!SourceMagnetNutState5008Valid41(d.sourceMagnetNut5008_41))return false;}else if(!SourceMagnetNutState5008Fresh41(d.sourceMagnetNut5008_41))return false;
     if(!SourceSquashTail4FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSquashTail4_41))return false;
     if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
     if(!SourcePotathisom41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotathisom41))return false;
@@ -553,7 +556,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==940&&s.policy!=SourcePlantAttack41Policy::Unbound)return (d.batchMode==0||d.batchMode==17)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=.4166667f&&SourceSpring940AttackValid41(s,d.batchShotCount);
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -708,6 +711,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind))return SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==5008)return SourceMagnetNut5008Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
     if(d.kind==932&&FusionUsesSource41Plant(932))return s.policy==SourcePlantAttack41Policy::DamageOnly&&!s.timeline.ready&&SourceShooterParent41Fresh(s.parent);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
@@ -948,6 +952,7 @@ struct NativeProjectileData
     bool melonEnhanced = false; // Source pot trait captured at emission.
     uint8_t effectVariant = 0; // Source random-colour Puff13, otherwise zero.
     bool isZombieBullet = false; // Source allegiance, independent of movingWay.
+    bool sourceBlocked41=false; // Actual Bullet.blocked(+105), separate from contact/umbrella latch.
     bool hitLatched = false; // Source hostile contact/umbrella latch; never a local prediction.
     bool umbrellaed = false; // Source one-shot friendly Umbrella reinforcement flag.
     bool goldAttracted = false; // Source GoldMagnet one-shot capture; the native projectile remains the actor.
@@ -986,6 +991,7 @@ inline bool NativeProjectileHasSourceTarget41Fields(const NativeProjectileData& 
     ((d.kind==20&&d.sourceFromType41==252)||(d.kind==37&&d.sourceFromType41==1076)||(d.kind==240&&d.sourceFromType41==309));}
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
 {
+    if(!d.sourceRevision41&&d.sourceBlocked41)return false;
     if(d.sourceRevision41&&SourceSuperMelonButterPKind41(d.kind)){if(d.sourceMelonButterP41!=0&&d.sourceMelonButterP41!=2&&d.sourceMelonButterP41!=4)return false;}
     else if(d.sourceMelonButterP41)return false;
     if((!d.sourceRevision41||(d.kind!=111&&d.kind!=141&&d.kind!=222))&&d.sourceShootingLevel111_41)return false;
@@ -1119,6 +1125,8 @@ struct NativeGloveHold
 
 struct NativeDoomNpc41Parent {uint32_t uid=0,token=0;};
 struct NativeDoomNpc41Pulse {uint32_t plantUid=0,plantToken=0,parentUid=0,parentToken=0;uint16_t plantId=0;int deadline=0,raw=0;};
+struct NativeSourceIronBatch41;
+struct NativeSourceMagnetNutFlight41;
 struct NativeContext
 {
     std::unordered_map<uint32_t,int> sourceSwordShieldKnockbackTick1467_41; // Host-only actual Time.time gate by full generation.
@@ -1288,6 +1296,8 @@ struct NativeContext
     int gloveTick = -1; // Cache of Board.mMainCounter; not another simulation clock.
     std::unique_ptr<NativeGloveUIState> gloveUI;
     std::unordered_map<uint32_t, NativeCoinData> coinValues;
+    std::unordered_map<uint32_t, std::shared_ptr<NativeSourceIronBatch41>> sourceIronStrikeBatches41; // Host-only Board-lifetime async groups, independent of plant life.
+    std::unordered_map<uint32_t, std::shared_ptr<NativeSourceMagnetNutFlight41>> sourceMagnetNutFlights5008_41;
     std::unordered_map<uint32_t, NativeEquipmentData> equipmentCoins;
     std::unordered_map<uint32_t, NativeDroppedCard269Data> droppedCards269;
     std::unordered_map<uint32_t, NativeFertilize269Data> fertilizeCoins269;

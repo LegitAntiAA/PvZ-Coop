@@ -5205,6 +5205,14 @@
       "sourceFieldsSha256": "947a93be145c017aec872bca0b71410e89a39e6e87aa8da5e37c0570c77b7017"
     },
     {
+      "id": 1494,
+      "name": "Magnetic Squash",
+      "introduce": "<align=left><color=black>Magnetic Squash is a coach at the Martial Arts Academy. He has been at this job for twenty years; countless students have learned the legendary Mount Tai Slam from his teachings, including the iron weapons on the racks.</color>",
+      "info": "Releases a special magnetic field upon landing, forcing iron armor to crush wearers like a Squash.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Crush)</color>\n<color=black>Range: </color><color=#8B0000>Left 0.5 tiles ~ Right 1 tile</color>\n<color=black>Special: </color><color=#8B0000>When attacking, knocks off absorbable zombie armor within a 1.5-tile radius and causes that armor to crush zombies like a Squash.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash + Magnet-shroom</color>",
+      "cost": "",
+      "sourceFieldsSha256": "906f5115afe23b649f150d17d5435e961efba080b8c47463ddf9b394c2aceabf"
+    },
+    {
       "id": 1496,
       "name": "Melon Peashooter",
       "introduce": "<align=left><color=black>\"Everyone says you reap what you sow, but I beg to differ,\" Melon Peashooter said. \"I shall prove: sow melons, reap peas.\" He was immensely proud, believing he had overturned the foundation of biology. Yet his pride lasted only briefly; he soon realized grafted traits cannot be inherited.</color>",
@@ -5323,6 +5331,14 @@
       "info": "Explosions turn damaged zombies into gold and raises the stakes of impending crises to reap massive rewards.\n<color=blue>Advanced Subspecies of Disillusion-shroom</color>\n\n<color=black>Requirement: </color><color=#8B0000>Purchase modifier in Odyssey Mode\n*Requires both basic form modifiers first</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Greed-shroom + Doom-shroom</color>\n<color=black>Conversion Formula: </color><color=#8B0000>Hypno-shroom ↔ Marigold</color>\n<color=black>Damage: </color><color=#8B0000>7200 (Ash)</color>\n<color=black>Special: </color><color=#8B0000>After triggering Doom-shroom effect:\n• Turns zombies in range with ≤75% HP into silver statues\n• Turns zombies in range with Bounty status into gold statues\n• Inflicts Bounty status on zombies in range\n• Once per round: Inflicts 'Frenzied Curse' on the next spawning Leader Zombie (worth 1000 points on kill), accompanied by an Ultimate Obsidian Gargantuar with 'Frenzied Curse' (worth 2000 points on kill)</color>\n<color=black>Perk 1: </color><color=#8B0000>Controlled Fusion: All Doom-shroom explosions leave no craters</color>\n<color=black>Perk 2: </color><color=#8B0000>Explosive Arsenal: Total score gained from defeating 'Frenzied Curse' leaders increases by 1000</color>",
       "cost": "",
       "sourceFieldsSha256": "a653d5d42b4c82b1e30cdbbfdf6cee8ec1099b29e310e7f89dc0ec77bc4ac601"
+    },
+    {
+      "id": 5008,
+      "name": "Magnetic Squash-nut",
+      "introduce": "<align=left><color=black>Magnetic Squash-nut suffers from extreme OCD. He cannot stand chaos; even amidst battle, he insists on pulling projectiles into neat lines along his magnetic flux. Naturally, zombies often comment 'nothing is more chaotic than your face,' after which they get to see something far more chaotic: an enraged Magnetic Squash-nut.</color>",
+      "info": "Attracts surrounding projectiles and imbues them with heavy energy, then slams them all into zombies.\n\n<color=black>Requirement: </color><color=#8B0000>Odyssey Mode</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Squash-nut + Magnet-nut</color>\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Crush)</color>\n<color=black>Range: </color><color=#8B0000>5×5</color>\n<color=black>Special: ① </color><color=#8B0000>Attracts horizontal straight-flying projectiles within a 1.5-tile radius, adding [own damage] to them, and absorbs them (does not retain bullet properties, does not attack zombies).</color>\n<color=black>② </color><color=#8B0000>After absorbing 10 projectiles, evenly slams them down onto each zombie within range, dealing small-area crush damage with each. Does not block zombies while slamming.</color>\n<color=black>Perk 1: </color><color=#8B0000>I Love Slamming: Targeting range expands to a full lane</color>\n<color=black>Perk 2: </color><color=#8B0000>I Love Attracting: Only attacks after absorbing 30 projectiles</color>",
+      "cost": "",
+      "sourceFieldsSha256": "ca2bda3aad9718a0c71cabc47ee962a174549f8610b4991a2f0684432f21fdea"
     }
   ]
 }

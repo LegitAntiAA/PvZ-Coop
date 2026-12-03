@@ -321,7 +321,7 @@ bool TryActivateNativeUmbrellaBatchSkill(Plant* p)
     pose.plantGeneration=Generation(p);pose.blocking=true;ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockStart);
     p->mDoSpecialCountdown=int(std::ceil(double(.083333336f)/GetNativePlantData(p)->animationSpeed*100));return true;
 }
-bool TryInterceptNativeUmbrella(Projectile* projectile,Plant* attacked)
+static bool TryInterceptNativeUmbrellaBody41(Projectile* projectile,Plant* attacked)
 {
     if(!Host(projectile)||!Live(attacked))return false;auto* d=GetNativeProjectileData(projectile);auto* context=GetNativeContext(projectile->mBoard);if(!d||!context)return false;
     NativeUmbrellaProjectileView view{Generation(projectile),d->kind,d->specialType,d->isZombieBullet,d->hitLatched,projectile->mRow,NativeUmbrellaVerticalAxis::PlanarY};
@@ -351,6 +351,13 @@ bool TryInterceptNativeUmbrella(Projectile* projectile,Plant* attacked)
     else if(kind==1143||kind==1144||kind==916||kind==1148)
     {EmitNativeMoneyItem(umbrella->mBoard,umbrella->mX+20,umbrella->mY+20,38);if(kind!=1143)EmitNativeMoneyItem(umbrella->mBoard,umbrella->mX+20,umbrella->mY+20,38);}
     return true;
+}
+bool TryInterceptNativeUmbrella(Projectile*p,Plant*target)
+{
+ if(!p||!p->mApp||!p->mBoard)return false;auto*app=p->mApp;auto*b=p->mBoard;const auto*d=GetNativeProjectileData(p);const bool sourceThrow=d&&d->sourceRevision41&&d->sourceMovingWay41==8;const auto lifetime=GetNativeContextLifetimeSerial41(b);const auto*c=GetNativeContext(b);const uint32_t epoch=c?c->epoch:0,uid=b->mProjectiles.DataArrayGetID(p);const uint16_t net=p->mNetId,kind=d?d->kind:65535;
+ const bool blocked=TryInterceptNativeUmbrellaBody41(p,target);
+ if(blocked&&sourceThrow&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==lifetime){c=GetNativeContext(b);if(c&&c->epoch==epoch){auto*q=b->mProjectiles.DataArrayTryToGet(uid);auto*next=GetNativeProjectileData(q);if(q&&q->mNetId==net&&next&&next->kind==kind&&next->sourceRevision41)next->sourceBlocked41=true;}}
+ return blocked;
 }
 void AdvanceNativeUmbrellaProjectiles(Projectile* p)
 {

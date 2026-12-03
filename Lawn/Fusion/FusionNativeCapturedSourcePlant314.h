@@ -61,6 +61,7 @@ struct CapturedSourcePlant314View
  std::vector<CapturedNativeEdge314> edges;
 };
 bool CapturedMatrix314Valid(const CapturedMatrix314&);
+bool FrozenSourcePose314Valid(const FrozenSourcePose314&,std::string* error=nullptr);
 bool CapturedSourcePlant314ViewValid(const CapturedSourcePlant314View&,std::string* error=nullptr);
 CapturedSourceOptions314 OwnCapturedSourceOptions314(const FusionAnimationDrawOptions&);
 FusionAnimationDrawOptions DrawCapturedSourceOptions314(const CapturedSourceOptions314&);
