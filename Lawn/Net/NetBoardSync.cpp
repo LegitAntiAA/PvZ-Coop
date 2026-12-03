@@ -4,6 +4,7 @@
 #include "../Fusion/FusionNativeTower41.h"
 #include "../Fusion/FusionPerf377.h"
 #include "../Fusion/FusionNativeReactive41.h"
+#include "../Fusion/FusionNativePresentGift41.h"
 #include "../Fusion/FusionNativeGraveItem41.h"
 #include "../Fusion/FusionNativeShooterTiming.h"
 #include "../Fusion/FusionQuickJackson367Rules.h"
@@ -486,7 +487,8 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	frame.money = context->money;
 	frame.adventure = context->adventure;
     frame.sourceIceDoomFreezeTime41=context->sourceIceDoomFreezeTime41;frame.sourceSwordTools24441=context->sourceSwordTools24441;
-    frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;frame.sourceSolarCountDown41=context->sourceSolarCountDown41;
+    frame.sourceLuckyBlover22941=LawnFusion::GetNativeSourceLuckyBlover229_41(board);
+    frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;frame.sourceSolarCountDown41=context->sourceSolarCountDown41;frame.sourceTreasureCells1296_41=context->sourceTreasureCells1296_41;
     frame.sourceTimeStartNativeTick41=context->sourceTimeStartNativeTick41;frame.sourceTimeAnchor41=context->sourceTimeAnchor41;
 	frame.temporaryLightLevel = context->temporaryLightLevel;
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
@@ -1163,7 +1165,8 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	context->money = frame.money;
 	context->adventure = frame.adventure;
     context->sourceIceDoomFreezeTime41=frame.sourceIceDoomFreezeTime41;context->sourceSwordTools24441=frame.sourceSwordTools24441;
-    context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;context->sourceSolarCountDown41=frame.sourceSolarCountDown41;
+    context->sourceLuckyBlover22941=frame.sourceLuckyBlover22941;
+    context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;context->sourceSolarCountDown41=frame.sourceSolarCountDown41;context->sourceTreasureCells1296_41=frame.sourceTreasureCells1296_41;
     context->sourceTimeStartNativeTick41=frame.sourceTimeStartNativeTick41;context->sourceTimeAnchor41=frame.sourceTimeAnchor41;
 	context->temporaryLightLevel = frame.temporaryLightLevel;
 	context->selection = selection;

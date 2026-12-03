@@ -1,5 +1,8 @@
 #include "FusionNativeUltimateFurnace5004_41.h"
 #include "FusionNativeGiftUtility41.h"
+#include "FusionNativePresentGift41.h"
+#include "FusionSourcePresentPools41Data.h"
+#include "FusionSourceSetPlant41Data.h"
 #include "FusionNativeFrozenPlant41.h"
 #include "FusionPlantKind41Rules.h"
 #include "FusionNativeCornUmbrella41.h"
@@ -47,6 +50,9 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativeTreasureMine1296_41.h"
+#include "FusionNativePresentGift41.h"
+#include "FusionNativeMoney.h"
 #include "FusionNativeKelpMine1232_41.h"
 #include "FusionSourceRandomRoster41.h"
 #include "FusionSourceRandomRoster41.h"
@@ -139,7 +145,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==1296||d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -487,6 +493,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
  return true;
 }
 
+#include "FusionSourceTreasureMine1296_41.inc"
 #include "FusionSourceSuperHypno41.inc"
 #include "FusionSourceUltimateHypnoDoom41.inc"
 #include "FusionSourceGoldIce41.inc"
@@ -519,6 +526,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceDoomSea1303_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceGiftUtility41.inc"
+#include "FusionSourcePresentGift41.inc"
 #include "FusionSourceCoffee211_41.inc"
 #include "FusionSourceLotusAloes1227_41.inc"
 #include "FusionSourceSunEfficiency41.inc"
@@ -532,6 +540,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(GetNativePlantData(p)->kind==940)return InitializeNativeSourceSpring940_41(p);
  if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(d->kind==1296)return InitializeNativeSourceTreasureMine1296_41(p);
  if(SourceCornFume41Kind(d->kind))return CornFume41Initialize(p);
  if(d->kind==1369)return InitializeNativeSourceCabbageFume1369_41(p);
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
@@ -606,6 +615,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==1296)return UpdateNativeSourceTreasureMine1296_41(p);
  if(d->kind==940)return UpdateNativeSourceSpring940_41(p);
  if(SourceCornFume41Kind(d->kind))return CornFume41Update(p);
  if(d->kind==1369)return UpdateNativeSourceCabbageFume1369_41(p);
@@ -653,6 +663,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(d->kind==1296){SourceAttackTimelinePose41 pose,flash;if(!GetNativeSourceTreasureMine1296Pose41(p,pose,flash))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1303){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomSea1303Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1369){SourceAttackTimelinePose41 pose;if(!GetNativeSourceCabbageFume1369Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1451){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
@@ -677,6 +688,7 @@ void NativeReactive41Removing(Plant* p,int reason) {
  if(const auto*d=GetNativePlantData(p);d&&d->kind==991)RemoveNativeSourceMagma991Tasks41(p);
  const auto* d=GetNativePlantData(p);
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
+ if(d->kind==1296){NativeSourceTreasureMine1296Death41(p);return;}
  if(d->kind==1198){JalaStar1198Death41(p);return;}
  if(d->kind==1173){ObsidianJala1173Death41(p);return;}
  if(d->kind==228){Necroflame228Death41(p);return;}

@@ -68,6 +68,7 @@ bool PlantShootListener41(Plant* listener,Plant* emitter)
  return true;
 }
 }
+bool GiveNativeSourceFumePotBuff41(Plant*p){return p&&PlantShootWorld41(p->mBoard)&&FumePotEvent41(p);}
 bool RegisterNativeSourcePlantShootListener41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||!SourcePot41EventListenerKind(d->kind)||!FusionUsesSource41Plant(d->kind))return false;

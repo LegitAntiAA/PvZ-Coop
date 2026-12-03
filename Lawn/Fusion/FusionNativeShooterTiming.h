@@ -96,6 +96,7 @@ bool NativeSourcePlantShootEvent5Bindings41(Board*);
 bool RegisterNativeSourcePlantShootListener41(Plant*);
 void RemoveNativeSourcePlantShootListener41(Plant*,int reason);
 bool DispatchNativeSourcePlantShootEvent5_41(Plant*);
+bool GiveNativeSourceFumePotBuff41(Plant*); // Actual explicit FumePot.GiveBuff caller; no invented Event5.
 bool DispatchNativeSourcePlantOnShoot41(Plant*,bool thrower=false);
 bool QueryNativeSourceSniperLilyCollider41(const Plant*,bool& enabled);
 bool RestoreNativeSource1425AttackClock41(Plant*); // Last realDisable363 lease removed only.

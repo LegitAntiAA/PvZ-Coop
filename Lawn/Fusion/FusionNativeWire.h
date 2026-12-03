@@ -104,10 +104,12 @@ struct NativeSnapshotFrame
     FusionTravelBuff360Ledger travelBuff369;
     float travelBuffCooldown369=0;
     FusionAdventureSession273 adventure;
+    bool sourceLuckyBlover22941=false;
     uint8_t sourceSwordTools24441=7;
     uint32_t sourceTimeStartNativeTick41=0;
     float sourceTimeAnchor41=0;
     float sourceIceDoomFreezeTime41=0;
+    uint64_t sourceTreasureCells1296_41=0;
     float sourceSolarCountDown41=30.f;
     bool sourceMagicSnowUpgrade41=false;
     uint32_t epoch = 0;

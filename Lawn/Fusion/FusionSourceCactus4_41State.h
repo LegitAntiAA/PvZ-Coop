@@ -18,5 +18,5 @@ inline bool SourceCactus4_41FieldsValid(uint16_t kind,bool source,const SourceCa
  return kind==1191?s.doomFalseRemaining<=20:s.doomFalseRemaining==20;
 }
 inline bool SourceCactus4ProjectileOrigin41(int from,uint16_t kind)
-{return from==21&&kind==37||from==1103&&kind==47||from==1079&&(kind==38||kind==106)||from==933&&kind==100||from==1191&&kind==102;}
+{return from==21&&kind==37||from==1103&&kind==47||from==1079&&(kind==38||kind==106)||(from==933||from==904)&&kind==100||from==1191&&kind==102;}
 }

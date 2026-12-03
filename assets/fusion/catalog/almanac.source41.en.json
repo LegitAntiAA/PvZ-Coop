@@ -933,6 +933,14 @@
       "sourceFieldsSha256": "7096c8f23c115b9579a6aa153dc6ca39e426eb67d736a174f91529da2e8aac21"
     },
     {
+      "id": 904,
+      "name": "Doominator",
+      "introduce": "<align=left><color=black>Do any supreme leader lack charisma? Doominator once relied on fear alone, until Hypno-shroom taught it a better lesson. Terror became fascination, fascination became obedience. True domination is not won on battlefields, but in minds. Doominator now rules not as an executioner, but as a mastermind, echoing the legends of a certain psychic device that promised a world ruled by a single will. I am Doominator. Obey me.</color>",
+      "info": "Doominator deals immense damage, simultaneously hypnotizing and slowing down zombies!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable</color>\n<color=black>Damage: </color><color=#8B0000>100/0.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each hit adds 20 Cryo points.</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Has a chance to turn zombies with Toughness < 40% into hypnotized Frost Tall-nut Iceclaw Zombies.\n<color=black>•</color> Creates an explosion in the tile where the hypnotized zombie is located, dealing 450 damage.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack speed ×3\n2. Zombies take damage equal to 30% of their current HP each time they are defrozen</color>\n<color=black>Napalm-shroom Synergy Modifier:</color><color=#8B0000>\n<color=black>•</color> You must have unlocked all Doominator and Napalm-shroom's modifiers before this synergy becomes available in the shop for 15k.\n<color=black>• </color> Special:\n<color=black>\t• </color> Doominator now spawns Obsidian Tall-nut Iceclaw Zombies, and Napalm-shroom's main projectile will split into an additional Obsidian Melon; dealing AoE damage equal to the melon's original attack power which increases by 100% for each ice, snow and fire plant present on the lawn.\n<color=black>\t• </color> If a zombie is simultaneously affected by the Enflamed debuff and Chill debuff, an Obsidian Explosion is triggered at their location dealing 300 true damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Glacier-shroom + Cryonic-shroom</color>\n",
+      "sourceFieldsSha256": "3ce06a37f06ff9740c0c654e3e6673e4c4e4b2061dbc46e3d3490e07c7d1a3ce"
+    },
+    {
       "id": 905,
       "name": "Twin Solar-nut",
       "introduce": "<align=left><color=black>Twin Solar-nut, a photosynthesis master, revolutionized light energy-mass conversion, minimizing energy loss through recycling. He humbly credits the pioneers: \"I'm just standing on the shoulders of giants.\"</color>",

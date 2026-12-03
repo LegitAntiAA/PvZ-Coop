@@ -1,7 +1,9 @@
+#include "FusionNativeUltimateFume904_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeBigSpike1487_41.h"
 #include "FusionNativeGiftUtility41.h"
+#include "FusionNativePresentGift41.h"
 #include "FusionNativePuffPlace41.h"
 #include "FusionNativeUltimateTorch41.h"
 #include "FusionNativePuffSquash1370_41.h"
@@ -137,6 +139,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceUltimateTorch41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateTorch41(plant))plant->Die(255);return;}
     if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceUltimateFume904_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateFume904_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
@@ -155,6 +158,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceGoldMagnet1150_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldMagnet1150_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceBigSpike1487_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBigSpike1487_41(plant))plant->Die(255);return;}
+    if(IsNativeSourcePresentGift41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePresentGift41(plant))plant->Die(255);return;}
     if(IsNativeSourceGiftUtility41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGiftUtility41(plant))plant->Die(255);return;}
     if(IsNativeSourceFrozenPear236_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceFrozenPear236_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCaltropPot1372_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCaltropPot1372_41(plant))plant->Die(255);return;}
@@ -392,6 +396,7 @@ void UpdateNativePlant(Plant* plant)
 {
     // Real Unity Start precedes the shared Plant.Update prefix exactly once.
     if(IsNativeSourceSuperFurnace1234_41(plant)&&!StartNativeSourceSuperFurnace1234_41(plant))return;
+    if(IsNativeSourcePresentGift41(plant)&&!StartNativeSourcePresentGift41(plant))return;
     UpdateNativeSourcePlantFlash41(plant);
     if(UpdateNativeSourceSpread41(plant))return;
     if(ApplyNativeSource41BaseFixedBlood41(plant))return;
@@ -429,6 +434,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceGoldMagnet1150_41(plant))return;
     if(UpdateNativeSourceSunStar1307_41(plant))return;
     if(UpdateNativeSourceBigSpike1487_41(plant))return;
+    if(UpdateNativeSourcePresentGift41(plant))return;
     if(UpdateNativeSourceGiftUtility41(plant))return;
     if(UpdateNativeSourceFrozenPear236_41(plant))return;
     if(UpdateNativeSourceCaltropPot1372_41(plant))return;

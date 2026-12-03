@@ -1,3 +1,8 @@
+#include "FusionNativeProjectileMetadata.h"
+#include "FusionNativeSourceLifecycle313.h"
+#include "FusionNativePoison.h"
+#include "FusionNativeZombies.h"
+#include "FusionNativeUltimateFume904_41.h"
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeEffects269.h"
@@ -195,4 +200,5 @@ bool TryHandleNativeDoom269Damage(Plant* p,int damage,int type)
     state->power=plan.power;if(plan.doom)ApplyNativeDoom269World(p,1800,false,false);return true;
 }
 #include "FusionSourceUltimateGloom910_41.inc"
+#include "FusionSourceUltimateFume904_41.inc"
 }
