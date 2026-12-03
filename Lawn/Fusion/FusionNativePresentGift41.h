@@ -19,6 +19,7 @@ NativeSourcePresent41Result OpenNativeSourcePresent256_41(Plant*,Plant*& result)
 // Actual SuperRandomPlant(free), available to real source callers separately
 // from ordinary Board.isEveStarted=false. Happy/PvP worlds are outside this API.
 NativeSourcePresent41Result SuperRandomNativeSourcePresent256_41(Plant*,bool free,Plant*& result);
+bool CanOpenNativeSourcePresent256At41(Board*,int column,int row,const Plant* retiring=nullptr);
 bool GetNativeSourcePresentPlantTypes41(Board*,std::vector<uint16_t>&);
 bool GetNativeSourcePresentPlants41(const Plant*,std::vector<uint16_t>&);
 bool CaptureNativeSourceAllPlantTypes41(Board*,std::vector<uint16_t>&);

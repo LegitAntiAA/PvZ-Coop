@@ -98,14 +98,16 @@ bool AdoptNativeSourceObstacle313(Projectile* p,const FusionSourceObstacle313Vie
 bool CanSpawnNativeSourceObstacle313(Board* b,const FusionSourceObstacle313Spawn& s,std::string* error)
 {
     if(!IsNativeSourceWorld313(b)||b->mApp->NetIsClient()||!CanApplyNativeFusionGameplay(b)||
-       s.row<0||s.row>=GetNativeFusionRowCount(b)||((s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228)?(s.ownerId||s.ownerToken):(!s.ownerId||!s.ownerToken))||
+       s.row<0||s.row>=GetNativeFusionRowCount(b)||((s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228||s.zombieBallPlant41)?(s.ownerId||s.ownerToken):(!s.ownerId||!s.ownerToken))||
        !std::isfinite(s.centerX)||!std::isfinite(s.centerY)||!std::isfinite(s.groundY)||
        std::abs(s.centerX)>4096||std::abs(s.centerY)>4096||std::abs(s.groundY)>4096||
        !b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)
         return Reject("Source obstacle factory requires the live host world and one actual projectile slot.",error);
     if(s.spiderSubmarine311&&(s.kind!=FusionSourceObstacle313Kind::SpiderWeapon||s.fromHypno))return Reject("Source311 SpiderWeapon birth policy differs.",error);
     if(s.kind!=FusionSourceObstacle313Kind::BossBall&&(s.sourceBirthVelocityX366||s.growthRenderOrder366))return Reject("BossBall birth-only fields on another source obstacle.",error);
-    if(s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228)return CanCreateNativeExtendedObstacle313(b,s,error);
+    if(s.zombieBallPlant41&&(s.kind!=FusionSourceObstacle313Kind::MachineBall||s.variant||s.zombieBallDamage41!=40||s.fromHypno||s.targetPlantId||s.targetPlantToken))return Reject("Source227 real ZombieBall plant fields differ",error);
+    if(!s.zombieBallPlant41&&s.zombieBallDamage41)return Reject("Source227 ZombieBall damage without plant field",error);
+    if(s.kind==FusionSourceObstacle313Kind::SwordQi||s.kind==FusionSourceObstacle313Kind::BigSnowBall228||s.zombieBallPlant41)return CanCreateNativeExtendedObstacle313(b,s,error);
     const auto* owner=b->mZombies.DataArrayTryToGet(s.ownerToken);
     const auto* data=GetNativeSourceZombieData(owner);
     if(s.kind!=FusionSourceObstacle313Kind::JackboxBomb&&(!owner||owner->mDead||owner->mNetId!=s.ownerId||!data||data->instanceToken!=s.ownerToken))

@@ -158,6 +158,8 @@ bool EnsureNativeRandom360Resources(Board* b,uint16_t k,std::string* error)
  (FusionUsesSource41Zombie(k)?EnsureNativeNpc41Effect(b,11,error):EnsureNativeSourceEffect269(b,11,error));}
 bool SetNativeSourceRandomConfig41(Board* b,const SourceRandom41Config& config)
 {auto*c=GetNativeContext(b);if(!c||!b||!b->mApp||b->mApp->NetIsClient()||!World41(b))return false;c->sourceRandomConfig41=config;return true;}
+bool SetNativeSourceRandomBuff41(Zombie*z,bool value)
+{if(!Source41Random(z)||!World41(z->mBoard))return false;auto*s=Actor41(z);if(!s)return false;s->buff=value;return true;}
 bool SetNativeSourceDiamondRandomLeader41(Zombie* z,bool value)
 {const auto*d=GetNativeSourceZombieData(z);if(!d||d->kind!=215||!World41(z->mBoard))return false;auto*s=Actor41(z);if(!s)return false;s->leader=value;return true;}
 bool PreflightNativeRandom360Fall(Zombie* z,const NativeRandom360Hooks& h,std::string* error)

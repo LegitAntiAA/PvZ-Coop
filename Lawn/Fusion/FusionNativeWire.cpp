@@ -127,6 +127,8 @@ template<class IO>void Fields(IO& io,FusionSourceObstacle313View& v)
     io.Bool(v.landed);io.Bool(v.hit);io.Bool(v.fromHypno);io.Bool(v.exploded);
     io.Bool(v.spiderSubmarine311);io.U8(v.variant);io.U16(v.hitCount);io.Bool(v.drownLongFlash);io.U32(v.lastHitAge);Fields(io,v.clock);
     io.I32(v.ageTicks);io.F32(v.velocityX);io.F32(v.velocityY);io.F32(v.velocityZ);io.F32(v.accelerationZ);io.U8(v.squashPhase);io.U8(v.squashColumn);io.U32(v.squashPhaseAge);io.Bool(v.squashFire);io.Bool(v.squashGourmet41);
+    io.Bool(v.zombieBallPlant41);if(v.zombieBallPlant41){io.I32(v.zombieBallDamage41);io.F32(v.zombieBallTimer41);io.Bool(v.zombieBallStartPending41);}
+    else if(v.zombieBallDamage41||v.zombieBallTimer41||v.zombieBallStartPending41)io.valid=false;
     if(v.kind==FusionSourceObstacle313Kind::DrownWeapon||v.kind==FusionSourceObstacle313Kind::SpiderWeapon){io.I32(v.air41.health);io.F32(v.air41.flashTimer);io.Bool(v.air41.dying);}
     else if(!SourceAirProjectile41Fresh(v.air41))io.valid=false;
 }
@@ -419,6 +421,8 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
         for(auto&w:s.waits){io.F32(w.remaining);io.U32(w.registeredTick);}
     }
     if(!SourceUltimateFurnace5004FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceUltimateFurnace5004_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==227)io.Bool(v.sourceDiamondStartPending22741);
+    else if(v.sourceDiamondStartPending22741)io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourcePresentGift41Kind(v.kind)){io.Bool(v.sourcePresentStartPending41);if(v.kind==256){io.Bool(v.sourcePresent25641.buff);io.I32(v.sourcePresent25641.minCost);io.Bool(v.sourcePresent25641.ulti);}else io.F32(v.sourceLuckyDelay22941);}
     if(!SourcePresentGiftFields41Valid(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePresent25641,v.sourcePresentStartPending41,v.sourceLuckyDelay22941))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==220){auto&s=v.sourceGoldScaryPot22041;io.Bool(s.ulti);uint16_t count=0;if constexpr(std::is_same_v<IO,Writer>){if(s.storedPlants.size()>65535){io.valid=false;return;}count=uint16_t(s.storedPlants.size());}io.U16(count);if(!io.valid)return;if constexpr(std::is_same_v<IO,Reader>){if(size_t(count)>io.b.Remaining()/2){io.valid=false;return;}s.storedPlants.resize(count);}for(auto&kind:s.storedPlants)io.U16(kind);}

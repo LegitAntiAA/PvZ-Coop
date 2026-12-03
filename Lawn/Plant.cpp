@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeDiamondImitater227_41.h"
 #include "Fusion/FusionNativeApple223_41.h"
 #include "Fusion/FusionNativeUltimateGloom910_41.h"
 #include "Fusion/FusionNativeIFVBlover961_41.h"
@@ -3242,6 +3243,7 @@ void Plant::UpdateBowling()
 void Plant::UpdateAbilities()
 {
     if(LawnFusion::IsNativeSourceGoldScaryPot220_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceDiamondImitater227_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePresentGift41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateGloom910_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceIFVBlover961_41(this)){LawnFusion::UpdateNativePlant(this);return;}

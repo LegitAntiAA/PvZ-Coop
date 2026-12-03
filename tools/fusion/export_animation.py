@@ -104,7 +104,7 @@ def read_clip(path, source_skin=False):
                 curve["classID"] = int(required(block, "classID"))
                 supported = {(61, "m_Offset.y"), (61, "m_Size.y"), (61, "m_Enabled"), (1, "m_IsActive"), (212, "m_Color.r"), (212, "m_Color.g"), (212, "m_Color.b"),
                              (212, "m_Color.a"), (212, "m_Enabled"), (212, "m_FlipX"), (212, "m_FlipY"), (212, "m_SortingOrder"),
-                             (212, "m_Size.x"), (212, "m_Size.y")}
+                             (212, "m_Size.x"), (212, "m_Size.y"), (198, "EmissionModule.enabled")}
                 if source_skin and curve["classID"]==114 and curve["attribute"]=="m_AutoRebind":
                     script=required(block,"script")
                     if reference(block,"script")!=-972417856 or "f68e4d9210748575b7313c5ba1460876" not in script or any(key["value"]!=0 for key in keys):
@@ -112,6 +112,12 @@ def read_clip(path, source_skin=False):
                     curve["kind"]="skinAutoRebind";curve["scriptFileId"]=-972417856;curve["scriptGuid"]="f68e4d9210748575b7313c5ba1460876";supported.add((114,"m_AutoRebind"))
                 if (curve["classID"], curve["attribute"]) not in supported:
                     raise ValueError(str(path) + ": unsupported float binding " + str(curve["classID"]) + "/" + curve["attribute"])
+                if curve["classID"] == 198:
+                    if reference(block, "script") != 0 or any(not math.isfinite(key["time"]) or key["time"] < 0 or key["value"] not in (0, 1) for key in keys):
+                        raise ValueError(str(path) + ": invalid deferred ParticleSystem emission curve")
+                    for first, second in zip(keys, keys[1:]):
+                        if first["value"] != second["value"] and math.isfinite(float(first["outSlope"])) and math.isfinite(float(second["inSlope"])):
+                            raise ValueError(str(path) + ": interpolated ParticleSystem emission switch")
                 if curve["classID"]==61:
                     curve["scriptFileId"]=reference(block,"script")
                     if curve["scriptFileId"]!=0 or any(not math.isfinite(k["time"]) or k["time"]<0 or not math.isfinite(k["value"]) or math.isnan(float(k["inSlope"])) or math.isnan(float(k["outSlope"])) for k in keys):
@@ -765,6 +771,20 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
             "controllerGuid":guid,"serializedAnimator":animator_text,"serializedController":source_controller,
             "layers":list(range(first_layer,len(layers))),"primary":ordinal==0})
     node_paths = {node["path"] for node in nodes}
+    # Keep these exact source curves alongside the already deferred raw PS
+    # components. They are not sprite/TRS curves and the native body renderer
+    # does not execute them. A missing or ambiguous real target still refuses.
+    for clip in clips.values():
+        deferred = [curve for curve in clip["curves"] if curve["kind"] == "float" and curve["classID"] == 198]
+        for curve in deferred:
+            matches = [ident for kind, ident, text in docs if kind == 198 and
+                       nodes[object_to_node[reference(text, "m_GameObject")]]["path"] == curve["path"]]
+            if len(matches) != 1:
+                raise ValueError("deferred ParticleSystem emission requires one exact component: " + curve["path"])
+            curve["sourceComponentFileId"] = matches[0]
+        if deferred:
+            clip["deferredParticleCurves"] = deferred
+            clip["curves"] = [curve for curve in clip["curves"] if curve not in deferred]
     colliders = []
     for component in nonrendering:
         if component["typeId"] == 61:

@@ -112,6 +112,8 @@ NativeSourcePresent41Result SuperRandomNativeSourcePresent256_41(Plant*p,bool fr
  using namespace PresentGiftNative41;result=nullptr;if(!IsNativeSourcePresentGift41(p)||GetNativePlantData(p)->kind!=256||!Host(p->mBoard))return NativeSourcePresent41Result::Unavailable;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return NativeSourcePresent41Result::Unavailable;
  const auto fields=GetNativePlantData(p)->sourcePresent25641;const int col=p->mPlantCol,row=p->mRow;if(!Ready(p->mBoard,col,row,true,fields))return NativeSourcePresent41Result::Unavailable;return Super(p->mBoard,col,row,x,y,fields,free,result);
 }
+bool CanOpenNativeSourcePresent256At41(Board*b,int col,int row,const Plant*retiring)
+{return PresentGiftNative41::Ready(b,col,row,false,{},retiring);}
 bool InitializeNativeSourcePresentGift41(Plant*p){
  using namespace PresentGiftNative41;if(!IsNativeSourcePresentGift41(p)||!Host(p->mBoard))return false;auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);

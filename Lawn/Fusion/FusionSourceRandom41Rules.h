@@ -13,7 +13,7 @@ struct SourceRandom41Config {
  bool strongUltiZombieInRandom=false,leaderInRandom=false,levelZombieInRandom=false;
 };
 struct SourceRandom41Actor {
- uint32_t token=0;bool summoned=false,leader=false;
+ uint32_t token=0;bool summoned=false,leader=false,buff=false;
 };
 inline constexpr uint16_t kSourceRandom41Leaders[]={212,218,219,220,221,222,223,224,228,229,230,234,243,244,249,259};
 inline constexpr uint16_t kSourceRandom41Levels[]={300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,328,329,330,331,332,333,334,335,336,337,338};

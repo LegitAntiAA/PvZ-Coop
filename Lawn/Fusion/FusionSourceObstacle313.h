@@ -19,6 +19,7 @@ struct FusionSourceObstacle313View
     int jackboxPlantDamage41=0,jackboxZombieDamage41=0;
     int kirovDamage41=0,kirovPlantDamageType41=0; //0damage=legacy; new real KirovBomb captures source fields.
     bool drownSource41=false,drownFree41=false,drownCold41=false;int drownDamageAdder41=0;
+    bool zombieBallPlant41=false;int32_t zombieBallDamage41=0;float zombieBallTimer41=0;bool zombieBallStartPending41=false;
     bool spiderSubmarine311=false;
     uint8_t variant=0;uint16_t hitCount=0;
     bool drownLongFlash=false; // Big Drown:5s warning vs .3s bullet flash, origin below.
@@ -33,6 +34,8 @@ struct FusionSourceObstacle313View
 inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313View& d)
 {
     if(d.kind==FusionSourceObstacle313Kind::DrownWeapon||d.kind==FusionSourceObstacle313Kind::SpiderWeapon){if(!SourceAirProjectile41Valid(d.air41))return false;}else if(!SourceAirProjectile41Fresh(d.air41))return false;
+    if(d.zombieBallPlant41){if(d.kind!=FusionSourceObstacle313Kind::MachineBall||d.variant||d.zombieBallDamage41!=40||!std::isfinite(d.zombieBallTimer41)||d.zombieBallTimer41<0||d.zombieBallTimer41>1.5f||d.ownerId||d.ownerToken||d.targetPlantId||d.targetPlantToken||d.fromHypno||d.hitCount||d.lastHitAge||d.landed||d.hit||d.exploded)return false;}
+    else if(d.zombieBallDamage41||d.zombieBallTimer41||d.zombieBallStartPending41)return false;
     if(d.bigSnowBallDamage22841<0||(d.kind!=FusionSourceObstacle313Kind::BigSnowBall228&&d.bigSnowBallDamage22841))return false;
     if(d.kind==FusionSourceObstacle313Kind::SwordQi){if(d.swordQiDamage41<0||!std::isfinite(d.swordQiRemaining41)||d.swordQiRemaining41<0||d.swordQiRemaining41>3)return false;}
     else if(d.swordQiDamage41||d.swordQiRemaining41||d.swordQiFree41)return false;
@@ -46,7 +49,7 @@ inline bool FusionSourceObstacle313ControllerValid(const FusionSourceObstacle313
     if(d.variant&&d.drownDamageAdder41)return false;
     if(d.drownDamageAdder41!=0&&d.drownDamageAdder41!=100&&d.drownDamageAdder41!=300)return false;
     if(d.kind!=FusionSourceObstacle313Kind::ZombieSquash&&(d.squashPhase||d.squashColumn||d.squashPhaseAge||d.squashFire||d.squashGourmet41))return false;
-    if(!d.instanceToken||((d.kind==FusionSourceObstacle313Kind::SwordQi||d.kind==FusionSourceObstacle313Kind::BigSnowBall228)?(d.ownerId||d.ownerToken):(!d.ownerId||!d.ownerToken))||bool(d.targetPlantId)!=bool(d.targetPlantToken)||
+    if(!d.instanceToken||((d.kind==FusionSourceObstacle313Kind::SwordQi||d.kind==FusionSourceObstacle313Kind::BigSnowBall228||d.zombieBallPlant41)?(d.ownerId||d.ownerToken):(!d.ownerId||!d.ownerToken))||bool(d.targetPlantId)!=bool(d.targetPlantToken)||
        (d.drownLongFlash&&(d.kind!=FusionSourceObstacle313Kind::DrownWeapon||!(d.variant&2))))return false;
     if(d.kind==FusionSourceObstacle313Kind::FootballFlag260)return !d.targetPlantId&&!d.targetPlantToken&&!d.landed&&!d.hit&&!d.fromHypno&&!d.exploded&&
         (d.variant&3)<3&&!(d.variant&~uint8_t(7))&&!d.hitCount&&!d.lastHitAge&&!d.drownLongFlash;
@@ -89,6 +92,7 @@ struct FusionSourceObstacle313Spawn
     int jackboxPlantDamage41=0,jackboxZombieDamage41=0;float jackboxVelocityX41=0,jackboxVelocityY41=0;
     int kirovDamage41=0,kirovPlantDamageType41=0;
     bool drownSource41=false,drownFree41=false,drownCold41=false;int drownDamageAdder41=0;
+    bool zombieBallPlant41=false;int32_t zombieBallDamage41=0;
     bool spiderSubmarine311=false;
     uint8_t variant=0; // SuperBall0=43/1=212; Machine/BossBall0=fire/1=ice.
     uint8_t squashColumn=0;bool squashFire=false; // Genuine selected cell + prefab/cold birth input.

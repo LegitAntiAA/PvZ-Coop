@@ -24,6 +24,7 @@ struct NativeRandom360Hooks
 // Default config and every new actor start false; no renderer/client clock.
 bool SetNativeSourceRandomConfig41(Board*,const SourceRandom41Config&);
 bool SetNativeSourceDiamondRandomLeader41(Zombie*,bool);
+bool SetNativeSourceRandomBuff41(Zombie*,bool); // Actual RandomZombie.buff697; ordinary world gate unchanged.
 bool IsNativeRandom360(const Zombie*);
 bool EnsureNativeRandom360Resources(Board*,uint16_t,std::string* error=nullptr);
 bool PreflightNativeRandom360Fall(Zombie*,const NativeRandom360Hooks&,std::string* error=nullptr);

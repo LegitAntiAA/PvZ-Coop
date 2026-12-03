@@ -1,3 +1,4 @@
+#include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionNativeUltimateFume904_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
@@ -161,6 +162,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceGoldMagnet1150_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldMagnet1150_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceBigSpike1487_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBigSpike1487_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceDiamondImitater227_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceDiamondImitater227_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePresentGift41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePresentGift41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldScaryPot220_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldScaryPot220_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGiftUtility41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGiftUtility41(plant))plant->Die(255);return;}
@@ -400,6 +402,7 @@ void UpdateNativePlant(Plant* plant)
 {
     // Real Unity Start precedes the shared Plant.Update prefix exactly once.
     if(IsNativeSourceSuperFurnace1234_41(plant)&&!StartNativeSourceSuperFurnace1234_41(plant))return;
+    if(IsNativeSourceDiamondImitater227_41(plant)&&!StartNativeSourceDiamondImitater227_41(plant))return;
     if(IsNativeSourcePresentGift41(plant)&&!StartNativeSourcePresentGift41(plant))return;
     UpdateNativeSourcePlantFlash41(plant);
     if(UpdateNativeSourceSpread41(plant))return;
@@ -439,6 +442,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceGoldMagnet1150_41(plant))return;
     if(UpdateNativeSourceSunStar1307_41(plant))return;
     if(UpdateNativeSourceBigSpike1487_41(plant))return;
+    if(UpdateNativeSourceDiamondImitater227_41(plant))return;
     if(UpdateNativeSourcePresentGift41(plant))return;
     if(UpdateNativeSourceGoldScaryPot220_41(plant))return;
     if(UpdateNativeSourceGiftUtility41(plant))return;
