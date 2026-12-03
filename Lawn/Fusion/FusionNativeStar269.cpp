@@ -19,6 +19,7 @@
 #include "FusionNativeBase41Bridge.h"
 #include "FusionNativeZombies.h"
 #include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeBloverRemainder41.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativePoison.h"
 #include "FusionNativeFire.h"
@@ -423,12 +424,13 @@ bool EmitNativeSourceJalaStar146_41(const NativePlant41Key&key,int raw,float x,f
  q->mVelX=float(9*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-9*std::sin(angle)*GetNativeFusionPixelsY(key.board)*.01);q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)||!NativeStar269ProjectileCreated(q)){q->Die();return false;}return true;
 }
-bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(IsNativeSourceBloverFamily3_41(p)||SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
+bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(IsNativeSourceCherryBlover1244_41(p)||IsNativeSourceBloverFamily3_41(p)||SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d?(SourceStarPlant41(p)?(d->kind==1083&&d->sourceAttributeCount41>0?&sourceSeaStar41MatureTiming:FindFusionShooterTimingProfile(d->kind)):FindFusionStar269TimingProfile(d->kind)):nullptr;}
 bool InitializeNativeStar269Plant(Plant* p)
 {
     if(IsNativeSourceBloverFamily3_41(p))return InitializeNativeSourceBloverFamily3_41(p);
+    if(IsNativeSourceCherryBlover1244_41(p))return InitializeNativeSourceCherryBlover1244_41(p);
     if(!IsNativeStar269Plant(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);
     if(SourceStarPlant41(p)&&!NativeSourceStar41WorldSupported(p->mBoard))return false;
     p->mState=STATE_NOTREADY;p->mStateCountdown=p->mDoSpecialCountdown=p->mShootingCounter=0;d->shootSeconds=-1;d->batchMode=0;
@@ -442,6 +444,7 @@ bool InitializeNativeStar269Plant(Plant* p)
 bool UpdateNativeStar269Plant(Plant* p)
 {
     if(UpdateNativeSourceBloverFamily3_41(p))return true;
+    if(UpdateNativeSourceCherryBlover1244_41(p))return true;
     if(!IsNativeStar269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* d=GetNativePlantData(p);
     if(SourceStarPlant41(p)&&(!NativeSourceStar41WorldSupported(p->mBoard)||NativePlantDisabled363(p)))return true;
     if(!StarDerivedUpdate41(p))return true;d=GetNativePlantData(p);
@@ -472,7 +475,7 @@ bool UpdateNativeStar269Plant(Plant* p)
     if(AdvanceNativeSourceAttackCounter41(p)<=0){ResetNativeShooterLaunchCounter(p,*clock);if(d->shootSeconds<0&&(StarAuto41(p)||Acquire(p)))BeginNativeShooterShot(p,*clock);}return true;
 }
 void UpdateNativeStar269PlantPhase(Plant* p)
-{if(IsNativeSourceBloverFamily3_41(p))return;if(IsNativeStar269Plant(p)&&Playing(p)&&!p->mDead&&(!SourceStarPlant41(p)||NativeSourceStar41WorldSupported(p->mBoard))){const auto* clock=GetNativeStar269Timing(p);if(clock)UpdateNativeShooterPhase(p,*clock);else GetNativePlantData(p)->idleSeconds+=.01f;}}
+{if(IsNativeSourceBloverFamily3_41(p)||IsNativeSourceCherryBlover1244_41(p))return;if(IsNativeStar269Plant(p)&&Playing(p)&&!p->mDead&&(!SourceStarPlant41(p)||NativeSourceStar41WorldSupported(p->mBoard))){const auto* clock=GetNativeStar269Timing(p);if(clock)UpdateNativeShooterPhase(p,*clock);else GetNativePlantData(p)->idleSeconds+=.01f;}}
 bool DispatchNativeStar269Shot(Plant* p)
 {
     if(!IsNativeStar269Plant(p))return false;if(!Playing(p)||p->mDead)return true;
@@ -658,4 +661,6 @@ bool HandleNativeStar269ProjectileCollision(Projectile* p)
     }
     return true;
 }
+#include "FusionSourceCherryBlover1244_41.inc"
+
 }

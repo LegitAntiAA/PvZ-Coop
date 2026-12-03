@@ -144,6 +144,7 @@
 #include "FusionNativeEquipment268.h"
 #include "FusionNativeStar269.h"
 #include "FusionSourceBloverFamily3_41Rules.h"
+#include "FusionSourceCherryBlover1244_41Rules.h"
 #include "FusionNativeDoom269.h"
 #include "FusionNativeCompanions269.h"
 #include "FusionNativeWorldActors269.h"
@@ -398,6 +399,7 @@ struct NativePlantData
     SourceTorchFume41State sourceTorchFume41;
     SourceBloverPulse41State sourceBloverPulse41;
     bool sourceHurricaneBlowed99841=false;
+    SourceCherryBlover1244_41State sourceCherryBlover1244_41;
     std::vector<SourceFumeRain41State> sourceFumeRain41;
     int32_t sourceManualDisableCount41=0; // Actual TryBeDisable(timer0) leases; no timer alias.
     uint8_t sourcePuffPlace41=0; // Actual Plant.puffPlace(+134), source Puff domain only; native mX/mY own the offset.
@@ -513,6 +515,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((d.kind!=1310||!FusionUsesSource41Plant(1310))&&(d.sourceScaredyNutNear41||d.sourceScaredyNutTime41||d.sourceScaredyNutCooldown41||d.sourceScaredyNutAction41!=-1)))return false;
     if(!SourceFumeRain41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceFumeRain41))return false;
     if(d.sourceHurricaneBlowed99841&&(!FusionUsesSource41Plant(d.kind)||d.kind!=998))return false;
+    if(!SourceCherryBlover1244_41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCherryBlover1244_41))return false;
     if(!SourceBloverPulse41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceBloverPulse41))return false;
     if(!SourceDoomShooter41StateValid(d.sourceDoomShooter41)||(d.sourceDoomShooter41.ready&&(!FusionUsesSource41Plant(d.kind)||!SourceDoomShooter41MainKind(d.kind))))return false;
     if(!std::isfinite(d.sourceDoomScaredyCooldown41)||d.sourceDoomScaredyCooldown41<0||d.sourceDoomScaredyCooldown41>3||((d.kind!=972||!FusionUsesSource41Plant(972))&&d.sourceDoomScaredyCooldown41!=0))return false;
@@ -673,6 +676,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     const auto* def=FusionFindPlant(d.kind);
     if(!FusionUsesSource41Plant(d.kind)||!def||!def->hasStats||s.baseDamage!=def->damage)return false;
     if(SourceBloverFamily3Kind41(d.kind))return (d.batchMode==0||d.batchMode==25)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceBloverFamily3Attack41Valid(d.kind,s,d.batchShotCount);
+    if(d.kind==1244)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceCherryBlover1244Attack41Valid(s);
     if(s.policy==SourcePlantAttack41Policy::Shooter){
         if(d.kind==1409)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.idleSeconds&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&d.disable363.empty()&&SourceThornsAloes1409AttackValid41(s,d.batchShotCount);
         if(SourceSolarLunar41Kind(d.kind))return (d.batchMode==(d.kind==934?0:10)||!s.timeline.ready&&!d.batchMode)&&(d.batchBagCount==0||d.batchBagCount==14)&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceSolarLunarAttackValid41(d.kind,s,d.batchShotCount);
@@ -802,6 +806,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==998){const auto&c=d.sourceAttribute41;
         return SourceAttributeClock41Valid(c)&&c.maximum==-1&&!c.revision&&!c.completionPending&&!d.sourceAttributeCount41&&
             (!c.ready||c.remaining>=0&&c.remaining<=10&&c.last>=0&&c.last<=10);}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1244){const auto&c=d.sourceAttribute41;
+        return SourceAttributeClock41Valid(c)&&c.maximum==-1&&!c.revision&&!c.completionPending&&!d.sourceAttributeCount41&&
+            (!c.ready||c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15);}
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind)){
         const auto&c=d.sourceAttribute41;return SourceAttributeClock41Valid(c)&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.revision&&!c.completionPending&&
             (d.kind==1256?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);

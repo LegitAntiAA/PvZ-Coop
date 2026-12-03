@@ -1,4 +1,5 @@
 #include "FusionNativeSuperFurnace1234_41.h"
+#include "FusionNativeBloverRemainder41.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionNativePuffChomper1459_41.h"
 #include "FusionNativeElementWallNut41.h"
@@ -128,6 +129,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  auto*d=GetNativePlantData(p);auto*c=GetNativeContext(p->mBoard);if(!d||!c||!FusionUsesSource41Plant(d->kind))return;
  const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid)return;
  std::erase(c->sourceGridPlantOrder41,uid);c->sourceGridPlantOrder41.push_back(uid);
+ if(IsNativeSourceCherryBlover1244_41(p)){NativeSourceCherryBloverGridMoved1244_41(p);return;}
  (void)ApplyNativeSourcePotEffectsMoved41(p,originalColumn,originalRow);
  NativeSourceXXSPotMoved41(p,originalColumn,originalRow);
   NativeSourceSeaPot1460Moved41(p);

@@ -70,6 +70,7 @@
 #include "Fusion/FusionNativeShooterTiming.h"
 #include "Fusion/FusionNativeFurnace41.h"
 #include "Fusion/FusionNativeBigChomper951_41.h"
+#include "Fusion/FusionNativeBloverRemainder41.h"
 #include "Fusion/FusionNativeLobber.h"
 #include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativeRecipientShooters.h"
@@ -3236,6 +3237,7 @@ void Plant::UpdateBowling()
 void Plant::UpdateAbilities()
 {
     if(LawnFusion::IsNativeSourceBigChomper951_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceCherryBlover1244_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateTorch41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePeaPult41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(const auto*d=LawnFusion::GetNativePlantData(this);d&&LawnFusion::FusionUsesSource41Plant(d->kind)&&LawnFusion::SourceUltimateChomper41Kind(d->kind)){LawnFusion::UpdateNativePlant(this);return;}

@@ -175,6 +175,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     auto& doom=v.sourceDoomShooter41;io.Bool(doom.ready);io.F32(doom.countdown);io.F32(doom.interval);io.F32(doom.extraCountdown);io.F32(doom.parent.dreamTime);io.I32(doom.parent.onShootTimes);io.F32(doom.parent.fastShootTimer);io.Bool(doom.parent.fastShoot);if(!SourceDoomShooter41StateValid(doom))io.valid=false;
     io.Bool(v.sourceScaredyNutNear41);io.F32(v.sourceScaredyNutTime41);io.F32(v.sourceScaredyNutCooldown41);io.F32(v.sourceScaredyNutAction41);
     io.F32(v.sourceDoomScaredyCooldown41);io.F32(v.sourceBloverPulse41.countdown);io.U8(v.sourceBloverPulse41.pulses);io.Bool(v.sourceBloverPulse41.begun);if(v.kind==998)io.Bool(v.sourceHurricaneBlowed99841);else if(v.sourceHurricaneBlowed99841)io.valid=false;
+if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceCherryBlover1244_41.targetToken);io.F32(v.sourceCherryBlover1244_41.headLocalX);io.F32(v.sourceCherryBlover1244_41.headLocalY);}
     auto& pot=v.sourceScaredyPot41;io.Bool(pot.ready);io.F32(pot.effect);io.F32(pot.timer);
     if(pot.recipients.size()>65535){io.valid=false;return;}uint16_t potRefs=uint16_t(pot.recipients.size());io.U16(potRefs);if(!io.valid)return;
     if constexpr(std::is_same_v<IO,Reader>){if(size_t(potRefs)>io.b.Remaining()/6){io.valid=false;return;}pot.recipients.resize(potRefs);}
@@ -1542,6 +1543,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceBloverFamily3Kind41(v.kind)){
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.shootSeconds!=-1||
                (v.batchMode!=0&&v.batchMode!=25)||!SourceBloverFamily3Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1244){if(v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!SourceCherryBlover1244Attack41Valid(v.sourceAttack41))return false;continue;}
         if(const auto* star=FindFusionStar269Profile(v.kind))
         {
             if(v.productionTicks||v.pendingProductionTicks>(v.kind==1104?253:0)||v.batchRageTicks||v.batchBagCount||v.batchMode>(star->storageSlots?1:0)||

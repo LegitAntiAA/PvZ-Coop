@@ -148,6 +148,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1178:return SEED_TORCHWOOD;
     case 1082:case 1084:case 920:return SEED_BLOVER;
     case 998:if(FusionUsesSource41Plant(998))return SEED_BLOVER;break;
+    case 1244:if(FusionUsesSource41Plant(1244))return SEED_BLOVER;break;
     case 1093:case 1094:case 1095:case 1104:return SEED_STARFRUIT;
     case 910:return SEED_GLOOMSHROOM;
     case 930:return SEED_SCAREDYSHROOM;

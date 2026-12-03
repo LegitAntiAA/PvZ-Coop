@@ -100,6 +100,7 @@
 #include "FusionNativeExtras268.h"
 #include "FusionNativeStar269.h"
 #include "FusionNativeBloverFamily3_41.h"
+#include "FusionNativeBloverRemainder41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeDoom269.h"
 #include "FusionNativeHypno269.h"
@@ -382,6 +383,7 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 }
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; bool cosmeticParticlesDeferred=false; };
 const PlantPackage plantPackages[] = {
+PlantPackage{1244,"plant-source41-1244","portrait-source41-1244"},
 PlantPackage{218,"plant-source41-218","portrait-source41-218"},
 PlantPackage{1202,"plant-source41-1202","portrait-source41-1202",true},
 PlantPackage{1417,"plant-source41-1417","portrait-source41-1417"},
@@ -3816,6 +3818,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         if(data->kind==920)out.options.extraStates.push_back({"electric",data->idleSeconds,1,1.f});
+    }
+    if(IsNativeSourceCherryBlover1244_41(plant)){
+        out.baseState=SourceCherryBlover1244Graph41().states[0].nativeTrack;out.baseSeconds=data->idleSeconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        std::array<float,6>parent;if(!visual.animation.TryGetNodeTransform("",parent,out.baseState,out.baseSeconds,nullptr,-1,1,&out.options))return false;
+        const auto&s=data->sourceCherryBlover1244_41;
+        out.options.nodeWorldPositions.push_back({"Head",parent[0]*s.headLocalX+parent[2]*s.headLocalY+parent[4],parent[1]*s.headLocalX+parent[3]*s.headLocalY+parent[5]});
     }
     if(IsNativeSourceBloverUmbrella1204_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceBloverUmbrella1204Pose41(plant,phase))return false;

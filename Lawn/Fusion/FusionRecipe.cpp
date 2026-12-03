@@ -85,6 +85,7 @@ const FusionRecipe kRecipes[] =
     {2, 14, 1330}, // Fusion4.1 source acquisition
     {2, 16, 1179}, // CherryBomb + Jalapeno -> CherryJalapeno
     {2, 18, 1178}, // CherryBomb + TorchWood -> CherryTorch
+    {2, 22, 1244}, // Fusion4.1 source acquisition
     {2, 25, 1166}, // CherryBomb + Magnetshroom -> CherryMagnet
     {2, 30, 1207}, // Fusion4.1 source acquisition
     {2, 1001, 1005}, // CherryBomb + Cherryshooter -> SuperCherryShooter
@@ -468,6 +469,7 @@ const FusionRecipe kRecipes[] =
     {21, 30, 1186}, // Cactus + Umbrellaleaf -> CactusUmbrella
     {22, 0, 1216}, // Fusion4.1 source acquisition
     {22, 1, 1348}, // Fusion4.1 source acquisition
+    {22, 2, 1244}, // Fusion4.1 source acquisition
     {22, 3, 1255}, // Fusion4.1 source acquisition
     {22, 4, 1426}, // Fusion4.1 source acquisition
     {22, 5, 1486}, // Fusion4.1 source acquisition

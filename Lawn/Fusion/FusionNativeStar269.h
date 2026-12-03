@@ -4,6 +4,7 @@
 #include "FusionSourceStar41Rules.h"
 #include "FusionNativeBloverFamily3_41.h"
 #include <vector>
+#include "FusionNativeBloverRemainder41.h"
 #include "FusionShooterTiming.h"
 #include "FusionSourceUltimateTorch41Rules.h"
 #include "FusionNativeAirProjectile41.h"
