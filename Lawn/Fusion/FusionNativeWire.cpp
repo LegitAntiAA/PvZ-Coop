@@ -795,6 +795,19 @@ template <typename T> void Vector(Reader& io, std::vector<T>& v, size_t maximum)
     if (!io.valid || count > maximum) { io.valid = false; return; }
     v.resize(count); for (auto& item : v) Fields(io, item);
 }
+// World owner kind is already available in the plant prefix. Source973 alone
+// carries its real managed coroutine instances and attack-count dictionaries.
+template<class IO,class PlantRows>void WorldPlantsVector973(IO&io,std::vector<NativeSnapshotRecord<NativeWorld269PlantState>>&rows,const PlantRows&plants){
+ uint16_t count=0;if constexpr(std::is_same_v<IO,Writer>){if(rows.size()>1024){io.valid=false;return;}count=uint16_t(rows.size());}io.U16(count);if(!io.valid||count>1024){io.valid=false;return;}if constexpr(std::is_same_v<IO,Reader>)rows.resize(count);
+ for(auto&r:rows){io.U16(r.id);Fields(io,r.data);if(!io.valid)return;const auto owner=std::find_if(plants.begin(),plants.end(),[&](const auto&p){return p.id==r.id;});if(owner==plants.end()){io.valid=false;return;}
+  if(owner->data.kind!=973||!FusionUsesSource41Plant(973)){if(!r.data.pinkChains973_41.empty())io.valid=false;continue;}
+  auto&chains=r.data.pinkChains973_41;uint16_t n=0;if constexpr(std::is_same_v<IO,Writer>){if(chains.size()>65535){io.valid=false;return;}n=uint16_t(chains.size());}io.U16(n);if(!io.valid)return;if constexpr(std::is_same_v<IO,Reader>)chains.resize(n);
+  for(auto&c:chains){io.U8(c.phase);io.F32(c.remaining);io.I32(c.left);io.I32(c.raw);io.F32(c.x);io.F32(c.y);Fields(io,c.target);io.I32(c.targetRow);uint16_t entries=0;
+   if constexpr(std::is_same_v<IO,Writer>){if(c.counts.size()>3078){io.valid=false;return;}entries=uint16_t(c.counts.size());}io.U16(entries);if(!io.valid||entries>3078){io.valid=false;return;}if constexpr(std::is_same_v<IO,Reader>)c.counts.resize(entries);
+   for(auto&e:c.counts){Fields(io,e.zombie);io.I32(e.count);if(!io.valid)return;}if(!SourcePink973ChainValid41(c)){io.valid=false;return;}
+  }
+ }
+}
 template<class IO>void SourceGraphVector53(IO& io,std::vector<NativeSnapshotRecord<NativeSourceGraph313Snapshot>>& records,
     const std::vector<NativeSnapshotRecord<NativeSourceZombieData>>& sources)
 {
@@ -1261,6 +1274,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1487){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceGiftUtility41Kind(v.kind)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==973){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==34){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==218){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1202){if(!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v)||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;continue;}
@@ -1774,13 +1788,18 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(!NativeRollingActor269StateValid(record.data)||std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto& p)
             {return p.id==record.id&&p.data.kind==record.data.kind&&p.data.instanceToken==record.data.instanceToken;}))return false;
     for(const auto& record:frame.plants)if((record.data.kind==255||(record.data.kind==251&&FusionUsesSource41Plant(251)))&&std::none_of(frame.rollingPlants269.begin(),frame.rollingPlants269.end(),[&](const auto& p){return p.id==record.id;}))return false;
+    unsigned pinkMain973Count=0;
     for(const auto& record:frame.worldPlants269)
     {
         const auto plant=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==record.id;});
         if(plant==frame.plants.end()||!NativeWorld269PlantStateValid(plant->data.kind,record.data))return false;
+        if(plant->data.kind==973&&FusionUsesSource41Plant(973)){
+            if(record.data.main&&++pinkMain973Count>1)return false;
+            for(const auto&chain:record.data.pinkChains973_41)if(chain.targetRow>=NativeFusionRowsForBackground(frame.background))return false;
+        }
         const auto validPlant=[&](FusionWorld269Reference ref){return !ref.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==ref.id&&p.data.instanceToken==ref.token;});};
         for(auto ref:record.data.plants)if(!validPlant(ref))return false;
-        const bool weakPrism=plant->data.kind==34&&FusionUsesSource41Plant(34);
+        const bool weakPrism=((plant->data.kind==34&&FusionUsesSource41Plant(34))||(plant->data.kind==973&&FusionUsesSource41Plant(973)));
         if((!weakPrism&&!validPlant(record.data.receiver))||!validPlant(record.data.connectedPlant))return false;
         if(!weakPrism)for(auto ref:record.data.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))return false;
     }
@@ -1894,7 +1913,7 @@ void ProjectNativeStar269LiveTargets(NativeSnapshotFrame& frame)
     {
         auto& state=record.data;
         const auto owner=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==record.id;});
-        if(owner!=frame.plants.end()&&owner->data.kind==34&&FusionUsesSource41Plant(34))continue; // Actual Unity weak references expire at AnimShoot.
+        if(owner!=frame.plants.end()&&((owner->data.kind==34&&FusionUsesSource41Plant(34))||(owner->data.kind==973&&FusionUsesSource41Plant(973))))continue; // Actual Unity weak references expire at AnimShoot.
         for(auto& ref:state.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))ref={};
         for(auto& ref:state.plants)if(!plantAlive(ref))ref={};
         if(!plantAlive(state.receiver))state.receiver={};
@@ -1933,7 +1952,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer, copy.equipmentCoins);Vector(writer, copy.equipmentPlants);Vector(writer,copy.zombieIdentities);
     Vector(writer,copy.star269Plants);Vector(writer,copy.star269Projectiles);Vector(writer,copy.doom269Plants);
     Vector(writer,copy.companions269);Vector(writer,copy.companionPlants269);
-    Vector(writer,copy.worldPlants269);Vector(writer,copy.worldBeams269);
+    WorldPlantsVector973(writer,copy.worldPlants269,copy.plants);Vector(writer,copy.worldBeams269);
     Vector(writer,copy.droppedCards269);Vector(writer,copy.rollingPlants269);
     Vector(writer,copy.fertilizeCoins269);
     Fields(writer,copy.worldRemainder269Board);writer.Bool(copy.goldHypnoSummoned);
@@ -2014,7 +2033,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader, decoded.equipmentCoins,1024);Vector(reader, decoded.equipmentPlants,1024);Vector(reader,decoded.zombieIdentities,1024);
     Vector(reader,decoded.star269Plants,1024);Vector(reader,decoded.star269Projectiles,1024);Vector(reader,decoded.doom269Plants,1024);
     Vector(reader,decoded.companions269,1024);Vector(reader,decoded.companionPlants269,1024);
-    Vector(reader,decoded.worldPlants269,1024);Vector(reader,decoded.worldBeams269,1024);
+    WorldPlantsVector973(reader,decoded.worldPlants269,decoded.plants);Vector(reader,decoded.worldBeams269,1024);
     Vector(reader,decoded.droppedCards269,128);Vector(reader,decoded.rollingPlants269,1024);
     Vector(reader,decoded.fertilizeCoins269,1024);
     Fields(reader,decoded.worldRemainder269Board);reader.Bool(decoded.goldHypnoSummoned);

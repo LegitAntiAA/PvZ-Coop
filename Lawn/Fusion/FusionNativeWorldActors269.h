@@ -1,3 +1,4 @@
+#include "FusionSourcePinkOnion973_41Rules.h"
 #ifndef LAWN_FUSION_NATIVE_WORLD_ACTORS269_H
 #define LAWN_FUSION_NATIVE_WORLD_ACTORS269_H
 #include "FusionWorldActors269Rules.h"
@@ -14,6 +15,7 @@ struct NativeWorld269PlantState
     FusionWorld269Reference receiver{},connectedPlant{};
     int energy=0,maximumEnergy=0,contributors=0;
     bool connected=false,main=false;
+    std::vector<SourcePink973Chain41> pinkChains973_41;
     bool connectedAttackBonus369=false; // Source modifier1 sampled on Connected, not at buff award.
     int explosionDeadline=0; // Absolute real Board tick; no independent clock.
 };

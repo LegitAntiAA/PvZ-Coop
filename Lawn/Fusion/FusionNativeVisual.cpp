@@ -1,3 +1,4 @@
+#include "FusionNativePinkOnion973_41.h"
 #include "FusionNativeKelpRemainder41.h"
 #include "FusionNativeThornsAloes1409_41.h"
 #include "FusionNativeSolarLunar41.h"
@@ -772,6 +773,7 @@ PlantPackage{0,"plant-source41-0","portrait-source41-0"},
 PlantPackage{6,"plant-source41-6","portrait-source41-6"},
 PlantPackage{7,"plant-source41-7","portrait-source41-7"},
 PlantPackage{18,"plant-source41-18","portrait-source41-18"},
+PlantPackage{973,"plant-source41-973","portrait-source41-973"},
 PlantPackage{34,"plant-source41-34","portrait-source41-34"},
 PlantPackage{241,"plant-source41-241","portrait-source41-241"},
 PlantPackage{243,"plant-source41-243","portrait-source41-243"},
@@ -2976,6 +2978,9 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         if(needs.plants.contains(926)&&FusionUsesSource41Plant(926)){
             if(!EnsureWorldRemainderAux(NativeWorldRemainder269Family::CattailLourFly41,0,error)||!EnsureNativeProjectileVisuals(mImpl->app->mBoard,91,&error))throw std::runtime_error(error);
         }
+        if(needs.plants.contains(973)&&FusionUsesSource41Plant(973)){
+            if(!LawnNet::NetSourceSound284Ready(mImpl->app,127)||!LawnNet::NetSourceSound284Ready(mImpl->app,128))throw std::runtime_error("Source973 prism sound unavailable");
+        }
         if(needs.plants.contains(941)||needs.plants.contains(5003)||needs.plants.contains(1050)||needs.plants.contains(1066)){
             for(uint16_t sound:{uint16_t(3),uint16_t(4),uint16_t(24),uint16_t(62)})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source Kelp sound unavailable");
             if((needs.plants.contains(941)||needs.plants.contains(5003))&&!EnsureNativeProjectileVisuals(mImpl->app->mBoard,115,&error))throw std::runtime_error(error);
@@ -3643,6 +3648,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceGiftUtilityPose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourcePinkOnion973_41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourcePinkOnion973Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        if(std::none_of(out.options.extraStates.begin(),out.options.extraStates.end(),[](const auto& layer){return layer.layer==1;}))out.options.extraStates.push_back({"electric",data->idleSeconds/data->animationSpeed,1,1.f});
+        if(const auto*state=GetNativeWorld269PlantState(plant))out.options.nodeActivityOverrides.push_back({"body/electric",state->main});
     }
     if(IsNativeSourcePrism34_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePrism34Pose41(plant,phase))return false;

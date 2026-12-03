@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativePinkOnion973_41.h"
 #include "Fusion/FusionNativeKelpRemainder41.h"
 #include "Fusion/FusionNextZombie343Rules.h"
 #include "Fusion/FusionNativePortal41.h"
@@ -9550,6 +9551,7 @@ void Zombie::DieNoLoot()
     LawnFusion::NativeSpecialZombie269Removing(this);
     LawnFusion::NativeSummon269ZombieRemoving(this);
     LawnFusion::NativeRemaining269ZombieRemoving(this);
+    LawnFusion::NativeSourcePinkOnion973ZombieRemoving41(this);
     LawnFusion::NativeWater268ZombieRemoving(this);
     LawnFusion::RemoveNativeSourceZombieKinematics41(this);
     LawnFusion::NativeBatchZombieDying(this);

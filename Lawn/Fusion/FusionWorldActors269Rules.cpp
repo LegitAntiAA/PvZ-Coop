@@ -46,19 +46,23 @@ float FusionPrism269Alpha(int age)
 bool FusionPrism269Expired(int age) { return age>=50; }
 bool NativeWorld269PlantStateValid(uint16_t kind,const NativeWorld269PlantState& s)
 {
-    if(kind!=34&&kind!=937)return false;
+    if(kind!=34&&kind!=937&&kind!=973)return false;
+    if(kind!=973&&!s.pinkChains973_41.empty())return false;
+    if(s.pinkChains973_41.size()>65535)return false;
+    for(const auto&chain:s.pinkChains973_41)if(!SourcePink973ChainValid41(chain))return false;
     if(!FusionWorld269ReferenceValid(s.receiver)||!FusionWorld269ReferenceValid(s.connectedPlant)||s.explosionDeadline<0)return false;
     for(auto r:s.zombies)if(!FusionWorld269ReferenceValid(r))return false;
     for(auto r:s.plants)if(!FusionWorld269ReferenceValid(r))return false;
     for(std::size_t i=0;i<s.zombies.size();++i)for(std::size_t j=0;j<i;++j)if(s.zombies[i].id&&s.zombies[i].id==s.zombies[j].id)return false;
     for(std::size_t i=0;i<s.plants.size();++i)for(std::size_t j=0;j<i;++j)if(s.plants[i].id&&s.plants[i].id==s.plants[j].id)return false;
+    if(kind==973)return s.energy==0&&s.maximumEnergy==0&&!s.connected&&!s.connectedPlant.id&&s.contributors>=0&&s.contributors<=1024&&s.explosionDeadline==0&&std::all_of(s.plants.begin(),s.plants.end(),[](auto r){return !r.id;})&&std::all_of(s.zombies.begin()+1,s.zombies.end(),[](auto r){return !r.id;});
     if(kind==34)return s.energy==0&&s.maximumEnergy==0&&!s.connected&&!s.main&&!s.connectedPlant.id&&s.contributors>=0&&s.contributors<=1024&&s.explosionDeadline==0&&std::all_of(s.plants.begin(),s.plants.end(),[](auto r){return !r.id;})&&std::all_of(s.zombies.begin()+1,s.zombies.end(),[](auto r){return !r.id;});
     return !s.receiver.id&&s.contributors==0&&(s.maximumEnergy==2000||s.maximumEnergy==20000)&&s.energy>=0&&s.energy<=s.maximumEnergy&&s.connected==bool(s.connectedPlant.id)&&(!s.main||s.connected)&&(s.connected||(!s.zombies[4].id&&!s.zombies[5].id));
 }
 bool NativeWorld269BeamStateValid(const NativeWorld269BeamState& s)
 {
-    if(s.sourceLaserStyle41>4||!std::isfinite(s.sourceLaserFraction41)||s.sourceLaserFraction41<0||s.sourceLaserFraction41>1||
-       ((s.sourceLaserStyle41<=1||s.sourceLaserStyle41==4)&&s.sourceLaserFraction41!=1)||
+    if(s.sourceLaserStyle41>5||!std::isfinite(s.sourceLaserFraction41)||s.sourceLaserFraction41<0||s.sourceLaserFraction41>1||
+       ((s.sourceLaserStyle41<=1||s.sourceLaserStyle41==4||s.sourceLaserStyle41==5)&&s.sourceLaserFraction41!=1)||
        (s.sourceLaserStyle41>=1&&s.sourceLaserStyle41<=3&&(s.width!=.3f||s.ageTicks>30)))return false;
     return s.instanceToken&&s.ownerId&&s.ownerToken&&s.sortingRow>=0&&s.sortingRow<6&&s.ageTicks>=0&&s.ageTicks<=50&&std::isfinite(s.startX)&&std::isfinite(s.startY)&&std::isfinite(s.endX)&&std::isfinite(s.endY)&&std::abs(s.startX)<=4096&&std::abs(s.startY)<=4096&&std::abs(s.endX)<=4096&&std::abs(s.endY)<=4096&&std::isfinite(s.width)&&s.width>=.2f&&s.width<=.450001f;
 }

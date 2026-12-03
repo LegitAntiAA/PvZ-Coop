@@ -760,6 +760,7 @@ const FusionRecipe kRecipes[] =
     {922, 21, 911}, // CherryUltimatePumpkin + Cactus -> UltimatePumpkin
     {923, 26, 916}, // RedEmeraldUmbrella + Cabbagepult -> EmeraldUmbrella
     {925, 1027, 913}, // UltimatePotatoNut + TallNut -> UltimateTallNut
+    {926, 34, 973}, // Fusion4.1 source acquisition
     {927, 1109, 946}, // Fusion4.1 source acquisition
     {928, 11, 5006}, // Fusion4.1 source acquisition
     {928, 31, 938}, // SuperHypnoDoom + Marigold -> GoldHypnoDoom
