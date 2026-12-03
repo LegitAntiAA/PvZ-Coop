@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 #include <array>
+#include <span>
 #include "FusionMiasmaRootShapes41.h"
 #include "../../SexyAppFramework/Rect.h"
 
@@ -18,6 +19,7 @@ namespace LawnFusion
 {
 struct FusionAnimationBoxCollider303;
 struct NativePoisonRecipient41;
+struct FusionMask269View;
 // Actual current Shadow Transform of the same allocated source recipient.
 bool QueryNativeSourceZombieShadowAllocated41(const NativePoisonRecipient41&,float& x,float& y);
 // Native files opened by EnsurePreview/LoadParsed: package and every variant PNG.
@@ -37,6 +39,7 @@ public:
     // Presentation-only cache: no Board, gameplay admission, actors or particles.
     bool EnsurePreview(LawnApp* app, uint16_t kind, std::string& error);
     bool DrawPreview(Sexy::Graphics*, uint16_t kind, const Sexy::Rect& bounds, float seconds=0) const;
+    bool DrawGravePreview41(Sexy::Graphics*,uint16_t,float x,float y,float pixelsX,float pixelsY,std::span<const FusionMask269View>,uint64_t scope) const;
     void ReleaseUnused(Board* board);
     // Called for the body inside Zombie::Draw, in BeginDraw entity coordinates.
     // Native shadow/ice/butter/attachments/health UI remain in their own passes.

@@ -15,6 +15,7 @@
 #include "../SexyAppFramework/WidgetManager.h"
 #include "Net/NetCommon.h"
 #include "Fusion/FusionNativeFrozenPlant41.h"
+#include "Fusion/FusionNativeGraveItem41.h"
 
 using namespace Sexy;
 
@@ -50,6 +51,7 @@ GridItem::GridItem()
 //0x44D000
 void GridItem::GridItemDie()
 {
+    LawnFusion::NativeSourceGraveItemRemoving41(this);
     mDead = true;
     
     Reanimation* aGridItemReanim = mApp->ReanimationTryToGet(mGridItemReanimID);
@@ -147,6 +149,7 @@ void GridItem::DrawIZombieBrain(Graphics* g)
 //0x44D3A0
 void GridItem::DrawGraveStone(Graphics* g)
 {
+    if(mFusionGraveItem41.ready){LawnFusion::DrawNativeSourceGraveItem41(this,g);return;}
     if (mGridItemCounter <= 0)
         return;
 
@@ -619,6 +622,7 @@ void GridItem::UpdateBrain()
 //0x44E5E0
 void GridItem::Update()
 {
+    if(mGridItemType==GRIDITEM_GRAVESTONE&&mFusionGraveItem41.ready){LawnFusion::UpdateNativeSourceGraveItem41(this);return;}
     if(mGridItemType==GRIDITEM_CRATER&&mFusionCrater41.ready){LawnFusion::UpdateNativeSourceCrater41(this);return;}
     if(mGridItemType==GRIDITEM_FUSION_FREEZED){LawnFusion::UpdateNativeFrozenPlant41(this);return;}
     Reanimation* aGridItemReanim = mApp->ReanimationTryToGet(mGridItemReanimID);

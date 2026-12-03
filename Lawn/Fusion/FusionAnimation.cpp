@@ -1632,6 +1632,7 @@ bool FusionAnimation::CollectMasks(Sexy::Graphics* graphics,float x,float y,floa
 void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float scale, const char* baseName, float baseElapsed, const char* actionName, float actionElapsed, float speed, const FusionAnimationDrawOptions* options) const
 {
     Perf377::Scope perf377(Perf377::Counter::DrawQuery);
+    if(options&&options->spriteMaskInteraction41!=255&&options->spriteMaskInteraction41>2)return;
     if(options&&options->restPoseOnly)return; // Never a rendering or client-prediction fallback.
     if (!mImpl || !graphics || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(scale) || !std::isfinite(baseElapsed) || !std::isfinite(actionElapsed) || !std::isfinite(speed) || speed <= 0) return;
     if(options&&options->brightnessGain>1&&graphics->mDrawMode!=Sexy::Graphics::DRAWMODE_NORMAL)return;
@@ -1757,7 +1758,8 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
         // contribution before the next sprite so overlapping children retain
         // SRCOVER order. Fractional gain scales alpha, not clamped RGB.
         Sexy::Graphics spriteGraphics(*graphics);
-        if(options&&options->nativeMaskClipBottom&&sprite.maskInteraction==2)
+        const auto maskInteraction=options&&options->spriteMaskInteraction41!=255?options->spriteMaskInteraction41:sprite.maskInteraction;
+        if(options&&options->nativeMaskClipBottom&&maskInteraction==2)
         {
             const int bottom=int(std::floor(*options->nativeMaskClipBottom+graphics->mTransY));
             spriteGraphics.mClipRect.mHeight=(std::max)(0,(std::min)(spriteGraphics.mClipRect.mY+spriteGraphics.mClipRect.mHeight,bottom)-spriteGraphics.mClipRect.mY);
@@ -1823,11 +1825,11 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
                 const float py=y+(affine?options->boardBasis[1]*wx+options->boardBasis[3]*wy:-scale*100.0f*wy)+graphics->mTransY;
                 projected[i]={px,py,0,vertex.u,vertex.v};
             }
-            if(sprite.maskInteraction)
+            if(maskInteraction)
             {
                 flushMeshRun377();barrier377();
                 if(!mImpl->maskScratch)mImpl->maskScratch=std::make_unique<Sexy::MemoryImage>();
-                drawPasses([&](Sexy::Graphics& g,const Sexy::Color& c){FusionMask269DrawTriangles(g,*image,projected,variant->indices,c,sprite.maskInteraction,spriteSort(sprite),masks,*mImpl->maskScratch);});
+                drawPasses([&](Sexy::Graphics& g,const Sexy::Color& c){FusionMask269DrawTriangles(g,*image,projected,variant->indices,c,maskInteraction,spriteSort(sprite),masks,*mImpl->maskScratch);});
                 continue;
             }
             for(size_t j=0;j<variant->indices.size();++j)

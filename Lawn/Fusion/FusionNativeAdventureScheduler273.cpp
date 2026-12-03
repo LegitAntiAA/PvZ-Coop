@@ -1,5 +1,6 @@
 #include "FusionNativeAdventureScheduler273.h"
 #include "FusionNativeAdventure273.h"
+#include "FusionNativeGraveItem41.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNative.h"
@@ -174,6 +175,8 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
         health.push_back({source->health,z->mHelmHealth,z->mShieldHealth,false});
     }
     if(!TrySumFusionAdventureBirthHealth273(health,output))return Reject(a,"Source scheduler actual birth health is invalid.");
+    if(!NativeSourceGraveItemWave41(b,wave,wave==a.plan.maximumWaves))return Reject(a,"Source final-wave Grave summon unavailable.");
+    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
     LawnNet::NetTrace("Fusion source Adventure273 wave=%d count=%zu birthHP=%.9g rootX=%.9g sourceRows=%u nativeSlotAdaptation=0",
         wave,batch.size(),output,sourceRootX,FusionCampaign342Rows(a.plan));
     return true;

@@ -1,0 +1,1016 @@
+{
+  "schema": 1,
+  "sourcePrefab": "Resources/griditem/grave/Graves_5.prefab",
+  "unitsPerNativePixel": 0.01,
+  "applyRootMotion": false,
+  "static": false,
+  "root": 0,
+  "nodes": [
+    {
+      "name": "Graves_5",
+      "active": true,
+      "tag": "Untagged",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 0.45000002,
+        "y": 0.45000002,
+        "z": 0.45000002
+      }
+    },
+    {
+      "name": "body",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "body",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "moss",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "moss",
+      "position": {
+        "x": 0.13,
+        "y": 0.03,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      }
+    },
+    {
+      "name": "mask",
+      "active": true,
+      "tag": "Untagged",
+      "parent": 0,
+      "path": "mask",
+      "position": {
+        "x": 0.053,
+        "y": 3.6100001,
+        "z": 0.0
+      },
+      "rotation": {
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 7.7255096,
+        "y": 7.7255096,
+        "z": 7.7255096
+      }
+    }
+  ],
+  "sourceHierarchy": null,
+  "sprites": [
+    {
+      "texture": "textures/fc9b444562a8.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Graves_15\n  m_Rect:\n    serializedVersion: 2\n    x: 44.076122\n    y: 30.82612\n    width: 253.84776\n    height: 285.84778\n  m_Offset: {x: -4.7421045, y: -131.78244}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.4813191, y: 0.03897684}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    59d5c85461ff2864b9a05c4e55ef2226: -1255293503\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 70682f710be0e7e4dbce6f9628c48129, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 7b80a83f65b319400000000000d8743f5c93c9bd000000007b80a83fc373253e000000003de24b3f3d0edebd00000000c3cd1d3fcc193040000000009ac124bfcc19304000000000487580bf3d0edebd000000003d9e9cbfe0c71740000000003d9e9cbf78ae943f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 44.076122\n      y: 30.82612\n      width: 253.84776\n      height: 285.84778\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 166.35791, z: 100, w: 41.59256}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 1.0164208, y: 0.0715744}\n    - {x: 1.1964209, y: 0.1215744}\n    - {x: 1.2964208, y: 0.21157439}\n    - {x: 1.2964208, y: 1.3515744}\n    - {x: 1.2164209, y: 1.4515743}\n    - {x: 1.2564209, y: 1.5915743}\n    - {x: 1.2364209, y: 2.0415742}\n    - {x: 1.2064209, y: 2.1715744}\n    - {x: 1.0464209, y: 2.3715744}\n    - {x: 0.92642087, y: 2.4715743}\n    - {x: 0.5964209, y: 2.6615744}\n    - {x: 0.3664209, y: 2.7115743}\n    - {x: 0.16642089, y: 2.7115743}\n    - {x: 0.0964209, y: 2.6415744}\n    - {x: -0.28357908, y: 2.7015743}\n    - {x: -0.64357907, y: 2.6015744}\n    - {x: -0.7535791, y: 2.5515742}\n    - {x: -1.1735791, y: 2.1315744}\n    - {x: -1.1835791, y: 2.0815744}\n    - {x: -1.1835791, y: 1.7715744}\n    - {x: -1.1735791, y: 1.4615743}\n    - {x: -1.0635791, y: 1.3315743}\n    - {x: -0.9835791, y: 1.2915744}\n    - {x: -1.113579, y: 1.1715744}\n    - {x: -1.103579, y: 1.0415744}\n    - {x: -1.0635791, y: 0.7415744}\n    - {x: -1.003579, y: 0.3815744}\n    - {x: -0.9235791, y: 0.2315744}\n    - {x: -0.8835791, y: 0.0015744019}\n    - {x: -0.8735791, y: -0.028425597}\n    - {x: -0.8135791, y: -0.0884256}\n    - {x: -0.4135791, y: -0.0884256}\n    - {x: -0.1935791, y: -0.0384256}\n    - {x: 0.8964209, y: -0.0384256}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.3164209127426147,
+            "y": 2.4015743732452393,
+            "z": 0.0,
+            "u": 0.17780429670301998,
+            "v": 0.8010240131888955
+          },
+          {
+            "x": 0.9564208984375,
+            "y": -0.09842559695243835,
+            "z": 0.0,
+            "u": 0.15632458224567422,
+            "v": 0.9775776834005959
+          },
+          {
+            "x": 1.3164209127426147,
+            "y": 0.16157440841197968,
+            "z": 0.0,
+            "u": 0.17780429670301998,
+            "v": 0.9592161011008489
+          },
+          {
+            "x": 0.7964208722114563,
+            "y": -0.10842559486627579,
+            "z": 0.0,
+            "u": 0.14677804130139954,
+            "v": 0.9782838979425336
+          },
+          {
+            "x": 0.6164209246635437,
+            "y": 2.7515745162963867,
+            "z": 0.0,
+            "u": 0.13603818762908973,
+            "v": 0.7763064889621196
+          },
+          {
+            "x": -0.6435791254043579,
+            "y": 2.7515745162963867,
+            "z": 0.0,
+            "u": 0.0608591870283796,
+            "v": 0.7763064889621196
+          },
+          {
+            "x": -1.0035791397094727,
+            "y": -0.10842559486627579,
+            "z": 0.0,
+            "u": 0.03937947257103385,
+            "v": 0.9782838979425336
+          },
+          {
+            "x": -1.2235790491104126,
+            "y": 2.3715744018554688,
+            "z": 0.0,
+            "u": 0.02625298632992765,
+            "v": 0.8031426552361958
+          },
+          {
+            "x": -1.2235790491104126,
+            "y": 1.161574363708496,
+            "z": 0.0,
+            "u": 0.02625298632992765,
+            "v": 0.8885946353313209
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Graves_15.asset",
+      "textureRect": {
+        "x": 44.076122,
+        "y": 30.82612,
+        "width": 253.84776,
+        "height": 285.84778,
+        "yTop": 1099.3261
+      },
+      "logicalSize": {
+        "width": 253.84776,
+        "height": 285.84778
+      },
+      "pivot": {
+        "x": 0.4813191,
+        "y": 0.03897684
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "408d96ecd329c2644b4804e5d13b3aa6",
+      "node": 1,
+      "sortingOrder": -1,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 1
+    },
+    {
+      "texture": "textures/1cf3588b82b5.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Graves2_19\n  m_Rect:\n    serializedVersion: 2\n    x: 43\n    y: 0\n    width: 290\n    height: 122\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    adb7b2abfe7a4dd41a43cca48dd962e3: -1469884514\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 71d878bbfe55df346ac648f241579f9a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000700060007000800040007000600050004000600000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 713d8a3f3d0ad73e000000009a99b93f8fc2f5bd000000009a99b93f0000803e000000000000803f3d0a17bf0000000052b85e3ff6281cbf00000000ec51b83df6281c3f000000000ad763bff6281c3f000000008fc2b5bff6281cbf000000009a99b9bf8fc2f53c000000009a99b9bf48e1fabe0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 43\n      y: 0\n      width: 290\n      height: 122\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 188, z: 100, w: 61}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.19999999, y: -0.44}\n    - {x: 0.24, y: -0.44}\n    - {x: 0.28, y: -0.5}\n    - {x: 0.42999998, y: -0.51}\n    - {x: 0.45999998, y: -0.48}\n    - {x: 0.5, y: -0.37}\n    - {x: 0.58, y: -0.39}\n    - {x: 0.58, y: -0.47}\n    - {x: 0.75, y: -0.39999998}\n    - {x: 0.84, y: -0.39999998}\n    - {x: 0.93, y: -0.37}\n    - {x: 1.0699999, y: -0.26}\n    - {x: 1.18, y: -0.14}\n    - {x: 1.29, y: 0.01}\n    - {x: 1.29, y: 0.089999996}\n    - {x: 1.27, y: 0.14}\n    - {x: 1.2099999, y: 0.16}\n    - {x: 1.04, y: 0.14999999}\n    - {x: 1.05, y: 0.22}\n    - {x: 0.98999995, y: 0.24}\n    - {x: 0.91999996, y: 0.16}\n    - {x: 0.84999996, y: 0.06}\n    - {x: 0.81, y: 0}\n    - {x: 0.77, y: 0.06}\n    - {x: 0.71, y: 0.08}\n    - {x: 0.66999996, y: 0.22}\n    - {x: 0.59, y: 0.17}\n    - {x: 0.58, y: 0.24}\n    - {x: 0.48999998, y: 0.17999999}\n    - {x: 0.47, y: -0.02}\n    - {x: 0.31, y: 0.06}\n    - {x: 0.06, y: 0.13}\n    - {x: -0.41, y: 0.21}\n    - {x: -0.56, y: 0.24}\n    - {x: -0.53, y: 0.45999998}\n    - {x: -0.62, y: 0.52}\n    - {x: -0.71, y: 0.52}\n    - {x: -0.71999997, y: 0.51}\n    - {x: -0.75, y: 0.39999998}\n    - {x: -0.78999996, y: 0.39999998}\n    - {x: -0.81, y: 0.35}\n    - {x: -0.76, y: 0.22999999}\n    - {x: -0.82, y: 0.25}\n    - {x: -0.91999996, y: 0.24}\n    - {x: -0.94, y: 0.17999999}\n    - {x: -0.97999996, y: 0.13}\n    - {x: -1.13, y: 0.099999994}\n    - {x: -1.41, y: -0.13}\n    - {x: -1.43, y: -0.16}\n    - {x: -1.43, y: -0.32}\n    - {x: -1.3199999, y: -0.44}\n    - {x: -1.14, y: -0.45}\n    - {x: -1.06, y: -0.39999998}\n    - {x: -0.97999996, y: -0.39}\n    - {x: -0.9, y: -0.47}\n    - {x: -0.78, y: -0.55}\n    - {x: -0.64, y: -0.5}\n    - {x: -0.51, y: -0.53999996}\n    - {x: -0.48, y: -0.55}\n    - {x: -0.42999998, y: -0.48999998}\n    - {x: -0.37, y: -0.56}\n    - {x: -0.29, y: -0.53999996}\n    - {x: -0.19999999, y: -0.57}\n    - {x: -0.049999997, y: -0.57}\n    - {x: -0.02, y: -0.53}\n    - {x: 0.099999994, y: -0.47}\n    - {x: 0.12, y: -0.39999998}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0800000429153442,
+            "y": 0.41999998688697815,
+            "z": 0.0,
+            "u": 0.17661098108086778,
+            "v": 0.9272598879317105
+          },
+          {
+            "x": 1.4500000476837158,
+            "y": -0.11999999731779099,
+            "z": 0.0,
+            "u": 0.19868735368041263,
+            "v": 0.9653954800365672
+          },
+          {
+            "x": 1.4500000476837158,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.19868735368041263,
+            "v": 0.9392655367231638
+          },
+          {
+            "x": 1.0,
+            "y": -0.5899999737739563,
+            "z": 0.0,
+            "u": 0.1718377088305489,
+            "v": 0.9985875687693472
+          },
+          {
+            "x": 0.8700000047683716,
+            "y": -0.6100000143051147,
+            "z": 0.0,
+            "u": 0.16408114586923458,
+            "v": 1.000000001010248
+          },
+          {
+            "x": 0.09000000357627869,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.11754176632316699,
+            "v": 0.9138418068993563
+          },
+          {
+            "x": -0.8899999856948853,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.05906921326402833,
+            "v": 0.9138418068993563
+          },
+          {
+            "x": -1.4199999570846558,
+            "y": -0.6100000143051147,
+            "z": 0.0,
+            "u": 0.02744630327657185,
+            "v": 1.000000001010248
+          },
+          {
+            "x": -1.4500000476837158,
+            "y": 0.029999999329447746,
+            "z": 0.0,
+            "u": 0.02565632173724846,
+            "v": 0.9548022599343611
+          },
+          {
+            "x": -1.4500000476837158,
+            "y": -0.49000000953674316,
+            "z": 0.0,
+            "u": 0.02565632173724846,
+            "v": 0.9915254244023124
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          7,
+          6,
+          7,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Graves2_19.asset",
+      "textureRect": {
+        "x": 43.0,
+        "y": 0.0,
+        "width": 290.0,
+        "height": 122.0,
+        "yTop": 1294.0
+      },
+      "logicalSize": {
+        "width": 290.0,
+        "height": 122.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0,
+      "guid": "d595bc9b5f79b2649b3783402f4df532",
+      "node": 2,
+      "sortingOrder": 2,
+      "sortingLayerId": 0,
+      "enabled": true,
+      "color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      },
+      "flipX": false,
+      "flipY": false,
+      "maskInteraction": 0
+    }
+  ],
+  "spriteVariants": {
+    "408d96ecd329c2644b4804e5d13b3aa6": {
+      "texture": "textures/fc9b444562a8.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Graves_15\n  m_Rect:\n    serializedVersion: 2\n    x: 44.076122\n    y: 30.82612\n    width: 253.84776\n    height: 285.84778\n  m_Offset: {x: -4.7421045, y: -131.78244}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.4813191, y: 0.03897684}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    59d5c85461ff2864b9a05c4e55ef2226: -1255293503\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 70682f710be0e7e4dbce6f9628c48129, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 21\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 9\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 080007000600050006000700030006000500040003000500000003000400010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 9\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 184\n      _typelessdata: 7b80a83f65b319400000000000d8743f5c93c9bd000000007b80a83fc373253e000000003de24b3f3d0edebd00000000c3cd1d3fcc193040000000009ac124bfcc19304000000000487580bf3d0edebd000000003d9e9cbfe0c71740000000003d9e9cbf78ae943f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 44.076122\n      y: 30.82612\n      width: 253.84776\n      height: 285.84778\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 166.35791, z: 100, w: 41.59256}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 1.0164208, y: 0.0715744}\n    - {x: 1.1964209, y: 0.1215744}\n    - {x: 1.2964208, y: 0.21157439}\n    - {x: 1.2964208, y: 1.3515744}\n    - {x: 1.2164209, y: 1.4515743}\n    - {x: 1.2564209, y: 1.5915743}\n    - {x: 1.2364209, y: 2.0415742}\n    - {x: 1.2064209, y: 2.1715744}\n    - {x: 1.0464209, y: 2.3715744}\n    - {x: 0.92642087, y: 2.4715743}\n    - {x: 0.5964209, y: 2.6615744}\n    - {x: 0.3664209, y: 2.7115743}\n    - {x: 0.16642089, y: 2.7115743}\n    - {x: 0.0964209, y: 2.6415744}\n    - {x: -0.28357908, y: 2.7015743}\n    - {x: -0.64357907, y: 2.6015744}\n    - {x: -0.7535791, y: 2.5515742}\n    - {x: -1.1735791, y: 2.1315744}\n    - {x: -1.1835791, y: 2.0815744}\n    - {x: -1.1835791, y: 1.7715744}\n    - {x: -1.1735791, y: 1.4615743}\n    - {x: -1.0635791, y: 1.3315743}\n    - {x: -0.9835791, y: 1.2915744}\n    - {x: -1.113579, y: 1.1715744}\n    - {x: -1.103579, y: 1.0415744}\n    - {x: -1.0635791, y: 0.7415744}\n    - {x: -1.003579, y: 0.3815744}\n    - {x: -0.9235791, y: 0.2315744}\n    - {x: -0.8835791, y: 0.0015744019}\n    - {x: -0.8735791, y: -0.028425597}\n    - {x: -0.8135791, y: -0.0884256}\n    - {x: -0.4135791, y: -0.0884256}\n    - {x: -0.1935791, y: -0.0384256}\n    - {x: 0.8964209, y: -0.0384256}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.3164209127426147,
+            "y": 2.4015743732452393,
+            "z": 0.0,
+            "u": 0.17780429670301998,
+            "v": 0.8010240131888955
+          },
+          {
+            "x": 0.9564208984375,
+            "y": -0.09842559695243835,
+            "z": 0.0,
+            "u": 0.15632458224567422,
+            "v": 0.9775776834005959
+          },
+          {
+            "x": 1.3164209127426147,
+            "y": 0.16157440841197968,
+            "z": 0.0,
+            "u": 0.17780429670301998,
+            "v": 0.9592161011008489
+          },
+          {
+            "x": 0.7964208722114563,
+            "y": -0.10842559486627579,
+            "z": 0.0,
+            "u": 0.14677804130139954,
+            "v": 0.9782838979425336
+          },
+          {
+            "x": 0.6164209246635437,
+            "y": 2.7515745162963867,
+            "z": 0.0,
+            "u": 0.13603818762908973,
+            "v": 0.7763064889621196
+          },
+          {
+            "x": -0.6435791254043579,
+            "y": 2.7515745162963867,
+            "z": 0.0,
+            "u": 0.0608591870283796,
+            "v": 0.7763064889621196
+          },
+          {
+            "x": -1.0035791397094727,
+            "y": -0.10842559486627579,
+            "z": 0.0,
+            "u": 0.03937947257103385,
+            "v": 0.9782838979425336
+          },
+          {
+            "x": -1.2235790491104126,
+            "y": 2.3715744018554688,
+            "z": 0.0,
+            "u": 0.02625298632992765,
+            "v": 0.8031426552361958
+          },
+          {
+            "x": -1.2235790491104126,
+            "y": 1.161574363708496,
+            "z": 0.0,
+            "u": 0.02625298632992765,
+            "v": 0.8885946353313209
+          }
+        ],
+        "indices": [
+          8,
+          7,
+          6,
+          5,
+          6,
+          7,
+          3,
+          6,
+          5,
+          4,
+          3,
+          5,
+          0,
+          3,
+          4,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Graves_15.asset",
+      "textureRect": {
+        "x": 44.076122,
+        "y": 30.82612,
+        "width": 253.84776,
+        "height": 285.84778,
+        "yTop": 1099.3261
+      },
+      "logicalSize": {
+        "width": 253.84776,
+        "height": 285.84778
+      },
+      "pivot": {
+        "x": 0.4813191,
+        "y": 0.03897684
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "d595bc9b5f79b2649b3783402f4df532": {
+      "texture": "textures/1cf3588b82b5.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Graves2_19\n  m_Rect:\n    serializedVersion: 2\n    x: 43\n    y: 0\n    width: 290\n    height: 122\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    adb7b2abfe7a4dd41a43cca48dd962e3: -1469884514\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 71d878bbfe55df346ac648f241579f9a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 24\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 10\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 090008000700060007000800040007000600050004000600000004000500030004000000010003000000020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 10\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 208\n      _typelessdata: 713d8a3f3d0ad73e000000009a99b93f8fc2f5bd000000009a99b93f0000803e000000000000803f3d0a17bf0000000052b85e3ff6281cbf00000000ec51b83df6281c3f000000000ad763bff6281c3f000000008fc2b5bff6281cbf000000009a99b9bf8fc2f53c000000009a99b9bf48e1fabe0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 43\n      y: 0\n      width: 290\n      height: 122\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 188, z: 100, w: 61}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.19999999, y: -0.44}\n    - {x: 0.24, y: -0.44}\n    - {x: 0.28, y: -0.5}\n    - {x: 0.42999998, y: -0.51}\n    - {x: 0.45999998, y: -0.48}\n    - {x: 0.5, y: -0.37}\n    - {x: 0.58, y: -0.39}\n    - {x: 0.58, y: -0.47}\n    - {x: 0.75, y: -0.39999998}\n    - {x: 0.84, y: -0.39999998}\n    - {x: 0.93, y: -0.37}\n    - {x: 1.0699999, y: -0.26}\n    - {x: 1.18, y: -0.14}\n    - {x: 1.29, y: 0.01}\n    - {x: 1.29, y: 0.089999996}\n    - {x: 1.27, y: 0.14}\n    - {x: 1.2099999, y: 0.16}\n    - {x: 1.04, y: 0.14999999}\n    - {x: 1.05, y: 0.22}\n    - {x: 0.98999995, y: 0.24}\n    - {x: 0.91999996, y: 0.16}\n    - {x: 0.84999996, y: 0.06}\n    - {x: 0.81, y: 0}\n    - {x: 0.77, y: 0.06}\n    - {x: 0.71, y: 0.08}\n    - {x: 0.66999996, y: 0.22}\n    - {x: 0.59, y: 0.17}\n    - {x: 0.58, y: 0.24}\n    - {x: 0.48999998, y: 0.17999999}\n    - {x: 0.47, y: -0.02}\n    - {x: 0.31, y: 0.06}\n    - {x: 0.06, y: 0.13}\n    - {x: -0.41, y: 0.21}\n    - {x: -0.56, y: 0.24}\n    - {x: -0.53, y: 0.45999998}\n    - {x: -0.62, y: 0.52}\n    - {x: -0.71, y: 0.52}\n    - {x: -0.71999997, y: 0.51}\n    - {x: -0.75, y: 0.39999998}\n    - {x: -0.78999996, y: 0.39999998}\n    - {x: -0.81, y: 0.35}\n    - {x: -0.76, y: 0.22999999}\n    - {x: -0.82, y: 0.25}\n    - {x: -0.91999996, y: 0.24}\n    - {x: -0.94, y: 0.17999999}\n    - {x: -0.97999996, y: 0.13}\n    - {x: -1.13, y: 0.099999994}\n    - {x: -1.41, y: -0.13}\n    - {x: -1.43, y: -0.16}\n    - {x: -1.43, y: -0.32}\n    - {x: -1.3199999, y: -0.44}\n    - {x: -1.14, y: -0.45}\n    - {x: -1.06, y: -0.39999998}\n    - {x: -0.97999996, y: -0.39}\n    - {x: -0.9, y: -0.47}\n    - {x: -0.78, y: -0.55}\n    - {x: -0.64, y: -0.5}\n    - {x: -0.51, y: -0.53999996}\n    - {x: -0.48, y: -0.55}\n    - {x: -0.42999998, y: -0.48999998}\n    - {x: -0.37, y: -0.56}\n    - {x: -0.29, y: -0.53999996}\n    - {x: -0.19999999, y: -0.57}\n    - {x: -0.049999997, y: -0.57}\n    - {x: -0.02, y: -0.53}\n    - {x: 0.099999994, y: -0.47}\n    - {x: 0.12, y: -0.39999998}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": 1.0800000429153442,
+            "y": 0.41999998688697815,
+            "z": 0.0,
+            "u": 0.17661098108086778,
+            "v": 0.9272598879317105
+          },
+          {
+            "x": 1.4500000476837158,
+            "y": -0.11999999731779099,
+            "z": 0.0,
+            "u": 0.19868735368041263,
+            "v": 0.9653954800365672
+          },
+          {
+            "x": 1.4500000476837158,
+            "y": 0.25,
+            "z": 0.0,
+            "u": 0.19868735368041263,
+            "v": 0.9392655367231638
+          },
+          {
+            "x": 1.0,
+            "y": -0.5899999737739563,
+            "z": 0.0,
+            "u": 0.1718377088305489,
+            "v": 0.9985875687693472
+          },
+          {
+            "x": 0.8700000047683716,
+            "y": -0.6100000143051147,
+            "z": 0.0,
+            "u": 0.16408114586923458,
+            "v": 1.000000001010248
+          },
+          {
+            "x": 0.09000000357627869,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.11754176632316699,
+            "v": 0.9138418068993563
+          },
+          {
+            "x": -0.8899999856948853,
+            "y": 0.6100000143051147,
+            "z": 0.0,
+            "u": 0.05906921326402833,
+            "v": 0.9138418068993563
+          },
+          {
+            "x": -1.4199999570846558,
+            "y": -0.6100000143051147,
+            "z": 0.0,
+            "u": 0.02744630327657185,
+            "v": 1.000000001010248
+          },
+          {
+            "x": -1.4500000476837158,
+            "y": 0.029999999329447746,
+            "z": 0.0,
+            "u": 0.02565632173724846,
+            "v": 0.9548022599343611
+          },
+          {
+            "x": -1.4500000476837158,
+            "y": -0.49000000953674316,
+            "z": 0.0,
+            "u": 0.02565632173724846,
+            "v": 0.9915254244023124
+          }
+        ],
+        "indices": [
+          9,
+          8,
+          7,
+          6,
+          7,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          6,
+          0,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1,
+          3,
+          0,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/image/Graves2_19.asset",
+      "textureRect": {
+        "x": 43.0,
+        "y": 0.0,
+        "width": 290.0,
+        "height": 122.0,
+        "yTop": 1294.0
+      },
+      "logicalSize": {
+        "width": 290.0,
+        "height": 122.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
+    },
+    "652965019fdd2924eb9420ac558e7257": {
+      "texture": "textures/cb2bbfc571c0.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Square\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 256\n    height: 256\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 256\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    311925a002f4447b3a28927169b83ea6: 7482667652216324306\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: a797612d3823dfb4a8ca4662346dee72, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 000000bf0000003f000000000000003f000000bf000000000000003f0000003f00000000000000bf000000bf000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 256\n      height: 256\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 256, y: 128, z: 256, w: 128}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: -0.5, y: 0.5}\n    - {x: -0.5, y: -0.5}\n    - {x: 0.5, y: -0.5}\n    - {x: 0.5, y: 0.5}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.5,
+            "y": 0.5,
+            "z": 0.0,
+            "u": 0.0,
+            "v": 0.0
+          },
+          {
+            "x": 0.5,
+            "y": -0.5,
+            "z": 0.0,
+            "u": 1.0,
+            "v": 1.0
+          },
+          {
+            "x": 0.5,
+            "y": 0.5,
+            "z": 0.0,
+            "u": 1.0,
+            "v": 0.0
+          },
+          {
+            "x": -0.5,
+            "y": -0.5,
+            "z": 0.0,
+            "u": 0.0,
+            "v": 1.0
+          }
+        ],
+        "indices": [
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Sprite/Square.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 256.0,
+        "height": 256.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 256.0,
+        "height": 256.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 256.0
+    }
+  },
+  "extraSpriteGuids": {},
+  "anchors": {},
+  "visualBounds": {
+    "minX": -0.5940000478576731,
+    "maxX": 0.7110000530576731,
+    "minY": -0.26100001803730194,
+    "maxY": 1.2382085873648643
+  },
+  "clips": {
+    "idle": {
+      "name": "idle",
+      "duration": 0.0,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": false,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": -2.77,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "body"
+        }
+      ],
+      "events": []
+    },
+    "raise": {
+      "name": "raise",
+      "duration": 0.6666667,
+      "additiveReferencePoseTime": 0.0,
+      "hasAdditiveReferencePose": false,
+      "loop": false,
+      "sourceSampleRate": 60.0,
+      "curves": [
+        {
+          "kind": "position",
+          "path": "body",
+          "keys": [
+            {
+              "time": 0.0,
+              "value": {
+                "x": 0.0,
+                "y": -2.77,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": "-Infinity",
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.16666667,
+              "value": {
+                "x": 0.0,
+                "y": -2.77,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": "-Infinity",
+                "y": 0.0,
+                "z": "-Infinity"
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            },
+            {
+              "time": 0.6666667,
+              "value": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "inSlope": {
+                "x": 0.0,
+                "y": -2.897978e-06,
+                "z": 0.0
+              },
+              "outSlope": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "weightedMode": 0.0,
+              "inWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              },
+              "outWeight": {
+                "x": 0.33333334,
+                "y": 0.33333334,
+                "z": 0.33333334
+              }
+            }
+          ],
+          "preInfinity": 2,
+          "postInfinity": 2,
+          "sourceBindingPath": "body"
+        }
+      ],
+      "events": []
+    }
+  },
+  "controller": {
+    "states": [
+      {
+        "id": 1102730242686860875,
+        "name": "New State",
+        "clip": "idle",
+        "speed": 1.0,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      },
+      {
+        "id": 1102618682377417806,
+        "name": "raise",
+        "clip": "raise",
+        "speed": 1.0,
+        "speedParameterActive": false,
+        "speedParameter": ""
+      }
+    ],
+    "layers": [
+      {
+        "name": "Base Layer",
+        "blendingMode": 0,
+        "defaultState": 1102730242686860875,
+        "states": [
+          1102730242686860875,
+          1102618682377417806
+        ],
+        "defaultWeight": 0.0
+      }
+    ],
+    "serializedController": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!91 &9100000\nAnimatorController:\n  serializedVersion: 5\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Grave\n  m_AnimatorParameters:\n  - m_Name: rise\n    m_Type: 9\n    m_DefaultFloat: 0\n    m_DefaultInt: 0\n    m_DefaultBool: 0\n    m_Controller: {fileID: 9100000}\n  m_AnimatorLayers:\n  - serializedVersion: 5\n    m_Name: Base Layer\n    m_StateMachine: {fileID: 1107709254077376921}\n    m_Mask: {fileID: 0}\n    m_Motions: []\n    m_Behaviours: []\n    m_BlendingMode: 0\n    m_SyncedLayerIndex: -1\n    m_DefaultWeight: 0\n    m_IKPass: 0\n    m_SyncedLayerAffectsTiming: 0\n    m_Controller: {fileID: 9100000}\n--- !u!1107 &1107709254077376921\nAnimatorStateMachine:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Base Layer\n  m_ChildStates:\n  - m_State: {fileID: 1102730242686860875}\n    m_Position: {x: 0, y: 0, z: 0}\n  - m_State: {fileID: 1102618682377417806}\n    m_Position: {x: 250, y: 0, z: 0}\n  m_ChildStateMachines: []\n  m_AnyStateTransitions: []\n  m_EntryTransitions: []\n  m_StateMachineTransitions: {}\n  m_StateMachineBehaviours: []\n  m_AnyStatePosition: {x: 0, y: -100, z: 0}\n  m_EntryPosition: {x: 250, y: -100, z: 0}\n  m_ExitPosition: {x: 500, y: -100, z: 0}\n  m_ParentStateMachinePosition: {x: 0, y: -200, z: 0}\n  m_DefaultState: {fileID: 1102730242686860875}\n--- !u!1102 &1102730242686860875\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: New State\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions:\n  - {fileID: 1101724804207875695}\n  m_StateMachineBehaviours: []\n  m_Position: {x: 0, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: 41e27faacbdb24f48b814bbc32cc6ced, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n--- !u!1101 &1101724804207875695\nAnimatorStateTransition:\n  serializedVersion: 3\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name:\n  m_Conditions:\n  - m_ConditionMode: 1\n    m_ConditionEvent: rise\n    m_EventTreshold: 0\n  m_DstStateMachine: {fileID: 0}\n  m_DstState: {fileID: 1102618682377417806}\n  m_Solo: 0\n  m_Mute: 0\n  m_IsExit: 0\n  m_TransitionDuration: 0.25\n  m_TransitionOffset: 0\n  m_ExitTime: 0.75\n  m_HasExitTime: 0\n  m_HasFixedDuration: 1\n  m_InterruptionSource: 0\n  m_OrderedInterruption: 1\n  m_CanTransitionToSelf: 1\n--- !u!1102 &1102618682377417806\nAnimatorState:\n  serializedVersion: 6\n  m_ObjectHideFlags: 1\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: raise\n  m_Speed: 1\n  m_CycleOffset: 0\n  m_Transitions: []\n  m_StateMachineBehaviours: []\n  m_Position: {x: 250, y: 0, z: 0}\n  m_IKOnFeet: 0\n  m_WriteDefaultValues: 1\n  m_Mirror: 0\n  m_SpeedParameterActive: 0\n  m_MirrorParameterActive: 0\n  m_CycleOffsetParameterActive: 0\n  m_TimeParameterActive: 0\n  m_Motion: {fileID: 7400000, guid: 0d138626e75cb2c4eb9b7a30df54e0d4, type: 2}\n  m_Tag:\n  m_SpeedParameter:\n  m_MirrorParameter:\n  m_CycleOffsetParameter:\n  m_TimeParameter:\n"
+  },
+  "nonRenderingComponents": [
+    {
+      "typeId": 210,
+      "fileId": 210099118695303065,
+      "serializedComponent": "SortingGroup:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_SortAtRoot: 0\n"
+    },
+    {
+      "typeId": 114,
+      "fileId": 114243736805655561,
+      "serializedComponent": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1709254077376921}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 4c791b29145d5a51f05ba5eb3081732f, type: 3}\n  m_Name:\n  m_EditorClassIdentifier:\n  theItemType: 7\n  theItemRow: 0\n  theItemColumn: 0\n  board: {fileID: 0}\n  graveType: 0\n  health: 800\n  ability:\n    rid: -2\n  references:\n    version: 2\n    RefIds:\n    - rid: -2\n      type: {class:, ns:, asm:}\n      data: {}\n"
+    },
+    {
+      "typeId": 331,
+      "fileId": 331372920208702427,
+      "serializedComponent": "SpriteMask:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1618682377417806}\n  m_Enabled: 1\n  m_CastShadows: 1\n  m_ReceiveShadows: 1\n  m_DynamicOccludee: 1\n  m_StaticShadowCaster: 0\n  m_MotionVectors: 1\n  m_LightProbeUsage: 1\n  m_ReflectionProbeUsage: 1\n  m_RayTracingMode: 0\n  m_RayTraceProcedural: 0\n  m_RenderingLayerMask: 1\n  m_RendererPriority: 0\n  m_Materials:\n  - {fileID: 2100000, guid: fe59063f56820d84ba540463fcd837d0, type: 2}\n  m_StaticBatchInfo:\n    firstSubMesh: 0\n    subMeshCount: 0\n  m_StaticBatchRoot: {fileID: 0}\n  m_ProbeAnchor: {fileID: 0}\n  m_LightProbeVolumeOverride: {fileID: 0}\n  m_ScaleInLightmap: 1\n  m_ReceiveGI: 1\n  m_PreserveUVs: 0\n  m_IgnoreNormalsForChartDetection: 0\n  m_ImportantGI: 0\n  m_StitchLightmapSeams: 0\n  m_SelectedEditorRenderState: 3\n  m_MinimumChartSize: 4\n  m_AutoUVMaxDistance: 0.5\n  m_AutoUVMaxAngle: 89\n  m_LightmapParameters: {fileID: 0}\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_Sprite: {fileID: 21300000, guid: 652965019fdd2924eb9420ac558e7257, type: 2}\n  m_MaskAlphaCutoff: 0.2\n  m_FrontSortingLayerID: 0\n  m_BackSortingLayerID: 0\n  m_FrontSortingLayer: 0\n  m_BackSortingLayer: 0\n  m_FrontSortingOrder: 0\n  m_BackSortingOrder: 0\n  m_IsCustomRangeActive: 0\n  m_SpriteSortPoint: 0\n"
+    }
+  ],
+  "colliders": [],
+  "ignoredBindings": [],
+  "omittedInactiveNodes": [],
+  "spritePrefix": null,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "sources": [
+    {
+      "path": "Resources/griditem/grave/Grave.controller",
+      "sha256": "b2cc896813ea9c800328df1736faf78c2b1346188358c94f424b4cb4e0ffba06"
+    },
+    {
+      "path": "Resources/griditem/grave/Grave.controller.meta",
+      "sha256": "1ebdce42bc0daf40d2270db32ad71668ed6264eccbb4c444f246b711c4c997ba"
+    },
+    {
+      "path": "Resources/griditem/grave/Graves_5.prefab",
+      "sha256": "212293558cd2ec526b59eb874f1146bd13ab25d374693b178d2cc513c2e2bda1"
+    },
+    {
+      "path": "Resources/griditem/grave/idle.anim",
+      "sha256": "e13915a2755a5e5f35915a2d5bb2de46535e215014121d03a20484ea96fb6ac6"
+    },
+    {
+      "path": "Resources/griditem/grave/idle.anim.meta",
+      "sha256": "3bd088327a8302ef5d11f923c4edb03b692d2731d1ab1788b18686a2caa579b4"
+    },
+    {
+      "path": "Resources/griditem/grave/raise.anim",
+      "sha256": "1421d3b2dd620d6b0febb3412f98b930a613904fe18284d748cbdc256a473970"
+    },
+    {
+      "path": "Resources/griditem/grave/raise.anim.meta",
+      "sha256": "aee6dc3c67fa5584a3c8b29813aa24e80c375a19dc1b7a874dcbaaf458ef9b4d"
+    },
+    {
+      "path": "Resources/image/Graves.png",
+      "sha256": "fc9b444562a89e9828ed7b0bdd2cbedfa865cfbfbfca99216c33e87b6bc067f7"
+    },
+    {
+      "path": "Resources/image/Graves.png.meta",
+      "sha256": "40e296a478e658d2ce625ac24dc0c763c4536588cc85b31629dba230e9bd7cd1"
+    },
+    {
+      "path": "Resources/image/Graves2.png",
+      "sha256": "1cf3588b82b5e71c06cbd88cf5b82b28ff19cbf1948894de6a321f69c6f8b706"
+    },
+    {
+      "path": "Resources/image/Graves2.png.meta",
+      "sha256": "34a2298eea0e038e6f1c03cbe46e265693260a57a1676ff657a1cff542780118"
+    },
+    {
+      "path": "Resources/image/Graves2_19.asset",
+      "sha256": "6e3e4fe3e2234ea4875aa7b6bc1165ce85de4dbf376d68627bc2bc8823d2e7ac"
+    },
+    {
+      "path": "Resources/image/Graves2_19.asset.meta",
+      "sha256": "22f8461762d6fbcb2cff2563acfd7a578ad232ef3408cccd183b00c4ff1a89e0"
+    },
+    {
+      "path": "Resources/image/Graves_15.asset",
+      "sha256": "7d7e354ca4fc40ee60094cfdaa61acb24027e6e2159d1ce61da702e385b2830b"
+    },
+    {
+      "path": "Resources/image/Graves_15.asset.meta",
+      "sha256": "b1f89da559787b4cd183d631c3990b51311289d534677bde5997588402db4d7b"
+    },
+    {
+      "path": "Sprite/Square.asset",
+      "sha256": "c9c2cfd13b6a23eb0dbaebbf6fdd1960a6eca544ee6c93ee9f5d7c70a83094d0"
+    },
+    {
+      "path": "Sprite/Square.asset.meta",
+      "sha256": "b07cf67b0d840794759d3943b866e2f61470e6180e54e70b9169d9e82ff8cb96"
+    },
+    {
+      "path": "Texture2D/Square.png",
+      "sha256": "cb2bbfc571c05d96fa2a6181b76564d245739fefdf625efc6e14b6fdd476f0b3"
+    },
+    {
+      "path": "Texture2D/Square.png.meta",
+      "sha256": "2e6711f184f860f009ee27067d4b694d05591fd234bdfce0f87b0e451490f89c"
+    }
+  ],
+  "deferredComponents": [],
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "sourceMasks": [
+    {
+      "node": 3,
+      "spriteGuid": "652965019fdd2924eb9420ac558e7257",
+      "enabled": true,
+      "alphaCutoff": 0.2,
+      "customRange": false,
+      "frontSortingLayerId": 0,
+      "backSortingLayerId": 0,
+      "frontSortingOrder": 0,
+      "backSortingOrder": 0,
+      "sortPoint": 0,
+      "fileId": 331372920208702427,
+      "serializedComponent": "SpriteMask:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 1618682377417806}\n  m_Enabled: 1\n  m_CastShadows: 1\n  m_ReceiveShadows: 1\n  m_DynamicOccludee: 1\n  m_StaticShadowCaster: 0\n  m_MotionVectors: 1\n  m_LightProbeUsage: 1\n  m_ReflectionProbeUsage: 1\n  m_RayTracingMode: 0\n  m_RayTraceProcedural: 0\n  m_RenderingLayerMask: 1\n  m_RendererPriority: 0\n  m_Materials:\n  - {fileID: 2100000, guid: fe59063f56820d84ba540463fcd837d0, type: 2}\n  m_StaticBatchInfo:\n    firstSubMesh: 0\n    subMeshCount: 0\n  m_StaticBatchRoot: {fileID: 0}\n  m_ProbeAnchor: {fileID: 0}\n  m_LightProbeVolumeOverride: {fileID: 0}\n  m_ScaleInLightmap: 1\n  m_ReceiveGI: 1\n  m_PreserveUVs: 0\n  m_IgnoreNormalsForChartDetection: 0\n  m_ImportantGI: 0\n  m_StitchLightmapSeams: 0\n  m_SelectedEditorRenderState: 3\n  m_MinimumChartSize: 4\n  m_AutoUVMaxDistance: 0.5\n  m_AutoUVMaxAngle: 89\n  m_LightmapParameters: {fileID: 0}\n  m_SortingLayerID: 0\n  m_SortingLayer: 0\n  m_SortingOrder: 0\n  m_Sprite: {fileID: 21300000, guid: 652965019fdd2924eb9420ac558e7257, type: 2}\n  m_MaskAlphaCutoff: 0.2\n  m_FrontSortingLayerID: 0\n  m_BackSortingLayerID: 0\n  m_FrontSortingLayer: 0\n  m_BackSortingLayer: 0\n  m_FrontSortingOrder: 0\n  m_BackSortingOrder: 0\n  m_IsCustomRangeActive: 0\n  m_SpriteSortPoint: 0\n",
+      "sampler": {
+        "filter": 1,
+        "wrap": 1
+      }
+    }
+  ],
+  "sourceSkins": []
+}

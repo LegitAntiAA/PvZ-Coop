@@ -36,6 +36,11 @@
 #include "../Board.h"
 #include "../Zombie.h"
 #include "../Coin.h"
+#include "../GridItem.h"
+#include "FusionNativeGraveItem41.h"
+#include "FusionNativeBossRoom366.h"
+#include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceLifecycle313.h"
 #include "../SeedPacket.h"
 #include "../MessageWidget.h"
 #include "../Net/NetCommon.h"
@@ -137,6 +142,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
 #include "FusionNativeStarMission41.inc"
 #include "FusionNativeSnowMap41.inc"
 #include "FusionNativeNpcCards22_41.inc"
+#include "FusionNativeGraveItem41.inc"
 #include "FusionNativeCampaignRewards41.inc"
 bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
 {
@@ -219,6 +225,8 @@ bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273
     auto*rewardApp=b->mApp;const auto rewardSerial=GetNativeContextLifetimeSerial41(b);
     if(host&&!ApplyNativeSourceCampaignBoardStart41(b,error))return false;
     if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
+    if(host&&!InitializeNativeSourceNightGraves41(b,error))return false;
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
     if(host)View(b);
     LawnNet::NetTrace("Fusion source Adventure273 initialized role=%s level=%u cycle=%u sourceDifficulty=%u rows=%u columns=10 sun=%d money=%d waves=%u classicProgressUsed=0",
         host?"host":"client",boot.run.level,boot.run.cycle,boot.sourceDifficulty,descriptor->rows,b->mSunMoney,c->money,c->adventure.maximumWaves);
@@ -242,6 +250,9 @@ bool UpdateNativeSourceAdventure273(Board* b)
     const auto snowEpoch=c->epoch;
     if(!StepNativeSourceSnowMap41(b)){Failed(b,"source SnowMap/registered-LevelData receiver unavailable");return true;}
     if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=snowEpoch)return true;
+    c=GetNativeContext(b);if(!c)return true;
+    if(!StepNativeSourceNightGraves41(b)){Failed(b,"Source Grave rise/factory unavailable");return true;}
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
     c=GetNativeContext(b);if(!c)return true;
     StepNpcCards22_41(b);
     UpdateSourceStarMission41(b,false);

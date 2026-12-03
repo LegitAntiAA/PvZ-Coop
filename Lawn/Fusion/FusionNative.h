@@ -649,7 +649,6 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceSnowBoostCounter41Kind(d.kind)&&d.sourceAttributeCount41!=0){
         auto fresh=d;fresh.sourceAttributeCount41=0;return NativePlantSourceAttribute41Valid(fresh);
     }
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind)){
         const auto&c=d.sourceAttribute41;return SourceAttributeClock41Valid(c)&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.revision&&!c.completionPending&&
             (d.kind==1256?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);
@@ -664,6 +663,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&SourceElementWallNut41Kind(d.kind))return neutral&&SourceElementWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceTemporalWallNut41Kind(d.kind))return neutral&&SourceTemporalWallNutClock41Valid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return neutral&&SourceWallNut41ClockValid(d.kind,d.sourceAttribute41,d.sourceAttributeCount41);

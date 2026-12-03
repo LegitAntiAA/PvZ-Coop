@@ -924,6 +924,7 @@ void ValidateSnowPackage41(uint16_t kind,const std::filesystem::path& path,const
 
 struct ZombiePreviewModel
 {
+    std::vector<std::string> spritePaths41;
     FusionAnimation animation;
     FusionAnimationDrawOptions options;
     std::array<float,4> bounds{};
@@ -3258,6 +3259,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         // sampler. Runtime Ensure retains its full native particle preflight.
         if(!model->animation.LoadParsed(app,path.string(),(kind==245||kind==236)?LevitationRenderPackage41(kind,package):package,error,particles))throw std::runtime_error(error);
         model->options.hiddenNodePaths.push_back(package.at("anchors").at("shadow").at("path").get<std::string>());
+        for(const auto&sprite:package.at("sprites"))model->spritePaths41.push_back(package.at("nodes").at(sprite.at("node").get<int>()).at("path").get<std::string>());
         for(const auto& state:package.at("controller").at("states"))
             if(state.at("name")=="idle"){model->state="idle";break;}
         if(kind==339)PrepareStormBall33941(app,*model);
@@ -3282,6 +3284,16 @@ bool NativeZombieVisuals::DrawPreview(Sexy::Graphics* graphics,uint16_t kind,con
     graphics->PushState();graphics->ClipRect(bounds);
     model.animation.DrawPose(graphics,x,y,pixels/100,model.state.c_str(),seconds,nullptr,-1,1,&model.options);
     graphics->PopState();return true;
+}
+
+bool NativeZombieVisuals::DrawGravePreview41(Sexy::Graphics*g,uint16_t kind,float x,float y,float px,float py,std::span<const FusionMask269View>masks,uint64_t scope)const
+{
+ if(!g||!scope||!std::isfinite(x+y+px+py))return false;const auto at=mImpl->previews.find(kind);if(at==mImpl->previews.end())return false;
+ const auto&model=*at->second;auto options=model.options;options.useBoardBasis=true;options.boardBasis={px,0,0,-py};
+ options.useWorldMaskScope=true;options.maskScope=scope;options.worldMasks=masks;options.spriteMaskInteraction41=1;
+ for(const auto&path:model.spritePaths41)options.spriteSortingOverrides.push_back({path,0,0});
+ // Source CreateZombiePreview explicitly Animator.Play("idle"), speed0.
+ model.animation.DrawPose(g,x,y,1,model.state.c_str(),0,nullptr,-1,1,&options);return true;
 }
 
 bool NativeZombieVisuals::Ensure(LawnApp* app,uint16_t kind,std::string& error)

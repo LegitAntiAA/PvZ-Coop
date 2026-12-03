@@ -83,6 +83,8 @@
 #include "../Plant.h"
 #include "../Projectile.h"
 #include "../Coin.h"
+#include "../GridItem.h"
+#include "FusionNativeGraveItem41.h"
 #include "../Zombie.h"
 #include "../Net/NetCommon.h"
 #include "../Net/NetManager.h"
@@ -1416,6 +1418,7 @@ struct NativeVisuals::Impl
     std::map<uint16_t,size_t> capturePins314;
     std::map<uint8_t,std::unique_ptr<FusionAnimation>> equipment;
     std::unique_ptr<FusionAnimation> fertilize269,sourceRedLine41;
+    std::array<std::unique_ptr<FusionAnimation>,10> sourceGraves41;
     std::map<int,std::unique_ptr<FusionAnimation>> companions;
     std::unique_ptr<FusionAnimation> laserBall269;
     std::map<int,std::unique_ptr<FusionAnimation>> worldAux; // Asset cache only; no actor/clock domain.
@@ -4863,5 +4866,6 @@ bool NativeVisuals::CollectCapturedPlantMasks314(Sexy::Graphics* g,uint16_t kind
  return found->second->animation.CollectMasks(g,matrix[4],matrix[5],1,pose.baseState.empty()?nullptr:pose.baseState.c_str(),pose.baseSeconds,
   pose.actionState.empty()?nullptr:pose.actionState.c_str(),pose.actionSeconds,pose.speed,&options,masks);
 }
+#include "FusionNativeGraveItemVisual41.inc"
 #include "FusionSourceNuclearPresentation41.inc"
 }

@@ -174,6 +174,7 @@ struct FusionAnimationDrawOptions
     // Optional same-layer base transition. All consumers share SamplePose;
     // rendering/querying never owns a transition clock or dispatches events.
     std::optional<BaseBlend> baseBlend;
+    uint8_t spriteMaskInteraction41=255; // Actual all-SpriteRenderer runtime writer;255 preserves authored0/1/2. Appended for aggregate compatibility.
 };
 
 // Source curves remain in Unity units. Draw uses 100 pixels per Unity unit,

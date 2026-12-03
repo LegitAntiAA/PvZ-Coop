@@ -10,7 +10,7 @@
 #include <vector>
 
 class Board;
-class Coin;
+class Coin;class GridItem;
 class LawnApp;
 class Plant;
 class Projectile;
@@ -94,6 +94,8 @@ public:
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool DrawPortrait(Sexy::Graphics* graphics, uint16_t kind, const Sexy::Rect& bounds, int grayness, bool preserveTint = false) const;
+    bool EnsureGraveItem41(std::string&);
+    bool DrawGraveItem41(Sexy::Graphics*,GridItem*) const;
     bool DrawField(Sexy::Graphics* graphics, Board* board, bool useClassicArt);
     void UpdateChooserPreview(Board* board);
     void DrawChooserPreview(Sexy::Graphics* graphics, Board* board) const;

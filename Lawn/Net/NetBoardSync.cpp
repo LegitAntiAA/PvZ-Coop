@@ -3,6 +3,7 @@
 #include "../Fusion/FusionNativeTower41.h"
 #include "../Fusion/FusionPerf377.h"
 #include "../Fusion/FusionNativeReactive41.h"
+#include "../Fusion/FusionNativeGraveItem41.h"
 #include "../Fusion/FusionNativeShooterTiming.h"
 #include "../Fusion/FusionQuickJackson367Rules.h"
 #include "../ModText.h"
@@ -777,13 +778,14 @@ bool NetPreflightNativeFusionBody(const Board* board,const NetBuffer& body, cons
 			}
 			else if (section == 5)
 			{
-                if(NetHas313(frame)&&type!=GRIDITEM_LADDER&&type!=GRIDITEM_FUSION_FREEZED&&type!=GRIDITEM_CRATER)return false;
+                if(NetHas313(frame)&&type!=GRIDITEM_GRAVESTONE&&type!=GRIDITEM_LADDER&&type!=GRIDITEM_FUSION_FREEZED&&type!=GRIDITEM_CRATER)return false;
 				if (scan.mData[start + 4] >= LawnFusion::kNativeFusionColumns ||
 					scan.mData[start + 5] >= LawnFusion::NativeFusionRowsForBackground(frame.background)) return false;
 			}
 			scan.mReadPos = start + sizes[section];
             if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return false;}
             if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return false;}
+            if(section==5&&type==GRIDITEM_GRAVESTONE){LawnFusion::NativeSourceGraveItem41State grave;if(!LawnFusion::ReadNativeSourceGraveItem41(scan,grave)||(NetHas313(frame)&&!grave.ready))return false;}
 		}
 	}
 	if (scan.Remaining() || plantIds.size() != frame.plants.size()||zombieIds.size()!=frame.zombieIdentities.size()) return false;
@@ -1533,6 +1535,8 @@ bool NetDay273AllocationCapacity(Board* board,const NetBuffer& body,const LawnFu
             scan.mReadPos=start+sizes[section];
             if(section==5&&type==GRIDITEM_FUSION_FREEZED){LawnFusion::NativeFrozenPlant41State frozen;if(!LawnFusion::ReadNativeFrozenPlant41(scan,frozen))return reject("invalid-source-frozen-grid",section,type);}
             if(section==5&&type==GRIDITEM_CRATER){LawnFusion::NativeCrater41State crater;if(!LawnFusion::ReadNativeCrater41(scan,crater))return reject("invalid-source-crater-grid",section,type);}
+            if(section==5&&type==GRIDITEM_GRAVESTONE){LawnFusion::NativeSourceGraveItem41State grave;if(!LawnFusion::ReadNativeSourceGraveItem41(scan,grave)||!grave.ready||!LawnFusion::EnsureNativeSourceGraveItemVisuals41(board))return reject("invalid-source-grave-grid",section,type);
+                auto*c=LawnFusion::GetNativeContext(board);for(const auto&r:grave.rises){std::string why;if(!c||!c->zombieVisuals||!c->zombieVisuals->EnsurePreview(board->mApp,r.kind,why))return reject("source-grave-preview-unavailable",section,type);}}
         }
     }
     if(scan.Remaining())return reject("trailing-raw-body");
@@ -3096,6 +3100,7 @@ void Board::NetEncodeSnapshot(NetBuffer& b)
 		aBody.WriteU8(aGridItem->mHighlighted ? 1 : 0);
         if(aGridItem->mGridItemType==GRIDITEM_FUSION_FREEZED)LawnFusion::WriteNativeFrozenPlant41(aBody,aGridItem->mFusionFrozen41);
         if(aGridItem->mGridItemType==GRIDITEM_CRATER)LawnFusion::WriteNativeCrater41(aBody,aGridItem->mFusionCrater41);
+        if(aGridItem->mGridItemType==GRIDITEM_GRAVESTONE)LawnFusion::WriteNativeSourceGraveItem41(aBody,aGridItem->mFusionGraveItem41);
 		aCount++;
 	}
 	b.WriteU16(aCount);
@@ -5533,6 +5538,8 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
         if(aType==GRIDITEM_FUSION_FREEZED&&(!LawnFusion::IsNativeFusionBoard(this)||!LawnFusion::ReadNativeFrozenPlant41(b,aFrozen41)))return;
         LawnFusion::NativeCrater41State aCrater41;
         if(aType==GRIDITEM_CRATER&&!LawnFusion::ReadNativeCrater41(b,aCrater41))return;
+        LawnFusion::NativeSourceGraveItem41State aGraveItem41;
+        if(aType==GRIDITEM_GRAVESTONE&&(!LawnFusion::ReadNativeSourceGraveItem41(b,aGraveItem41)||!LawnFusion::IsNativeFusionBoard(this)&&aGraveItem41.ready))return;
 		bool aPortal = aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_CIRCLE ||
 			aType == (uint8_t)GridItemType::GRIDITEM_PORTAL_SQUARE;
 		bool aValidCell = IsValidGridCell(aX, aY) ||
@@ -5611,7 +5618,7 @@ void Board::NetApplySnapshot(NetBuffer& b, bool* theApplied)
 		aGridItem->mGridY = aY;
 		aGridItem->mGridItemCounter = aCounter;
 		aGridItem->mFusionCurseLadder41 = aCurseLadder41!=0;
-        aGridItem->mFusionFrozen41=aFrozen41;aGridItem->mFusionCrater41=aCrater41;
+        aGridItem->mFusionFrozen41=aFrozen41;aGridItem->mFusionCrater41=aCrater41;aGridItem->mFusionGraveItem41=std::move(aGraveItem41);
 		aGridItem->mRenderOrder = aRenderOrder;
 		aGridItem->mPosX = aPosX;
 		aGridItem->mPosY = aPosY;
