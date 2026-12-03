@@ -8,8 +8,8 @@
       "url": "https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/7fc8186ae722018c1823ec24e59680e125a71d79/remote/languages/en/main.pak"
     },
     {
-      "size": 22693,
-      "sha256": "066a10db0cf209ae18532c28bc5c55779666a392cbc42a223886461d96308596",
+      "size": 29390,
+      "sha256": "c68b842423323f2076e243ac2e8f89abcf9d33aead9e35e35733e314eccdf36a",
       "cachePath": "languages/en/mod.en.json",
       "name": "mod.en.json",
       "url": "https://raw.githubusercontent.com/LegitAntiAA/PvZ-Coop/7fc8186ae722018c1823ec24e59680e125a71d79/remote/languages/en/mod.en.json"
@@ -40,8 +40,8 @@
       "source": "main.en.pak"
     },
     {
-      "size": 22693,
-      "sha256": "066a10db0cf209ae18532c28bc5c55779666a392cbc42a223886461d96308596",
+      "size": 29390,
+      "sha256": "c68b842423323f2076e243ac2e8f89abcf9d33aead9e35e35733e314eccdf36a",
       "path": "languages/en/mod.en.json",
       "source": "mod.en.json"
     },
