@@ -7,6 +7,7 @@
 namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
+struct NativeSourceAirCollider41;
 struct FusionAnimationBoxCollider303;
 struct NativeSourceObstacle313Contact {uint32_t generation=0;uint8_t entity=0;}; //1plant,2zombie,3projectile.
 struct NativeSwordQiContact41 {uint32_t uid=0,token=0;uint16_t net=0,kind=0;int64_t collider=0;bool operator==(const NativeSwordQiContact41&)const=default;};
@@ -30,6 +31,7 @@ public:
     bool Rect(const Projectile*,const NativeSourceObstacle313Data&,Sexy::Rect&) const;
     bool Box313(const Projectile*,const NativeSourceObstacle313Data&,FusionAnimationBoxCollider303&) const;
     bool AirCenter41(const Projectile*,const NativeSourceObstacle313Data&,float&,float&,bool&,bool&) const;
+    bool AirCollider41(const Projectile*,const NativeSourceObstacle313Data&,NativeSourceAirCollider41&) const;
 private:struct Impl;std::unique_ptr<Impl> mImpl;
 };
 NativeSourceObstacle313Data* EditNativeSourceObstacle313(Projectile*,bool create=false);

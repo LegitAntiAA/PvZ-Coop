@@ -38,6 +38,11 @@ bool QueryNativeSourceAirProjectileCenter41(const NativeSourceAirProjectile41Key
  hasCol=enabled=false;auto*p=SourceAirNative41::Resolve(key);const auto*d=GetNativeSourceObstacle313(p);if(!p||!d)return false;
  auto*visual=Visuals(key.board,false);return visual&&visual->AirCenter41(p,*d,x,y,hasCol,enabled);
 }
+bool QueryNativeSourceAirProjectileCollider41(const NativeSourceAirProjectile41Key&key,NativeSourceAirCollider41&out)
+{
+ auto*p=SourceAirNative41::Resolve(key);const auto*d=GetNativeSourceObstacle313(p);if(!p||!d)return false;
+ auto*visual=Visuals(key.board,false);return visual&&visual->AirCollider41(p,*d,out);
+}
 int CountNativeSourceDrownAir41(const Board*b)
 {
  const auto*c=b?GetNativeContext(b):nullptr;if(!c||!IsNativeSourceWorld313(b))return 0;int result=0;
