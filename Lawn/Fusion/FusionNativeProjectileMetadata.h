@@ -830,13 +830,13 @@ inline bool NativeDay273ProjectileMetadataValid(const NativeProjectileData& data
 inline bool NativeProjectileMetadataValidClassSchema41(const NativeProjectileData&,ProjectileType,ProjectileMotion,const NativeStar269ProjectileState* star=nullptr);
 inline bool NativeProjectileMetadataValidCore(const NativeProjectileData&data,ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState*star=nullptr)
 {
- if(!NativeSourceProjectilePhysicalMode41(data))return NativeProjectileMetadataValidClassRaw41(data,type,motion);
+ if(!NativeSourceProjectileNeedsClassSchema41(data))return NativeProjectileMetadataValidClassRaw41(data,type,motion);
  if(!NativeProjectileSource41FieldsValid(data)||data.damage<0||type!=NativeProjectileMetadataType(data)||motion!=NativeProjectileMetadataMotion(data))return false;
  if(data.sourcePeaFumeBoosts41){auto base=data;base.damage=data.sourcePeaFumeBaseDamage41;base.sourcePeaFumeBoosts41=0;base.sourcePeaFumeBaseDamage41=0;return NativeProjectileMetadataValidCore(base,type,motion,star);}
  // This disjunction is a class-payload SHAPE schema. No projected report/way is
  // ever assigned to a live projectile, callback, source clock or wire record.
- for(int report:SourceBulletClass41Reports(data.kind))for(uint8_t way:sourceBulletClass41WitnessWays){
-  const auto shape=NativeSourceProjectileClass41Shape(data,report,way);
+ for(int report:SourceBulletClass41Reports(data.kind))for(uint8_t way:sourceBulletClass41WitnessWays)for(bool inheritedTorch:{true,false}){
+  const auto shape=NativeSourceProjectileClass41Shape(data,report,way,inheritedTorch);
   if(NativeProjectileMetadataValidClassSchema41(shape,type,NativeProjectileMetadataMotion(shape),star))return true;
  }
  return false;
@@ -951,8 +951,11 @@ inline bool NativeProjectileMetadataValidClassSchema41(const NativeProjectileDat
 }
 inline bool NativeProjectileMetadataValid(const NativeProjectileData&data,ProjectileType type,ProjectileMotion motion,const NativeStar269ProjectileState*star=nullptr)
 {
- if(!NativeSourceProjectilePhysicalMode41(data))return NativeProjectileMetadataValidClassSchema41(data,type,motion,star);
+ if(!NativeSourceProjectileNeedsClassSchema41(data))return NativeProjectileMetadataValidClassSchema41(data,type,motion,star);
  if(star&&!NativeStar269ProjectileStateValid(data.kind,data.specialType,*star))return false;
+ // Keep actual factory carriers (e.g. rear Star/MOTION_STAR) valid. The
+ // runtime mover reads current Source way; no class or source payload changes.
+ if(NativeProjectileMetadataValidClassSchema41(data,type,motion,star))return true;
  return NativeProjectileMetadataValidCore(data,type,motion,star);
 }
 

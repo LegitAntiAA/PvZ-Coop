@@ -154,6 +154,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1076:return SEED_CACTUS;
     case 1083:case 1085:return SEED_STARFRUIT;
     case 1337:if(FusionUsesSource41Plant(1337))return SEED_SPIKEWEED;break;
+    case 218:if(FusionUsesSource41Plant(218))return SEED_TORCHWOOD;break;
     case 1417:if(FusionUsesSource41Plant(1417))return SEED_SPIKEWEED;break;
     case 1459:if(FusionUsesSource41Plant(1459))return SEED_PUFFSHROOM;break;
     case 1458:if(FusionUsesSource41Plant(1458))return SEED_CHOMPER;break;

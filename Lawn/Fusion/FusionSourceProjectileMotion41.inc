@@ -157,9 +157,34 @@ bool RedirectNativeSourceBulletByGold41(Projectile*p,int actualRow)
  auto*current=GetNativeProjectileData(p);current->goldAttracted=true;p->mRow=actualRow;
  p->mMotionType=MOTION_THREEPEATER;p->mProjectileType=NativeProjectileMetadataType(*current);return true;
 }
+bool RedirectNativeSourceBulletByPudding41(Projectile*p,int actualRow,uint16_t torchId,uint32_t torchToken)
+{
+ if(!CanAttractNativeSourceBullet41(p)||!torchId||!torchToken||actualRow<0||actualRow>=GetNativeFusionRowCount(p->mBoard))return false;
+ const auto*d=GetNativeProjectileData(p);auto next=*d;const uint8_t way=d->sourceMovingWay41==6||d->sourceMovingWay41==7?0:6;
+ next.sourceMovingWay41=way;next.lastTorchId=torchId;next.lastTorchToken=torchToken;
+ const auto motion=way==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
+ if(!NativeProjectileMetadataValid(next,NativeProjectileMetadataType(next),motion,GetNativeStar269ProjectileState(p)))return false;
+ const float actualVelocityY=p->mVelY+p->mVelZ;
+ if(!ChangeNativeProjectileSourceMovingWay41(p,way))return false;
+ auto*current=GetNativeProjectileData(p);current->lastTorchId=torchId;current->lastTorchToken=torchToken;p->mRow=actualRow;
+ // Source writes acceleration=Vector2.zero, not Rigidbody velocity. Preserve
+ // current world position/velocity when retiring the lobbed carrier manager.
+ p->mPosY+=p->mPosZ;p->mPosZ=0;p->mVelY=actualVelocityY;p->mVelZ=p->mAccZ=0;
+ p->mMotionType=motion;p->mProjectileType=NativeProjectileMetadataType(*current);
+ GetNativeContext(p->mBoard)->sourceFlatShootingFloat41.try_emplace(p->mBoard->mProjectiles.DataArrayGetID(p),.3f);return true;
+}
+bool NativeSourceProjectileUsesRuntimePhysical41(const Projectile*p)
+{
+ const auto*d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||!SourceActualBulletClass41(d->kind))return false;
+ if(d->goldAttracted||d->sourceBlackHole41.id)return true;
+ if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=6)return false;
+ // A real inherited torch reference survives a manager change. Natural
+ // factory carriers without a torch keep their existing own Update paths.
+ return d->lastTorchId||!NativeProjectileMetadataValidClassSchema41(*d,p->mProjectileType,p->mMotionType,GetNativeStar269ProjectileState(p));
+}
 bool MoveNativeSourceRuntimePhysical41(Projectile*p)
 {
- const auto*d=GetNativeProjectileData(p);if(!p||!d||!NativeSourceProjectilePhysicalMode41(*d)||
+ const auto*d=GetNativeProjectileData(p);if(!p||!d||!NativeSourceProjectileUsesRuntimePhysical41(p)||
   (d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2&&d->sourceMovingWay41!=5&&d->sourceMovingWay41!=6))return false;
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mApp->mBoard!=p->mBoard||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType,GetNativeStar269ProjectileState(p)))return true;

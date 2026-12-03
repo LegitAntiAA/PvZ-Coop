@@ -1629,7 +1629,7 @@ void Projectile::DoImpact(Zombie* theZombie)
 //0x46E460
 void Projectile::Update()
 {
-    if(const auto*d=LawnFusion::GetNativeProjectileData(this);d&&LawnFusion::NativeSourceProjectilePhysicalMode41(*d)&&
+    if(const auto*d=LawnFusion::GetNativeProjectileData(this);d&&LawnFusion::NativeSourceProjectileUsesRuntimePhysical41(this)&&
         (d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==6)){
         if(!mDead&&!mNetGhost&&!mApp->NetIsClient()&&!mBoard->mPaused&&mApp->mGameScene==SCENE_PLAYING)++mProjectileAge;
         if(!LawnFusion::MoveNativeSourceRuntimePhysical41(this))UpdateMotion();

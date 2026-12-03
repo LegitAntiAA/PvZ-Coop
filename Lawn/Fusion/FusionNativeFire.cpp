@@ -4,9 +4,12 @@
 #include "../../Sexy.TodLib/TodFoley.h"
 #include "FusionNativeTravelConsumers369.h"
 #include <limits>
+#include <bit>
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativePudding218_41.h"
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeCardCost41.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionGeneratedKernel41Rules.h"
@@ -404,6 +407,7 @@ void UpdateNativeSourceDoomTorchCharge41(Plant*p)
         (void)AdvanceNativeAttributeClock41(p,.01f,SourceDoomTorchExpired41);
 }
 #include "FusionSourceGoldTorch932_41.inc"
+#include "FusionSourcePudding218_41.inc"
 bool UpdateNativeSourceTorch41(Plant*p)
 {
     if(!SourceTorch41Plant(p))return false;

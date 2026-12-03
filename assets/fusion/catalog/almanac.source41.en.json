@@ -405,6 +405,14 @@
       "sourceFieldsSha256": "989416f4bc1f4909e7292b5cf366ff45ca529dfcb03a4d87d15ff84335a21bd7"
     },
     {
+      "id": 218,
+      "name": "Prickly Bear",
+      "introduce": "<align=left><color=black>\"If one were to go travelling, where would be a good place to go?\"\nPrickly Bear often pondered this question, although he himself laid lazily in place. He was rather delighted to help dutiful bullets fly off in all directions to seek out unique scenery themselves.",
+      "info": "Prickly Bear reflects plant projectiles with a resilient body.\n\n<color=black>Special:\n</color><color=#8B0000><color=black>•</color> Alternates the direction of projectiles that come in contact with itself (left -> right, right -> left, all other directions -> left).\n<color=black>•</color> A maximum of 29 projectiles can be alternated in each 1.5s.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "577754bea36947c64cc89bfbbe40ff7586ae69acf180978478c9a03328bd2cca"
+    },
+    {
       "id": 222,
       "name": "Bamboom",
       "introduce": "<align=left><color=black>As the New Year approaches, Bamboom hit the streets for some holiday shopping. \"I used to be swamped every year, setting off fireworks at every house during the festival,\" he said. \"But now, with these new firecrackers made from cherry-chilli infused gunpowder, I can finally relax and enjoy my retirement.\" It must be said that the new firecrackers are remarkably effective—he plans to buy a bundle this year too.</color>",

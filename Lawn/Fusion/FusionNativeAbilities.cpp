@@ -37,6 +37,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
 #include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativePudding218_41.h"
 #include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFurnace41.h"
@@ -126,6 +127,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
+    if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
     if(IsNativeSourceElementWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceElementWallNut41(plant))plant->Die(255);return;}
@@ -399,6 +401,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceUltimateExplodeCannon953_41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
     if(UpdateNativeSourceThreePeaterLeaf41(plant))return;
+    if(UpdateNativeSourcePudding218_41(plant))return;
     if(UpdateNativeSourceGoldMagnet1150_41(plant))return;
     if(UpdateNativeSourceSunStar1307_41(plant))return;
     if(UpdateNativeSourceFrozenPear236_41(plant))return;
