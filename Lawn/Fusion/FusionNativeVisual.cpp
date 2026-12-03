@@ -1,3 +1,4 @@
+#include "FusionNativeMelonScaredy1500_41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeWallNutWeapons41.h"
@@ -333,6 +334,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1500,"plant-source41-1500","portrait-source41-1500"},
 PlantPackage{1401,"plant-source41-1401","portrait-source41-1401"},
 PlantPackage{211,"plant-source41-211","portrait-source41-211"},
 PlantPackage{1250,"plant-source41-1250","portrait-source41-1250",true},
@@ -1124,6 +1126,7 @@ ProjectilePackage{64,"projectile-source41-64","idle",0.0f},
 ProjectilePackage{71,"projectile-source41-71","idle",0.0f},
 ProjectilePackage{75,"projectile-source41-75","idle",0.0f},
 ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
+ProjectilePackage{268,"projectile-source41-268","idle",0.0f},
 ProjectilePackage{100,"projectile-source41-100","idle",0.0f,true},
 ProjectilePackage{7,"projectile-source41-7","idle",0.0f},
 ProjectilePackage{36,"projectile-batch-36","idle",0.0f},
@@ -2625,6 +2628,10 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
+        for(auto kind:needs.plants)if(kind==1500&&FusionUsesSource41Plant(kind)){
+            if(!PrepareNativeGeneratedLobber41(mImpl->app->mBoard,268))throw std::runtime_error("Source1500 own268 unavailable");
+            for(uint16_t sound:{3,4,104,105})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source1500 sound unavailable");
+        }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceCactus4Kind41(kind)){
             for(uint16_t payload:kind==933?std::initializer_list<uint16_t>{100}:kind==1191?std::initializer_list<uint16_t>{102}:kind==1079?std::initializer_list<uint16_t>{38,106}:kind==1103?std::initializer_list<uint16_t>{47}:std::initializer_list<uint16_t>{37})
                 if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,payload))throw std::runtime_error("Source Cactus projectile resource unavailable");
@@ -3303,7 +3310,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3574,6 +3581,12 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.baseState=phase.state;out.baseSeconds=phase.seconds;
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
+    }
+    if(IsNativeSourceMelonScaredy1500_41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceMelonScaredy1500Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        out.options.shootSpeed=data->sourceAttack41.shootSpeedWritten?data->sourceAttack41.shootSpeed:1.f;
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
     if(IsNativeSourceCactus4_41Plant(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceCactus4_41Pose(plant,phase))return false;
@@ -4162,7 +4175,8 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if(data->kind==51)options.nodeRotations.push_back({"",projectile->mRotation,true});
     if(data->kind==8&&data->specialType==16){options.nodeRotations.push_back({"",projectile->mRotation,true});for(const char* node:{"Sun1","Sun2","Sun3"})options.nodeRotations.push_back({node,projectile->mRotationSpeed,false});}
     if(data->kind==38&&!data->effectVariant)options.colorMultiplierRGBA={69,26,0,255}; // Source(.27,.1,0,1).
-    if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)||(data->sourceRevision41&&FindGeneratedLobber41(data->kind))) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
+    if(data->sourceRevision41&&data->kind==268){options.nodeLocalScales.push_back({"Sprite",{data->sourcePultSprite41.x,data->sourcePultSprite41.y,1.f}});options.nodeRotations.push_back({"Sprite",data->sourcePultSprite41.angle+projectile->mRotation,true});}
+    else if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)||(data->sourceRevision41&&FindGeneratedLobber41(data->kind))) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
     if(IsNativeCannon268Projectile(projectile))
     {
         options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});

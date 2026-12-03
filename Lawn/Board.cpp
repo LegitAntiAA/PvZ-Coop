@@ -12406,6 +12406,7 @@ void Board::KeyChar(SexyChar theChar)
 //0x41B960
 void Board::AddSunMoney(int theAmount)
 {
+    LawnFusion::ApplyNativeSourceCampaignSunMultiplier41(this,theAmount);
     if(LawnFusion::HasNativeTravelAdvanced369(this,25)&&LawnFusion::CreditNativeTravelSun369(this,theAmount))return;
 	mSunMoney += theAmount;
 	if (mSunMoney > 9990)

@@ -16,6 +16,7 @@ void RecordNativeSourceSunConsumed41(Board*,int32_t);
 void AddNativeSourceStarMissionCount41(Board*,int level,int32_t value=1);
 void ReportNativeSourceStarMissionDamage41(Board*,int report,int64_t damage,int sourceDamageType);
 bool GetNativeSourceStarMissionResult41(const Board*,int level,uint8_t result);
+void ApplyNativeSourceCampaignSunMultiplier41(Board*,int&);
 bool QueryNativeSourceCampaignSettings41(const Board*,FusionCampaign41Settings&);
 bool NativeSourceAdventureLevelReady41(int level,uint32_t cycle,std::string* error=nullptr);
 inline bool NativeSourceAdventureLevelReady273(int level,uint32_t cycle)

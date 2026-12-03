@@ -4949,6 +4949,14 @@
       "sourceFieldsSha256": "4260920f2653115da6f4a9bea69ddd84645c0b2b02b317e039adb7c8d83353e6"
     },
     {
+      "id": 1500,
+      "name": "Scaredy-melon",
+      "introduce": "<align=left><color=black>\"W-welcome to my home...\" Scaredy-melon cowered behind the sofa to greet guests. \"That wall has our Scaredy-shroom family photo. Everyone is too shy, so we could only take photos separately and stitch them together... please don't touch that gold medal...\" That was the gold medal he won at the 10th Scaredy-shroom Weightlifting Contest, taking first place with half a watermelon.</color>",
+      "info": "Rapidly ramps up melon throwing speed; charges power in secret when frightened to prepare a counterattack.\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: ① </color><color=#8B0000>Gains 10% attack speed boost per attack (up to 200%). Resets when frightened.</color>\n<color=black>② </color><color=#8B0000>Charges up while frightened; upon rising, hurls a projectile at the nearest target dealing up to 1800 damage.</color>\n<color=black>Fusion Formula: </color><color=#8B0000>Scaredy-shroom + Melon-pult</color>",
+      "cost": "",
+      "sourceFieldsSha256": "a635e9b0ea48e2bf579b22511538099d7bab887c85c529b09ff8a2d14ebd1a66"
+    },
+    {
       "id": 1501,
       "name": "Garlic Squash",
       "introduce": "<align=left><color=black>Garlic Squash is always teary-eyed. Some say she can't stand her own smell; others say it's because she jumped at zombies and missed. Only she knows the truth: it's the frustration of eating fat-loss garlic meals for months with no sign of slimming down.</color>",

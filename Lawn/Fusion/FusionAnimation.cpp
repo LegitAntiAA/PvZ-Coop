@@ -1299,10 +1299,12 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             ambiguous(options->nodeWorldPositions)||ambiguous(options->spriteReplacements)||
             ambiguous(options->spriteSortingOverrides)||ambiguous(options->sortingGroupOverrides)||
             ambiguous(options->maskSortingOverrides)||ambiguous(options->spriteEnabledOverrides)||
-            ambiguous(options->spriteColorOverrides)||ambiguous(options->nodeLocalRotations))return false;
+            ambiguous(options->spriteColorOverrides)||ambiguous(options->nodeLocalRotations)||ambiguous(options->nodeLocalScales))return false;
     }
     if(options)for(const auto& color:options->spriteColorOverrides)
         for(float value:color.rgba)if(!std::isfinite(value))return false;
+    if(options)for(const auto& scale:options->nodeLocalScales)
+        for(float v:scale.scale)if(!std::isfinite(v))return false;
     if(options)for(const auto& rotation:options->nodeLocalRotations)
     {
         float norm=0;for(float value:rotation.quaternion){if(!std::isfinite(value))return false;norm+=value*value;}
@@ -1415,6 +1417,8 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
             }
         for (const auto& rotation : options->nodeLocalRotations)
             if (auto* node = target(rotation.nodePath.c_str())) node->rotation=rotation.quaternion;
+        for (const auto& scale : options->nodeLocalScales)
+            if(auto* node=target(scale.nodePath.c_str()))node->scale=scale.scale;
         for (const auto& replacement : options->spriteReplacements)
             if (auto* node = target(replacement.nodePath.c_str()))
             {

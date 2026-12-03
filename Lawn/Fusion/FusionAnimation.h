@@ -92,6 +92,8 @@ struct FusionAnimationDrawOptions
         float radiansZ;
         bool replace = false; // Source runtime localRotation assignment.
     };
+    struct NodeLocalScale
+    {std::string nodePath;std::array<float,3> scale;};
     struct NodeLocalRotation
     {
         std::string nodePath;
@@ -164,6 +166,7 @@ struct FusionAnimationDrawOptions
     // Runtime child rotation composes with its original source transform.
     std::vector<NodeRotation> nodeRotations;
     std::vector<NodeLocalRotation> nodeLocalRotations;
+    std::vector<NodeLocalScale> nodeLocalScales;
     std::vector<NodeWorldPosition> nodeWorldPositions;
     // Explicit extra source layers; default empty preserves all existing poses.
     std::vector<ExtraState> extraStates;

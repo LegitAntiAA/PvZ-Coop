@@ -7,7 +7,7 @@ namespace LawnFusion
 namespace
 {
 double Absolute(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p){return double(p.loop)*s.duration+p.seconds;}
-bool Parameters(const FusionSourceGraph313Parameters& p,bool signedPlayback=false){return std::isfinite(p.speed)&&(signedPlayback||p.speed>=0)&&std::isfinite(p.jumpSpeed)&&p.jumpSpeed>=0&&std::isfinite(p.attackSpeed)&&p.attackSpeed>=0&&(p.triggers&~FusionSourceGraph313TriggerPrefix(uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die)))==0;}
+bool Parameters(const FusionSourceGraph313Parameters& p,bool signedPlayback=false){return std::isfinite(p.plantShootSpeed41)&&p.plantShootSpeed41>0&&std::isfinite(p.speed)&&(signedPlayback||p.speed>=0)&&std::isfinite(p.jumpSpeed)&&p.jumpSpeed>=0&&std::isfinite(p.attackSpeed)&&p.attackSpeed>=0&&(p.triggers&~FusionSourceGraph313TriggerPrefix(uint8_t(FusionSourceGraph313Param::Count)-uint8_t(FusionSourceGraph313Param::Die)))==0;}
 bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Parameters& p,FusionSourceGraph313TriggerMask& consumed)
 {
     FusionSourceGraph313TriggerMask triggers=0;
@@ -19,8 +19,8 @@ bool Conditions(const FusionSourceGraph313Edge& e,const FusionSourceGraph313Para
         else if(c.parameter==FusionSourceGraph313Param::PlantStage24341)
         {const float value=float(p.plantStage24341);if(c.mode==3)yes=value>c.threshold;else if(c.mode==4)yes=value<c.threshold;
          else if(c.mode==6)yes=value==c.threshold;else if(c.mode==7)yes=value!=c.threshold;else return false;}
-        else if(c.parameter==FusionSourceGraph313Param::PlantCactusRise41||c.parameter==FusionSourceGraph313Param::StormDead33941||c.parameter==FusionSourceGraph313Param::RandomInWater41||c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait||c.parameter==FusionSourceGraph313Param::Moving41||c.parameter==FusionSourceGraph313Param::PlantGather41)
-        {const bool value=c.parameter==FusionSourceGraph313Param::PlantCactusRise41?p.plantCactusRise41:c.parameter==FusionSourceGraph313Param::StormDead33941?p.stormDead33941:c.parameter==FusionSourceGraph313Param::RandomInWater41?p.randomInWater41:c.parameter==FusionSourceGraph313Param::PlantGather41?p.plantGather41:c.parameter==FusionSourceGraph313Param::Moving41?p.moving:c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
+        else if(c.parameter==FusionSourceGraph313Param::PlantNearZombie1500_41||c.parameter==FusionSourceGraph313Param::PlantChargeReady1500_41||c.parameter==FusionSourceGraph313Param::PlantCactusRise41||c.parameter==FusionSourceGraph313Param::StormDead33941||c.parameter==FusionSourceGraph313Param::RandomInWater41||c.parameter==FusionSourceGraph313Param::Attacking||c.parameter==FusionSourceGraph313Param::Shooting||c.parameter==FusionSourceGraph313Param::Wait||c.parameter==FusionSourceGraph313Param::Moving41||c.parameter==FusionSourceGraph313Param::PlantGather41)
+        {const bool value=c.parameter==FusionSourceGraph313Param::PlantNearZombie1500_41?p.plantNearZombie1500_41:c.parameter==FusionSourceGraph313Param::PlantChargeReady1500_41?p.plantChargeReady1500_41:c.parameter==FusionSourceGraph313Param::PlantCactusRise41?p.plantCactusRise41:c.parameter==FusionSourceGraph313Param::StormDead33941?p.stormDead33941:c.parameter==FusionSourceGraph313Param::RandomInWater41?p.randomInWater41:c.parameter==FusionSourceGraph313Param::PlantGather41?p.plantGather41:c.parameter==FusionSourceGraph313Param::Moving41?p.moving:c.parameter==FusionSourceGraph313Param::Attacking?p.attacking:c.parameter==FusionSourceGraph313Param::Shooting?p.shooting:p.wait;if(c.mode==1)yes=value;else if(c.mode==2)yes=!value;else return false;}
         else
         {if(c.mode!=1)return false;const auto bit=FusionSourceGraph313Trigger(c.parameter);yes=(p.triggers&bit)!=0;triggers|=bit;}
         if(!yes)return false;
@@ -50,7 +50,7 @@ bool FusionSourceGraph313CursorValid(const FusionSourceGraph313State& s,FusionSo
 float FusionSourceGraph313Rate(const FusionSourceGraph313State& s,float p)
 {return s.speed*(s.speedParameter?p:1.f);}
 float FusionSourceGraph313Multiplier(const FusionSourceGraph313State& s,const FusionSourceGraph313Parameters& p)
-{return s.speedParameter==5?p.rollSpeed:s.speedParameter==3?p.attackSpeed:s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
+{return s.speedParameter==4?p.plantShootSpeed41:s.speedParameter==5?p.rollSpeed:s.speedParameter==3?p.attackSpeed:s.speedParameter==2?p.jumpSpeed:s.speedParameter==1?p.speed:1.f;}
 bool AdvanceFusionSourceGraph313(const FusionSourceGraph313State& s,FusionSourceGraph313Cursor p,float speed,float dt,FusionSourceGraph313Cursor& out)
 {
     if(!FusionSourceGraph313CursorValid(s,p)||!std::isfinite(speed)||(speed<0&&!s.signedLoop41)||!std::isfinite(dt)||dt<0||dt>1)return false;

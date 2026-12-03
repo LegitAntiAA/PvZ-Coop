@@ -26,7 +26,7 @@ inline bool SourceCornPot41Kind(uint16_t k)
 }
 inline bool SourceMelonPot41Kind(uint16_t k)
 {
- switch(k){case 32:case 957:case 1116:case 1119:case 1121:case 1124:case 1126:case 1141:case 1142:
+ switch(k){case 32:case 1500:case 957:case 1116:case 1119:case 1121:case 1124:case 1126:case 1141:case 1142:
  case 1149:case 1196:case 1314:case 1315:case 1316:case 1343:case 1408:case 1433:return true;
  default:return false;}
 }

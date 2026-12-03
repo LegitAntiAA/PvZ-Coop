@@ -185,7 +185,7 @@ bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std
  // Source19 Hammer/graves,22 plantingZombie,43 SeedRain and45 Indestructible/summon rules require their own controllers.
  // The other Night/Pool strategies use the genuine shared conveyor, column,
  // root-scale, source terrain and ordered ordinary placement receivers.
- if(!d||key.mode!=10||key.level<1||key.level>54||key.level==19||key.level==22||key.level==43||key.level==45){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ if(!d||key.mode!=10||key.level<1||key.level>60||key.level==55||key.level==19||key.level==22||key.level==43||key.level==45){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
  FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;
  if(!BuildFusionCampaign41SpawnPlan(key,cycle,plan,error,coop)||!Input41(plan,int(cycle),2,coop,input,error)||
     !Dependencies41(plan,input,deps,error,true))return false;

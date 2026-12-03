@@ -11,6 +11,7 @@ namespace LawnFusion
 namespace
 {
 constexpr FusionLobberProfile source41Profiles[] = {
+    {1500,268,PROJECTILE_MELON,80,0,0},
     {1210,119,PROJECTILE_KERNEL,80,0,0,false},{1210,120,PROJECTILE_BUTTER,80,0,0,true},
     {1343,186,PROJECTILE_MELON,120,0,0,false},
     {1363,196,PROJECTILE_KERNEL,60,0,0,false},{1363,197,PROJECTILE_BUTTER,60,0,0,true},
@@ -200,6 +201,7 @@ constexpr FusionShooterTimingProfile extendedTiming[]={
     {1126,5,superEvent,1,static_cast<double>(1.1666666f),true,71},
     {1135,3,cabbageEvent,1,1,true,75}, {1135,3,cabbageEvent,1,1,true,75,"supershoot"}};
 constexpr FusionLobberProjectileTraits source41Traits[]={
+    {268,1,FusionLobberBounce::None,true,false,false,false,false,2.2239718,1.7006075,-.003484249,-.07547948},
     {158,1,FusionLobberBounce::None,true,false,false,false,false,2.2239718,1.7006075,-.003484249,-.07547948},
     // Existing Lobber geometry projects a uniform.4; these source roots are1.
     {132,1,FusionLobberBounce::None,false,false,false,false,true,.2580477*2.5,.249569*2.5,-.012531117*2.5,.0046491325*2.5},

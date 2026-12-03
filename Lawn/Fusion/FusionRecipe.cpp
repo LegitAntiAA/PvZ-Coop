@@ -241,6 +241,7 @@ const FusionRecipe kRecipes[] =
     {9, 14, 1497}, // Fusion4.1 source acquisition
     {9, 22, 1273}, // Fusion4.1 source acquisition
     {9, 23, 1201}, // Fusion4.1 source acquisition
+    {9, 32, 1500}, // Fusion4.1 source acquisition
     {9, 1023, 1026}, // ScaredyShroom + HypnoFume -> SuperHypno
     {9, 1109, 1448}, // Fusion4.1 source acquisition
     {10, 0, 1034}, // IceShroom + Peashooter -> SnowPeaShooter
@@ -616,6 +617,7 @@ const FusionRecipe kRecipes[] =
     {32, 3, 1261}, // Fusion4.1 source acquisition
     {32, 7, 1196}, // Fusion4.1 source acquisition
     {32, 8, 1286}, // Fusion4.1 source acquisition
+    {32, 9, 1500}, // Fusion4.1 source acquisition
     {32, 10, 1116}, // Melonpult + IceShroom -> WinterMelon
     {32, 11, 1408}, // Fusion4.1 source acquisition
     {32, 13, 1343}, // Fusion4.1 source acquisition

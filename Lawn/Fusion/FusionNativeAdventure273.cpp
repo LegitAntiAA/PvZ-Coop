@@ -133,6 +133,14 @@ bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&
   c->sourceCampaign41Enabled&&c->sourceCampaign41Key==FusionCampaign41Key{c->adventure.sourceMode41,c->adventure.run.level}&&
   FusionCampaign41InitialSettings(c->sourceCampaign41Key,out);
 }
+void ApplyNativeSourceCampaignSunMultiplier41(Board*b,int&value)
+{
+ FusionCampaign41Settings settings;
+ // Board.GetSun478BF0 uses actual lessSun before its signed conversion.
+ // Empty native talent/ordinary Travel profiles add no other multiplier.
+ if(b&&b->mApp&&!b->mApp->NetIsClient()&&NativeSourceDamage41WorldSupported(b)&&
+    QueryNativeSourceCampaignSettings41(b,settings)&&FusionCampaign41HasTag(settings,FusionCampaign41Field::lessSun))value=int(float(value)*.5f);
+}
 bool InitializeNativeSourceAdventure273(Board* b,const FusionAdventureSession273& boot,std::string* error)
 {
     if(error)error->clear();

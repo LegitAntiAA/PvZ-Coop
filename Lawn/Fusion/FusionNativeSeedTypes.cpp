@@ -1,3 +1,4 @@
+#include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourceReactive41Rules.h"
 #include "FusionSourceCaltrop41Rules.h"
@@ -303,7 +304,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
         if(SourceTower41Kind(kind))return kind==353||kind==367?SEED_WALLNUT:SEED_PEASHOOTER;
         if(SourceSeaMine41Kind(kind))return SEED_POTATOMINE;
         if(kind==228||SourceTumble41Kind(kind)||FindSourceSniperLeaves41Profile(kind)||
-           FindSourceCactus4_41Profile(kind)||FindSourceSeaMelee5_41Profile(kind)||FindSourceShooterGrowth3_41Profile(kind)||FindSourceShooterGraphLeaf41Profile(kind)||
+           FindSourceMelonScaredy1500_41Profile(kind)||FindSourceCactus4_41Profile(kind)||FindSourceSeaMelee5_41Profile(kind)||FindSourceShooterGrowth3_41Profile(kind)||FindSourceShooterGraphLeaf41Profile(kind)||
            SourceGatlingLeaf41Kind(kind)||SourceSPThree41Kind(kind)||kind==1484||kind==1423||kind==1271||kind==1432||kind==1471)
             return SEED_PEASHOOTER;
     }

@@ -63,10 +63,10 @@ bool SourcePlantAttack41StateValid(const SourcePlantAttack41State& s)
     if(s.shootSpeedWritten?(s.policy==SourcePlantAttack41Policy::Shooter?s.shootSpeed<=0:s.shootSpeed<1):s.shootSpeed!=0)return false;
     // Actual speedAdder retains f32 residue after independent async AddSpeed
     // reversals. It cannot be reconstructed from current waiter counts.
-    if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&(s.selfSpeedPresent||s.selfSpeed!=0))return false;
+    if(s.policy!=SourcePlantAttack41Policy::PeaScaredy1425&&s.policy!=SourcePlantAttack41Policy::Shooter&&(s.selfSpeedPresent||s.selfSpeed!=0))return false;
     for(const auto& w:s.potSpeed41)if((w.value!=.05f&&w.value!=.1f&&w.value!=.5f)||!Finite(w.remaining)||w.remaining<0||w.remaining>5||w.initialNativeTick<0)return false;
     if(!s.selfSpeedPresent&&s.selfSpeed!=0)return false;
-    if(s.selfSpeed<0||s.selfSpeed>1.5f)return false;
+    if(s.selfSpeed<0||s.selfSpeed>(s.policy==SourcePlantAttack41Policy::Shooter?2.f:1.5f))return false;
     bool seen48=false,seen54=false,seen27=false,seen18=false,seen31=false,seen52=false,seen51=false;
     bool seen19=false,seen53=false,seen28=false,seen29=false;
     bool seen0=false,seen15=false,seen20=false,seen55=false,seen56=false,seen58=false,seen61=false;

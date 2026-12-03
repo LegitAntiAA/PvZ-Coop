@@ -1,3 +1,5 @@
+#include "FusionNativeMelonScaredy1500_41.h"
+#include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeAttributeClock41.h"
@@ -183,12 +185,12 @@ namespace
 {
 Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,bool enhanced,uint8_t variant=0,bool source41=false,int fromType=-1,const Plant* capturedEmitter=nullptr,float sourceRootScale=.4f,
-    bool copiedCapture=false,uint8_t sourceStatus=0,int sourceCapacity=0)
+    bool copiedCapture=false,uint8_t sourceStatus=0,int sourceCapacity=0,const SourcePultSprite41*sourceSprite=nullptr)
 {
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
-    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
+    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&(fromType==-1||fromType==1343))))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
@@ -198,7 +200,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     if((!profile&&!kernel41) || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
     auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?(FindGeneratedKernel41(kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL):profile->nativeType);
     if(!p)return nullptr;
-    NativeProjectileData d;d.kind=kind;d.damage=damage;d.melonEnhanced=enhanced;d.effectVariant=variant;
+    NativeProjectileData d;d.kind=kind;d.damage=damage;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
     d.sourceCapturedAttack41=copiedCapture;d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;
     if(source41&&kind==200&&capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=1375){p->Die();return nullptr;}
         d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}
@@ -254,6 +256,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 }
 #include "FusionSourceWinterMelon957_41.inc"
 #include "FusionSourceThrower8_41.inc"
+#include "FusionSourceMelonScaredy1500_41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,int fromType)
@@ -510,6 +513,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 }
 bool FireNativeLobberProjectile(Plant* plant)
 {
+    if(IsNativeSourceMelonScaredy1500_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceMelonScaredy1500_41(plant,false,q);return true;}
     if (!IsNativeLobber(plant)) return false;
     if(SourceThrower8_41(plant)){(void)ShootNativeSourceThrower8_41(plant);return true;}
     if(Winter957(plant))return Winter957Shoot1(plant);
