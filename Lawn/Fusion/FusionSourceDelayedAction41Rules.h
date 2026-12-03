@@ -4,7 +4,7 @@
 namespace LawnFusion {
 // Host Board owns actual async continuations. Full generations or captured
 // scalars replace managed references; no raw actor pointer survives a callback.
-enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21};
+enum class SourceDelayedAction41Kind:uint8_t {StarHypnoVolley=1,SniperCattailStream=2,SPThreeIntro=3,SPThreeDeathVolley=4,GloomKeepOne=5,CherryGatling901Burst=6,ThreeGatling1271Extra=7,TowerProduceSun41=8,TowerMineRiseOver41=9,TowerMineDelayDie41=10,SniperGatling309Burst=11,Shield43Intro=12,AllPeater1347Extra=13,PotatoMineRiseOver41=14,BambooDragon979Summon=15,UmbrellaFumeScan41=16,UmbrellaFumeHit41=17,UmbrellaDoomFlight41=18,MelonNutTempShield41=19,HugeNutMultiplier997_41=20,IceMineAsync41=21,SunPuff209Efficiency41=22};
 struct SourceDelayedAction41 {
     SourceDelayedAction41Kind kind=SourceDelayedAction41Kind::StarHypnoVolley;
     float remaining=0;
@@ -23,6 +23,9 @@ struct SourceDelayedAction41 {
 };
 inline bool SourceDelayedAction41Valid(const SourceDelayedAction41& action)
 {
+    if(action.kind==SourceDelayedAction41Kind::SunPuff209Efficiency41)return
+        std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=3&&action.lifetimeSerial&&action.capturedReport==988&&
+        !action.ownerFullUid&&!action.ownerToken&&!action.ownerNetId&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.index&&!action.ordinal&&!action.capturedX&&!action.capturedY;
     if(action.kind==SourceDelayedAction41Kind::HugeNutMultiplier997_41)return
         std::isfinite(action.remaining)&&action.remaining>=0&&action.remaining<=3&&action.lifetimeSerial&&action.capturedX==.1f&&action.capturedY==0&&
         action.capturedReport==997&&action.ownerFullUid&&action.ownerToken&&action.ownerNetId&&!action.index&&!action.targetFullUid&&!action.targetToken&&!action.targetNetId&&!action.targetKind&&!action.capturedDamage&&!action.ordinal;

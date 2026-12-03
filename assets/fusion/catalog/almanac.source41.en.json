@@ -1237,6 +1237,14 @@
       "sourceFieldsSha256": "fddc150379eb87518fdabdd73928ba3575da7d6878cd9a924067bef57e981f41"
     },
     {
+      "id": 988,
+      "name": "SP Gatling Sunburst-shroom",
+      "introduce": "<align=left><color=black>Despite earning countless honors and medals, the SP Gatling Sunburst-shroom unit treasures something else most: the grass rings woven for them by locals during their time with the \"Sunshine Bay Corps.\" They wear them proudly on their helmets, showing them off to every comrade.</color>",
+      "info": "SP Gatling Sunburst-shroom now fires a powered up cone, which increases sun production and maxiumum amount!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlock Modifier Available after Obtaining Gatling Icicle-shroom's 2 Modifiers</color>\n<color=black>Damage: </color><color=#8B0000>40×4/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Promotion of Gatling Sunburst-shroom, inherits its other traits; Subspecies of SP Gatling Icicle-shroom.\n<color=black>•</color> Projectiles pierce up to 2 times. The first 2 hits each grant 5 Sun. After 2 pierces, if Sun > 15,000, consumes 5 Sun to multiply this hit's damage by (1 + hit count) times.\n<color=black>•</color> Every 4th shot becomes an Astral Light Cone with infinite pierce. Each hit increases Sun gain by 1% for 3s and raises the Sun cap by 100.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Increased penetration to infinite times, the first 5 hits of horizontal shots each split into 2 new bullets at ±15°, dealing (20 × split count)% more damage | Effects also apply to SP variants</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Ice-shroom <-> Sunflower</color>\nPromotion Recipe: <color=#8B0000>Peashooter > Gatling Sunburst-shroom</color>\n",
+      "sourceFieldsSha256": "a319a43b6b54ee15a7ea4cdc233ebf1d95d7c0063e88cf040a9ef17894374a56"
+    },
+    {
       "id": 989,
       "name": "Axion Orbiter",
       "introduce": "<align=left><color=black>\"The power of spacetime curvature makes us strong. It lets us harness dark matter and freely bend trajectories, even to the point of orbiting a black hole.\" said the front head. The one behind added, \"And thanks to spatial folding, we can read the same paper at once, pondering the mysteries of the universe together. That's how we became some of the lawn's most learned physicists.\"</color>",

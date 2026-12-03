@@ -17,6 +17,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeShooterBatch.h"
+#include "FusionNativeSunEfficiency41.h"
 #include "FusionNativePortal41.h"
 #include "FusionSourcePotReturn41Rules.h"
 #include "FusionSourceShooter33Rules.h"
@@ -623,7 +624,7 @@ bool SourcePuffShooter41Shot(Plant* p,std::size_t event)
  return true;
 }
 bool SourcePuffShooter41Projectile(const Projectile* p)
-{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==90||d->kind==95||d->kind==193)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+{const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&(d->kind==90||d->kind==95||d->kind==209||d->kind==193)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
 bool SourcePuffShooter41Target(const Projectile* p,Zombie*z)
 {
  const auto*d=GetNativeSourceZombieData(z);
@@ -658,10 +659,10 @@ bool SourcePuffShooter41Impact(Projectile*p,Zombie*z)
   if(auto*q=call.P())if(++q->mNumPierced>=3)Retire(q);
   return true;
  }
- if(call.kind==95&&!EnsureNativeLobberEffect41(call.b,84))return true;
+ if((call.kind==95||call.kind==209)&&!EnsureNativeLobberEffect41(call.b,84))return true;
  if(call.kind==90&&!EnsureNativeSourceEffect269(call.b,18))return true;
  if(!z){
-  if(call.kind==95)(void)SpawnNativeLobberEffect41(call.b,84,call.x,call.y,call.order,true);
+  if(call.kind==95||call.kind==209)(void)SpawnNativeLobberEffect41(call.b,84,call.x,call.y,call.order,true);
   else (void)SpawnNativeSourceEffect269(call.b,18,call.x,call.y,call.order,true);
   if(call.Same())LawnNet::NetPlaySourceSound284(call.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
   if(auto*q=call.P())Retire(q);return true;
@@ -676,6 +677,19 @@ bool SourcePuffShooter41Impact(Projectile*p,Zombie*z)
   if(!LawnNet::NetSourceSound284Ready(call.app,uint16_t(sound.first[i]+n)))return true;
  auto*c=GetNativeContext(call.b);
  if(!c||!RememberFusionRollingHit(c->rollingHits,call.puid,call.zuid))return true;
+ if(call.kind==209){
+  // Real async prefix: Damage -> material sound -> SetSun13 -> Board buff.
+  if(!ApplyNativeSourceProjectileDamage41(p,z,1,raw,call.report,false))return true;
+  if(!call.Same())return true;
+  for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(call.app,uint16_t(sound.first[i]+RandRangeInt(0,sound.count[i]-1)),.5f,1.f);
+  int value=0;if(TryGetFusionSourceSunValue(13,value)&&call.b->mSunMoney<GetNativeSourceMaximumSun41(call.b)&&call.b->mCoins.mSize<call.b->mCoins.mMaxSize){
+   auto*coin=call.b->AddCoin(int(call.x),int(call.y),COIN_SMALLSUN,COIN_MOTION_FROM_PLANT,SEED_NONE,value);
+   if(coin)(void)AttachNativeCoinValue(call.b,coin,value);
+  }
+  if(call.Same())(void)GrantNativeSourceSunPuff209_41(call.b);
+  if(auto*q=call.P())++q->mNumPierced;
+  return true;
+ }
  if(call.kind==95){
   // Ordinary base-pierce cap3: only prior0..2 reach HitZombie. IgnoreCollision
   // uses full generations and precedes the actual callback count increment.
@@ -1664,7 +1678,7 @@ bool IsNativeShooterBatchProjectile(const Projectile* p)
     if(ShooterGroup41Projectile(p))return true;
     if(IsNativeShooter267Projectile(p))return true;
     const auto* d=GetNativeProjectileData(p);if(!d)return false;
-    const bool family=SourceGatlingRage41Projectile(p)||SourceFloatingSpore41(p)||SourceBloverSun41Projectile(p)||SourceDoomProjectile41(p)||FusionSource41SharedProjectile(d->kind)||(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==108||d->kind==46||d->kind==92||d->kind==95||d->kind==102||
+    const bool family=SourceGatlingRage41Projectile(p)||SourceFloatingSpore41(p)||SourceBloverSun41Projectile(p)||SourceDoomProjectile41(p)||FusionSource41SharedProjectile(d->kind)||(d->kind==39&&NativeProjectileValidationDamage369(*d)==40)||d->kind==3||d->kind==23||d->kind==38||d->kind==40||d->kind==100||d->kind==11||d->kind==90||d->kind==108||d->kind==46||d->kind==92||d->kind==95||d->kind==209||d->kind==102||
         ((d->kind==0||d->kind==15||d->kind==97)&&d->specialType>=15);
     // Admission is shared with allocation and FNS, including IceTorch stamps
     // on unheated cold payloads and heated Rage projectiles retaining way15.
@@ -1696,7 +1710,7 @@ bool GetNativeShooterBatchProjectileRect(const Projectile* p,Sexy::Rect& rect)
     if(IsNativeShooter267Projectile(p))return GetNativeShooter267ProjectileRect(p,rect);
     if(!IsNativeShooterBatchProjectile(p))return false;const auto* d=GetNativeProjectileData(p);
     if(FusionSource41SharedProjectile(d->kind))return GetNativeTimedPeaProjectileRect(p,rect);
-    if(SourceGatlingRage41Projectile(p)||d->kind==108||(d->sourceRevision41&&(d->kind==90||d->kind==95||d->kind==193)))return GetNativeSource41ProjectileRect(p,rect);
+    if(SourceGatlingRage41Projectile(p)||d->kind==108||(d->sourceRevision41&&(d->kind==90||d->kind==95||d->kind==209||d->kind==193)))return GetNativeSource41ProjectileRect(p,rect);
     FusionRecipientRect r;
     if(SourceDoomProjectile41(p)){const double size=((d->kind==123||d->kind==124)?.4:(d->kind==126||d->kind==195?8.:4.)*.124992006);const double hx=size*kFusionBasePixelsX*.5,hy=size*GetNativeFusionPixelsY(p->mBoard)*.5;r={p->mPosX+20-hx,p->mPosY+p->mPosZ+20-hy,2*hx,2*hy};}
     else if(d->kind==46||d->kind==40||d->kind==39)

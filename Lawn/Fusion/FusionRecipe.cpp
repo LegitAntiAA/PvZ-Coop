@@ -717,6 +717,7 @@ const FusionRecipe kRecipes[] =
     {927, 1109, 946}, // Fusion4.1 source acquisition
     {928, 11, 5006}, // Fusion4.1 source acquisition
     {928, 31, 938}, // SuperHypnoDoom + Marigold -> GoldHypnoDoom
+    {929, 0, 988}, // Fusion4.1 source acquisition
     {929, 10, 908}, // SunGatlingPuff + IceShroom -> SnowGatlingPuff
     {930, 0, 907}, // GatlingDoomScaredy + Peashooter -> DoomGatling
     {930, 11, 972}, // Fusion4.1 source acquisition
@@ -744,6 +745,7 @@ const FusionRecipe kRecipes[] =
     {981, 32, 957}, // Fusion4.1 source acquisition
     {984, 29, 989}, // Fusion4.1 source acquisition
     {986, 225, 985}, // Fusion4.1 source acquisition
+    {987, 1, 988}, // Fusion4.1 source acquisition
     {988, 10, 987}, // Fusion4.1 source acquisition
     {989, 20, 984}, // Fusion4.1 source acquisition
     {992, 11, 995}, // Fusion4.1 source acquisition

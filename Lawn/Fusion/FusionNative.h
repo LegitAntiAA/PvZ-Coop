@@ -902,7 +902,7 @@ inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData& d)
     if(d.sourcePeaCabbageBounced41&&(!d.sourceRevision41||d.kind!=266))return false;
     if(!SourcePultSpriteValid41(d.kind,d.sourceRevision41,d.sourcePultSprite41))return false;
     if(d.sourcePeaFumeBoosts41?(!d.sourceRevision41||d.sourcePeaFumeBaseDamage41<0||int64_t(d.sourcePeaFumeBaseDamage41)+d.sourcePeaFumeBoosts41!=d.damage):d.sourcePeaFumeBaseDamage41!=0)return false;
-    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
+    if(d.sourcePierceMaxHits41<0||((!d.sourceRevision41||(d.kind!=2&&d.kind!=171&&d.kind!=12&&d.kind!=18&&d.kind!=129&&d.kind!=207&&d.kind!=208&&d.kind!=210&&d.kind!=232&&d.kind!=200&&d.kind!=257&&d.kind!=260&&d.kind!=262&&d.kind!=209&&d.kind!=24&&d.kind!=37&&d.kind!=38&&d.kind!=47&&d.kind!=106&&d.kind!=100&&d.kind!=102))&&d.sourcePierceMaxHits41))return false;
     if(d.sourceRevision41&&(d.kind==37||d.kind==38||d.kind==47||d.kind==106)&&!SourceCactus4ProjectileOrigin41(d.sourceFromType41,d.kind)&&d.sourcePierceMaxHits41)return false;
     if(d.sourceCactusFromPlant41&&(!d.sourceRevision41||(d.kind!=100&&d.kind!=102)||!SourceCactus4ProjectileOrigin41(d.sourceFromType41,d.kind)||!d.sourceParentId41||!d.sourceParentToken41))return false;
     if(d.sourceCapturedAttack41&&(!d.sourceRevision41||d.isZombieBullet||d.damage<0||!SourceCapturedAttack41Report(d.sourceFromType41,d.kind,d.lastTorchId,d.lastTorchToken)))return false;
@@ -1049,6 +1049,7 @@ struct NativeContext
     bool sourcePlantDamageWorldRefused41=false; // Host diagnostic latch; never FNS/save.
     FusionAdventureSession273 adventure;
     uint8_t sourceSwordTools24441=7; // Exact Shovel/Glove/Hammer SetActive bitmask, last writer wins.
+    float sourceSunEfficiency41=1;int32_t sourceMaxSun41=50000; // Actual Board108/100; authoritative currency only.
     float sourceIceDoomFreezeTime41=0; // Source Board.iceDoomFreezeTime; host ticks, clients adopt.
     bool sourceMagicSnowUpgrade41=false; // Actual TravelData.advBuff1021 presence.
     int sourceSignalRewardTicks41[2]={-1,-1}; // Source per-interface Time.time gate; native host update boundary.

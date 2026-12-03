@@ -5,6 +5,7 @@
 #include "Fusion/FusionNativeWaterPlants267.h"
 #include "Fusion/FusionNativeSourceDamage315.h"
 #include "Fusion/FusionNativeReactive41.h"
+#include "Fusion/FusionNativeSunEfficiency41.h"
 #include "Fusion/FusionNativeBase41Bridge.h"
 #include "Fusion/FusionNativeHypnoBite41.h"
 #include "Fusion/FusionPerf377.h"
@@ -12407,12 +12408,14 @@ void Board::KeyChar(SexyChar theChar)
 //0x41B960
 void Board::AddSunMoney(int theAmount)
 {
+    LawnFusion::ApplyNativeSourceSunEfficiency41(this,theAmount);
     LawnFusion::ApplyNativeSourceCampaignSunMultiplier41(this,theAmount);
     if(LawnFusion::HasNativeTravelAdvanced369(this,25)&&LawnFusion::CreditNativeTravelSun369(this,theAmount))return;
 	mSunMoney += theAmount;
-	if (mSunMoney > 9990)
+    const int maximumSun=LawnFusion::GetNativeSourceMaximumSun41(this);
+	if (mSunMoney > maximumSun)
 	{
-		mSunMoney = 9990;
+		mSunMoney = maximumSun;
 	}
 	if (mSunMoney >= 8000)
 		// if ( !*(mApp->mPlayerInfo + 48) ) todo @Patoke: figure this out

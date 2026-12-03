@@ -18,6 +18,7 @@ const char*Shooter33Muzzle41(uint16_t kind,bool secondary=false)
  if(kind==939)return "PeaShooter_Head/Shoot";
  if(kind==1302)return "SeaShroom_body/SeaShroom_mouth";
  if(kind==237)return "upper arm leaf/hand/bullet";
+ if(kind==988)return "Shoot";
  if(kind==987)return "PuffShroom_body/outmouth";
  if(kind==989)return secondary?"Splitpea_head/PeaShooter_mouth \xe6\x8b\xb7\xe8\xb4\x9d":"PeaShooter_Head/PeaShooter_mouth";
  return "Shoot";
@@ -32,6 +33,7 @@ bool Shooter33Bindings41(Plant*p)
   (d->kind!=989||GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(d->kind,true),x,y))&&
   EnsureNativeProjectileVisuals(p->mBoard,FindSourceShooter33Profile41(d->kind)->payload)&&
   (d->kind!=987||EnsureNativeProjectileVisuals(p->mBoard,208))&&
+  (d->kind!=988||(EnsureNativeProjectileVisuals(p->mBoard,209)&&EnsureNativeLobberEffect41(p->mBoard,84)))&&
   (d->kind!=1302||PrepareNativeSourcePuff41Resources(p->mBoard));
 }
 bool Shooter33Active41(Plant*p)
@@ -146,6 +148,18 @@ Projectile*Shooter33Shoot2_41(Plant*p)
 {
  if(!Shooter33Bindings41(p))return nullptr;Shooter33Owner41 owner(p);auto*d=GetNativePlantData(p);const auto kind=d->kind;
  float x=0,y=0;int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return nullptr;
+ if(kind==988){
+  if(!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;
+  // Actual prefab _damage0; inherited Bullet_pierce.InitData does not overwrite it.
+  NativeProjectileData shot;shot.kind=209;shot.damage=0;shot.sourceNormalSpeed41=12.f;
+  if(!PrepareNativeProjectileSource41(shot,988,0))return nullptr;
+  shot.sourcePierceMaxHits41=(std::numeric_limits<int>::max)();
+  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
+  q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mVelY=0;
+  q->mVelX=float(12*kFusionBasePixelsX*.01);q->mShadowY=y;q->mRotation=q->mRotationSpeed=0;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}
+  if(owner.World())LawnNet::NetPlaySourceSound284(owner.key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f);return q;
+ }
  if(kind==987){
   if(raw>(std::numeric_limits<int>::max)()/12||!GetNativeSourcePlantNodePoint(p,Shooter33Muzzle41(kind),x,y))return nullptr;
   auto*q=CreateNativeSourceColdSplit3_41(p,208,raw*12,x,y,0,0);
