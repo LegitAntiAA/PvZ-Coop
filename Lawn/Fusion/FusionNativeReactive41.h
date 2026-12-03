@@ -8,6 +8,8 @@ bool IsNativeSourceSquashDrone41(const Plant*);
 bool InitializeNativeSourceSquashDrone41(Plant*);
 bool UpdateNativeSourceSquashDrone41(Plant*);
 struct NativePlantData;
+struct SourceAttackTimelinePose41;
+bool GetNativeSourceJalaStar1198Pose41(const Plant*,SourceAttackTimelinePose41&);
 bool IsNativeSourceUltimateIceDoom41(const Plant*);
 bool CanSelectNativeSourceUltimateIceDoom41(const Plant*);
 bool CommitNativeSourceUltimateIceDoomTarget41(Plant*,int boardX,int boardY);

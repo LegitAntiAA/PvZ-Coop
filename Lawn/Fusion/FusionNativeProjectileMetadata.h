@@ -163,7 +163,7 @@ inline ProjectileMotion NativeProjectileMetadataMotion(const NativeProjectileDat
     if(data.sourceRevision41&&data.kind==233)return MOTION_LOBBED;
     if(data.sourceRevision41&&(SourceSpruce41Projectile(data.kind)||(data.kind==94&&data.sourceMovingWay41==14)||(data.kind==101&&data.sourceParentId41)))return data.sourceMovingWay41==12?MOTION_HOMING:(data.sourceMovingWay41==5||data.sourceMovingWay41==14)?MOTION_STAR:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==206)return data.specialType==1?MOTION_BACKWARDS:(data.specialType==3||data.specialType==4)?MOTION_THREEPEATER:MOTION_STRAIGHT;
-    if(data.sourceRevision41&&(data.kind==246||data.kind==104||data.kind==243))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
+    if(data.sourceRevision41&&(data.kind==246||data.kind==104||data.kind==146||data.kind==243))return data.specialType==6?MOTION_HOMING:MOTION_STAR;
     if(data.sourceRevision41&&(data.kind==256||data.kind==114||(data.kind==11&&data.sourceFromType41==-1)))return data.sourceMovingWay41==6?MOTION_BACKWARDS:MOTION_STRAIGHT;
     if(data.sourceRevision41&&data.kind==101&&data.sourceMovingWay41==6)return MOTION_BACKWARDS;
     if(data.sourceRevision41&&data.kind==92)return data.sourceFromType41==1170?MOTION_PUFF:MOTION_STRAIGHT;
@@ -734,6 +734,14 @@ inline bool NativeStar269MetadataValid(const NativeProjectileData& d,ProjectileT
     const NativeStar269ProjectileState* state=nullptr)
 {
     if(NativeSourceHamburger243ProjectileTuple41(d)&&d.kind==39)return NativeProjectileMetadataValidCore(d,type,motion)&&(!state||NativeStar269ProjectileStateValid(d.kind,d.specialType,*state));
+    if(d.kind==146){
+        const bool initial=d.sourceMovingWay41==5&&d.specialType==2||d.sourceMovingWay41==6&&d.specialType==9;
+        const bool orbit=state&&state->ownerId&&d.sourceMovingWay41==11&&d.specialType==10;
+        const bool tracking=d.sourceMovingWay41==3&&d.specialType==6;
+        return FusionUsesSource41Plant(1198)&&d.sourceRevision41&&d.sourceFromType41==1198&&d.sourceCapturedAttack41&&NativeProjectileSource41FieldsValid(d)&&d.damage>=0&&
+            !d.fireState&&!d.lastTorchId&&!d.lastTorchToken&&!d.sunOnHit&&!d.melonEnhanced&&!d.effectVariant&&!d.isZombieBullet&&!d.hitLatched&&!d.umbrellaed&&
+            type==PROJECTILE_STAR&&(initial||orbit||tracking)&&motion==(tracking?MOTION_HOMING:MOTION_STAR)&&(!state||NativeStar269ProjectileStateValid(d.kind,d.specialType,*state));
+    }
     if(d.sourceUnmodifiedDamage369){NativeProjectileData raw;return NormalizeNativeTravelProjectile369(d,raw)&&NativeStar269MetadataValid(raw,type,motion,state);}
     if(d.sourceCapturedAttack41){NativeProjectileData shape;return NormalizeNativeCapturedAttack41(d,shape)&&NativeStar269MetadataValid(shape,type,motion,state);}
 
@@ -771,6 +779,7 @@ inline bool NativeProjectileMetadataValid(const NativeProjectileData& data,
 {
     if(NativeSourceHamburger243ProjectileTuple41(data))return NativeProjectileMetadataValidCore(data,type,motion)&&(!star||(data.kind==39&&NativeStar269ProjectileStateValid(data.kind,data.specialType,*star)));
     if(!star&&NativeSourceWaterPea343Tuple41(data))return NativeProjectileMetadataValidCore(data,type,motion);
+    if(!star&&data.sourceRevision41&&data.kind==146)return NativeStar269MetadataValid(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==89)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==3&&data.sourceFromType41==903)return NativeProjectileMetadataValidCore(data,type,motion);
     if(!star&&data.sourceRevision41&&data.kind==92&&data.sourceFromType41==1170)return NativeProjectileMetadataValidCore(data,type,motion);

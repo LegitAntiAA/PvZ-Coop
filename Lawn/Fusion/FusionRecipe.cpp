@@ -364,6 +364,7 @@ const FusionRecipe kRecipes[] =
     {16, 14, 1058}, // Jalapeno + ThreePeater -> DarkThreePeater
     {16, 17, 1062}, // Jalapeno + Caltrop -> JalaSpike
     {16, 18, 1053}, // Jalapeno + TorchWood -> JalaTorch
+    {16, 23, 1198}, // Fusion4.1 source acquisition
     {16, 26, 1398}, // Fusion4.1 source acquisition
     {16, 28, 1400}, // Fusion4.1 source acquisition
     {16, 32, 1149}, // Jalapeno + Melonpult -> FireMelon
@@ -473,6 +474,7 @@ const FusionRecipe kRecipes[] =
     {23, 10, 1457}, // Fusion4.1 source acquisition
     {23, 11, 1277}, // Fusion4.1 source acquisition
     {23, 13, 1441}, // Fusion4.1 source acquisition
+    {23, 16, 1198}, // Fusion4.1 source acquisition
     {23, 18, 1197}, // Fusion4.1 source acquisition
     {23, 20, 1081}, // StarFruit + Plantern -> LanternStar
     {23, 21, 1085}, // StarFruit + Cactus -> CacstusStar

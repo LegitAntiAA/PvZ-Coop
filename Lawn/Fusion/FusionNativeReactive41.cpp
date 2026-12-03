@@ -1,3 +1,4 @@
+#include "FusionNativeStar269.h"
 #include "FusionSourceSnowBird4001_41.h"
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativeSunEfficiency41.h"
@@ -489,6 +490,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceDeathMine983_41.inc"
 #include "FusionSourceIceMine1401_41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
+#include "FusionSourceJalaStar1198_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceCoffee211_41.inc"
 #include "FusionSourceLotusAloes1227_41.inc"
@@ -507,6 +509,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(d->kind==983)return DeathMine983Initialize41(p);
  if(d->kind==1401)return IceMine1401Initialize41(p);
  if(d->kind==4000||d->kind==4001)return InitializeNativeSourceNightWalker41(p);
+ if(d->kind==1198)return JalaStar1198Initialize41(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
  if(d->kind==1227)return InitializeLotusAloes1227_41(p);
@@ -576,6 +579,7 @@ bool UpdateNativeReactive41(Plant* p) {
  if(d->kind==983)return DeathMine983Update41(p);
  if(d->kind==1401)return IceMine1401Update41(p);
  if(d->kind==4000||d->kind==4001)return UpdateNativeSourceNightWalker41(p);
+ if(d->kind==1198)return JalaStar1198Update41(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
  if(d->kind==1227)return UpdateLotusAloes1227_41(p);
@@ -612,6 +616,7 @@ bool UpdateNativeReactive41(Plant* p) {
 }
 bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elapsed) {
  if(!Owned(p))return false;const auto* d=GetNativePlantData(p);
+ if(d->kind==1198){SourceAttackTimelinePose41 pose;if(!GetNativeSourceJalaStar1198Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1043){SourceAttackTimelinePose41 pose;if(!GetNativeSourceDoomFume1043Pose41(p,pose))return false;state=pose.state;elapsed=pose.seconds;return true;}
  if(d->kind==1173){state="idle";elapsed=d->idleSeconds/d->animationSpeed;return true;}
  if(SourceSeaMine41Kind(d->kind)){state="idle";elapsed=d->animationSpeed>0?d->idleSeconds/d->animationSpeed:0;return true;}
@@ -631,6 +636,7 @@ bool GetNativeReactive41VisualPose(const Plant* p,const char*& state,float& elap
 void NativeReactive41Removing(Plant* p,int reason) {
  const auto* d=GetNativePlantData(p);
  if(!p||!d||!FusionUsesSource41Plant(d->kind)||reason<0||reason>7||p->mNetGhost||!p->mApp||p->mApp->NetIsClient())return;
+ if(d->kind==1198){JalaStar1198Death41(p);return;}
  if(d->kind==1173){ObsidianJala1173Death41(p);return;}
  if(d->kind==228){Necroflame228Death41(p);return;}
  if(d->kind==990){JalaPuffDeath41(p);return;}

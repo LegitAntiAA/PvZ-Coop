@@ -227,6 +227,7 @@ bool ApplyNativeSourcePlantCrashed366(Plant* p,Zombie* boss,int sourceSound)
  if(CrashedNativeSourceTower368_41(p))return true;
  if(!p||!Host(p->mBoard)||p->mDead||Invincible(p))return true;auto* d=GetNativePlantData(p);if(!d)return false;if(d->crushFlags366&1)return true;
  const auto kind=d->kind;
+ if(kind==1198&&FusionUsesSource41Plant(1198)){d->crushFlags366|=1;p->Die(0);return true;}
  if(kind==970&&FusionUsesSource41Plant(970)){
    if(NativeSource41PotBlocksCrush(p))return true;
    NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;

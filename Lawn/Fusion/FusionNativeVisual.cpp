@@ -342,6 +342,7 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1198,"plant-source41-1198","portrait-source41-1198"},
 PlantPackage{978,"plant-source41-978","portrait-source41-978"},
 PlantPackage{988,"plant-source41-988","portrait-source41-988"},
 PlantPackage{1227,"plant-source41-1227","portrait-source41-1227"},
@@ -1023,6 +1024,7 @@ ProjectilePackage{199,"projectile-source41-199","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{146,"projectile-source41-146","idle",0.0f},
 ProjectilePackage{209,"projectile-source41-209","idle",0.0f},
 ProjectilePackage{137,"projectile-source41-137","idle",0.0f},
 ProjectilePackage{106,"projectile-source41-106","idle",0.0f},
@@ -3657,6 +3659,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             out.baseState=phase.state;out.baseSeconds=phase.seconds;
             if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         }
+    }
+    if(data->kind==1198&&FusionUsesSource41Plant(1198)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceJalaStar1198Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }
     if(IsNativeSourceUltimateChomper41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceUltimateChomper41Pose(plant,phase))return false;

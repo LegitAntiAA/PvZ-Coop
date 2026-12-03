@@ -114,9 +114,9 @@ struct SourceStarCall41 {
 };
 bool SourceStarImpact41(Projectile*p,Zombie*z)
 {
-    if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&!call.Ready())return true;
+    if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&call.kind!=146&&!call.Ready())return true;
     if(z&&!StarCanHit41(p,z))return true;
-    if(call.kind==104){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(104,call.way,call.backward));}
+    if(call.kind==104||call.kind==146){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(call.kind,call.way,call.backward));}
         else{LawnNet::NetPlaySourceSound284(call.app,uint16_t(59+Sexy::Rand(2)),.5f,1);call.app->AddTodParticle(call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(call.app,call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);}
         if(auto*q=call.P())q->Die();return true;}
     if(call.kind==243){
@@ -289,7 +289,7 @@ bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
 {
     const auto*td=GetNativePlantData(t);const auto*d=GetNativeProjectileData(p);const auto*s=GetNativeStar269ProjectileState(p);
     if(!td||td->kind!=1197||!FusionUsesSource41Plant(1197)||!Playing(t)||t->mDead||!p||p->mDead||p->mBoard!=t->mBoard||!d||!s||!s->colliderEnabled||
-        !d->sourceRevision41||!SourceStar41CoreProjectile(d->kind)||d->kind==43||d->kind==199||d->kind==104||d->isZombieBullet||
+        !d->sourceRevision41||!SourceStar41CoreProjectile(d->kind)||d->kind==43||d->kind==199||d->kind==104||d->kind==146||d->isZombieBullet||
         (d->lastTorchId==t->mNetId&&d->lastTorchToken==td->instanceToken)||!NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType,s)||
         d->damage>(std::numeric_limits<int>::max)()-20)return false;
     auto*b=t->mBoard;if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize||!EnsureNativeProjectileVisuals(b,104))return false;
@@ -388,6 +388,19 @@ bool EmitNativeSourceSniperStars41(Plant* p,int row,int order,float x,float y,in
   if(auto*state=EditNativeStar269ProjectileState(q)){state->targetZombieId=z?z->mNetId:0;state->targetZombieToken=z?targetUid:0;}
   emitted=true;
  }return emitted;
+}
+bool EmitNativeSourceJalaStar146_41(const NativePlant41Key&key,int raw,float x,float y,float angle,int row)
+{
+ auto*c=key.app&&key.app->mBoard==key.board?GetNativeContext(key.board):nullptr;
+ if(!c||c->adventureTeardown||c->epoch!=key.epoch||c->lifetimeSerial!=key.lifetimeSerial||key.app->NetIsClient()||raw<0||!std::isfinite(x+y+angle)||row<0||row>=GetNativeFusionRowCount(key.board))return false;
+ auto*p=key.board->mPlants.DataArrayTryToGet(key.fullUid);const auto*d=GetNativePlantData(p);
+ if(!p||!d||d->kind!=1198||d->instanceToken!=key.instanceToken||!FusionUsesSource41Plant(1198)||!NativePlantSourceAttack41Valid(*d)||!EnsureNativeProjectileVisuals(key.board,146)||key.board->mProjectiles.mSize>=key.board->mProjectiles.mMaxSize)return false;
+ NativeProjectileData shot;shot.kind=146;shot.damage=raw;shot.specialType=2;shot.sourceNormalSpeed41=9;
+ if(!PrepareNativeProjectileSource41(shot,1198,5)||!MarkNativeSourceCapturedAttackAllocated41(shot,key)||!NativeProjectileMetadataValid(shot,PROJECTILE_STAR,MOTION_STAR))return false;
+ auto*q=key.board->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,row,PROJECTILE_STAR);if(!q)return false;
+ q->mMotionType=MOTION_STAR;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;q->mShadowY=y;q->mRotation=angle;q->mRotationSpeed=0;
+ q->mVelX=float(9*std::cos(angle)*kFusionBasePixelsX*.01);q->mVelY=float(-9*std::sin(angle)*GetNativeFusionPixelsY(key.board)*.01);q->mX=int(q->mPosX);q->mY=int(q->mPosY);
+ if(!AttachNativeTravelProjectile369(p,q,shot)||!NativeStar269ProjectileCreated(q)){q->Die();return false;}return true;
 }
 bool IsNativeStar269Plant(const Plant* p){const auto* d=GetNativePlantData(p);return d&&d->kind!=1201&&(SourceStarPlant41(p)||FindFusionStar269Profile(d->kind));}
 const FusionShooterTimingProfile* GetNativeStar269Timing(const Plant* p)
