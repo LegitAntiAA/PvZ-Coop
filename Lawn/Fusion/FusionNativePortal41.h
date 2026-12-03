@@ -13,4 +13,5 @@ bool CanSetNativeSourceEmbered41(const Zombie*);
 bool SetNativeSourceEmbered41(Zombie*,bool ultimate=false);
 struct NativePoisonRecipient41;
 bool SetNativeSourceEmberedAllocated41(const NativePoisonRecipient41&,bool ultimate=false);
+bool SetNativeSourcePortaledAllocated41(const NativePoisonRecipient41&,float sourceSeconds);
 }

@@ -5,7 +5,7 @@
 #include <cmath>
 namespace LawnFusion {
 inline bool SourceSniper41RequestsExtraShot(bool critical,bool ultimate50){return critical&&ultimate50;}
-inline bool SourceSniper41Kind(uint16_t k){return k==1109||k==1424||k==1429||k==1448||k==1329||k==1478||k==1167;}
+inline bool SourceSniper41Kind(uint16_t k){return k==986||k==1109||k==1424||k==1429||k==1448||k==1329||k==1478||k==1167;}
 struct SourceSniper41State {
     bool ready=false,crosshair=false;
     float countdown=0,angleDegrees=0,crosshairX=0,crosshairY=0;
@@ -31,6 +31,7 @@ inline bool SourceSniper41Boss(uint16_t k)
 // Actual4.1 root controllers. 1478 uses its own base-layer idle/shoot timeline.
 inline constexpr double sourceSniper41Event1109[]={double(.25f)},sourceSniper41Event1424[]={double(.41666666f)},sourceSniper41Event1448[]={double(.3f)},sourceSniper41Event1478[]={double(.33333334f)},sourceSniper41Event1167[]={double(.75f)};
 inline constexpr FusionShooterTimingProfile sourceSniper41Timings[]={
+    {986,3,sourceSniper41Event1109,double(1.3f),double(.33333334f),true,0xffff,"shoot"},
     {1109,3,sourceSniper41Event1109,double(1.3f),double(.33333334f),true,0xffff,"shoot"},
     {1424,3,sourceSniper41Event1424,1,double(.98333335f),true,0xffff,"shoot"},
     {1429,3,sourceSniper41Event1109,double(1.3f),double(.33333334f),true,0xffff,"shoot"},

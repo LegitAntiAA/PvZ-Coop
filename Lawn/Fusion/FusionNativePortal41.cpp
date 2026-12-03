@@ -37,6 +37,14 @@ bool SetNativeSourcePortaled41(Zombie* z,float seconds)
  if(SourcePortalBoss41(kind))return ApplyNativeSourceTypedDamage41(z,0,100,-1,false);
  auto* s=EditNativeSourcePortalEffect41(z);return s&&TryAttachSourcePortal41(*s,seconds);
 }
+bool SetNativeSourcePortaledAllocated41(const NativePoisonRecipient41&key,float seconds){
+ auto*z=ResolveNativePoisonRecipient41(key);if(!z||!NativeSourceDamage41WorldSupported(key.board)||!std::isfinite(seconds)||seconds<0)return false;
+ if(SourcePortalNoOp41(key.kind))return true;
+ // Virtual SetPortaled56 on a boss routes to TakeDamage(100,type0). Its
+ // existing dead receiver guard is retained; no actor is revived here.
+ if(SourcePortalBoss41(key.kind))return z->mDead||ApplyNativeSourceTypedDamage41(z,0,100,-1,false);
+ auto*s=EditNativeSourcePortalEffect41(z);return s&&TryAttachSourcePortal41(*s,seconds);
+}
 bool NativeSourcePortaled41(const Zombie* z)
 {const auto* s=ReadNativeSourcePortalEffect41(z);return s&&s->present;}
 void UpdateNativeSourcePortalEffect41(Zombie* z)

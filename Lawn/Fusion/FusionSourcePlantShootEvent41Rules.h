@@ -3,7 +3,7 @@
 namespace LawnFusion {
 // Actual EventManager registration order; host-only delegate state, not a clock.
 struct SourcePlantShootSubscription41 {uint32_t uid=0,token=0;uint16_t kind=0xffff,netId=0;};
-inline bool SourcePot41EventListenerKind(uint16_t kind){return kind==1404||kind==1405||kind==1442||kind==1473||kind==1493;}
+inline bool SourcePot41EventListenerKind(uint16_t kind){return kind==986||kind==1404||kind==1405||kind==1442||kind==1473||kind==1493;}
 inline bool SourcePot41PeaWhitelist(uint16_t kind)
 {constexpr uint16_t ids[]={0,301,1423,1271,901,907,971,985,1001,1005,1008,1017,1020,1030,1032,1034,1090,1105,1106,1107,1108,1165,1168,1194,1208,1267,1268,1269,1270,1292,1306,1319,1320,1321,1322,1331,1385,1386,1387,1388,1412,1443,1471,5001};for(auto id:ids)if(id==kind)return true;return false;}
 inline bool SourcePot41FumeKind(uint16_t kind)

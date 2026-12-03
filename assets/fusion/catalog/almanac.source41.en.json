@@ -1541,6 +1541,14 @@
       "sourceFieldsSha256": "50c2993a8d1cafdc789831314a5c7e647f969925da37e179f5c2f228fbace97d"
     },
     {
+      "id": 986,
+      "name": "Synchronizer Snipea",
+      "introduce": "<align=left><color=black>Though his rifle always has a scope, Synchronizer Snipea has never used it. \"I don't need it. I'm not aiming at what's in front of me. I aim at my target's weaker past. That's how I create a present where they're already dead. And in the future I see,\" he smirks, \"I always win.\"</color>",
+      "info": "Synchronizer Snipea locks targets in Chronoshift from accross the lawn and chains attacks when other Snipeas attack!\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable with Buckshot Commando</color>\n<color=black>Damage: </color><color=#8B0000>900/3s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Buckshot Commando. Targets anywhere ahead; can hit flying enemies.\n<color=black>•</color> Attacks apply a 4s Chronoshift status. Effects on Mini-boss zombies and already-chronoshifting zombies same with Chrono Pea. Every 6th shot is a headshot, dealing 1M damage.\n<color=black>•</color> After other Snipeas on the lawn fire 8 times, Synchronizer Snipea will immediately fire 6 extra times.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. All Snipeas now fire an extra shot after a Headshot\n2. All Snipeas required shots before triggering Headshot -3</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Football Helmet <-> Chrono Core</color>\n",
+      "sourceFieldsSha256": "84618880191832a405607edd57cf419f2c496e09606331559964e1a98adb4cfc"
+    },
+    {
       "id": 987,
       "name": "SP Gatling Icicle-shroom",
       "introduce": "<align=left><color=black>After years of military service, the SP Gatling Icicle-shroom unit has risen to officer rank within a massive army. \"We must look pretty imposing to the troops now,\" they say. In reality, they're still just as tiny as ever.</color>",

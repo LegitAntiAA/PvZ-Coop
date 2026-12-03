@@ -94,6 +94,7 @@ bool InitializeNativeSource1425Plant41(Plant*);
 bool NativeSourcePlantShootEvent5Bindings41(Board*);
 // Exact EventManager subscription lifetime; call only from real Source Start/Die.
 bool RegisterNativeSourcePlantShootListener41(Plant*);
+bool OnNativeSourcePortalSniperShootEvent986_41(Plant* listener,Plant* emitter);
 void RemoveNativeSourcePlantShootListener41(Plant*,int reason);
 bool DispatchNativeSourcePlantShootEvent5_41(Plant*);
 bool GiveNativeSourceFumePotBuff41(Plant*); // Actual explicit FumePot.GiveBuff caller; no invented Event5.

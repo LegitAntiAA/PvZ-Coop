@@ -465,6 +465,7 @@ bool SourceSniperBindings41(Plant* p)
         for(uint16_t sound:{0,1,2,12,13,14,15})if(!LawnNet::NetSourceSound284Ready(p->mApp,sound))return false;
         return true;}
     float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y)||!GetNativeSourcePlantNodePoint(p,"Accurate_Heart",x,y)||!LawnNet::NetSourceSound284Ready(p->mApp,40))return false;
+    if(GetNativePlantData(p)->kind==986)return true; // Actual Particle97 tail is cosmetic; no Ordinary7 substitution.
     if(GetNativePlantData(p)->kind==1167)return NativePoison41WorldSupported(p->mBoard); // Actual ordinary prefab has restPointCount0/main=null; RogueShooting is outside this world binding.
     if(GetNativePlantData(p)->kind==1448&&!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
     if(GetNativePlantData(p)->kind==1329)return GetNativeSourcePlantNodePoint(p,"Accurate_Heart/Accurate_Heart_1",x,y)&&
@@ -488,8 +489,9 @@ void SourceSniperCrosshair41(Plant* p)
 #include "FusionSourceSniperCattail41.inc"
 bool InitializeSourceSniper41(Plant* p)
 {
+    if(const auto*d=GetNativePlantData(p);d&&d->kind==986&&FusionUsesSource41Plant(986))if(!RegisterNativeSourcePlantShootListener41(p))return false;
     if(!SourceSniperBindings41(p)||!Live(p))return false;
-    auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||def->damage!=(d->kind==1167?300:500)||def->attackIntervalSeconds!=(d->kind==1478?1.5:3))return false;
+    auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||def->damage!=(d->kind==986?900:d->kind==1167?300:500)||def->attackIntervalSeconds!=(d->kind==1478?1.5:3))return false;
     d->animationSpeed=RandRangeFloat(.9f,1.1f);const float countdown=def->attackIntervalSeconds*RandRangeFloat(.2f,.8f);
     if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;
     d=GetNativePlantData(p);auto& s=d->sourceSniper41;s={};s.ready=true;s.countdown=countdown;TryInitializeSourceShooterParent41(s.parent);
@@ -497,10 +499,10 @@ bool InitializeSourceSniper41(Plant* p)
     if(d->kind==1478&&!TryInitializeSourceAttackTimeline41(d->sourceAttack41,SourceAttackPhase41::CattailIdle))return false;
     if(!GetNativeSourcePlantNodePoint(p,d->kind==1478?"AC":"Accurate_Heart",s.crosshairX,s.crosshairY))return false;
     s.crosshairOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,p->mRow,1);
-    d->batchShotCount=d->batchRageTicks=d->batchBagCount=d->batchMode=0;d->idleSeconds=0;d->shootSeconds=-1;
+    d->batchShotCount=d->batchRageTicks=d->batchBagCount=d->batchMode=0;if(d->kind==986){d->sourceAttributeCount41=0;d->sourceAttribute41={};}d->idleSeconds=0;d->shootSeconds=-1;
     p->mShootingCounter=p->mLaunchCounter=p->mDoSpecialCountdown=0;p->mTargetZombieID=ZOMBIEID_NULL;p->mState=STATE_READY;return true;
 }
-void SourceSniperShoot41(Plant* p,bool parentAnimShoot=true)
+void SourceSniperShoot41(Plant* p,bool parentAnimShoot,bool parentShoot1Only)
 {
     if(!Live(p)||!SourceSniperBindings41(p))return;auto*d=GetNativePlantData(p);auto& s=d->sourceSniper41;if(!s.ready)return;
     if(parentAnimShoot){
@@ -508,6 +510,11 @@ void SourceSniperShoot41(Plant* p,bool parentAnimShoot=true)
         SourceShooterParent41Plan parent;if(!TrySourceShooterParent41(s.parent,false,false,false,true,parent))return;
         if(parent.event5&&!DispatchNativeSourcePlantShootEvent5_41(p))return;
         p=ResolveNativeAttributePlant41(key);if(!p)return;d=GetNativePlantData(p);
+    }
+    if(d->kind==986&&!parentShoot1Only){
+        NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;const bool burst=d->batchMode==25;
+        for(int i=0;i<(burst?6:1);++i){p=ResolveNativeAttributePlant41(key);if(!p)return;SourceSniperShoot41(p,false,true);}
+        if(burst)if((p=ResolveNativeAttributePlant41(key)))GetNativePlantData(p)->batchMode=0;return;
     }
     if(d->kind==1478){SourceSniperCattailShoot41(p);return;}
     // Own virtual Shoot1 writes interval before entering SniperPea.Shoot1,
@@ -527,7 +534,14 @@ void SourceSniperShoot41(Plant* p,bool parentAnimShoot=true)
     NativePoisonRecipient41 fireTarget;
     if(kind==1167&&(!CaptureNativePoisonRecipient41(z,fireTarget)||!CanSetNativeSourceJalaed41(z)||!CanApplyNativeSourceJalaedExplosion41(z,100,true)))return;
     auto& currentSniper=GetNativePlantData(p)->sourceSniper41;currentSniper.shots=next;const float x=currentSniper.crosshairX,y=currentSniper.crosshairY;const int order=currentSniper.crosshairOrder;
-    if(kind==1167){
+    if(kind==986){
+        NativePoisonRecipient41 retained;if(!CaptureNativePoisonRecipient41(z,retained))return;
+        (void)ApplyNativeSourceTypedDamage41(z,type,raw,986,false);if(!same())return;
+        if((p=owner(true))&&(z=target(true))){
+            float fxX=0,fxY=0;if(EnsureNativeSourceEffect269(b,97)&&GetNativeSourcePlantNodePoint(p,"Accurate_Heart",fxX,fxY))(void)SpawnNativeSourceEffect269(b,97,fxX,fxY,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,z->mRow,0),true);
+            if(same())(void)SetNativeSourcePortaledAllocated41(retained,4.f);
+        }
+    }else if(kind==1167){
         // Own AttackZombie1805D66B0. boardTag.rogueShooting(+253) is false
         // in this immutable ordinary binding, so critical14 is not converted.
         (void)ApplyNativeSourceTypedDamage41(z,type,raw,1167,false);
@@ -570,7 +584,7 @@ bool UpdateSourceSniper41(Plant* p)
     const bool active=!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
     if((p->mBoard->mMainCounter&1)==0){bool direct=false;if(!TryBeginSourceShooterFixed41(s.parent,.02f,active,direct))return true;
-        if(direct){if(d->kind!=1448)return true;SourceSniperShoot41(p,false);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
+        if(direct){if(d->kind!=1448&&d->kind!=986)return true;SourceSniperShoot41(p,false);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
         if(!TryFinishSourceShooterFixed41(d->sourceSniper41.parent,.02f,active))return true;
         if(!p->mBoard->ZombieTryToGet(p->mTargetZombieID))(void)SourceSniperAcquire41(p);
         if(d->kind==1448){bool near=false;if(!SourceSniperScaredyNear41(p,near)||!TrySetSourceAttackTimelineInputs41(d->sourceAttack41,false,near))return true;
@@ -582,6 +596,7 @@ bool UpdateSourceSniper41(Plant* p)
         if(p->mBoard->ZombieTryToGet(p->mTargetZombieID)){
             if(d->kind==1448){if(!TrySetSourceAttackTimelineInputs41(d->sourceAttack41,true,d->sourceAttack41.timeline.nearZombie))return true;}
             else (void)BeginNativeShooterShot(p,*FindSourceSniper41Timing(d->kind));}}}
+    if(d->kind==986&&d->batchMode==25&&d->shootSeconds<0)(void)BeginNativeShooterShot(p,*FindSourceSniper41Timing(986));
     SourceSniperCrosshair41(p);
     if(d->kind==1448&&active)(void)AdvanceSourceSniperTimeline41(p,.01f);
     return true;

@@ -32,6 +32,7 @@ bool FumePotEvent41(Plant* emitter)
 bool PlantShootListener41(Plant* listener,Plant* emitter)
 {
  const auto*shot=GetNativePlantData(emitter);auto*d=GetNativePlantData(listener);
+ if(d&&d->kind==986)return OnNativeSourcePortalSniperShootEvent986_41(listener,emitter);
  if(!shot||!d||listener->mPlantCol!=emitter->mPlantCol||listener->mRow!=emitter->mRow)return true;
  if(d->kind==1493)return FumePotEvent41(emitter);
  if(d->kind==1404&&SourcePot41PeaWhitelist(shot->kind)){
@@ -69,6 +70,14 @@ bool PlantShootListener41(Plant* listener,Plant* emitter)
 }
 }
 bool GiveNativeSourceFumePotBuff41(Plant*p){return p&&PlantShootWorld41(p->mBoard)&&FumePotEvent41(p);}
+bool OnNativeSourcePortalSniperShootEvent986_41(Plant*listener,Plant*emitter){
+ const auto*shot=GetNativePlantData(emitter);auto*d=GetNativePlantData(listener);
+ if(!d||d->kind!=986||!FusionUsesSource41Plant(986)||!shot||shot->kind==986||!SourcePot41SniperKind(shot->kind))return true;
+ NativePlant41Key key;if(!TryBindNativePlant41(listener,key)||listener->mDead)return true;
+ d->sourceAttributeCount41=std::bit_cast<int32_t>(uint32_t(d->sourceAttributeCount41)+1u);
+ if(d->sourceAttributeCount41==8){d->sourceAttributeCount41=0;d->batchMode=25;if(d->shootSeconds<0)(void)BeginNativeShooterShot(listener,*FindSourceSniper41Timing(986));}return true;
+}
+
 bool RegisterNativeSourcePlantShootListener41(Plant*p)
 {
  const auto*d=GetNativePlantData(p);if(!d||!SourcePot41EventListenerKind(d->kind)||!FusionUsesSource41Plant(d->kind))return false;
@@ -98,7 +107,7 @@ bool NativeSourcePlantShootEvent5Bindings41(Board*b)
   // Ordinary SnowGatlingPuff908 and UltimateSnowGatlingPuff987 have no
   // Event5 subscription. RogueShooting.SnowGatlingPuff is a separate,
   // mode-scoped component outside this accepted source world profile.
-  switch(d->kind){case 986:case 1150:return false;default:break;}
+  if((d->kind==986&&!FusionUsesSource41Plant(986))||(d->kind==1150&&!FusionUsesSource41Plant(1150)))return false;
   if((d->kind==1056||d->kind==1178||d->kind==1059)&&!FusionUsesSource41Plant(d->kind))return false;
   if(!SourcePot41EventListenerKind(d->kind))continue;if(!FusionUsesSource41Plant(d->kind))return false;
   const auto ref=PlantShootRef41(p);bool subscribed=false;

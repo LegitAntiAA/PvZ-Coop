@@ -37,7 +37,6 @@
 namespace LawnFusion
 {
 #include "FusionSourceTowerMenu41.inc"
-#include "FusionSourceTowerMenu41.inc"
 bool NativeFieldToggleAvailable277(const Board* board)
 {return IsNativeFusionBoard(board)&&board->mBackground==BACKGROUND_1_DAY;}
 void UpdateNativeFieldButton(Board* board)

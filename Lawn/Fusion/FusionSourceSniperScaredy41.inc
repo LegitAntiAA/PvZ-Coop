@@ -22,7 +22,7 @@ bool SourceSniperScaredyNear41(Plant* p,bool& near)
     }
     near=false;return true;
 }
-void SourceSniperShoot41(Plant*,bool parentAnimShoot);
+void SourceSniperShoot41(Plant*,bool parentAnimShoot=true,bool parentShoot1Only=false);
 bool AdvanceSourceSniperTimeline41(Plant* p,float dt)
 {
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;
