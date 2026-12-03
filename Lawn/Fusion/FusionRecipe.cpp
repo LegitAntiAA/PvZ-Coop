@@ -67,6 +67,7 @@ const FusionRecipe kRecipes[] =
     {1, 17, 1419}, // Fusion4.1 source acquisition
     {1, 18, 1304}, // Fusion4.1 source acquisition
     {1, 22, 1348}, // Fusion4.1 source acquisition
+    {1, 23, 1307}, // Fusion4.1 source acquisition
     {1, 25, 1154}, // SunFlower + Magnetshroom -> SunMagnet
     {1, 26, 1111}, // SunFlower + Cabbagepult -> SunCabbage
     {1, 31, 1187}, // SunFlower + Marigold -> SilverSunflower
@@ -484,6 +485,7 @@ const FusionRecipe kRecipes[] =
     {22, 999, 5000}, // Fusion4.1 source acquisition
     {22, 1168, 1471}, // Fusion4.1 source acquisition
     {23, 0, 1412}, // Reviewed Fusion4.1 acquisition
+    {23, 1, 1307}, // Fusion4.1 source acquisition
     {23, 3, 1257}, // Fusion4.1 source acquisition
     {23, 7, 1356}, // Fusion4.1 source acquisition
     {23, 8, 1365}, // Fusion4.1 source acquisition

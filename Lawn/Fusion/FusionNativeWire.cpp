@@ -1235,6 +1235,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1307){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==236){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceThreePeaterLeaf41Kind(v.kind)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1372){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}

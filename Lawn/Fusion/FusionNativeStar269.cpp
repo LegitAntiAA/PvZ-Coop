@@ -1,3 +1,5 @@
+#include "FusionNativeSunStar1307_41.h"
+#include "FusionPlantTags41.h"
 #include "FusionNativeSeaLantern267.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeAttributeClock41.h"
@@ -73,7 +75,7 @@ Zombie* SourceStarAcquire41(Plant* p)
 bool SourceStarEmit41(Plant* plant,size_t index,bool scaredy=false)
 {
     if(GetNativePlantData(plant)->kind==1457)return SourceIceStarEmit41(plant,index);
-    const auto*d=GetNativePlantData(plant);const auto*profile=FindSourceStar41(d->kind);const auto*stats=FusionFindPlant(d->kind);auto*b=plant->mBoard;
+    const auto*d=GetNativePlantData(plant);const SourceStar41Profile solar{1307,39};const auto*profile=d->kind==1307?&solar:FindSourceStar41(d->kind);const auto*stats=FusionFindPlant(d->kind);auto*b=plant->mBoard;
     const uint16_t payload=d->kind==1081?(StarLight41(plant)>0?40:39):profile?profile->projectile:0xffff;
     if(!profile||!stats||!NativeSourceDamage41WorldSupported(b)||index>=5||!EnsureNativeProjectileVisuals(b,payload)||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return false;
     for(uint16_t sound:{3,4})if(!LawnNet::NetSourceSound284Ready(plant->mApp,sound))return false;
@@ -311,6 +313,7 @@ bool ConvertNativeSourceTorchStar41(Plant*t,Projectile*p)
     LawnNet::NetPlaySourceSound284(t->mApp,61,.5f,1);p->Die();return true;
 }
 
+#include "FusionSourceSunStar1307_41.inc"
 bool NativeSourceStar41WorldSupported(const Board* b)
 {const auto*c=GetNativeContext(b);return NativeSourceDamage41WorldSupported(b)&&c&&c->sourceCampaign41Enabled&&FusionCampaign41OrdinaryActorMode(c->sourceCampaign41Key.mode)&&c->adventure.enabled&&!c->adventureTeardown;}
 Zombie* FindNativeSourceStarTarget41(Plant*p){return p&&Playing(p)&&NativeSourceStar41WorldSupported(p->mBoard)?SourceStarAcquire41(p):nullptr;}

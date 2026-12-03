@@ -1,3 +1,4 @@
+#include "FusionNativeSunStar1307_41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeUltimateCannon915_41.h"
 #include "FusionNativeUltimateMelon964_41.h"
@@ -1099,6 +1100,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 IsNativeGlovePlantReserved(board,plant,-1)) return false;
             if(IsNativeSourceTowerCommand41(command.action))return ApplyNativeSourceTowerCommand41(plant,command.action);
             return command.action==FusionCommandKind::MoneyPlant?TryNativeMoneyPlantAction(plant,slot):
+                IsNativeSourceSunStar1307_41(plant)?ActivateNativeSourceSunStar1307_41(plant):
                 SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)?ActivateNativeSourceCornFume41(plant):
                 data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):

@@ -58,6 +58,7 @@ inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
     if((from==1347||from==979)&&k==0)return true;
     if(from==312&&(k==261||k==262))return true;
     if(from==309&&k==240)return true;
+    if(from==1307&&k==39)return true;
     if(from==235&&(k==130||k==131))return true;
     if(from==1208&&k==114)return true;
     if(k==59&&FindSourceThrowerEmission41(uint16_t(from)))return true;

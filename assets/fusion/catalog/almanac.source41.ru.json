@@ -3794,6 +3794,14 @@
       "sourceFieldsSha256": "17c17098de0972d4eb97835087444dd132b8263f0712d706261e410bb016052c"
     },
     {
+      "id": 1307,
+      "name": "Солнечная звезда",
+      "introduce": "«Я Солнечная звезда, а не Солнечная пятипалка! Не путайте нас!» Солнечная звезда всегда пытается объяснить, чем отличается от Солнечной пятипалки, но друзей-растений это не волнует. Поддерживают её только зомби: по их мнению, пальцы грызть гораздо неприятнее, чем фрукты.",
+      "info": "Нажмите на Солнечную звезду, чтобы превратить часть своего солнца в пять звёзд!\n\nУрон: 100 × 5\nОсобенности:\n• При нажатии тратит 25 солнца и выпускает пять звёзд по 100 урона в пяти направлениях.\n• В звёздной тыкве автоматически тратит солнце и стреляет каждые 0,35 секунды.",
+      "cost": "Скрещивание: Подсолнух + Звездофрукт",
+      "sourceFieldsSha256": "3929d6a092624ac074c58f269be658968791664645166d4918b0bfa8674cee22"
+    },
+    {
       "id": 1308,
       "name": "Solar Flare",
       "info": "Solar Flare can convert both zombies AND plants into sun!\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Returns 25 Sun for every zombie hit.\n<color=black>•</color> Also deals 1800 damage to all plants in her lane. Each affected plant drops 50 Sun and boosts Solar Flare's damage by 500. If a plant would be destroyed, it has a 1/3 chance to survive with 1 HP remaining.</color>",
