@@ -6,6 +6,7 @@ namespace LawnFusion {
 bool IsNativeSourceWallNut41(const Plant*);
 bool InitializeNativeSourceWallNut41(Plant*);
 bool UpdateNativeSourceWallNut41(Plant*);
+bool StepNativeSourceWallNutFixed41(Plant*);
 bool CanActivateNativeSourceWallNut41(const Plant*);
 bool ActivateNativeSourceWallNut41(Plant*);
 bool TryNativeSourceWallNutDamage41(Plant*,int raw,int sourceType);

@@ -1,3 +1,4 @@
+#include "FusionNativeMagnetNut1279_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeCattailLour926_41.h"
@@ -207,6 +208,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     RemoveNativeSourcePudding218_41(plant);
     RemoveNativeSourceGoldTorch932_41(plant);
     RemoveNativeSourceSquashRemainder41(plant);
+    RemoveNativeSourceMagnetNut1279_41(plant);
     RemoveNativeSourceMagnetNut5008_41(plant);
     RemoveNativeSourceCaltropPot1372_41(plant);
     RemoveNativeSourceCornCaltrop1337_41(plant);

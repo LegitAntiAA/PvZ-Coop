@@ -94,7 +94,7 @@ inline bool NativeStar269ProjectileStateValid(uint16_t kind,uint8_t way,const Na
     if(!FusionStar269ProjectileClass(kind)||!s.instanceToken||((s.ownerId==0)!=(s.ownerToken==0))||
        ((s.targetZombieId==0)!=(s.targetZombieToken==0))||!std::isfinite(s.elapsed)||s.elapsed<0||s.elapsed>(kind==243?20.02f:6.02f)||
        (s.sourceIceSpiral41&&kind!=243)||
-       !std::isfinite(s.angularSpeed)||s.angularSpeed< -6||s.angularSpeed> -3||!std::isfinite(s.angle)||s.angle< -50||s.angle>6.283186f||
+       !std::isfinite(s.angularSpeed)||s.angularSpeed< -6||s.angularSpeed> -3||!std::isfinite(s.angle)||(!source41&&(s.angle< -50||s.angle>6.283186f))||
        !std::isfinite(s.trackSpeed)||(source41?(kind==249?(s.trackSpeed!=8&&s.trackSpeed!=12&&s.trackSpeed!=16):kind==144||kind==104?(s.trackSpeed!=5&&s.trackSpeed!=7.5f&&s.trackSpeed!=8&&s.trackSpeed!=10&&s.trackSpeed!=12&&s.trackSpeed!=16):SourceUltimateStarClass41(kind)?(s.trackSpeed!=8&&s.trackSpeed!=11&&s.trackSpeed!=12&&s.trackSpeed!=16&&s.trackSpeed!=16.5f&&s.trackSpeed!=22):(s.trackSpeed!=5&&s.trackSpeed!=7.5f&&s.trackSpeed!=10)):(kind==49?(s.trackSpeed!=8&&s.trackSpeed!=16):(s.trackSpeed!=5&&s.trackSpeed!=10)))||
        !std::isfinite(s.targetX)||!std::isfinite(s.targetY)||std::abs(s.targetX)>40||std::abs(s.targetY)>40)return false;
     if(s.ownerId)return way==10&&s.accelerated&&!s.colliderEnabled&&s.ownerSlot<240;

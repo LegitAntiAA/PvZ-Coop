@@ -1,3 +1,4 @@
+#include "FusionSourceMagnetNut1279_41State.h"
 #include "FusionSourceDeathChomper956_41Rules.h"
 #include "FusionSourceUltimateMagnet944_41Rules.h"
 #include "FusionSourceUltimateCattail958_41Rules.h"
@@ -404,6 +405,7 @@ struct NativePlantData
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
     SourceSquashTail4State41 sourceSquashTail4_41;
+    SourceMagnetNut1279State41 sourceMagnetNut1279_41;
     SourceMagnetNutState5008_41 sourceMagnetNut5008_41;
     SourceUmbrellaSquash1495State41 sourceUmbrellaSquash1495_41;
     SourceFumeSquash1498State41 sourceFumeSquash1498_41;
@@ -457,6 +459,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
     if(!SourceMelonScaredy1500FieldsValid41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceMelonScaredy1500_41))return false;
     if(!SourceThreeMine1240Fields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceThreeMine1240_41))return false;
     if(!SourceTreasure1296Fields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceTreasureMine1296_41))return false;
+    if(FusionUsesSource41Plant(data.kind)&&data.kind==1279){if(data.sourceMagnetNut1279_41.ready?!SourceMagnetNut1279Valid41(data.sourceMagnetNut1279_41):!SourceMagnetNut1279Fresh41(data.sourceMagnetNut1279_41))return false;}else if(!SourceMagnetNut1279Fresh41(data.sourceMagnetNut1279_41))return false;
     if(!SourceVisualPlantPairFields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceVisualPlantPair41))return false;
     if(!SourcePumpinerChestFields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourcePumpinerChest41))return false;
     if(!SourceCactus4_41FieldsValid(data.kind,FusionUsesSource41Plant(data.kind),data.sourceCactus4_41))return false;
@@ -1170,6 +1173,7 @@ struct NativeProjectileData
     int32_t sourceShootingLevel111_41=0; // Shared actual Bullet.shootingLevel(+FC): first111; also141/222. No duplicate semantic field.
     uint8_t sourceBulletStatus41=0; // Actual BulletStatus; independent of movingWay/team.
     uint8_t sourceMovingWay41=0; // Actual BulletMoveWay0..17, not native phase.
+    float sourceBaseAngle41=0; // Actual Bullet.angle130; Stars reuse their existing canonical angle.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
     float sourceLourTimer926_41=0; // Actual Bullet_lourCactus160, advances even after current manager changes.
     float sourceTrackSpeed41=5.f; // Actual Bullet.trackSpeed128; separate from normalSpeed and Star269's own state.
@@ -1206,6 +1210,7 @@ inline bool NativeProjectileSource41FieldsValidRaw(const NativeProjectileData& d
     if(d.sourceRevision41&&d.kind==257&&d.sourceTrackSpeed41!=10.f)return false;
     if(d.sourceAttributeCount41<0||((!d.sourceRevision41||d.kind!=97)&&d.sourceAttributeCount41))return false;
     if(bool(d.sourceTargetId41)!=bool(d.sourceTargetToken41)||((!d.sourceRevision41||!NativeProjectileHasSourceTarget41Fields(d))&&(d.sourceTargetId41||d.sourceTargetToken41)))return false;
+    if(!std::isfinite(d.sourceBaseAngle41)||((!d.sourceRevision41||!SourceActualBulletClass41(d.kind)||FusionStar269ProjectileClass(d.kind))&&d.sourceBaseAngle41!=0))return false;
     if(!std::isfinite(d.sourceNormalSpeed41)||(!d.sourceRevision41&&d.sourceNormalSpeed41!=6.f))return false;
     if((d.sourceParentId41==0)!=(d.sourceParentToken41==0)||(!d.sourceRevision41&&(d.sourceParentId41||d.sourceParentToken41)))return false;
     if(d.sourcePeaCabbageBounced41&&(!d.sourceRevision41||d.kind!=266))return false;
@@ -1237,7 +1242,7 @@ inline NativeProjectileData NativeSourceProjectileClass41Shape(const NativeProje
  if(!inheritedTorch)shape.lastTorchId=shape.lastTorchToken=0;
  // A real captured free manager can write normalSpeed0. Validate the class
  // on its factory-speed SHAPE only; no live field/mover reads this witness.
- if(d.sourceMovingWay41==5&&d.sourceNormalSpeed41==0.f)shape.sourceNormalSpeed41=d.kind==257?5.f:d.kind==209?12.f:d.kind==261?11.f:6.f;
+ if(d.sourceMovingWay41==5&&(d.sourceNormalSpeed41==0.f||d.sourceNormalSpeed41==6.f))shape.sourceNormalSpeed41=d.kind==257?5.f:d.kind==209?12.f:d.kind==261?11.f:6.f;
  if(d.kind!=98&&d.kind!=99)shape.goldAttracted=false;
  return shape;
 }

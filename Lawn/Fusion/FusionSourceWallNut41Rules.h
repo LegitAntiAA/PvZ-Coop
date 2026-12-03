@@ -3,7 +3,7 @@
 #include "FusionAttributeClock41Rules.h"
 #include "FusionShooterParent41Rules.h"
 namespace LawnFusion {
-inline bool SourceWallNut41Kind(uint16_t k){return k==307||k==905||k==963||k==968||k==969||k==1151;}
+inline bool SourceWallNut41Kind(uint16_t k){return k==307||k==905||k==963||k==968||k==969||k==1151||k==1279;}
 inline bool SourceWallNut41SpeedKind(uint16_t k){return k==5008||SourceWallNut41Kind(k)||k==1256||k==1261||k==1262||k==1215||k==1250||k==997||k==1293;}
 inline bool SourceWallNut41TargetKind(uint16_t k){return k==905||k==963||k==968||k==969;}
 inline bool SourceWallNut41JalaKind(uint16_t k){return k==968||k==969;}
@@ -24,12 +24,14 @@ inline const SourcePlantGraph41Profile* FindSourceWallNut41Profile(uint16_t kind
  static const uint8_t indices[]={0,1,2};
  static const FusionSourceGraph313Layer layer307={0,indices,3,nullptr,0,false},layer905={0,indices,2,nullptr,0,false},layerJala={0,indices,1,nullptr,0,false};
  static const FusionSourceGraph313 graph307={307,sun,3,&layer307,1},graph905={905,sun,2,&layer905,1},graph968={968,jala,1,&layerJala,1},graph969={969,jala,1,&layerJala,1};
+ static const FusionSourceGraph313 graph1279={1279,jala,1,&layerJala,1};
  static const SourceAttackPhase41 phases[]={SourceAttackPhase41::ShooterEmpty,SourceAttackPhase41::ShooterShoot,SourceAttackPhase41::GatlingShooting};
  static const SourcePlantGraph41Profile a=[](){SourcePlantGraph41Profile p{&graph307,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
  static const SourcePlantGraph41Profile b=[](){SourcePlantGraph41Profile p{&graph905,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
  static const SourcePlantGraph41Profile c=[](){SourcePlantGraph41Profile p{&graph968,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
  static const SourcePlantGraph41Profile d=[](){SourcePlantGraph41Profile p{&graph969,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
- return kind==307?&a:(kind==905||kind==963||kind==1151)?&b:kind==968?&c:&d;
+ static const SourcePlantGraph41Profile magnet=[](){SourcePlantGraph41Profile p{&graph1279,phases};p.readParameters=ReadNativeSourceWallNut41Parameters;return p;}();
+ return kind==1279?&magnet:kind==307?&a:(kind==905||kind==963||kind==1151)?&b:kind==968?&c:&d;
 }
 inline bool SourceWallNut41AttackValid(uint16_t kind,const SourcePlantAttack41State&s,uint32_t events)
 {

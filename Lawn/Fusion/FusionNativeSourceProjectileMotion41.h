@@ -14,6 +14,9 @@ bool RedirectNativeSourceBulletByGold41(Projectile*,int actualRow);
 // class/raw/report/parent/rotation/velocity; the caller owns its speed0 writer.
 bool CanSetNativeSourceBulletFree41(const Projectile*);
 bool SetNativeSourceBulletFree41(Projectile*);
+// Actual Bullet.angle130, distinct from Transform rotation.
+bool GetNativeSourceBulletAngle41(const Projectile*,float&);
+bool SetNativeSourceBulletAngle41(Projectile*,float);
 // Pudding56ED70: real way6/7 ->0, otherwise6; acceleration=zero.
 bool RedirectNativeSourceBulletByPudding41(Projectile*,int actualRow,uint16_t torchId,uint32_t torchToken);
 bool TryReadNativeSourceBulletTeam41(const Projectile*,int& actualTeam);

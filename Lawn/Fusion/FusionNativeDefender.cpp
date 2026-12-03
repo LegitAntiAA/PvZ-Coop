@@ -1,3 +1,5 @@
+#include "FusionNativeSourceProjectileMotion41.h"
+#include "FusionNativeMagnetNut1279_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionSourceSetPlant41Data.h"
@@ -593,6 +595,7 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
 #include "FusionSourceApple223_41.inc"
 #include "FusionSourceSuperMachineNut1151_41.inc"
 #include "FusionSourceWallNut41.inc"
+#include "FusionSourceMagnetNut1279_41.inc"
 #include "FusionSourceWallNutWeapons41.inc"
 #include "FusionSourceTemporalWallNut41.inc"
 #include "FusionSourceElementWallNut41.inc"

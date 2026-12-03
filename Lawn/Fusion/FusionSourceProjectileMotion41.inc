@@ -138,6 +138,16 @@ bool ApplyNativeSourceRuntimePhysicalImpact41(Projectile*p,Zombie*z)
  if(d->kind==233)return ApplyNativeSourceBlackJackbox233Hit41(p,z?z->mRow:p->mRow);
  return false;
 }
+bool GetNativeSourceBulletAngle41(const Projectile*p,float&angle)
+{
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||!SourceActualBulletClass41(d->kind))return false;
+ if(FusionStar269ProjectileClass(d->kind)){const auto*s=GetNativeStar269ProjectileState(p);if(!s)return false;angle=s->angle;}else angle=d->sourceBaseAngle41;return std::isfinite(angle);
+}
+bool SetNativeSourceBulletAngle41(Projectile*p,float angle)
+{
+ float prior=0;if(!p||!p->mApp||p->mApp->NetIsClient()||!std::isfinite(angle)||!GetNativeSourceBulletAngle41(p,prior))return false;
+ auto*d=GetNativeProjectileData(p);if(FusionStar269ProjectileClass(d->kind)){auto*s=EditNativeStar269ProjectileState(p);if(!s)return false;s->angle=angle;}else d->sourceBaseAngle41=angle;return true;
+}
 bool CanSetNativeSourceBulletFree41(const Projectile*p)
 {
  if(!CanAttractNativeSourceBullet41(p))return false;const auto*d=GetNativeProjectileData(p);if(d->sourceMovingWay41!=0&&d->sourceMovingWay41!=2)return false;

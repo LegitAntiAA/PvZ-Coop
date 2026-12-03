@@ -3925,6 +3925,14 @@
       "sourceFieldsSha256": "5a2f45ab2c5cf22813469d35aded0f616c26a4c3a27bfe543600bb3954dee8d8"
     },
     {
+      "id": 1279,
+      "name": "Mag-nut",
+      "introduce": "<align=left><color=black>Everyone knows magnets attract metal, but Mag-nut? People wonder why he's no longer doing that. Mag-nut himself claims to prefer the security of a orbiting shield of projectiles over pulling nails and screws.</color>",
+      "info": "Mag-nut takes friendly projectiles and orbits them around himself.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>Attracts nearby plant straight-shooting projectiles, making them orbit at a radius of 1.5 tiles; can hold up to 100 projectiles at once, each lasting up to 20s.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Magnet-shroom</color>\n",
+      "sourceFieldsSha256": "146de98bbb5cef0f2aafc78ab97a32591c182a91c318efe495263fe27eb7c207"
+    },
+    {
       "id": 1280,
       "name": "Slice-pult",
       "info": "Slice-pult trades its splash damage for a smaller size, and its projectiles are twice as effective against shrunken zombies!\n\n<color=black>Damage: </color><color=#8B0000>80/3s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Melon slices no longer do splash damage but deal double the damage to shrunken zombies.</color>",

@@ -1,3 +1,4 @@
+#include "FusionNativeMagnetNut1279_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateMagnet944_41.h"
@@ -161,6 +162,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourcePuffSquash1370_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePuffSquash1370_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSquashRemainder41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSquashRemainder41(plant))plant->Die(255);return;}
     if(IsNativeSourceMagnetNut5008_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceMagnetNut5008_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceMagnetNut1279_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceMagnetNut1279_41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateExplodeCannon953_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateExplodeCannon953_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateCannon915_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateCannon915_41(plant))plant->Die(255);return;}
@@ -444,6 +446,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePuffSquash1370_41(plant))return;
     if(UpdateNativeSourceSquashRemainder41(plant))return;
     if(UpdateNativeSourceMagnetNut5008_41(plant))return;
+    if(UpdateNativeSourceMagnetNut1279_41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceUltimateExplodeCannon953_41(plant))return;
     if(UpdateNativeSourceUltimateCannon915_41(plant))return;
