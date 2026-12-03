@@ -891,7 +891,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==986){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<8;}
-    if(FusionUsesSource41Plant(d.kind)&&d.kind==223){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=4000;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==223){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=5&&c.maximum==-1&&c.last>=0&&c.last<=5&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=4000;}
     if(FusionUsesSource41Plant(d.kind)&&SourcePumpinerChest41Kind(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1296){const auto&c=d.sourceAttribute41;return neutral&&d.sourceAttributeCount41>=0&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1240){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&SourceAttributeClock41Valid(c)&&c.maximum==-1&&!c.completionPending&&!c.revision&&c.remaining>=0&&c.remaining<=15&&c.last>=0&&c.last<=15&&(d.sourceAttack41.timeline.ready?c.ready:!c.ready&&!c.remaining&&!c.last);}
