@@ -13,7 +13,7 @@ bool SourceFloatingSpore41Impact(Projectile*p,Zombie*z)
  if(z&&!CanApplyNativeSourceProjectileDamage41(p,z,0,call.raw,call.report,false))return true;
  if(z)(void)ApplyNativeSourceProjectileDamage41(p,z,0,call.raw,call.report,false);if(!call.Same())return true;
  // Bullet263 uses actual Bullet_puff script (source prefab GUID347da017...); Type0, PS17, sound, Die.
- call.app->AddTodParticle(call.x,call.y,call.order,PARTICLE_PUFF_SPLAT);LawnNet::NetBroadcastParticle(call.app,call.x,call.y,call.order,PARTICLE_PUFF_SPLAT);
+ (void)SpawnNativeSourceEffect269(call.b,17,call.x,call.y,call.order,true); // Exact source PuffSplat17, using its finite existing wire mapping.
  if((z=call.Z(true))){FusionSource41ArmorFacts armor;FusionSource41ImpactSoundPlan sound;
   if(QueryNativeSource41ArmorFacts(z,armor)&&TryPlanGarlic177ImpactSound41(GetNativeFusionZombieKind(z),armor,sound))for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(call.app,uint16_t(sound.first[i]+RandRangeInt(0,sound.count[i]-1)),.5f,1.f);
  }else LawnNet::NetPlaySourceSound284(call.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
@@ -50,7 +50,7 @@ bool SourceFloatingSpore41Collision(Projectile*p)
 }
 Projectile* EmitNativeSourceFloatingSpore41(Plant*p,float x,float y,int raw)
 {
- const auto*d=GetNativePlantData(p);if(!d||d->kind!=1492||!FusionUsesSource41Plant(1492)||!Live(p)||raw<0||!EnsureNativeProjectileVisuals(p->mBoard,263))return nullptr;
+ const auto*d=GetNativePlantData(p);if(!d||d->kind!=1492||!FusionUsesSource41Plant(1492)||!Live(p)||raw<0||!EnsureNativeProjectileVisuals(p->mBoard,263)||!EnsureNativeSourceEffect269(p->mBoard,17))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_PEA);if(!q)return nullptr;
  const float py=float(GetNativeFusionPixelsY(p->mBoard));q->mMotionType=MOTION_LOBBED;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=0;
  q->mVelX=0;q->mVelY=1.2f*py*.01f;q->mAccZ=8.5f*py*.0001f;q->mVelZ=0;q->mRotation=q->mRotationSpeed=0;q->mShadowY=y;q->mX=int(q->mPosX);q->mY=int(q->mPosY);
