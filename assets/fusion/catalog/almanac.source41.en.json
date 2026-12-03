@@ -4901,6 +4901,14 @@
       "sourceFieldsSha256": "cb173499c86fa01059085a739035b4978f76aef02d4c2c40c25c569de5d954e1"
     },
     {
+      "id": 1410,
+      "name": "Pumpkin Chest",
+      "introduce": "<align=left><color=black>Pumpkin Chest is the ideal storage for plant seeds. During Halloween, every household prepares candy for visitors, and this pumpkin has become the perfect container. It has large capacity, solid quality, and a festive appearance, making it very popular. As for whether it secretly steals snacks when no one is watching… who knows.</color>",
+      "info": "Pumpkin Chest can store plant seed packets for you.\n\n<color=black>Toughness: </color><color=#8B0000>8000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Can store plant seed packets dropped on the field and retrieve them by clicking.\n<color=black>•</color> Seed packets are not retained when the Chest dies or when moving to the next round.\n<color=black>•</color> Has 27 slots. Stack limits per plant quality:\n\t-Base plants: 32\n\t-Basic fusions: 16\n\t-Advanced fusions: 8\n\t-Common Odyssey: 4\n\t-Epic Odyssey: 2\n\t-Legendary: 1\n<color=black>•</color> In Odyssey gacha mode, has 54 slots and all stack limits are 64.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pumpkin > Pumpkin (full HP)</color>\n",
+      "sourceFieldsSha256": "223cd70c475139ce4ca5f8303c728507beb4dab8732d0181330c56d152d0f08b"
+    },
+    {
       "id": 1411,
       "name": "Debris-pult",
       "introduce": "<align=left><color=black>Debris-pult is especially skilled at attaching other projectiles behind butter, launching surprise attacks against zombies who underestimate butter-based strikes. He also uses this technique to \"borrow\" teammates' lunches.</color>",
@@ -5683,6 +5691,14 @@
       "info": "Fires even stronger polar ice peas that ricochet.\n\n<color=#4A2900>Usage Condition: Odyssey Mode | <color=blue>Replaces Cryomancer Pea when the <color=#001355>\"Coldsnap Blessing I\"</color> Modifier is active</color></color>\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Uses a Magic Leveling system based on the <color=#2B2B2B>\"Coldsnap Blessing\"</color> modifiers you have.\n<color=black>  •</color> Level 1: Active when the <color=#2B2B2B>\"Coldsnap Blessing I\"</color> modifier is enabled. Damage ×6, 6 Ricochets\n<color=black>  •</color> Level 2: Active when the <color=#2B2B2B>\"Coldsnap Blessing II\"</color> modifier is enabled. Damage ×10, 8 Ricochets\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. SP Cryomancer Pea: Everytime Cryomancer Pea's projectile ricochets, its damage increases by 10%. At Level 2, ricochet amount ×3\n2. SP Cryomancer Pea: Cryomancer Pea's projectiles now prioritize targetting bosses with the highest HP when ricocheting. At Level 2, zombies hit by ricocheting projectiles take +10% extra damage</color>",
       "cost": "",
       "sourceFieldsSha256": "a307d20dff61f133552e8283373f8fb875af7d23669d43188859e1f16ebbe609"
+    },
+    {
+      "id": 5002,
+      "name": "Ender Pumpkin Chest",
+      "introduce": "<align=left><color=black>\"WARNING: Do NOT place an Ender Pumpkin Chest inside of another Ender Pumpkin Chest. Doing so could lead to unexpected recursive paradoxes or chaotic space-time anomalies.\"\nThat is what every Ender Pumpkin Chest always says. In reality, they just don't want to deal with the resulting nausea.</color>",
+      "info": "Automatically stores nearby cards and shares storage across any location.\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>16000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Anti-crush, damage received is capped at 1000 per hit.\n<color=black>•</color> Retains all features of Pumpkin Chest. Automatically stores plant cards within a 3.7-tile radius, gaining 1000 shield HP upon each storage and losing 1000 shield upon retrieval.\n<color=black>•</color> All Ender Pumpkin Chests share a single, independent storage space that can be accessed from each other.\n<color=black>•</color> Gains the ability to transform regular Pumpkins on its tile into Ender Pumpkins after obtaining both its Modifiers.\n<color=black>•</color> Spawns with a random Odyssey plant inside of it while playing Gacha modes.\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Ender Pumpkin Chest: Can store metal objects dropped and uses them to heal Giga Mecha-nuts; prioritizing the one with the lowest HP first\n2. Ender Pumpkin Chest: The stack limit for each individual slot is now doubled for all Pumpkin Chests | Ender Pumpkin: Main ability enabled</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Pumpkin Chest + Chrono-nut</color>\n",
+      "sourceFieldsSha256": "0d1b84a1cbeb0cadb4181ef0a389dbe8fdfb10b86a15cca2849e3da7f2b70880"
     },
     {
       "id": 5003,

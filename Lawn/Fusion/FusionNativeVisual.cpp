@@ -64,6 +64,7 @@
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeGeneratedLobber41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativePumpinerChest41.h"
 #include "FusionNativeTreasureMine1296_41.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeVisual.h"
@@ -408,6 +409,8 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{5002,"plant-source41-5002","portrait-source41-5002"},
+PlantPackage{1410,"plant-source41-1410","portrait-source41-1410"},
 PlantPackage{986,"plant-source41-986","portrait-source41-986"},
 PlantPackage{223,"plant-source41-223","portrait-source41-223"},
 PlantPackage{1240,"plant-source41-1240","portrait-source41-1240"},
@@ -3815,6 +3818,9 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 main,flash;if(!GetNativeSourceTreasureMine1296Pose41(plant,main,flash))return false;
         out.baseState=main.state;out.baseSeconds=main.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();if(main.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{main.outgoing,main.outgoingSeconds,main.incomingWeight};
         if(flash.state||flash.outgoing){FusionAnimationDrawOptions::ExtraState layer{flash.state?flash.state:flash.outgoing,flash.state?flash.seconds:flash.outgoingSeconds,1,1};if(!flash.state)layer.weight*=1-flash.incomingWeight;else if(!flash.outgoing)layer.weight*=flash.incomingWeight;else layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{flash.outgoing,flash.outgoingSeconds,flash.incomingWeight};out.options.extraStates.push_back(std::move(layer));}
+    }
+    if(FusionUsesSource41Plant(data->kind)&&SourcePumpinerChest41Kind(data->kind)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 pose;if(!GetNativeSourcePumpinerChestPose41(plant,pose))return false;out.baseState=pose.state;out.baseSeconds=pose.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
     }
     if(IsNativeSourceKelpCore41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 main,grab;if(!GetNativeSourceKelpCorePose41(plant,main,grab))return false;

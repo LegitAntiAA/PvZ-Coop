@@ -1,4 +1,5 @@
 #include "FusionNativeDroppedCards269.h"
+#include "FusionNativePumpinerChest41.h"
 #include "FusionBasePlantRules.h"
 #include "FusionNativeRemainingPlants269.h"
 #include "FusionNative.h"
@@ -107,6 +108,7 @@ bool UpdateNativeDroppedCard269(Coin* c,bool tutorial)
      const float sourceY=2.3f-(c->mPosY+35-float(c->mBoard->GridToPixelY(0,0)+50))/py;
      if(sourceY<d->sourceMinY41)d->landed=true; // Source strict comparison; no position clamp.
     }
+    else if(d->sourceMovingWay41==2){} // Actual DroppedCard.Update has no PositionUpdate for2.
     else if(!d->landed)
     {c->mVelY+=float(9.8*GetNativeFusionPixelsY(c->mBoard)*.0001);c->mPosX+=c->mVelX;c->mPosY+=c->mVelY;
      if(c->mPosY>c->mGroundY){c->mPosY=float(c->mGroundY);d->landed=true;}
@@ -144,11 +146,18 @@ bool HandleNativeDroppedCard269Command(Board* b,int slot,NativeDroppedCard269Act
     {auto* cursor=Cursor(b,slot);if(d->heldSlot!=255||GetNativeEquipmentClaimedBy(b,slot)||GetNativeFertilize269ClaimedBy(b,slot)||ctx->gloveHolds[slot].plantId||GetNativeDroppedCard269Held(b,slot)||!cursor||cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
      d->heldSlot=uint8_t(slot);d->landed=true;c->mHitGround=true;HoldCursor(b,slot,c);return true;}
     if(d->heldSlot!=slot)return false;
+    if(action==NativeDroppedCard269Action::Plant&&b->IsValidGridCell(command.column,command.row)){
+      auto*app=b->mApp;const auto lifetime=GetNativeContextLifetimeSerial41(b);const auto epoch=ctx->epoch;const uint32_t uid=b->mCoins.DataArrayGetID(c),token=d->instanceToken;
+      if(StoreNativeSourcePumpinerChestAt41(b,command.column,command.row,c)){
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=lifetime)return true;ctx=GetNativeContext(b);if(!ctx||ctx->epoch!=epoch)return true;c=b->mCoins.DataArrayTryToGet(uid);d=EditNativeDroppedCard269Data(c);
+        if(!c||!d||d->instanceToken!=token)return true;++c->mTimesDropped;d->heldSlot=255;ClearCursor(b,slot,c);if(c->mTimesDropped>=(NativeDroppedCard269Puff41(d->kind)?3:1))c->Die();return true;
+      }
+    }
     if(action!=NativeDroppedCard269Action::Plant||command.targetId>65535||!b->IsValidGridCell(command.column,command.row)||!b->CanTakeSunMoney(d->cost))return false;
     const int price=d->cost;NativePlantData incoming;incoming.kind=d->kind;incoming.owner=uint8_t(slot);incoming.packetId=0;incoming.randomOrigin=0;
     auto* made=TryPlaceNativeFusionPlant(b,command.column,command.row,incoming,uint16_t(command.targetId),slot,command.targetToken);
     if(!made)return false;b->TakeSunMoney(price);++c->mTimesDropped;d->heldSlot=255;ClearCursor(b,slot,c);
-    if(c->mTimesDropped>=(IsFusionSourcePuffKind(d->kind)?3:1))c->Die();return true;
+    if(c->mTimesDropped>=(NativeDroppedCard269Puff41(d->kind)?3:1))c->Die();return true;
 }
 void CancelNativeDroppedCard269(Board* b,int slot)
 {if(!Host(b)||slot<0||slot>=4)return;if(auto* c=GetNativeDroppedCard269Held(b,slot)){EditNativeDroppedCard269Data(c)->heldSlot=255;ClearCursor(b,slot,c);}}

@@ -16,6 +16,7 @@
 #include "FusionNativeBasePlants.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativeReactive41.h"
+#include "FusionNativePumpinerChest41.h"
 #include "FusionNativeGoldScaryPot220_41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
@@ -1098,6 +1099,8 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
     NativeContext* context = GetNativeContext(board);
     if (!context || !Host(board) || command.epoch != context->epoch ||
         !Active(context->selection.State(), slot)) return false;
+    if(command.action==FusionCommandKind::SourceChestOpen41||command.action==FusionCommandKind::SourceChestTake41||command.action==FusionCommandKind::SourceChestClose41)return HandleNativeSourcePumpinerChestCommand41(board,slot,command);
+    if(context->sourcePumpinerChestOpen41.owner.id)return false; // Actual modal pause rejects unrelated gameplay input.
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);
     if(command.action==FusionCommandKind::SourceHammerHit19_41||command.action==FusionCommandKind::SourceHammerType19_41)return HandleNativeSourceHammer19Command41(board,slot,command);
     if(command.action==FusionCommandKind::SourceNextWave45_41)return HandleNativeSourceNextWave45Command41(board,slot);

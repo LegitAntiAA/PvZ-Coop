@@ -535,6 +535,7 @@ const FusionRecipe kRecipes[] =
     {24, 21, 1088}, // Pumpkin + Cactus -> CactusPumpkin
     {24, 22, 1091}, // Pumpkin + Blower -> BlowerPumpkin
     {24, 23, 1089}, // Pumpkin + StarFruit -> StarPumpkin
+    {24, 24, 1410}, // Fusion4.1 source acquisition
     {24, 25, 1092}, // Pumpkin + Magnetshroom -> MagnetPumpkin
     {24, 29, 1323}, // Reviewed source4.1 shared passive-family acquisition
     {24, 32, 1352}, // Fusion4.1 source acquisition
@@ -1014,6 +1015,7 @@ const FusionRecipe kRecipes[] =
     {1213, 212, 1242}, // Fusion4.1 source acquisition
     {1213, 214, 1214}, // Fusion4.1 source acquisition
     {1213, 224, 1239}, // Fusion4.1 source acquisition
+    {1215, 1410, 5002}, // Fusion4.1 source acquisition
     {1217, 38, 1220}, // Fusion4.1 source acquisition
     {1218, 36, 1220}, // Fusion4.1 source acquisition
     {1219, 33, 1220}, // Fusion4.1 source acquisition
@@ -1056,6 +1058,7 @@ const FusionRecipe kRecipes[] =
     {1386, 0, 1387}, // Reviewed Fusion4.1 acquisition
     {1386, 1030, 1388}, // Reviewed Fusion4.1 acquisition
     {1387, 0, 1388}, // Reviewed Fusion4.1 acquisition
+    {1410, 1215, 5002}, // Fusion4.1 source acquisition
     {1420, 22, 998}, // Fusion4.1 source acquisition
     {1489, 214, 1491}, // Fusion4.1 source acquisition
     {1489, 224, 1490}, // Fusion4.1 source acquisition    {5006, 31, 5007}, // Fusion4.1 source acquisition

@@ -69,7 +69,7 @@ bool Playing(Board* b){return Current(b)&&!b->mPaused&&b->mApp->mGameScene==SCEN
 bool Active(Board* b,int slot)
 {const auto* c=GetNativeContext(b);if(!c||slot<0||slot>=4||!(c->selection.State().activeMask&(1u<<slot)))return false;
  return !b->mApp->NetActive()?slot==0:b->mApp->mNetManager&&b->mApp->mNetManager->GetPlayer(slot).mActive&&!b->mApp->mNetManager->GetPlayer(slot).mSpectator;}
-bool Invincible(const Plant* p){return NativeSourceThreeMine1240Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeStar269Invulnerable(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||NativeShooterBatchInvulnerable(p)||IsNativeIceShroom(p);}
+bool Invincible(const Plant* p){const auto*d=GetNativePlantData(p);if(d&&d->kind==5002&&FusionUsesSource41Plant(5002))return true;return NativeSourceThreeMine1240Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeStar269Invulnerable(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||NativeShooterBatchInvulnerable(p)||IsNativeIceShroom(p);}
 int Local(Board* b){return b->mApp->NetActive()?b->mApp->mNetManager->GetMySlot():0;}
 CursorObject* Cursor(Board* b,int slot){return slot==Local(b)?b->mCursorObject:slot>=0&&slot<4?b->mNetPlayerCursors[slot]:nullptr;}
 std::vector<uint32_t> Plants(Board* b)

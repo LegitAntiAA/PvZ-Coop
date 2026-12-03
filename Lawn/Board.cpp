@@ -1,6 +1,7 @@
 #include "Fusion/FusionNativePuffPlace41.h"
 #include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTower41.h"
+#include "Fusion/FusionNativePumpinerChest41.h"
 #include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeUltimateSword24441.h"
 #include "Fusion/FusionNativeWaterPlants267.h"
@@ -6726,6 +6727,7 @@ void Board::UpdateGameObjects()
     };
     LawnFusion::UpdateNativePlantDisables363(this);
     LawnFusion::UpdateNativeFurnaceAwards41(this,.01f);
+    LawnFusion::StepNativeSourcePumpinerChestWaits41(this);
     LawnFusion::UpdateNativeSourcePotBuffs41(this);
     LawnFusion::UpdateNativeSourceDelayedActions41(this);
     LawnFusion::UpdateNativeTravelBuffCooldown369(this);
@@ -10692,6 +10694,7 @@ void Board::DrawUITop(Graphics* g)
     LawnFusion::DrawNativeBossTools366(this,g);
     LawnFusion::DrawNativeTower41Menu(this,g);
     LawnFusion::DrawNativeSourceStarMission41(this,g);
+    LawnFusion::DrawNativeSourcePumpinerChest41(this,g);
 	/*{
 		__m256i value = _mm256_set1_epi32(0xFF000000);
 		__m256i trans_value = _mm256_set1_epi32(0);
@@ -11554,6 +11557,7 @@ bool Board::HandleHotbarKey(KeyCode theKey, bool theRepeat)
 //0x41B820
 void Board::KeyDown(KeyCode theKey)
 {
+    if(const auto*c=LawnFusion::GetNativeContext(this);c&&c->sourcePumpinerChestOpen41.owner.id){if(theKey==KEYCODE_ESCAPE)(void)LawnFusion::CloseNativeSourcePumpinerChestFromKey41(this);return;}
     if(theKey==KEYCODE_ESCAPE&&LawnFusion::CloseNativeTower41MenuFromKey(this))return;
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->OnKeyDown(theKey); return; }
 	if (LawnFusion::IsNativeFusionBoard(this))

@@ -5,11 +5,17 @@
 #include <string>
 #include "FusionCatalog.h"
 #include "FusionNativePlacement.h"
+#include "FusionPlantTags41.h"
 class Board;class Plant;class Coin;
 namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
 struct FusionCommand;
+inline bool NativeDroppedCard269Puff41(uint16_t kind){
+ if(!FusionUsesSource41Plant(kind))return IsFusionSourcePuffKind(kind);
+ for(const auto&t:Source41Generated::plantTags41)if(t.kind==kind)return (t.categoryMask&Source41Generated::Tag41_puffPlant)!=0;
+ return false;
+}
 struct NativeDroppedCard269Data
 {
     uint16_t kind=0xffff;
@@ -18,14 +24,15 @@ struct NativeDroppedCard269Data
     uint8_t heldSlot=255;
     bool landed=false,flashing=false;
     bool fallByBoss366=false;
+    bool sourceFromPumpiner41=false; // Actual DroppedCard.fromPumpiner(+100), independent of movingWay.
     uint8_t sourceMovingWay41=0;float sourceMinY41=0; // Actual DroppedCard.movingWay/minY;0 retains existing native carrier.
 };
 inline bool NativeDroppedCard269DataValid(const NativeDroppedCard269Data& d)
 {return d.instanceToken&&FusionFindPlant(d.kind)&&d.cost>=0&&d.cost<=1000000000&&(d.heldSlot==255||d.heldSlot<4)&&
-    (d.heldSlot==255||d.landed)&&(!d.fallByBoss366||d.heldSlot==255)&&d.sourceMovingWay41<=1&&std::isfinite(d.sourceMinY41)&&
-    (d.sourceMovingWay41?FusionUsesSource41Plant(d.kind)&&d.cost==0&&!d.fallByBoss366&&d.sourceMinY41>=-4&&d.sourceMinY41<=4:d.sourceMinY41==0);}
+    (d.heldSlot==255||d.landed)&&(!d.fallByBoss366||d.heldSlot==255)&&d.sourceMovingWay41<=2&&(!d.sourceFromPumpiner41||FusionUsesSource41Plant(d.kind))&&std::isfinite(d.sourceMinY41)&&
+    (d.sourceMovingWay41?FusionUsesSource41Plant(d.kind)&&d.cost==0&&(d.sourceMovingWay41!=1||!d.fallByBoss366)&&(d.sourceMovingWay41!=2||d.sourceFromPumpiner41)&&d.sourceMinY41>=-4&&d.sourceMinY41<=4:d.sourceMinY41==0);}
 inline bool NativeDroppedCard269CoinStateValid(const NativeDroppedCard269Data& d,int age,int uses,int flash)
-{return NativeDroppedCard269DataValid(d)&&age>=0&&uses>=0&&uses<(IsFusionSourcePuffKind(d.kind)?3:1)&&flash>=0&&flash<=age&&
+{return NativeDroppedCard269DataValid(d)&&age>=0&&uses>=0&&uses<(NativeDroppedCard269Puff41(d.kind)?3:1)&&flash>=0&&flash<=age&&
     (d.flashing?(age>1000&&flash>0):flash==0);}
 // Root stores metadata by actual Coin full generation in NativeContext/FNS.
 // No allocation/RNG from a client getter; host create binds that generation.

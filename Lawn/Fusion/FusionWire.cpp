@@ -269,6 +269,8 @@ bool ValidCommand(const FusionCommand& command)
     case FusionCommandKind::SourceMissionSubmit41:return !command.sourceId&&!command.sourceToken;
     case FusionCommandKind::BossTrophy366:return command.sourceId&&command.sourceToken;
     case FusionCommandKind::BossHammer366:return !command.sourceId&&!command.sourceToken&&command.boardTargetX>=0&&command.boardTargetX<=4095&&command.boardTargetY>=0&&command.boardTargetY<=4095;
+    case FusionCommandKind::SourceChestOpen41:case FusionCommandKind::SourceChestClose41:return command.kind==kFusionNoPlant&&command.sourceId&&command.sourceToken&&!command.enabled&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&!command.column&&!command.row&&!command.boardTargetX&&!command.boardTargetY;
+    case FusionCommandKind::SourceChestTake41:return command.kind!=kFusionNoPlant&&FusionFindPlant(command.kind)&&command.sourceId&&command.sourceToken&&!command.enabled&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&!command.column&&!command.row&&!command.boardTargetX&&!command.boardTargetY;
     case FusionCommandKind::SourceIFVAim961_41:return command.kind==kFusionNoPlant&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&command.sourceId&&command.sourceToken&&command.column<10&&command.row<6;
     case FusionCommandKind::CannonAim:
         return command.sourceId&&command.sourceToken&&command.boardTargetX>=0&&command.boardTargetX<=4095&&
@@ -307,6 +309,8 @@ template <typename IO> void CommandFields(IO& io, FusionCommand& command)
     case FusionCommandKind::SourceMissionSubmit41:break;
     case FusionCommandKind::BossTrophy366:io.U16(command.sourceId);io.U32(command.sourceToken);break;
     case FusionCommandKind::BossHammer366:io.I16(command.boardTargetX);io.I16(command.boardTargetY);break;
+    case FusionCommandKind::SourceChestOpen41:case FusionCommandKind::SourceChestClose41:io.U16(command.sourceId);io.U32(command.sourceToken);break;
+    case FusionCommandKind::SourceChestTake41:io.U16(command.sourceId);io.U32(command.sourceToken);io.U16(command.kind);break;
     case FusionCommandKind::SourceIFVAim961_41:io.U16(command.sourceId);io.U32(command.sourceToken);io.U8(command.column);io.U8(command.row);io.Bool(command.enabled);break;
     case FusionCommandKind::CannonAim:
         io.U16(command.sourceId); io.U32(command.sourceToken); io.I16(command.boardTargetX); io.I16(command.boardTargetY); break;

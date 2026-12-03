@@ -166,6 +166,14 @@ template <typename IO> void Fields(IO& io, NativePacketData& v)
     io.U16(v.selectionId); io.U16(v.kind); io.Bool(v.isExtra); io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.price); io.F32(v.rechargeSeconds);io.U8(v.sourceCardCostFlags41);
     if(!SourceCardCostFlags41Valid(v.sourceCardCostFlags41)||(!FusionUsesSource41Plant(v.kind)&&v.sourceCardCostFlags41))io.valid=false;
 }
+template <typename IO> void FieldsSourcePumpinerDictionary41(IO&io,SourcePumpinerDictionary41&d){
+ if(d.slots.size()>54||d.freeSlots.size()>54){io.valid=false;return;}uint16_t size=uint16_t(d.slots.size());io.U16(size);if(!io.valid||size>54){io.valid=false;return;}
+ if constexpr(std::is_same_v<IO,Reader>){if(size_t(size)>io.b.Remaining()){io.valid=false;return;}d.slots.assign(size,{});}
+ for(auto&e:d.slots){bool live=e.kind!=0xffff;io.Bool(live);if(live){io.U16(e.kind);io.I32(e.count);}else if constexpr(std::is_same_v<IO,Reader>)e={};}
+ uint16_t freeCount=uint16_t(d.freeSlots.size());io.U16(freeCount);if(!io.valid||freeCount>size){io.valid=false;return;}
+ if constexpr(std::is_same_v<IO,Reader>){if(size_t(freeCount)>io.b.Remaining()/2){io.valid=false;return;}d.freeSlots.resize(freeCount);}
+ for(auto&i:d.freeSlots)io.U16(i);if(!SourcePumpinerDictionaryValid41(d))io.valid=false;
+}
 template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
     io.U16(v.kind);
@@ -336,6 +344,11 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
       io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.flashEvents);
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}if(!SourceTreasure1296Shape41(s))io.valid=false;
     }else if(!SourceTreasure1296Fresh41(v.sourceTreasureMine1296_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&SourcePumpinerChest41Kind(v.kind)){auto&s=v.sourcePumpinerChest41;io.I32(s.maxGridCount);io.Bool(s.gambling);if(s.contains.size()>65535){io.valid=false;return;}uint16_t count=uint16_t(s.contains.size());io.U16(count);
+      if constexpr(std::is_same_v<IO,Reader>){if(size_t(count)>io.b.Remaining()/2){io.valid=false;return;}s.contains.resize(count);}for(auto&kind:s.contains)io.U16(kind);
+      if(v.kind==1410)FieldsSourcePumpinerDictionary41(io,s.local);else {io.F32(s.collectRemaining);io.I32(s.lastPlacedPlant);if(!SourcePumpinerDictionaryFresh41(s.local))io.valid=false;}
+      if(!SourcePumpinerChestShape41(v.kind,s))io.valid=false;
+    }else if(!SourcePumpinerChestFresh41(v.sourcePumpinerChest41))io.valid=false;
     FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,v.kind==909||v.kind==311||v.kind==951||SourceSolarLunar41Kind(v.kind)||v.kind==1370||SourceSquashTail4Kind41(v.kind)||v.kind==1495||v.kind==953||v.kind==943||v.kind==940||v.kind==1417||v.kind==1458||v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
       auto&layer=v.sourceCornUmbrellaLayer41;auto&t=layer.timeline;uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);uint16_t events=uint16_t(layer.events);
@@ -655,7 +668,7 @@ template <typename IO> void Fields(IO& io,NativeCompanion269State& v)
 }
 template <typename IO> void Fields(IO& io,FusionWorld269Reference& v){io.U16(v.id);io.U32(v.token);}
 template <typename IO> void Fields(IO& io,NativeDroppedCard269Data& v)
-{io.U16(v.kind);io.I32(v.cost);io.U32(v.instanceToken);io.U8(v.heldSlot);io.Bool(v.landed);io.Bool(v.flashing);io.Bool(v.fallByBoss366);io.U8(v.sourceMovingWay41);if(v.sourceMovingWay41==1)io.F32(v.sourceMinY41);else if(v.sourceMovingWay41||v.sourceMinY41)io.valid=false;}
+{io.U16(v.kind);io.I32(v.cost);io.U32(v.instanceToken);io.U8(v.heldSlot);io.Bool(v.landed);io.Bool(v.flashing);io.Bool(v.fallByBoss366);io.U8(v.sourceMovingWay41);if(v.sourceMovingWay41==1||v.sourceMovingWay41==2)io.F32(v.sourceMinY41);else if(v.sourceMovingWay41||v.sourceMinY41)io.valid=false;if(FusionUsesSource41Plant(v.kind))io.Bool(v.sourceFromPumpiner41);else if(v.sourceFromPumpiner41)io.valid=false;}
 template <typename IO> void Fields(IO& io,NativeFertilize269Data& v)
 {
     io.U32(v.instanceToken);io.U16(v.targetId);io.U32(v.targetToken);
@@ -998,6 +1011,9 @@ bool ValidNativeAncestry(const NativePlantData& data,bool magicUpgrade)
 
 bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::vector<FusionBankEligibleCard>& eligible)
 {
+    if(!SourcePumpinerDictionaryValid41(frame.sourceEndChestDictionary41)||!SourcePumpinerOpenValid41(frame.sourcePumpinerChestOpen41)||(!FusionUsesSource41Plant(5002)&&!SourcePumpinerDictionaryFresh41(frame.sourceEndChestDictionary41)))return false;
+    if(frame.sourcePumpinerChestOpen41.owner.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==frame.sourcePumpinerChestOpen41.owner.id&&p.data.instanceToken==frame.sourcePumpinerChestOpen41.owner.token&&FusionUsesSource41Plant(p.data.kind)&&SourcePumpinerChest41Kind(p.data.kind);}))return false;
+
     const int treasureRows1296=NativeFusionRowsForBackground(frame.background);if(treasureRows1296<1||treasureRows1296>6||(frame.sourceTreasureCells1296_41>>(treasureRows1296*10)))return false;
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::SnapshotValidate);
     const auto bankPolicy=FusionAdventureBankPolicy308(frame.adventure);
@@ -1857,7 +1873,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for(const auto& record:frame.droppedCards269)
     {
         const auto& d=record.data;
-        if(d.sourceMovingWay41&&(!frame.adventure.enabled||frame.adventure.sourceMode41!=10||frame.adventure.run.level!=43))return false;
+        if(d.sourceMovingWay41==1&&(!frame.adventure.enabled||frame.adventure.sourceMode41!=10||frame.adventure.run.level!=43))return false;
         if(!NativeDroppedCard269DataValid(d)||!SupportedPlant(d.kind)||!cardTokens.insert(d.instanceToken).second||
             std::any_of(frame.coins.begin(),frame.coins.end(),[&](const auto& c){return c.id==record.id;})||
             std::any_of(frame.equipmentCoins.begin(),frame.equipmentCoins.end(),[&](const auto& c){return c.id==record.id;}))return false;
@@ -2029,7 +2045,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer, copy.packets); Vector(writer, copy.plants); Vector(writer, copy.projectiles); Vector(writer, copy.coldZombies); Vector(writer, copy.butterZombies); Vector(writer, copy.zombieActions); Vector(writer, copy.coins);
     GloveFields(writer, copy);
     writer.I32(copy.money);
-    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
+    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);FieldsSourcePumpinerDictionary41(writer,copy.sourceEndChestDictionary41);writer.U16(copy.sourcePumpinerChestOpen41.owner.id);writer.U32(copy.sourcePumpinerChestOpen41.owner.token);writer.U8(copy.sourcePumpinerChestOpen41.slot);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
     if(!EncodeFusionAdventureSession273(copy.adventure,metadata))return false;
     Vector(writer, copy.garlicZombies);
     Vector(writer, copy.sourceZombies);
@@ -2110,7 +2126,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader, decoded.packets, 32); Vector(reader, decoded.plants, 1024); Vector(reader, decoded.projectiles, 1024); Vector(reader, decoded.coldZombies, 1024); Vector(reader, decoded.butterZombies, 1024); Vector(reader, decoded.zombieActions, 1024); Vector(reader, decoded.coins, 1024);
     GloveFields(reader, decoded);
     reader.I32(decoded.money);
-    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
+    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);FieldsSourcePumpinerDictionary41(reader,decoded.sourceEndChestDictionary41);reader.U16(decoded.sourcePumpinerChestOpen41.owner.id);reader.U32(decoded.sourcePumpinerChestOpen41.owner.token);reader.U8(decoded.sourcePumpinerChestOpen41.slot);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
     if(reader.valid)reader.valid=DecodeFusionAdventureSession273(metadata,decoded.adventure);
     Vector(reader, decoded.garlicZombies, 1024);
     Vector(reader, decoded.sourceZombies, 1024);

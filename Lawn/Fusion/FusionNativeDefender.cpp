@@ -200,7 +200,7 @@ bool TryGetNativeSourceLimitDamage41(const Plant* p,int& limit)
  const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind))return false;
  switch(d->kind){
  case 234:case 913:case 925:limit=200;return true;
- case 931:case 310:case 945:case 997:limit=1000;return true;
+ case 5002:case 931:case 310:case 945:case 997:limit=1000;return true;
  case 1129:case 1151:limit=p->mPlantMaxHealth;return true;
  case 309:case 1266:case 1013:case 903:case 921:limit=p->mPlantMaxHealth/3;return true;
  case 1423:limit=p->mPlantMaxHealth/4;return true;
