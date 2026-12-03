@@ -114,7 +114,7 @@ bool TryGetNativeSourceZombieStatusSpeedFactor41(const Zombie*z,uint16_t kind,bo
 {
  float next=0;if(!TryGetFusionZombieStatusSpeedFactor(kind,chilled,frozen,buttered,garlicWaiting,next))return false;
  const auto*d=GetNativeSourceZombieData(z);if(d&&FusionUsesSource41Zombie(d->kind)){
-  if(!SourceHoleSpeed41Valid(true,d->sourceHoleSpeed41))return false;next*=d->sourceHoleSpeed41;}
+  if(!SourceHoleSpeed41Valid(true,d->sourceHoleSpeed41))return false;if(!SourceButterSpeed41Valid(true,d->sourceButterSpeed41))return false;next*=d->sourceHoleSpeed41*d->sourceButterSpeed41;}
  out=next;return true;
 }
 void NativeSourcePortalCornHoleRemoving41(Projectile*p)

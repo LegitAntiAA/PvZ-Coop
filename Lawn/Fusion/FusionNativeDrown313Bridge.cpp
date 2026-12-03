@@ -1,3 +1,4 @@
+#include "FusionNativeSquashTail4_41.h"
 #include "FusionNativeKelpMine1232_41.h"
 #include "FusionNativeTower41.h"
 #include "FusionNativeReactive41.h"
@@ -32,7 +33,7 @@ bool Traits(const Plant* p,bool& invincible,bool& pumpkin,bool& flying,bool& pot
 {
     if(!p||!GetNativePlantData(p))return false;bool lily=false;
     if(!GetNativeRemaining269PlantTags(p,flying,pumpkin,pot,lily))return false;
-    invincible=NativeSourceKelpMine1232Invincible41(p)||NativeSourcePotathisomInvincible41(p)||NativeSourcePeaMine1007Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
+    invincible=NativeSourceSquashTail4Invincible41(p)||NativeSourceKelpMine1232Invincible41(p)||NativeSourcePotathisomInvincible41(p)||NativeSourcePeaMine1007Invincible41(p)||NativeSourceTowerMineInvincible41(p)||NativeBatchPlantInvincible(p)||NativeFireActionInvincible(p)||
         NativeShooterBatchInvulnerable(p)||NativeStar269Invulnerable(p)||NativeRemaining269Invulnerable(p);
     return true;
 }

@@ -1,5 +1,6 @@
 #ifndef LAWN_FUSION_NATIVE_ZOMBIES_H
 #define LAWN_FUSION_NATIVE_ZOMBIES_H
+#include "FusionSourceCornCaltrop1337_41Rules.h"
 #include "FusionSourceZombieBaseStatus41.h"
 #include "FusionSourceStorm339_41Rules.h"
 
@@ -63,6 +64,7 @@ struct NativeSourceZombieData
     uint32_t instanceToken=0;
     int32_t sourceBaseAttackDamage41=50; // Actual Zombie.theAttackDamage0xD0 fallback; five mutable controllers retain their own sole field.
     float originSpeed=1.0f;
+    float sourceButterSpeed41=1.f; // Actual Zombie.butterSpeed(+11C), distinct from Buff6 clock.
     float sourceHoleSpeed41=1.f; // Actual Zombie.holeSpeed(+12C), independent of base speed and status.
     float sourceVoodooRate24741=1.f; // Actual VoodooDollZombie.rate(+0x2B8); DeathMine leader modifier.
     int32_t sourceVoodooType24741=0; // Actual VoodooZombie.get/setVoodooZombieType, including Nothing=-1.
@@ -120,6 +122,7 @@ struct NativeSourceZombieCursor
 
 inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int maximumHealth)
 {
+    if(!SourceButterSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceButterSpeed41))return false;
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
     if((!FusionUsesSource41Zombie(data.kind)&&!data.sourceColliderEnabled41)||!SourceBaseStatus41FieldsValid(data.kind,data.sourceBaseStatus41))return false;
     if(data.sourceRead41<0||(!FusionUsesSource41Zombie(data.kind)&&data.sourceRead41))return false;

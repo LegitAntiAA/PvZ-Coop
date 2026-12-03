@@ -800,7 +800,7 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
         for (const auto id : targets)
             if (!projectile->mDead)
                 if (auto* target = projectile->mBoard->ZombieTryToGet(id)) projectile->DoImpact(target);
-        if (!projectile->mDead && Ground(projectile)) projectile->DoImpact(nullptr);
+        if (!projectile->mDead && Ground(projectile)) {NativeSourceThrowLandEvent17Scope41 landed(projectile);projectile->DoImpact(nullptr);}
         return true;
     }
     Zombie* target = nullptr; Zombie* hit = nullptr;
@@ -809,7 +809,8 @@ bool UpdateNativeLobberMotion(Projectile* projectile)
             (!hit || target->mPosX < hit->mPosX)) hit = target;
     // Source colliders are active while ascending too. Vanilla lobbed landing
     // thresholds and descending-only collision must not run a second time.
-    if (hit || Ground(projectile)) projectile->DoImpact(hit);
+    if(hit)projectile->DoImpact(hit);
+    else if(Ground(projectile)){NativeSourceThrowLandEvent17Scope41 landed(projectile);projectile->DoImpact(nullptr);}
     return true;
 }
 namespace {
@@ -1140,3 +1141,4 @@ bool ApplyNativeSource41ZombieBeSmall(Zombie*z,float factor)
 bool ApplyNativeSource41ZombieBeSmallAllocated41(const NativePoisonRecipient41&recipient,float factor)
 {auto*z=ResolveNativePoisonRecipient41(recipient);return z&&ApplyNativeSource41ZombieBeSmallImpl41(z,factor,true);}
 }
+#include "FusionNativeThrowLandEvent17_41.inc"

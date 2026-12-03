@@ -1,3 +1,6 @@
+#include "FusionNativeSquashTail4_41.h"
+#include "FusionNativeFireActionBatch.h"
+#include <bit>
 #include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeLotusAloes1227_41.h"
@@ -629,6 +632,7 @@ bool SourceSquashHit41(Plant* p)
  if(victims.size()>=5&&SourceSquashBoardCurrent41(key))AddNativeSourceStarMissionCount41(key.board,26);
  return true;
 }
+#include "FusionSourceSquashTail4_41.inc"
 // Actual inherited Plant.AttributeEvent is empty.
 bool SourceNuclearSquashAttribute41(const NativePlant41Key&key){return key.kind==965&&SourceSquashBoardCurrent41(key);}
 void Squash(Plant* plant)
@@ -1032,6 +1036,7 @@ void InitializeNativeBatchAction(Plant* plant)
         else InitializeNativeShooterTiming(plant,*timing,true);
     }
     else data->animationSpeed=RandRangeFloat(.9f,1.1f);
+    if(IsNativeSourceSquashTail4_41(plant)){if(!InitializeNativeSourceSquashTail4_41(plant))plant->Die(255);return;}
     if(SourceSquash41(plant)&&data->kind==1390){(void)RandRangeFloat(.9f,1.1f);data->batchMode=0;} // Actual factory current348, interval0 skips attack RNG.
     if (profile->family==FusionBatchActionFamily::Hypno || profile->family==FusionBatchActionFamily::Doom ||
         profile->family==FusionBatchActionFamily::Contact || profile->family==FusionBatchActionFamily::Passive)
@@ -1102,7 +1107,7 @@ bool UpdateNativeBatchAction(Plant* plant)
     }
     if (family==FusionBatchActionFamily::ManualFume)
     { if (plant->mLaunchCounter>0) --plant->mLaunchCounter; return true; }
-    if (family==FusionBatchActionFamily::Squash) { Squash(plant); return true; }
+    if (family==FusionBatchActionFamily::Squash) { if(!UpdateNativeSourceSquashTail4_41(plant))Squash(plant); return true; }
     if (family==FusionBatchActionFamily::Doom || family==FusionBatchActionFamily::Jalapeno || family==FusionBatchActionFamily::Hypno || family==FusionBatchActionFamily::Passive) return true;
     auto* data=GetNativePlantData(plant);
     if (family==FusionBatchActionFamily::Threepeater && plant->mState==STATE_READY && !plant->mStateCountdown)

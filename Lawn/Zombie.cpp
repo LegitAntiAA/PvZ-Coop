@@ -11136,6 +11136,11 @@ void Zombie::BalloonPropellerHatSpin(bool theSpinning)
 //0x532570
 void Zombie::RemoveButter()
 {
+    if(LawnFusion::HasNativeSource41Controls(this)){
+        mButteredCounter=0; // Actual Buff6 removal, including source KillDebuff before native expiry.
+        if(const auto*d=LawnFusion::GetNativeSourceZombieData(this);d&&d->sourceButterSpeed41==0.f)
+            (void)LawnFusion::SetNativeSourceButterSpeed41(this,1.f); // OnRemove; an independent Corn .5 remains unchanged.
+    }
     LawnFusion::NativeJackbox309AudioStatus(this,mIceTrapCounter>0||mYampolineCounter>0);
     if (mZombieType == ZombieType::ZOMBIE_BALLOON)
     {
@@ -11175,7 +11180,8 @@ void Zombie::ApplyButter(int theTicks)
     {
         if(theTicks<=0||!LawnFusion::NativeSource41ControlAllowed(this,LawnFusion::FusionControlOperation41::Buttered))return;
         if(theTicks>0)LawnFusion::NativeJackbox309AudioStatus(this,true);
-        mButteredCounter=theTicks;UpdateAnimSpeed();return;
+        mButteredCounter=(std::max)(mButteredCounter,theTicks); // Actual ButterEffect ctor retains max(oldRemaining,newDuration).
+        (void)LawnFusion::SetNativeSourceButterSpeed41(this,0.f);UpdateAnimSpeed();return;
     }
     if(LawnFusion::IsNativeZombie313(this))
     {

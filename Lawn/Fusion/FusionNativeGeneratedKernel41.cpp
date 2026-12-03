@@ -119,7 +119,8 @@ bool NativeGeneratedKernel41Contact(Projectile* p)
   if(!first||z->mPosX<first->mPosX)first=z;
  }
  // Same source trigger filter/status and source Throw.HitLand .5 threshold.
- if(first||FusionSource41LobberGroundHit(p->mPosZ,p->mVelZ,GetNativeFusionPixelsY(p->mBoard)))p->DoImpact(first);
+ if(first)p->DoImpact(first);
+ else if(FusionSource41LobberGroundHit(p->mPosZ,p->mVelZ,GetNativeFusionPixelsY(p->mBoard))){NativeSourceThrowLandEvent17Scope41 landed(p);p->DoImpact(nullptr);}
  return true;
 }
 }

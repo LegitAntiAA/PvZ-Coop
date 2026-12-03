@@ -187,6 +187,10 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.secondaryEvents);
     }
     if(!SourcePeaMine1007FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePeaMine1007_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&SourceSquashTail4Kind41(v.kind)){auto&s=v.sourceSquashTail4_41;
+        io.Bool(s.ready);io.Bool(s.jumping);io.Bool(s.moving);io.Bool(s.invincible);io.Bool(s.summoning);io.Bool(s.superQueued);io.U8(s.shootRound);io.U32(s.targetTick);
+        io.F32(s.originalTargetX);io.F32(s.rootX);io.F32(s.rootY);io.F32(s.startX);io.F32(s.startY);io.F32(s.endX);io.F32(s.endY);io.F32(s.elapsed);io.F32(s.duration);}
+    if(!SourceSquashTail4FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceSquashTail4_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1232){auto&s=v.sourceKelpMine1232_41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.Bool(s.flashPlayed);io.Bool(s.grabbing);io.F32(s.grabSeconds);io.F32(s.grabX);io.F32(s.grabY);io.U8(s.grabRow);}
     if(!SourceKelpMine1232FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourceKelpMine1232_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1401){auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);}
@@ -473,7 +477,7 @@ template<class IO>void Fields(IO&io,SourceStorm339State41&s)
 }
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
-    io.U16(v.kind); io.U32(v.instanceToken);if(FusionUsesSource41Zombie(v.kind)&&v.kind==228)io.Bool(v.sourceSnowBoss22841);else if(v.sourceSnowBoss22841)io.valid=false;io.U8(v.sourceBaseStatus41);io.Bool(v.sourceColliderEnabled41);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);if(FusionUsesSource41Zombie(v.kind)&&v.kind==247)io.F32(v.sourceVoodooRate24741);else if(v.sourceVoodooRate24741!=1.f)io.valid=false;io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
+    io.U16(v.kind); io.U32(v.instanceToken);if(FusionUsesSource41Zombie(v.kind)&&v.kind==228)io.Bool(v.sourceSnowBoss22841);else if(v.sourceSnowBoss22841)io.valid=false;io.U8(v.sourceBaseStatus41);io.Bool(v.sourceColliderEnabled41);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);if(FusionUsesSource41Zombie(v.kind))io.F32(v.sourceButterSpeed41);else if(v.sourceButterSpeed41!=1.f)io.valid=false;if(!SourceButterSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceButterSpeed41))io.valid=false;io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);if(FusionUsesSource41Zombie(v.kind)&&v.kind==247)io.F32(v.sourceVoodooRate24741);else if(v.sourceVoodooRate24741!=1.f)io.valid=false;io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
     auto&timeBomb=v.sourceTimeBomb41;io.Bool(timeBomb.present);io.F32(timeBomb.seconds);io.F32(timeBomb.offsetX);io.F32(timeBomb.offsetY);io.I32(timeBomb.damage);io.I32(timeBomb.report);if(timeBomb.present){io.F32(timeBomb.chargeSeconds);io.F32(timeBomb.basis0);io.F32(timeBomb.basis1);io.F32(timeBomb.basis2);io.F32(timeBomb.basis3);}else{timeBomb.chargeSeconds=-1;timeBomb.basis0=timeBomb.basis3=1;timeBomb.basis1=timeBomb.basis2=0;}if(!SourceTimeBomb41Valid(timeBomb)||(timeBomb.report!=-1&&!FusionFindPlant(timeBomb.report)))io.valid=false;
     if(v.sourceBallistaBombs41.size()>65535){io.valid=false;return;}
     uint16_t bombs=uint16_t(v.sourceBallistaBombs41.size());io.U16(bombs);if(!io.valid)return;
@@ -1088,6 +1092,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                (bool(v.batchMode)!=v.sourceKelpMine1232_41.grabbing))return false;
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&SourceSquashTail4Kind41(v.kind)){
+            if(!v.sourceSquashTail4_41.ready||!SourceSquashTail4FieldsValid41(v.kind,true,v.sourceSquashTail4_41)||
+               !v.sourceAttack41.timeline.ready||!SourceSquashTail4AttackValid41(v.kind,v.sourceAttack41,v.batchShotCount)||
+               v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||v.productionTicks||v.pendingProductionTicks||
+               bool(v.waterTargetId)!=bool(v.waterTargetToken)||v.shootSeconds!=-1||v.idleSeconds)return false;
+            continue;
+        }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1007){
             if(!v.sourcePeaMine1007_41.ready||!SourcePeaMine1007FieldsValid41(v.kind,true,v.sourcePeaMine1007_41)||
                !v.sourceAttack41.timeline.ready||!SourcePeaMine1007AttackValid41(v.sourceAttack41,v.batchShotCount)||
@@ -1181,6 +1192,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1237){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1337){if(!v.sourceAttribute41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1459){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1458){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1303){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}

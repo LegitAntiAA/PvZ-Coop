@@ -1,3 +1,4 @@
+#include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativePortalPea114.h"
@@ -65,7 +66,7 @@ struct ShotKey {
     World w;uint32_t uid,zuid,ztoken;uint16_t id,zid;NativeProjectileData data;
     ShotKey(Projectile*p,Zombie*z=nullptr):w(p->mBoard),uid(w.b->mProjectiles.DataArrayGetID(p)),zuid(z?w.b->mZombies.DataArrayGetID(z):0),
         ztoken(z&&GetNativeSourceZombieData(z)?GetNativeSourceZombieData(z)->instanceToken:0),id(p->mNetId),zid(z?z->mNetId:0),data(*GetNativeProjectileData(p)){}
-    Projectile* P()const {if(!w.Same())return nullptr;auto*p=w.b->mProjectiles.DataArrayTryToGet(uid);return p&&!p->mDead&&p->mNetId==id&&GetNativeProjectileData(p)?p:nullptr;}
+    Projectile* P(bool dead=false)const {if(!w.Same())return nullptr;auto*p=w.b->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);return p&&(dead||!p->mDead)&&p->mNetId==id&&d&&d->kind==data.kind?p:nullptr;}
     Zombie* Z(bool dead=false)const {if(!w.Same()||!zuid)return nullptr;auto*z=w.b->mZombies.DataArrayTryToGet(zuid);const auto*d=GetNativeSourceZombieData(z);return z&&(dead||!z->mDead)&&z->mNetId==zid&&d&&d->instanceToken==ztoken?z:nullptr;}
     Plant* Parent()const {if(!w.Same()||!data.sourceParentId41||!data.sourceParentToken41)return nullptr;Plant*p=nullptr;
         while(w.b->IteratePlants(p)){const auto*d=GetNativePlantData(p);if(p->mNetId==data.sourceParentId41&&d&&d->instanceToken==data.sourceParentToken41&&!p->mDead)return p;}return nullptr;}

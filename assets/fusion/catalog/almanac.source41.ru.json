@@ -3950,6 +3950,14 @@
       "sourceFieldsSha256": "0a38f4c60ec8087b4a77914a41a553581f8681cbcdfba8fd54edf82b9adcc6ed"
     },
     {
+      "id": 1337,
+      "name": "Масляный шип",
+      "introduce": "В отличие от других шипов, Масляный шип очень мягок нравом. У него нет острых колючек, он не любит жестокие игры и хочет лишь угостить зомби кусочком домашнего масляного пирога. К сожалению, из-за плохого зрения масло всякий раз оказывается совсем не там.",
+      "info": "Замедляет зомби и иногда облепляет их маслом, но не наносит урона.\n\nУрон: 0.\nОсобенности:\n• Замедляет всех нелетающих зомби, проходящих над ним, и каждые 3 секунды покрывает их маслом на 1 секунду.\n• Больше не прокалывает шины; транспорт его игнорирует.",
+      "cost": "Рецепт слияния: Шиповник + Кукурузопульта.",
+      "sourceFieldsSha256": "21d164b625cd9ebc18f6228aacd5004a5484993f2755a5037a19d231eb364b99"
+    },
+    {
       "id": 1338,
       "name": "Aurora Plantern",
       "info": "Aurora Platern chills zombies near it and gives lasers going through it chilling properties.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Plantern traits.\n<color=black>•</color> Once per second, deals 20 damage and applies Chill to zombies in within a 1.1-tile radius, and prolongs the Freeze duration of the zombies already frozen by 1s (cannot be reapplied to the same zombie).\n<color=black>•</color> Anti-ground Lasers from Lumos Cactus/Ray-shroom turn cyan and gain the ability to apply Chill after passing through.</color>",
@@ -4894,6 +4902,15 @@
       "introduce": "<align=left><color=black>After becoming a breakout star in the <i>Arctic Monster</i> series, Frostbiter quickly became rather picky. He only wears custom vintage outfits, refuses to appear in any show that doesn't air during prime time, and eats nothing but various kinds of ice cream.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chomper + Ice-shroom</color>\n",
       "sourceFieldsSha256": "b70207ba10ca8f4d7ea1de9f53bd752484c9395c3c254679576984ba45da93ad"
+    },
+    {
+      "id": 1463,
+      "name": "Кактус-кабачок",
+      "introduce": "Кактус-кабачок прыгает выше всех, а значит, и бьёт сильнее всех. Его фирменный удар всем телом — один из худших кошмаров зомби. На его счету множество побед: он расплющил 168 зомби и вбил Колючую тыкву в землю.",
+      "info": "Взлетает в небо и превращается в облако, осыпающее врагов шипами, а затем обрушивается на них.\n\nУрон удара: 1800.\nДальность обнаружения: 1 клетка слева, 2 клетки справа.\nМожет атаковать летающие цели. В воздухе непрерывно рассыпает вниз 224 шипа, каждый наносит 20 урона только летающим целям. При приземлении горизонтальная область удара увеличивается впятеро.",
+      "cost": "Скрещивание: Кабачок + Кактус",
+      "sourceFieldsSha256": "369a55508424a8f6443a4218598e13904b5d7bb379698de304061b9585575761",
+      "seedType": 1463
     },
     {
       "id": 1464,

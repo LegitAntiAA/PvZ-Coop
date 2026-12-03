@@ -3949,6 +3949,14 @@
       "sourceFieldsSha256": "0a38f4c60ec8087b4a77914a41a553581f8681cbcdfba8fd54edf82b9adcc6ed"
     },
     {
+      "id": 1337,
+      "name": "Butterweed",
+      "introduce": "<align=left><color=black>Unlike other Spikeweeds, Butterweed is exceptionally gentle. It has no sharp spikes, dislikes violent sports, and just wants zombies to try a slice of its homemade butter cake. Unfortunately, with his poor eyesight, he always offers the butter to the wrong spot.</color>",
+      "info": "Butterweed slows down zombies and sometimes butters them, but deals no damage.\n\n<color=black>Damage: </color><color=#8B0000>0</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Slows down all non-flying zombies that walk over it and Butters them for 1s every 3s.\n<color=black>•</color> No longer pops tires and is ignored by vehicles.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Spikeweed + Kernel-pult</color>\n",
+      "sourceFieldsSha256": "21d164b625cd9ebc18f6228aacd5004a5484993f2755a5037a19d231eb364b99"
+    },
+    {
       "id": 1338,
       "name": "Aurora Plantern",
       "info": "Aurora Platern chills zombies near it and gives lasers going through it chilling properties.\n\n<color=black>Damage: </color><color=#8B0000>20/1s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Inherits Plantern traits.\n<color=black>•</color> Once per second, deals 20 damage and applies Chill to zombies in within a 1.1-tile radius, and prolongs the Freeze duration of the zombies already frozen by 1s (cannot be reapplied to the same zombie).\n<color=black>•</color> Anti-ground Lasers from Lumos Cactus/Ray-shroom turn cyan and gain the ability to apply Chill after passing through.</color>",
@@ -4891,6 +4899,14 @@
       "introduce": "<align=left><color=black>After becoming a breakout star in the <i>Arctic Monster</i> series, Frostbiter quickly became rather picky. He only wears custom vintage outfits, refuses to appear in any show that doesn't air during prime time, and eats nothing but various kinds of ice cream.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chomper + Ice-shroom</color>\n",
       "sourceFieldsSha256": "b70207ba10ca8f4d7ea1de9f53bd752484c9395c3c254679576984ba45da93ad"
+    },
+    {
+      "id": 1463,
+      "name": "Cactus Squash",
+      "introduce": "<align=left><color=black>Cactus Squash jumps higher than anyone else, and consequently hits harder than anyone else. His signature body slam has always been one of the zombies' worst nightmares. It has racked up countless victories, including flattening 168 zombies and smashing Spiky Pumpkin into the ground.</color>",
+      "info": "Cactus Squash leaps into the sky and turns into a cloud, unleashing a downpour of spikes before finally flattening enemies beneath him.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Squash)</color>\n<color=black>Detection Range: </color><color=#8B0000>1 tiles to the left; 2 tiles to the right</color>\n<color=black>Special: </color><color=#8B0000>Can target flying enemies. While airborne, continuously scatters 224 spikes downward that can only hit flying targets, dealing 20 damage each. Upon landing, the horizontal crush range increases to ×5.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash + Cactus</color>\n",
+      "sourceFieldsSha256": "369a55508424a8f6443a4218598e13904b5d7bb379698de304061b9585575761"
     },
     {
       "id": 1464,

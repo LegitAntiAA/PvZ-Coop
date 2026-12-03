@@ -69,6 +69,14 @@ bool ApplyNativeSourceButterAllocated41(const NativePoisonRecipient41&key,int ti
  return ApplyNativeButterCore41(z,ticks,showSprite,&key);
 }
 
+bool SetNativeSourceButterSpeed41(Zombie* z,float value)
+{
+ if(!z||!z->mApp||!z->mBoard||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||z->mNetGhost||!NativeSourceDamage41WorldSupported(z->mBoard)||!SourceButterSpeed41Valid(true,value))return false;
+ auto*d=GetNativeSourceZombieData(z);const auto uid=z->mBoard->mZombies.DataArrayGetID(z);
+ if(!d||!FusionUsesSource41Zombie(d->kind)||!uid||d->instanceToken!=uid||z->mBoard->mZombies.DataArrayTryToGet(uid)!=z)return false;
+ d->sourceButterSpeed41=value;return true;
+}
+
 bool ShouldDrawNativeButter(const Zombie* zombie)
 {
     if (!zombie || !IsNativeFusionBoard(zombie->mBoard)) return true;

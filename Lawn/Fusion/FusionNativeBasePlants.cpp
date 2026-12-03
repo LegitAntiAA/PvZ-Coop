@@ -1,4 +1,9 @@
+#include "FusionNativeCornCaltrop1337_41.h"
 #include "FusionNativePuffChomper1459_41.h"
+#include "FusionAnimation.h"
+#include "FusionSourceMine41Geometry.generated.h"
+#include "FusionNativeButter.h"
+#include "FusionSourceCornCaltrop1337_41Rules.h"
 #include "FusionPlantAttack41Timeline.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionSourcePuffChomper1459_41Rules.h"
@@ -160,6 +165,7 @@ Zombie* FindChomperTarget(Plant* plant)
 }
 
 #include "FusionSourceChomperDerived41.inc"
+#include "FusionSourceCornCaltrop1337_41.inc"
 #include "FusionSourceFumeChomper1458_41.inc"
 #include "FusionSourceCaltropKelp1237_41.inc"
 #include "FusionSourcePuffChomper1459_41.inc"

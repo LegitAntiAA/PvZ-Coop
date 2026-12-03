@@ -28,7 +28,7 @@ bool MoveSourceFloatingSpore41(Projectile*p)
  const float land=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,x,p->mRow)+50.f:float(p->mBoard->GridToPixelY(0,p->mRow)+50);
  p->mShadowY=land;
  // Actual MoveWay_throw.PositionUpdate: root below land+.5 while velocity.y<0.
- if(p->mVelY>0&&p->mPosY+20>land-.5f*py)(void)SourceFloatingSpore41Impact(p,nullptr);
+ if(p->mVelY>0&&p->mPosY+20>land-.5f*py){NativeSourceThrowLandEvent17Scope41 landed(p);(void)SourceFloatingSpore41Impact(p,nullptr);}
  return true;
 }
 bool SourceFloatingSpore41Collision(Projectile*p)

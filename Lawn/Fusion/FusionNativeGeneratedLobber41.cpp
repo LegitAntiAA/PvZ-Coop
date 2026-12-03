@@ -465,7 +465,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
  }
  if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial)return true;
  auto* live=board->mProjectiles.DataArrayTryToGet(uid);
- if(live&&!live->mDead&&FusionSource41LobberGroundHit(live->mPosZ,live->mVelZ,GetNativeFusionPixelsY(board)))live->DoImpact(nullptr);
+ if(live&&!live->mDead&&FusionSource41LobberGroundHit(live->mPosZ,live->mVelZ,GetNativeFusionPixelsY(board))){NativeSourceThrowLandEvent17Scope41 landed(live);live->DoImpact(nullptr);}
  return true;
 }
 }

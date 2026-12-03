@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionSourceSetBulletChild41Rules.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCatalog.h"
 #include "FusionSourceSpruce41Rules.h"
@@ -22,6 +23,7 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 {
     // Actual current-attack callers only. Chomper4=literal80, Shulk94=literal16
     // and Spruce127=literal20 deliberately do not enter this damage domain.
+    if(SourceSetBulletChild41Payload(k))return true;
     if(k==85||k==152||k==146||k==38||k==47||k==106||k==100||k==102)return true;
     if(SourceHamburger243Payload41(k))return true;
     if(SourceSpruce41Projectile(k))return true;
@@ -102,6 +104,7 @@ inline bool SourceCapturedAttack41AnonymousOrigin(uint16_t actualEmitter,uint16_
 inline bool SourceCapturedAttack41Report(int from,uint16_t k,uint16_t torch,uint32_t token)
 {
     if(!SourceCapturedAttack41Payload(k))return false;
+    if((from==-1||from==1369)&&FusionUsesSource41Plant(1369)&&!torch&&!token&&SourceSetBulletChild41Payload(k))return true;
     if(k==3&&torch&&token&&FusionUsesSource41Plant(1428)&&(from==-1||SourceCapturedAttack41Origin(from,1)||SourceCapturedAttack41Origin(from,105)||SourceCapturedAttack41FireOrigin(from)))return true;
     if(SourceCapturedAttack41Origin(from,k))return true;
     if(k==232&&torch&&token&&(from==-1||SourceCapturedAttack41Origin(from,2)))return true;

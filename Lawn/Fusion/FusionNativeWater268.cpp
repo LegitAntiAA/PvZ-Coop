@@ -1,3 +1,5 @@
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionSourceSquashTail4Rules.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeWorldRemainder269.h"
@@ -70,7 +72,7 @@ bool Host(const Plant* p)
 // Kept in Water268 so legacy homing/star callers retain their existing path.
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
-{const auto* d=GetNativeProjectileData(p);if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
+{const auto* d=GetNativeProjectileData(p);if(d&&SourceCactusSquashSpike41(*d))return true;if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
   ((d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0||
    SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41))&&d->sourceMovingWay41==5&&d->specialType==7))return true;return d&&d->sourceRevision41&&
  (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
@@ -90,6 +92,7 @@ bool SourceTrackCanHit41(const Projectile* p,Zombie* z)
  const auto* d=GetNativeProjectileData(p);const auto* zd=GetNativeSourceZombieData(z);
  if(!z||z->mDead||!d||!zd||z->mBoard!=p->mBoard||z->mMindControlled)return false;
  const int s=GetNativeFusionZombieStatus(z);
+ if(SourceCactusSquashSpike41(*d))return z->mRow==p->mRow&&s==10; // Exact SameRowOnly0 +FlyingFilter4, switch43572C[4].
  if(d->sourceMovingWay41==3)return SourceTrackSearch41(z)&&p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z;
  if(d->sourceMovingWay41==0)return z->mRow==p->mRow&&SourceTrackGround41(s);
  if(d->sourceMovingWay41==4)return z->mRow==p->mRow&&s==10;
@@ -152,7 +155,7 @@ struct SourceTrackKey41 {
  LawnApp* app;Board* board;uint64_t serial;uint32_t epoch,uid;uint16_t id;
  explicit SourceTrackKey41(Projectile* p):app(p->mApp),board(p->mBoard),serial(GetNativeContextLifetimeSerial41(board)),epoch(GetNativeContext(board)->epoch),uid(board->mProjectiles.DataArrayGetID(p)),id(p->mNetId){}
  bool Same()const{return app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
- Projectile* P()const{if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&!p->mDead&&p->mNetId==id?p:nullptr;}
+ Projectile* P(bool dead=false)const{if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&(dead||!p->mDead)&&p->mNetId==id&&GetNativeProjectileData(p)?p:nullptr;}
 };
 #include "FusionSourceCactusSuperProjectiles41.inc"
 #include "FusionSourceCactus4Projectiles41.inc"
@@ -224,6 +227,20 @@ bool UpdateSourceTrack41(Projectile* p)
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  float age=0;bool expired=false;const auto* d=GetNativeProjectileData(p);
  if(!SampleNativeProjectileSourceExist41(p,age)||!LawnFusionGenerated41::TrySourceBaseLifetime41(d->sourceMovingWay41,age,expired))return true;
+ if(SourceCactusSquashSpike41(*d)){
+  const float px=float(kFusionBasePixelsX),sx=(p->mPosX+20-p->mBoard->GetCellCenterX(0,0))/px-4.8f,lastX=1.35f*(p->mBoard->GetColumnCount()-1)-4.8f;
+  if(expired||sx< -10.f||sx>lastX+3.35f){p->Die();return true;}
+  if(p->mBoard->mMainCounter&1)return true;
+  const float py=float(GetNativeFusionPixelsY(p->mBoard));
+  p->mShadowY=p->mBoard->StageHasRoof()?GetNativeFusionRoofRowY350(p->mBoard,p->mPosX+20,p->mRow)+50.f:float(p->mBoard->GridToPixelY(0,p->mRow)+50);
+  if(p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
+   const SourceTrackKey41 key(p);(void)SourceTrackImpact41(p,nullptr); // Actual Bullet_cactus.HitLand: sound0..2,Die.
+   if((p=key.P(true)))DispatchNativeSourceThrowLandEvent17_41(p);return true;
+  }
+  p->mVelY+=p->mAccZ*2;p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);
+  // Actual own37 collider/Type0 NPC receiver remains separate from HitLand.
+  Zombie*z=nullptr;while(p->mBoard->IterateZombies(z))if(SourceTrackCanHit41(p,z)&&SourceTrackTouches41(p,z))return SourceTrackImpact41(p,z);return true;
+ }
  if(expired||Outside(p)){p->Die();return true;}
  const double py=GetNativeFusionPixelsY(p->mBoard);
  if(!(p->mBoard->mMainCounter&1)){

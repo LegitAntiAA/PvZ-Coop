@@ -10,5 +10,7 @@ struct NativePoisonRecipient41;
 bool ApplyNativeSourceButterAllocated41(const NativePoisonRecipient41&,int ticks,bool showSprite=true);
 bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite = true);
 bool ShouldDrawNativeButter(const Zombie* zombie);
+// Actual shared butterSpeed field. Immediate allocated generation only, never a new speed timer.
+bool SetNativeSourceButterSpeed41(Zombie*,float);
 }
 #endif

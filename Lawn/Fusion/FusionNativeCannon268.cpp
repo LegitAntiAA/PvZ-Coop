@@ -1,3 +1,5 @@
+#include "FusionNativeRoof350.h"
+#include "FusionNativeThrowLandEvent17_41.h"
 #include "FusionNativeDefaultHeavyWay8_41.h"
 #include "FusionSourceProjectileCore41Rules.h"
 #include "FusionNativeUltimateCannon915_41.h"

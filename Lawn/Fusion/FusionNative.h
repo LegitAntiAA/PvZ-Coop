@@ -1,4 +1,7 @@
+#include "FusionSourceCornCaltrop1337_41Rules.h"
 #include "FusionSourcePuffChomper1459_41Rules.h"
+#include "FusionNativeThrowLandEvent17_41.h"
+#include "FusionSourceSquashTail4Rules.h"
 #include "FusionSourceFumeChomper1458_41Rules.h"
 #include "FusionSourceCaltropKelp1237_41Rules.h"
 #include "FusionSourceUltimateCannon915_41Rules.h"
@@ -338,6 +341,7 @@ struct NativePlantData
     bool sourceSnowBird4001Be41=false; // Actual Plant_snowBird.be +640.
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
+    SourceSquashTail4State41 sourceSquashTail4_41;
     SourceKelpMine1232State41 sourceKelpMine1232_41;
     SourcePotathisom41State sourcePotathisom41;
     float sourceGraveOffsetY41=0; // Actual Gravebuster root Transform displacement, source units/down.
@@ -487,6 +491,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceSniperLeaves41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSniperLeaves41))return false;
     if(!SourceSeaMine41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSeaMine41))return false;
     if(!SourceKelpMine1232FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceKelpMine1232_41))return false;
+    if(!SourceSquashTail4FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceSquashTail4_41))return false;
     if(!SourcePeaMine1007FieldsValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePeaMine1007_41))return false;
     if(!SourcePotathisom41FieldsValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourcePotathisom41))return false;
     if(!SourceGrave41OffsetValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceGraveOffsetY41))return false;
@@ -553,6 +558,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
         const bool iceMine=FusionUsesSource41Plant(d.kind)&&d.kind==1401&&SourceIceMine1401AttackValid41(s,d.batchShotCount);
         const bool kelpMine=FusionUsesSource41Plant(d.kind)&&d.kind==1232&&SourceKelpMine1232AttackValid41(s,d.batchShotCount);
+        const bool squashTail=FusionUsesSource41Plant(d.kind)&&SourceSquashTail4Kind41(d.kind)&&SourceSquashTail4AttackValid41(d.kind,s,d.batchShotCount);
         const bool deathMine=FusionUsesSource41Plant(d.kind)&&d.kind==983&&SourceDeathMine983AttackValid41(s,d.batchShotCount);
         const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
         const bool coffee=FusionUsesSource41Plant(d.kind)&&d.kind==211&&SourceCoffee211AttackValid41(s,d.batchShotCount);
@@ -560,7 +566,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool lotusAloes=FusionUsesSource41Plant(d.kind)&&d.kind==1227&&SourceLotusAloes1227AttackValid41(s,d.batchShotCount);
         const bool potatoSquashBody=FusionUsesSource41Plant(d.kind)&&d.kind==1353&&SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
         const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
-        if(!kelpMine&&!doomSea&&!jalaStar&&!ultimateChomper&&!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
+        if(!squashTail&&!kelpMine&&!doomSea&&!jalaStar&&!ultimateChomper&&!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine&&!nightWalker&&!lotusAloes)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -660,6 +666,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==915)return SourceUltimateCannon915Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1237)return SourceCaltropKelp1237AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1337)return SourceCornCaltrop1337AttackValid41(s)&&!d.batchShotCount&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1459)return SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.idleSeconds&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1458)return SourceFumeChomper1458AttackValid41(s,d.batchShotCount)&&(d.batchMode==0||d.batchMode==22||d.batchMode==23)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
@@ -706,6 +713,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1337)return neutral&&!d.sourceAttributeCount41&&SourceCornCaltrop1337ClockValid41(d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1459){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1458)return neutral&&!d.sourceAttributeCount41&&(d.sourceAttack41.timeline.ready?SourceChomper41ClockValid(d.sourceAttribute41):!d.sourceAttribute41.ready&&!d.sourceAttribute41.remaining);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1227)return neutral&&SourceReactive41ClockValid(1227,d.sourceAttribute41);
@@ -1081,6 +1089,7 @@ struct NativeContext
     std::unordered_map<uint32_t,int> sourceSwordShieldKnockbackTick1467_41; // Host-only actual Time.time gate by full generation.
     int sourceSwordShieldSoundTick1467_41=-1;
     std::vector<SourcePlantShootSubscription41> sourcePlantDeathSubscribers41; // Actual Event19 registration order; host-only delegates.
+    std::vector<NativeThrowLandEvent17Subscription41> sourceThrowLandSubscribers17_41; // Actual Event17 registration order; host delegates only.
     std::vector<SourcePlantShootSubscription41> sourcePlantShootSubscribers41; // Host delegate order; no client clock.
     std::unordered_map<uint32_t,std::pair<uint32_t,int>> sourcePlantwalkerMoveYield41; // Host-only actual OnMove PlayerLoop yield: token and starting tick.
     std::vector<uint32_t> sourceGridPlantOrder41; // Host BoardGrid insertion order, updated at committed cell moves.
@@ -1188,6 +1197,7 @@ struct NativeContext
     std::unordered_map<uint32_t, FusionUmbrellaBlockState> umbrellaBlocks;
     std::unordered_map<uint32_t, FusionUmbrellaPoseState> umbrellaPoses;
     std::unordered_map<uint32_t, NativeZombieColdData> coldZombies;
+    std::unordered_map<uint32_t,NativeCornCaltrop1337Contacts41> sourceCornCaltrop1337_41; // Host-only actual HashSet; no independent clock/wire.
     std::unordered_map<uint32_t, NativeZombieButterData> butterZombies;
     std::unordered_map<uint32_t, NativeZombieActionData> zombieActions;
     std::unordered_map<uint32_t, uint32_t> zombieInstanceTokens; // Local full generation -> opaque host generation.

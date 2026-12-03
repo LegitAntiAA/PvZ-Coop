@@ -133,7 +133,16 @@ bool UpdateNativeSourceSnowBall41Projectile(Projectile*p)
  // Real source Rigidbody and trigger callbacks advance at50Hz. The raw
  // velocity remains expressed per native100Hz tick for snapshot carriers.
  if(b->mMainCounter&1)return true;
- if(key.data.sourceMovingWay41==8)p->mVelY+=p->mAccZ*2;
+ if(key.data.sourceMovingWay41==8){
+  p->mShadowY=b->StageHasRoof()?GetNativeFusionRoofRowY350(b,p->mPosX+20,p->mRow)+50.f:float(b->GridToPixelY(0,p->mRow)+50);
+  if(p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
+   Fx(key,24);SnowBall41Sound(key,false);
+   if((p=key.P())&&!GetNativeProjectileData(p)->isZombieBullet)(void)ApplyNativeSourceSnowBall41LandingSplash(p);
+   if((p=key.P()))p->Die();
+   if((p=key.P(true)))DispatchNativeSourceThrowLandEvent17_41(p);return true;
+  }
+  p->mVelY+=p->mAccZ*2;
+ }
  p->mPosX+=p->mVelX*2;p->mPosY+=p->mVelY*2;p->mX=int(p->mPosX);p->mY=int(p->mPosY);
  p->mShadowY=key.data.sourceMovingWay41==8?(b->StageHasRoof()?GetNativeFusionRoofRowY350(b,p->mPosX+20,p->mRow)+50.f:float(b->GridToPixelY(0,p->mRow)+50)):p->mPosY+20+.7f*py;
  if(key.data.isZombieBullet){
@@ -149,12 +158,5 @@ bool UpdateNativeSourceSnowBall41Projectile(Projectile*p)
  }
  std::vector<uint32_t>zombies;Zombie*z=nullptr;while(b->IterateZombies(z))if(SnowBall41Target(p,z)&&SnowBall41Touches(p,z))zombies.push_back(b->mZombies.DataArrayGetID(z));
  for(auto uid:zombies){if(!(p=key.P()))return true;z=b->mZombies.DataArrayTryToGet(uid);if(z&&SnowBall41Target(p,z)){ApplyNativeSourceSnowBall41Impact(p,z);return true;}}
- // Source HitLandUpdate has an immediate way8 return. Preserve the existing
- // unrelated101/other emitters; the exact1369 copy path never calls HitLand.
- if((p=key.P())&&!NativeCabbageFume1369Copy41(key.data)&&key.data.sourceMovingWay41==8&&p->mVelY>0&&p->mPosY+20>p->mShadowY-.5f*py){
-  Fx(key,24);SnowBall41Sound(key,false);
-  if((p=key.P())&&!GetNativeProjectileData(p)->isZombieBullet)(void)ApplyNativeSourceSnowBall41LandingSplash(p);
-  if((p=key.P()))p->Die();
- }
  return true;
 }
