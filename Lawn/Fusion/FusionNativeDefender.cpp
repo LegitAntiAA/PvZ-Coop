@@ -1,3 +1,4 @@
+#include "FusionNativeApple223_41.h"
 #include "FusionSourceSetPlant41Data.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeZombies.h"
@@ -588,6 +589,7 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
  p->mEatenFlashCountdown=25;NativePlantHealthChanged(p);return true;
 }
 
+#include "FusionSourceApple223_41.inc"
 #include "FusionSourceSuperMachineNut1151_41.inc"
 #include "FusionSourceWallNut41.inc"
 #include "FusionSourceWallNutWeapons41.inc"

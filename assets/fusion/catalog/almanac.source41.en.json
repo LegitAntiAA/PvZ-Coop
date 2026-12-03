@@ -429,6 +429,14 @@
       "sourceFieldsSha256": "a1173ed5b3eb65ccbc03ecdd1df786f0a974469e3406c63ae585c05fcbe8e79d"
     },
     {
+      "id": 223,
+      "name": "Hearty Apple",
+      "introduce": "<align=left><color=black>\"Peace and joy!\" Hearty Apple cheerfully greets every plant that passes by. Zombies get a special greeting instead: \"In this season of gratitude, have a happy Halloween!\", tailored based on the zombies' error-ridden calendar.</color>",
+      "info": "Hearty Apple wards off disaster and keeps you \"apples\" safe by taking damage on their behalf!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Starts with 0 energy. Max energy is capped at 4k. Regenerates 1 energy every 0.02s. When damaged or when energy is consumed, energy regen is paused for 1s. When energy is depleted, energy regen is paused for 5s.\n<color=black>•</color> Consumes the amount of energy equal to the damage to block damage for plants in a 3×3 area.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "bbd02b1ab619840cc6e7f750e9d029b7188dc4ad938722110ec917f10312ea90"
+    },
+    {
       "id": 224,
       "name": "Bucket",
       "info": "The Bucket can fuse with certain plants, making them hard as iron.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.\n<color=black>•</color> Plants with Bucket in their recipe have higher toughness and take half damage from explosive cherries.</color>",

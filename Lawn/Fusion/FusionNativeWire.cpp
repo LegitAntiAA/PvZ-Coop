@@ -1593,6 +1593,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                 (v.shootSeconds>=0&&v.shootSeconds>=FusionShooterMaximumDuration(v.kind,v.animationSpeed)))return false;
             continue;
         }
+        if(v.kind==223&&FusionUsesSource41Plant(223)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(v.kind==904&&FusionUsesSource41Plant(904)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(v.kind==910&&FusionUsesSource41Plant(910)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(v.kind==910||v.kind==930||(v.kind==972&&FusionUsesSource41Plant(972)))

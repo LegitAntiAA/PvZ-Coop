@@ -429,6 +429,14 @@
       "sourceFieldsSha256": "a1173ed5b3eb65ccbc03ecdd1df786f0a974469e3406c63ae585c05fcbe8e79d"
     },
     {
+      "id": 223,
+      "name": "Яблоко",
+      "introduce": "Яблоко каждый день укрепляет свою защиту. Спешка здесь только мешает.",
+      "info": "Накапливает до 4000 единиц отдельной защиты. Удар расходует этот запас и временно приостанавливает растение. Если запас истощён, восстановление начинается после более долгой паузы. Видимость щита показывает накопленный запас.",
+      "cost": "Особое растение Fusion.",
+      "sourceFieldsSha256": "bbd02b1ab619840cc6e7f750e9d029b7188dc4ad938722110ec917f10312ea90"
+    },
+    {
       "id": 224,
       "name": "Bucket",
       "info": "The Bucket can fuse with certain plants, making them hard as iron.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.\n<color=black>•</color> Plants with Bucket in their recipe have higher toughness and take half damage from explosive cherries.</color>",

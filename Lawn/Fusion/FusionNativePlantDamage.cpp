@@ -1,3 +1,4 @@
+#include "FusionNativeApple223_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
 #include "FusionNativePuffSquash1370_41.h"
@@ -557,6 +558,7 @@ bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
     if(NativeLily267Covered(p))return true;
     int capped=damage;
     if(TryCapNativeChomper268IncomingDamage(p,damage,capped))damage=capped;
+    if(IsNativeSourceApple223_41(p))return InsteadNativeSourceApple223_41(p,damage)||FinishPlantDamage41(p,damage);
     // Source MachineNut.Instead is false: it cannot recurse into protectors.
     if(const auto*d=GetNativePlantData(p);d&&d->kind==1129&&FusionUsesSource41Plant(1129))return FinishPlantDamage41(p,damage);
     if(CapNativeRemaining269Damage(p,damage)||CapNativeMachine268Damage(p,damage))return FinishPlantDamage41(p,damage);

@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeApple223_41.h"
 #include "Fusion/FusionNativeUltimateGloom910_41.h"
 #include "Fusion/FusionNativeIFVBlover961_41.h"
 #include "Fusion/FusionNativeGoldScaryPot220_41.h"
@@ -3263,6 +3264,7 @@ void Plant::UpdateAbilities()
         LawnFusion::UpdateNativePlant(this);
         return;
     }
+    if(LawnFusion::IsNativeSourceApple223_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceElementWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}

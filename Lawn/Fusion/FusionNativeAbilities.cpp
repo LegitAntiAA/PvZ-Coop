@@ -1,3 +1,4 @@
+#include "FusionNativeApple223_41.h"
 #include "FusionNativeUltimateFume904_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
 #include "FusionNativeIFVBlover961_41.h"
@@ -140,6 +141,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!AssignNativeSourcePuffPlace41(plant)){plant->Die(255);return;}
     if(IsNativeSourceUltimateTorch41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateTorch41(plant))plant->Die(255);return;}
     if(IsNativeSourcePudding218_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePudding218_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceApple223_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceApple223_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateFume904_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateFume904_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
@@ -421,6 +423,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceCherryBlover1244_41(plant))return;
     if(UpdateNativeSourceUltimateChomper41(plant))return;
     if(UpdateNativeSourcePotatoPuff1170_41(plant))return;
+    if(UpdateNativeSourceApple223_41(plant))return;
     if(UpdateNativeSourceElementWallNut41(plant))return;
     if(UpdateNativeSourceTemporalWallNut41(plant))return;
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
