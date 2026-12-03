@@ -154,6 +154,7 @@ bool InitializeNativeSourcePlantwalker41(Plant*p)
 }
 bool UpdateNativeSourcePlantwalker41(Plant*p)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==4000&&FusionUsesSource41Plant(4000))return UpdateNativeSourceNightWalker41(p);
  if(!Tumble41Owned(p))return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;auto*c=GetNativeContext(p->mBoard);
