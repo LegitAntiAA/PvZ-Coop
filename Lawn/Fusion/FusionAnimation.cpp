@@ -1518,6 +1518,7 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
                  pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
         }
         pending.enabled=local.boxEnabledChanged?local.boxEnabled:found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
+        if(options&&options->boxCollidersDisabled41)pending.enabled=false;
         pendingResult.collider=pending;
     }
     result=pendingResult;return true;

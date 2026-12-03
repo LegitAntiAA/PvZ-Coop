@@ -1,6 +1,8 @@
 #include "FusionNativeButter.h"
 #include "FusionButterRules.h"
 #include "FusionNative.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeCold.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "../Board.h"
@@ -31,7 +33,15 @@ bool ApplyNativeFusionButter(Zombie* zombie, int ticks, bool showSprite)
     auto* data = GetOrCreateNativeZombieButterData(zombie); // Validates the allocated full generation.
     if (!data) return false;
 
-    zombie->ApplyButter(ticks); // Existing native counter, animation and sound handling.
+    auto*b=zombie->mBoard;auto*app=zombie->mApp;const auto epoch=GetNativeContext(b)->epoch;
+    const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mZombies.DataArrayGetID(zombie);
+    const auto*source=GetNativeSourceZombieData(zombie);const auto token=source?source->instanceToken:0;
+    zombie->ApplyButter(ticks); // Existing native counter and genuine source virtual override.
+    if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
+    zombie=b->mZombies.DataArrayTryToGet(uid);source=GetNativeSourceZombieData(zombie);
+    if(!zombie||zombie->mDead||(token&&(!source||source->instanceToken!=token)))return true;
+    data=GetOrCreateNativeZombieButterData(zombie);if(!data)return true;
+    if(source&&FusionUsesSource41Zombie(source->kind))AddNativeSourceStarMissionCount41(b,51);
     data->ticks = zombie->mButteredCounter; // Snapshot mirror only; no second ticking.
     data->visible = visible;
     return true;

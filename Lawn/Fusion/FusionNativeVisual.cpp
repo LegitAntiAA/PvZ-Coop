@@ -1,3 +1,4 @@
+#include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativeCornUmbrella41.h"
@@ -332,6 +333,9 @@ struct PlantPackage { uint16_t kind; const char* name; const char* portrait; boo
 const PlantPackage plantPackages[] = {
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{1250,"plant-source41-1250","portrait-source41-1250",true},
+PlantPackage{1215,"plant-source41-1215","portrait-source41-1215",true},
+PlantPackage{983,"plant-source41-983","portrait-source41-983"},
 PlantPackage{1262,"plant-source41-1262","portrait-source41-1262",true},
 PlantPackage{1261,"plant-source41-1261","portrait-source41-1261",true},
 PlantPackage{1256,"plant-source41-1256","portrait-source41-1256",true},
@@ -799,7 +803,7 @@ PlantPackage{1173,"plant-source41-1173","portrait-source41-1173"},
 PlantPackage{1179,"plant-source41-1179","portrait-source41-1179"},
 PlantPackage{1182, "batch-1182", "portrait-batch-1182"},
 PlantPackage{1183,"plant-source41-1183","portrait-source41-1183"},
-PlantPackage{1191, "batch-1191", "portrait-batch-1191"},
+PlantPackage{1191,"plant-source41-1191","portrait-source41-1191"},
 PlantPackage{1192,"plant-source41-1192","portrait-source41-1192"},
 PlantPackage{1319, "plant-source41-1319", "portrait-source41-1319"},
 PlantPackage{1322, "plant-source41-1322", "portrait-source41-1322"},
@@ -915,7 +919,7 @@ PlantPackage{1135,"plant-source41-1135","portrait-source41-1135",false},
 PlantPackage{1005,"plant-source41-1005","portrait-source41-1005"},
 PlantPackage{901,"plant-source41-901","portrait-source41-901"},
 PlantPackage{907,"plant-source41-907","portrait-source41-907",false},
-PlantPackage{933,"batch-933","portrait-batch-933"},
+PlantPackage{933,"plant-source41-933","portrait-source41-933",true},
 PlantPackage{1002,"plant-source41-1002","portrait-source41-1002"},
 PlantPackage{1009,"plant-source41-1009","portrait-source41-1009"},
 PlantPackage{1015,"plant-source41-1015","portrait-source41-1015"},
@@ -1118,7 +1122,7 @@ ProjectilePackage{64,"projectile-source41-64","idle",0.0f},
 ProjectilePackage{71,"projectile-source41-71","idle",0.0f},
 ProjectilePackage{75,"projectile-source41-75","idle",0.0f},
 ProjectilePackage{86,"projectile-source41-86","idle",0.0f},
-ProjectilePackage{100,"projectile-batch-100","idle",0.0f},
+ProjectilePackage{100,"projectile-source41-100","idle",0.0f,true},
 ProjectilePackage{7,"projectile-source41-7","idle",0.0f},
 ProjectilePackage{36,"projectile-batch-36","idle",0.0f},
 ProjectilePackage{47,"projectile-source41-47","idle",0.0f},
@@ -1136,7 +1140,7 @@ ProjectilePackage{27,"projectile-source41-27","FirePeaIdle",0.0f},
 ProjectilePackage{11, "projectile-source41-11", "idle", 0.0f},
 ProjectilePackage{46,"projectile-source41-46","idle",0.0f},
 ProjectilePackage{92,"projectile-source41-92","idle",0.0f},
-ProjectilePackage{102, "projectile-batch-102", "idle", 0.0f},
+ProjectilePackage{102,"projectile-source41-102","idle",0.0f},
 ProjectilePackage{21,"projectile-source41-21","idle",0.0f,true},
 ProjectilePackage{22, "projectile-source41-22", "idle", 0.0f},
 ProjectilePackage{24,"projectile-source41-24","idle",0.0f,true},
@@ -1798,19 +1802,19 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     if(const auto modelKey=EmbeddedProjectileModelKey(package.kind))
     {std::string error;if(!EnsureNativeEmbedded269ProjectileModel(app->mBoard,modelKey,path.string(),&error))throw std::runtime_error(error);
      for(const auto& c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particleProof.push_back(c.at("fileId").get<int64_t>());}
-    if(package.cosmeticParticlesDeferred&&(package.kind==21||package.kind==24))
+    if(package.cosmeticParticlesDeferred&&(package.kind==21||package.kind==24||package.kind==100))
     {
         const bool snow=package.kind==21;
-        if(source.at("sourcePrefab")!=(snow?"Resources/bullet/prefabs/Bullet_snowPuff.prefab":"Resources/bullet/prefabs/Bullet_iceDoom.prefab")||
+        if(source.at("sourcePrefab")!=(snow?"Resources/bullet/prefabs/Bullet_snowPuff.prefab":package.kind==100?"Resources/bullet/prefabs/Bullet_ultimateCactus.prefab":"Resources/bullet/prefabs/Bullet_iceDoom.prefab")||
            !source.at("ignoredBindings").empty()||!source.at("omittedInactiveNodes").empty())
-            throw std::runtime_error("invalid source21/24 cosmetic particle policy");
+            throw std::runtime_error("invalid source21/24/100 cosmetic particle policy");
         // Preserve the existing genuine EmbeddedProjectileModelKey3021/3024
         // bridge; never double-register its own particle component proofs.
         if(particleProof.empty())for(const auto&c:source.at("nonRenderingComponents"))if(c.at("typeId")==198||c.at("typeId")==199)particleProof.push_back(c.at("fileId").get<int64_t>());
         const std::set<int64_t> expected=snow?std::set<int64_t>{198243736805655561LL,199061268324235159LL}:std::set<int64_t>{198061268324235159LL,199587765826080250LL};
         if(particleProof.size()!=2||std::set<int64_t>(particleProof.begin(),particleProof.end())!=expected)
-            throw std::runtime_error("source21/24 cosmetic component identities differ");
-        for(const auto&c:source.at("deferredComponents"))if(c!=198&&c!=199)throw std::runtime_error("noncosmetic source21/24 deferred component");
+            throw std::runtime_error("source21/24/100 cosmetic component identities differ");
+        for(const auto&c:source.at("deferredComponents"))if(c!=198&&c!=199)throw std::runtime_error("noncosmetic source21/24/100 deferred component");
     }
     else if(package.cosmeticParticlesDeferred)
     {
@@ -2620,9 +2624,9 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceBlover41Kind(kind))if(!LawnNet::NetSourceSound284Ready(mImpl->app,87))throw std::runtime_error("Source41 Blover sound87 unavailable");
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceSniper41Kind(kind)){if(!EnsureNativeOrdinary7Effect41(mImpl->app->mBoard,0,&error)||!LawnNet::NetSourceSound284Ready(mImpl->app,40)||!LawnNet::NetSourceSound284Ready(mImpl->app,49))throw std::runtime_error("Source41 Sniper effect/audio unavailable");}
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&SourceCactus4Kind41(kind)){
-            for(uint16_t payload:kind==1079?std::initializer_list<uint16_t>{38,106}:kind==1103?std::initializer_list<uint16_t>{47}:std::initializer_list<uint16_t>{37})
+            for(uint16_t payload:kind==933?std::initializer_list<uint16_t>{100}:kind==1191?std::initializer_list<uint16_t>{102}:kind==1079?std::initializer_list<uint16_t>{38,106}:kind==1103?std::initializer_list<uint16_t>{47}:std::initializer_list<uint16_t>{37})
                 if(!EnsureNativeProjectileVisuals(mImpl->app->mBoard,payload))throw std::runtime_error("Source Cactus projectile resource unavailable");
-            for(uint16_t sound:{0,1,2,3,4,12,13,14,15,80,83})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source Cactus sound unavailable");
+            for(uint16_t sound:{0,1,2,3,4,12,13,14,15,70,80,83})if(!LawnNet::NetSourceSound284Ready(mImpl->app,sound))throw std::runtime_error("Source Cactus sound unavailable");
         }
         for(auto kind:needs.plants)if(FusionUsesSource41Plant(kind)&&kind==243){
             for(uint16_t payload:{0,9,15,21,24,28,37,39,55,59,60,86,25,26,27})
@@ -3297,7 +3301,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3329,6 +3333,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             if(phase.outgoing&&phase.state)layer.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
             else if(data->sourcePeaMine1007_41.secondary.blending)layer.weight*=phase.state?phase.incomingWeight:1.f-phase.incomingWeight;
             out.options.extraStates.push_back(std::move(layer));}
+    }
+    if(data->sourceAttack41.timeline.ready&&data->kind==983&&FusionUsesSource41Plant(983)){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceDeathMine983Pose41(plant,phase,false))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(!GetNativeSourceDeathMine983Pose41(plant,phase,true))return false;
+        if(phase.state)out.options.extraStates.push_back({phase.state,phase.seconds,1,1.f});
+        out.options.extraStates.push_back({"fire",data->idleSeconds/data->animationSpeed,2,1.f});
     }
     if(data->sourceAttack41.timeline.ready&&data->kind==1353&&FusionUsesSource41Plant(1353)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourcePotatoSquashBody1353Pose41(plant,phase))return false;
@@ -3492,6 +3503,14 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             constexpr const char*paths[]={"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"};
             for(unsigned i=0;i<3;++i)out.options.nodeActivityOverrides.push_back({paths[i],data->damageStage==i});
         }
+    }
+    if(IsNativeSourceTemporalWallNut41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceTemporalWallNutPose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+        constexpr const char*paths[]={"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"};
+        for(unsigned i=0;i<3;++i)out.options.nodeActivityOverrides.push_back({paths[i],data->damageStage==i});
+        out.options.boxCollidersDisabled41=!NativeSourceSquashNut1250CollidersEnabled41(plant);
     }
     if(IsNativeSourceWallNut41(plant)){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceWallNut41Pose(plant,phase))return false;

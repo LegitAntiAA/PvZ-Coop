@@ -87,6 +87,13 @@ bool ApplyNativeSourceCampaignBoardStart41(Board*b,std::string*error)
   if(GetNativeSourceStarMissionResult41(b,49,2))for(int row=0;row<d->rows;++row){if(!CampaignFreshPlant41(b,3,row,1184))return false;if(!world.Same())return true;}
  }
  if(GetNativeSourceStarMissionResult41(b,2,1))b->mSunMoney+=75;
+ // Board.SetPrePlants47D230: source isRoof&&!isIZ always creates Pot27 in
+ // columns0..2, row0..rowCount-1. Star does not enter the mode0 first-roof
+ // tutorial branch which adds two more columns. Retain the source column/row
+ // order; these are actual fresh plants with ordinary initializer callbacks.
+ if(d->scene==4)for(int col=0;col<3;++col)for(int row=0;row<d->rows;++row){
+  if(!CampaignFreshPlant41(b,col,row,27))return false;if(!world.Same())return true;
+ }
  (void)error;return true;
 }
 bool ApplyNativeSourceCampaignGameStart41(Board*b)

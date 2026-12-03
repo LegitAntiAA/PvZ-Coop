@@ -62,9 +62,10 @@ bool VoodooTargets24741(Zombie*z,std::vector<NativeEternal41Contact>&out,int raw
  for(uint32_t uid:births){auto*q=z->mBoard->mZombies.DataArrayTryToGet(uid);const auto*t=GetNativeSourceZombieData(q);
   if(q&&!q->mDead&&!NativeSourceDeathIgnoresGarlic313(q)&&!q->mMindControlled&&t&&int(t->kind)==d->sourceVoodooType24741)out.push_back(FleetRef41(q));}
  if(out.empty())return true;
- // The pinned own prefab has rate=1. Preserve the two F32 operations and
+ // The own prefab starts rate1; DeathMine applies actual leader rate.5.
+ // Preserve the two F32 operations and
  // cvttss2si domain; do not replace them with integer division or clamping.
- const float scaled=float(raw)*1.f;const float divided=scaled/float(out.size());
+ const float scaled=float(raw)*d->sourceVoodooRate24741;const float divided=scaled/float(out.size());
  if(!std::isfinite(divided)||double(divided)>INT_MAX||double(divided)<INT_MIN)return false;amount=int(divided);return true;
 }
 bool TrainBudget25541(Zombie*z,std::string*error)

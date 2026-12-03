@@ -19,4 +19,8 @@ bool NativeSourcePoint313(const Zombie*,const char* semanticOrPath,float& source
 // NORMAL clock carrier only. Adjusts actual pos/rowY/altitude atomically;
 // native Board.GetPosYBasedOnRow remains the row/roof substrate.
 bool SetNativeSourceAxis313(Zombie*,float sourceX,float sourceY);
+// Actual nonvirtual Zombie.AdjustPosition, using the same current source
+// axis/ground projection for bound Source carriers. No row/status/control write.
+bool CanAdjustNativeSourceAxis313(const Zombie*,float sourceX,float sourceY);
+bool AdjustNativeSourceAxis313(Zombie*,float sourceX,float sourceY);
 }

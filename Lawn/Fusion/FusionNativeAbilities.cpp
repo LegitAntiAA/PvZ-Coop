@@ -1,3 +1,4 @@
+#include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativePotMove41.h"
@@ -100,6 +101,7 @@ void NativePlantInitializedController41(Plant* plant)
     data->shootSeconds = -1.0f;
     data->animationSpeed = 1.0f;
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceTemporalWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceTemporalWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceCornUmbrella41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornUmbrella41(plant))plant->Die(255);return;}
@@ -339,6 +341,7 @@ void UpdateNativePlant(Plant* plant)
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
     if(UpdateNativeSourcePotatoPuff1170_41(plant))return;
+    if(UpdateNativeSourceTemporalWallNut41(plant))return;
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
     if(UpdateNativeSourceCornUmbrella41(plant))return;
@@ -355,7 +358,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourcePumpkin41(plant))return;
     if(UpdateNativeSourceHypnoBite41(plant))return;
     // Source Physics2D/OnMove continuations survive a disabled main Animator.
-    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==1364||d->kind==1173||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
+    if(const auto*d=GetNativePlantData(plant);d&&(d->kind==990||d->kind==1212||d->kind==228||d->kind==1007||d->kind==983||d->kind==1364||d->kind==1173||d->kind==250||d->kind==1043||d->kind==1353||d->kind==1426||SourceGrave41Kind(d->kind)||SourceSeaMine41Kind(d->kind))&&FusionUsesSource41Plant(d->kind)){(void)UpdateNativeReactive41(plant);return;}
     if(IsNativeSourceCherryRunner41(plant)){
         NativePlant41Key key;if(!TryBindNativePlant41(plant,key))return;
         (void)UpdateNativeFireAction(plant);

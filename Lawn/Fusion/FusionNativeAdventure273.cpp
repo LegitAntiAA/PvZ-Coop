@@ -312,7 +312,11 @@ bool HandleNativeSourceAdventureRewardCommand273(Board* b,int slot,const FusionC
 bool HandleNativeSourceAdventurePointer273(Board* b,int button,int x,int y)
 {
     if(!IsNativeSourceAdventure273(b)||button<=0||!Playing(b)||b->mTimeStopCounter>0)return false;
-    const auto& run=GetNativeContext(b)->adventure.run;
+    const auto&session=GetNativeContext(b)->adventure;const auto&run=session.run;
+    if(session.sourceMode41==10&&FindSourceStarSubmit41(run.level)&&!session.sourceStarMission41.complete&&!session.sourceStarMission41.end&&
+        StarMissionSubmitRect41(b).Contains(x,y)){
+        FusionCommand command;command.action=FusionCommandKind::SourceMissionSubmit41;b->mApp->SubmitNativeFusionCommand(command);return true;
+    }
     if(!run.over||!run.trophyNetId)return false;
     Coin* coin=nullptr;
     while(b->mCoins.IterateNext(coin))

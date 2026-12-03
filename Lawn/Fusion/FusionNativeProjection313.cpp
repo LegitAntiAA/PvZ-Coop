@@ -66,10 +66,12 @@ bool NativeSourcePoint313(const Zombie* z,const char* path,float& x,float& y)
  if(!GetNativeSourceZombie269NodePoint(z,actual,px,py)||!NativeSourceGroundAnchor313(z,gx,gy))return false;
  return NativeBoardPointToSource313(z->mBoard,z->mRow,gy,px,py,x,y);
 }
-bool SetNativeSourceAxis313(Zombie* z,float x,float y)
+namespace {
+bool ProjectNativeSourceAxis313(Zombie* z,float x,float y,bool allSource,bool commit)
 {
- if(!z||z->mZombieType!=ZOMBIE_NORMAL||!World(z->mBoard)||z->mNetGhost||z->mApp->NetIsClient()||z->mDead||
+ if(!z||(!allSource&&z->mZombieType!=ZOMBIE_NORMAL)||!World(z->mBoard)||z->mNetGhost||z->mApp->NetIsClient()||z->mDead||
      !std::isfinite(x)||!std::isfinite(y))return false;
+ const auto*d=GetNativeSourceZombieData(z);if(allSource&&(!d||!FusionUsesSource41Zombie(d->kind)))return false;
  float oldX=0,oldY=0,gx=0,gy=0,desiredX=0,desiredY=0;
  if(!GetNativeSourceZombie269NodePoint(z,"Shadow",oldX,oldY)||!NativeSourceGroundAnchor313(z,gx,gy)||
     !NativeSourcePointToBoard313(z->mBoard,z->mRow,gy,x,y,desiredX,desiredY))return false;
@@ -81,6 +83,10 @@ bool SetNativeSourceAxis313(Zombie* z,float x,float y)
  float land=0;if(!NativeSourceRowLandY313(z->mBoard,x,z->mRow,land))return false;
  const float nextAltitude=z->mAltitude+(oldY-gy)+(y-land)*float(GetNativeFusionPixelsY(z->mBoard));
  if(!std::isfinite(nextX)||!std::isfinite(nextY)||!std::isfinite(nextAltitude)||std::abs(nextX)>1000000||std::abs(nextY)>1000000||std::abs(nextAltitude)>1000000)return false;
- z->mPosX=nextX;z->mPosY=nextY;z->mX=int(nextX);z->mY=int(nextY);z->mAltitude=nextAltitude;return true;
+ if(commit){z->mPosX=nextX;z->mPosY=nextY;z->mX=int(nextX);z->mY=int(nextY);z->mAltitude=nextAltitude;}return true;
 }
+}
+bool SetNativeSourceAxis313(Zombie*z,float x,float y){return ProjectNativeSourceAxis313(z,x,y,false,true);}
+bool CanAdjustNativeSourceAxis313(const Zombie*z,float x,float y){return ProjectNativeSourceAxis313(const_cast<Zombie*>(z),x,y,true,false);}
+bool AdjustNativeSourceAxis313(Zombie*z,float x,float y){return ProjectNativeSourceAxis313(z,x,y,true,true);}
 }

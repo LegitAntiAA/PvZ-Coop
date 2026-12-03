@@ -30,6 +30,7 @@
 #include "FusionMiasmaCollision41.h"
 #include "FusionNativeUmbrella.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "FusionSourceZombieTypes313.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -320,6 +321,8 @@ bool TryInterceptNativeUmbrella(Projectile* projectile,Plant* attacked)
     auto* umbrella=FindNativeUmbrellaForTarget(projectile,attacked,&view,Awake);if(!umbrella)return false;
     auto& block=context->umbrellaBlocks[view.generation];auto& pose=context->umbrellaPoses[Generation(umbrella)];bool start=false;
     if(!TryNativeUmbrellaIntercept(projectile,attacked,umbrella,&view,Awake,block,pose,start))return false;
+    const auto sourceBlockKind=GetNativePlantData(umbrella)->kind;
+    if(SourceUmbrella41(umbrella)||(IsNativeSourceCornUmbrella41(umbrella)&&(sourceBlockKind==975||sourceBlockKind==1453||sourceBlockKind==1455)))AddNativeSourceStarMissionCount41(umbrella->mBoard,53);
     d->hitLatched=true;if(IsNativeSourceCornUmbrella41(umbrella)){NativeSourceCornUmbrellaBlock41(umbrella,projectile,start);return true;}
     if(start){Pose(umbrella,3);ApplyNativeUmbrellaPoseEvent(umbrella,pose,FusionUmbrellaPoseEvent::BlockStart);}
     const auto kind=GetNativePlantData(umbrella)->kind;

@@ -1,3 +1,4 @@
+#include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeEatEffect41.h"
 #include "FusionNativeHypnoBite41.h"
@@ -92,6 +93,7 @@ bool Ready(const Pair& p,SourceEatReaction41 reaction)
     switch(reaction)
     {
     case SourceEatReaction41::NoEffect:return true;
+    case SourceEatReaction41::ChronoNut1215:return CanNativeSourcePortalNutBite1215_41(p.zombie,p.plant);
     case SourceEatReaction41::Garlic:return GarlicReady(p);
     case SourceEatReaction41::Reflect50:
     case SourceEatReaction41::Reflect100:
@@ -160,6 +162,9 @@ NativeSourceEatResult41 ApplyNativeSourceEatEffect41(Zombie* z,Plant* p,int& dam
         if(const auto* smoke=std::getenv("PVZ_COOP_SMOKE_FUSION_EAT41");smoke&&!std::strcmp(smoke,"1")&&(pair.plantKind==1024||pair.plantKind==1021))
             LawnNet::NetTrace("SMOKE_EAT41_APPLY role=host plant=%u token=%u biter=%u biterToken=%u reaction=NoEffect result=ContinueBite damage=%d mode=0 validation=0",p->mNetId,pair.plantToken,z->mNetId,pair.zombieToken,damage);
         return NativeSourceEatResult41::ContinueBite;
+    case SourceEatReaction41::ChronoNut1215:
+        if(!ApplyNativeSourcePortalNutBite1215_41(z,p))return NativeSourceEatResult41::SkipBite;
+        return pair.Current()?NativeSourceEatResult41::ContinueBite:NativeSourceEatResult41::ActorsRetired;
     case SourceEatReaction41::Garlic:
     {
         const auto result=Garlic(pair,damage,false);

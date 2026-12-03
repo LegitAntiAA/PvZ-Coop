@@ -12454,6 +12454,7 @@ bool Board::TakeSunMoney(int theAmount)
 	if (CanTakeSunMoney(theAmount))
 	{
 		mSunMoney -= theAmount;
+        LawnFusion::RecordNativeSourceSunConsumed41(this,theAmount);
 		return true;
 	}
 

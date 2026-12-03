@@ -1045,6 +1045,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
     if (!context || !Host(board) || command.epoch != context->epoch ||
         !Active(context->selection.State(), slot)) return false;
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);
+    if(command.action==FusionCommandKind::SourceMissionSubmit41)return HandleNativeSourceStarMissionSubmit41(board);
     if(command.action==FusionCommandKind::AdventureRewardCollect)
         return HandleNativeSourceAdventureRewardCommand273(board,slot,command);
     if(command.action==FusionCommandKind::DroppedCardPickup||command.action==FusionCommandKind::DroppedCardPutDown||command.action==FusionCommandKind::DroppedCardPlant)

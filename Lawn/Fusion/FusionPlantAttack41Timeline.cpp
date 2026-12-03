@@ -170,8 +170,9 @@ bool TryGetSourceAttackTimelinePose41(const SourcePlantAttack41State& s,float sp
     if(!SourcePlantAttack41StateValid(s)||!s.timeline.ready||!std::isfinite(speed)||speed<=0)return false;
     const auto& t=s.timeline;SourceAttackTimelinePose41 pose;
     const auto seconds=[&](Phase p,float phase){return p==Phase::Shoot&&s.policy!=SourcePlantAttack41Policy::DamageOnly?phase:phase/speed;};
-    pose.state=State(t.phase)->name;pose.seconds=seconds(t.phase,t.seconds);
-    if(t.blending){pose.outgoing=State(t.outgoing)->name;pose.outgoingSeconds=seconds(t.outgoing,t.outgoingSeconds);pose.incomingWeight=t.fadeElapsed/t.fadeDuration;}
+    const auto*current=State(t.phase);if(!current)return false;
+    pose.state=current->name;pose.seconds=seconds(t.phase,t.seconds);
+    if(t.blending){const auto*previous=State(t.outgoing);if(!previous)return false;pose.outgoing=previous->name;pose.outgoingSeconds=seconds(t.outgoing,t.outgoingSeconds);pose.incomingWeight=t.fadeElapsed/t.fadeDuration;}
     if(!std::isfinite(pose.seconds)||!std::isfinite(pose.outgoingSeconds))return false;out=pose;return true;
 }
 }

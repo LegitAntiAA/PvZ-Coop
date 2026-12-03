@@ -1,3 +1,4 @@
+#include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeWallNutWeapons41.h"
 #include "FusionNativeCornUmbrella41.h"
@@ -474,6 +475,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41&&NativeSourceUltimateCactusStopped41(p))return true;
     if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);
     // ZombieEndoFlame.TakeDamage5D17F0 directly subtracts unchecked I32 raw.
     if(const auto*d=GetNativePlantData(p);d&&d->kind==228&&FusionUsesSource41Plant(228)&&BoundPlantDamage41(p)){p->mPlantHealth=SourcePlantDamage41Subtract(p->mPlantHealth,damage);return true;}
@@ -583,6 +585,7 @@ void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker
 }
 void ApplyNativeSourcePlantDamage(Plant* p,int damage,int sourceType)
 {
+ if(TryNativeSourceTemporalWallNutDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutWeaponDamage41(p,damage,sourceType))return;
  if(TryNativeSourceWallNutDamage41(p,damage,sourceType))return;
  // Own1407 TakeDamage calls ReplaceSprite after its inherited call, even

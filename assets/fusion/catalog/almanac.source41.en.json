@@ -989,6 +989,14 @@
       "sourceFieldsSha256": "7a2d9832fab81c4fc18436875bdc74c56839c5d1eac86e48b7c46bf22be993f3"
     },
     {
+      "id": 933,
+      "name": "Thornminator",
+      "introduce": "<align=left><color=black>Thornminator is one of the top hairstylists in town, revolutionizing botanical fashion with every masterpiece she crafts. \"Real style takes real work,\" she says, twirling a carving knife between her fingers. Hammers and chisels may not be traditional hairstyling tools, but for her, they're essential for \"fixing\" even the most stubborn strands.</color>",
+      "info": "When planted, Thornminator coats the entire lawn in spikes that chill, hypnotize, and deal immense damage!\n\n<color=#4A2900>Usage Condition: Odyssey Mode | Unlockable with Doominator</color>\n<color=black>Damage: </color><color=#8B0000>300/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each projectile inflicts chill and adds 20 Cryo points. Deals ×4 damage to frozen zombies.</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Subspecies of Doominator. \n<color=black>•</color> Attacks pierce infinitely, prioritizes air units.\n<color=black>•</color> Has a chance to hypnotize zombies and cause explosive damage—same effect as Doominator.\n<color=black>•</color> When planted, scatter-shoots at most 90 Doom-Hypno Spikes, targeting both air and ground enemies.</color>\n<color=black>Odyssey Modifiers:\n</color><color=#8B0000>1. Attack damage ×3\n2. Zombies take damage equal to 30% of their current HP each time they are defrozen</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Fume-shroom <-> Cactus</color>\n",
+      "sourceFieldsSha256": "997ec13043e5e994e3263e93a2d413ec1a78dc0101fc2e13dc78b3892fcae482"
+    },
+    {
       "id": 935,
       "name": "Omni Pumpkin",
       "introduce": "<align=left><color=black>After a full-scale mechanical overhaul, Omni Pumpkin was a fortress on wheels. Composite armor? Check. Iron reinforcements? Double check. Tactical interface? You bet. Everything was perfect... until he caught a glimpse of his reflection. A crab. They turned him into a crab. \"Guys, seriously?! A little heads-up would've been nice!\"</color>",
@@ -1187,6 +1195,14 @@
       "info": "Magnate Plantern provides lots of Lumos Levels in a large area, and boosts lasers with money!\n\n<color=#4A2900>Usage Conditions: Odyssey Mode | Unlockable with Tycoonwood's Modifier</color>\n<color=#3D1400>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Tycoonwood.\n<color=black>•</color> Provides 3 Lumos levels in a 5×5 area.\n<color=black>•</color> When targeted by an Apeacalypse Railgun, splits the beam forward into three Gold Lasers at 0° and ±10°, which drop 50 coins per zombie hit.\n<color=black>•</color> Can receive Lumos energy from Photon Splitters, up to 1000. When a Photon Splitter in a 3×3 area attacks, Magnate Plantern consumes (1 + current energy/10) energy, each point increasing the Photon Splitter's damage by 1%.\n<color=black>•</color> Each Lumos level increases the damage of both lasers above by an additional 0.1×.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. 1% Damage increase to lasers for every 1000 Coins you have\n2. Magnate Plantern Subspecies Unlocked</color>",
       "cost": "Conversion Recipe: <color=#8B0000>Torchwood <-> Plantern</color>\n",
       "sourceFieldsSha256": "28b83db7f50ab879f5c870a0db5e91290262feedefea34b60e82bce8e6bdd55f"
+    },
+    {
+      "id": 983,
+      "name": "Wicked Undertater",
+      "introduce": "<align=left><color=black>Wicked Undertater is the Arbiter's loyal undertaker, roaming the battlefield with a wicked grin. No plant escapes his scrutiny, and those who fall in his shadow are not simply gone, they are transformed into fuel for his dark magic of soul conjuring and curse cleansing. Some of the fallen may be reborn as echoes of life, giving the world a chance to marvel at his grim handiwork.</color>",
+      "info": "When Wicked Undertater explodes, he can reincarnate nearby plants, counter curse-casters, and summon a Zombie Soul.\n\n<color=#3D1400>Usage Conditions: Odyssey Mode | Unlockable with Grim Arbiter's Modifier</color>\n<color=black>Arming Time: </color><color=#8B0000>30s</color>\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator)</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Grim Arbiter. Short plant.\n<color=black>•</color> When armed and then triggered, releases Jalapeno effect and craterless Doom-shroom effect, destroying plants in a 3×3 area with a 50% chance to drop destroyed plant's seed packet, and spawns a Zombie Soul of the highest-HP zombie within his tile. If the plant is cursed, the drop is guaranteed and the curse caster loses 15% max HP. Does not destroy Grim Arbiters, Wicked Undertaters, Endoflames or Titan plants.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Seed packet drop is now guaranteed\n2. Zombie Soul damage transfer ×2 | Wicked Undertater Subspecies Unlocked</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Chomper <-> Potato Mine</color>\n",
+      "sourceFieldsSha256": "4bfc69aec3aadafe856a425169b8e2fd167ac6f03d3505fd7bb3acad8205844f"
     },
     {
       "id": 984,
@@ -2733,6 +2749,14 @@
       "sourceFieldsSha256": "47f714945671cabaeed1ecfcf6551fdacde018ecc8e06857fa51b5a074514299"
     },
     {
+      "id": 1191,
+      "name": "Doom Cactus",
+      "introduce": "<align=left><color=black>Doom Cactus is a firm believer in the Art of War of Plants: bide your time, strike hard, and leave nothing standing. Whether it's zombies shambling through the battlefield or armored rats scurrying for cover, one well-placed explosion is all it takes to turn the tide.</color>",
+      "info": "Doom Cactus has a chance to spray doom thorns across the entire field with each attack!\n\n<color=black>Damage: </color><color=#8B0000>40/1.5s</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Attacks inflict Irradiated and pierce twice.\n<color=black>•</color> Each attack has a 0% starting chance of unleashing an Ultimate attack. If it fails, the chance is increased by 5% for the next attack.</color>\n<color=black>Ultimate: </color><color=#8B0000>Shoots a large number of thorns forward (at most 90), which can hit airborne units.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Cactus + Doom-shroom</color>\n",
+      "sourceFieldsSha256": "f75b5c3d52edc00b34cff70a5c82d5d5c4e8da993388bb8732e4e32e5700a61e"
+    },
+    {
       "id": 1192,
       "name": "Doom Chomper",
       "info": "Doom Chomper devours a zombie to produce a Doom explosion, it can destroy plants too!\n\n<color=black>Damage: </color><color=#8B0000>Insta-kill (Devour)</color>\n<color=black>Digestion Time: </color><color=#8B0000>60s</color>\n<color=black>Special: </color><color=#8B0000>Each time it successfully bites a zombie, a Doom-shroom explosion is released, causing a crater to appear in front of it (does not trigger explosion if in the rightmost column).</color>",
@@ -2891,6 +2915,14 @@
       "info": "Doomwarp-shroom's explosion inflicts chronoshift to any foe unfortunate enough to be caught in its effects. Explodes extremely fast.\n\n<color=black>Damage: </color><color=#8B0000>1800 (Cremator) </color>\n<color=black>Special: </color><color=#8B0000>Inherits the traits of Doom-shroom. Explosion applies the Chronoshift effect for 4s, or adds 108s to the elapsed time if the zombie is already in Chronoshift.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Dormant-shroom</color>\n",
       "sourceFieldsSha256": "7c049fc7ceb3a49958ad657583a4dfa332bd9607b13a12949e4884b7fabdfca3"
+    },
+    {
+      "id": 1215,
+      "name": "Chrono-nut",
+      "introduce": "<align=left><color=black>Other plants often hear Chrono-nut recount the mysteries on his adventures — like a Sphinx with a zombie’s head, a minivan that only beeps, and the 1001 kinds of machines developed by GFishtus Corps.</color>",
+      "info": "Chrono-nut has a chance to teleport back attackers and can rewind health once when near death.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> 25% chance to teleport biters to the far right of the same row (10s cooldown).\n<color=black>•</color> When taking lethal damage, rewinds HP to what it was 3s ago and becomes invulnerable for 3s (single use ability).</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Chrono Core > Wall-nut</color>\n",
+      "sourceFieldsSha256": "89ce7a054392effb4cc7039c6d2807c07a62540ab9430fdb88b90c87ebd36dbc"
     },
     {
       "id": 1216,
@@ -3115,6 +3147,14 @@
       "introduce": "<align=left><color=black>Quietly growing on the lawn, Doom-spore hums the lullaby taught by Doomflower, dreaming of becoming a rising sun... and of no longer being mistaken for a rusty bolt.</color>",
       "cost": "",
       "sourceFieldsSha256": "062f2084adae8a358aed95ecc2d171acce79867b218d1e3335f2206e9eaf607a"
+    },
+    {
+      "id": 1250,
+      "name": "Squash-nut",
+      "introduce": "<align=left><color=black>Dragged from a kids' playground by his stem and dumped on the lawn, Squash-nut was rejected for being a deformed rubber ball. Now, furious and bumpy, he bounces wildly, yelling: \"I'm gonna play all I want! ALL I WANT!\"</color>",
+      "info": "Squash-nut jumps and crushes zombies who try and eat it.\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>160/1.5s (Squash)</color>\n<color=black>Special: </color><color=#8B0000>Bounces in his tile when a zombie gets close, dealing splash damage on each landing. Does not block zombies while airborne.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Wall-nut + Squash</color>\n",
+      "sourceFieldsSha256": "2e217b5ee469dac621183ccbcb6d96f7cb1a15ba21ac45b3d5be15e514b496df"
     },
     {
       "id": 1251,

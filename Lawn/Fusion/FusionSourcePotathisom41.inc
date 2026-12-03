@@ -69,11 +69,12 @@ bool Potathisom41Update(Plant*p)
 }
 }
 bool ReadNativeSourceMine1364Flash41(const Plant*p,SourceAttackTimeline41&t,uint32_t&events)
-{const auto*d=GetNativePlantData(p);if(!d||d->kind!=1364)return false;t=d->sourcePotathisom41.flash;events=d->sourcePotathisom41.flashEvents;return true;}
+{const auto*d=GetNativePlantData(p);if(!d||(d->kind!=1364&&d->kind!=983))return false;t=d->sourcePotathisom41.flash;events=d->sourcePotathisom41.flashEvents;return true;}
 bool WriteNativeSourceMine1364Flash41(Plant*p,const SourceAttackTimeline41&t,uint32_t events)
-{auto*d=GetNativePlantData(p);if(!d||d->kind!=1364)return false;d->sourcePotathisom41.flash=t;d->sourcePotathisom41.flashEvents=events;return true;}
+{auto*d=GetNativePlantData(p);if(!d||(d->kind!=1364&&d->kind!=983))return false;d->sourcePotathisom41.flash=t;d->sourcePotathisom41.flashEvents=events;return true;}
 void ResumeNativeSourcePotatoMineRise41(Board*b,const SourceDelayedAction41&a)
 {
+ if(a.capturedReport==983){ResumeNativeSourceDeathMine983Rise41(b,a);return;}
  if(a.capturedReport==1353){ResumeNativeSourcePotatoSquashBody1353_41(b,a);return;}
  if(a.capturedReport==1007){ResumeNativeSourcePeaMine1007Rise41(b,a);return;}
  const auto*c=GetNativeContext(b);if(a.capturedReport!=1364||!c||c->epoch!=a.epoch||c->lifetimeSerial!=a.lifetimeSerial)return;
@@ -86,7 +87,7 @@ bool CrashedNativeSourcePotathisom41(Plant*p)
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient())return true;(void)Potathisom41Explode(p);return true;
 }
 bool NativeSourcePotathisomInvincible41(const Plant*p)
-{const auto*d=GetNativePlantData(p);return d&&d->kind==1364&&FusionUsesSource41Plant(1364)&&d->sourcePotathisom41.invincible;}
+{const auto*d=GetNativePlantData(p);return d&&(d->kind==1364||d->kind==983)&&FusionUsesSource41Plant(d->kind)&&d->sourcePotathisom41.invincible;}
 bool GetNativeSourcePotathisomPose41(const Plant*p,SourceAttackTimelinePose41&out,bool flash)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1364||!FusionUsesSource41Plant(1364))return false;

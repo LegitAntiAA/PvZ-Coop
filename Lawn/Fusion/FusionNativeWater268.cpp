@@ -4,6 +4,9 @@
 #include "FusionNativeWater268.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceCactus4_41Rules.h"
+#include "FusionSourceGlobalParticles41.h"
+#include "FusionNativePortal41.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionNativeShooterBatch.h"
 #include "FusionNativeLobber.h"
 #include "FusionNativeProjectileMetadata.h"
@@ -67,7 +70,8 @@ bool Host(const Plant* p)
 bool Outside(const Projectile* p);
 bool SourceTrack41(const Projectile* p)
 {const auto* d=GetNativeProjectileData(p);if(d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
-  (d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0)return true;return d&&d->sourceRevision41&&
+  ((d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0||
+   SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41))&&d->sourceMovingWay41==5&&d->specialType==7))return true;return d&&d->sourceRevision41&&
  (d->kind==34||d->kind==198||d->kind==35||d->kind==37||d->kind==234||d->kind==253)&&
  ((d->sourceMovingWay41==3&&d->specialType==6)||(d->kind==37&&d->sourceMovingWay41==5&&d->specialType==7)||
  ((d->kind==37||d->kind==234)&&(d->sourceMovingWay41==0||d->sourceMovingWay41==4)&&d->specialType==0));}
@@ -89,7 +93,7 @@ bool SourceTrackCanHit41(const Projectile* p,Zombie* z)
  if(d->sourceMovingWay41==0)return z->mRow==p->mRow&&SourceTrackGround41(s);
  if(d->sourceMovingWay41==4)return z->mRow==p->mRow&&s==10;
  // Free.UpdateHitFilter gives Ground; the actual1415 source adds FlyingFilter.
- return SourceTrackGround41(s)||(d->sourceFromType41==1415&&s==10);
+ return SourceTrackGround41(s)||((d->sourceFromType41==1415||SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41)))&&s==10);
 }
 bool SourceTrackRoot41(Zombie* z,float& x,float& y,float& cx,float& cy)
 {
@@ -113,23 +117,24 @@ Zombie* SourceTrackNearest41(Projectile* p)
 }
 bool SourceTrackTouches41(Projectile* p,Zombie* z)
 {
- const auto* d=GetNativeProjectileData(p);double ox=0,oy=0,w=0,h=0;
+ const auto* d=GetNativeProjectileData(p);double ox=0,oy=0,w=0,h=0,scale=1.7;
  switch(d->kind){
  case253:w=.3075195;h=.16459064;break;
  case198:ox=-.19405252;oy=.005925268;w=.85175836;h=.1974452;break;
  case34:ox=-.19405252;oy=.005925268;w=.4993149;h=.15268683;break;
  case35:ox=-.19679368;w=.41355503;h=.16953081;break;
+ case100:w=3.68;h=1.7;scale=.2;break;
  case38:case106:ox=-.114749774;oy=-4.4703484e-8;w=.28635082;h=.16374153;break;
- case47:
+ case47:case102:
  case234:
  case37:ox=-.015957542;oy=-4.4703484e-8;w=.26838857;h=.16374153;break;
  default:return false;}
- // These actual prefab roots have uniform1.7 scale and identity TRS.
+ // Actual prefab root scales:100=.2, remaining track roots=1.7.
  const double c=std::cos(p->mRotation),s=std::sin(p->mRotation),py=GetNativeFusionPixelsY(p->mBoard);
  std::array<MiasmaPoint41,4> box{};int i=0;
  constexpr double signs[4][2]={{-1,-1},{1,-1},{1,1},{-1,1}};
  for(const auto& q:signs){
-  const double x=(ox+q[0]*w*.5)*1.7,y=(oy+q[1]*h*.5)*1.7;
+  const double x=(ox+q[0]*w*.5)*scale,y=(oy+q[1]*h*.5)*scale;
   box[i++]={float(p->mPosX+20+(c*x-s*y)*kFusionBasePixelsX),float(p->mPosY+20-(s*x+c*y)*py)};}
  std::array<MiasmaPoint41,8> polygon;uint8_t n=0;bool enabled=false;
  if(!(SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)?QueryNativeSourceRawRootCollider41(z,polygon,n,enabled):QueryNativeMiasmaRootCollider41(z,polygon,n,enabled))||!enabled||n<3)return false;
@@ -148,6 +153,7 @@ struct SourceTrackKey41 {
  bool Same()const{return app&&app->mBoard==board&&GetNativeContextLifetimeSerial41(board)==serial&&GetNativeContext(board)&&GetNativeContext(board)->epoch==epoch;}
  Projectile* P()const{if(!Same())return nullptr;auto* p=board->mProjectiles.DataArrayTryToGet(uid);return p&&!p->mDead&&p->mNetId==id?p:nullptr;}
 };
+#include "FusionSourceCactusSuperProjectiles41.inc"
 #include "FusionSourceCactus4Projectiles41.inc"
 bool SourceTrackImpact41(Projectile* p,Zombie* z)
 {
@@ -527,19 +533,29 @@ Projectile* CreateNativeSourceGoldIce34_41(Board*b,int row,int raw,float x,float
  // already accepts actual raw values; this continuation owns no live Plant.
  if(!AttachNativeProjectile(b,p,data)){p->Die();return nullptr;}return p;
 }
-Projectile* CreateNativeSourceCactus4Projectile41(Plant*p,uint16_t kind,int raw,float x,float y,uint8_t way,int maxHits)
+Projectile* CreateNativeSourceCactus4Projectile41(Plant*p,uint16_t kind,int raw,float x,float y,uint8_t way,int maxHits,bool actualFromPlant,float angle)
 {
  const auto*d=GetNativePlantData(p);if(!d||!Host(p)||!SourceCactus4ProjectileOrigin41(d->kind,kind)||
-  !NativeSourcePlantDamage41WorldSupported(p->mBoard)||(way!=0&&way!=4)||raw<0||!std::isfinite(x+y)||
-  maxHits!=(kind==38?3:1)||!EnsureNativeProjectileVisuals(p->mBoard,kind)||p->mBoard->mProjectiles.mSize>=p->mBoard->mProjectiles.mMaxSize)return nullptr;
+  !NativeSourcePlantDamage41WorldSupported(p->mBoard)||(way!=0&&way!=4&&!(SourceUltimateCactus4Kind41(d->kind)&&way==5))||raw<0||!std::isfinite(x+y+angle)||
+  maxHits!=(kind==100?1000000:kind==38||kind==102?3:1)||!EnsureNativeProjectileVisuals(p->mBoard,kind)||p->mBoard->mProjectiles.mSize>=p->mBoard->mProjectiles.mMaxSize)return nullptr;
  NativeProjectileData shot;shot.kind=kind;shot.damage=raw;
  if(!PrepareNativeProjectileSource41(shot,d->kind,way)||!MarkNativeSourceCapturedAttack41(shot,p))return nullptr;
- shot.sourcePierceMaxHits41=maxHits;if(!NativeProjectileMetadataValid(shot,PROJECTILE_SPIKE,MOTION_STRAIGHT))return nullptr;
+ shot.sourcePierceMaxHits41=maxHits;shot.sourceCactusFromPlant41=actualFromPlant;shot.specialType=way==5?7:0;
+ const auto motion=way==5?MOTION_STAR:MOTION_STRAIGHT;if(!NativeProjectileMetadataValid(shot,PROJECTILE_SPIKE,motion))return nullptr;
  auto*q=p->mBoard->AddProjectile(int(x-20),int(y-20),p->mRenderOrder-1,p->mRow,PROJECTILE_SPIKE);if(!q)return nullptr;
- q->mMotionType=MOTION_STRAIGHT;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;
- q->mVelX=float(shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);q->mVelY=0;q->mRotation=q->mRotationSpeed=0;
+ q->mMotionType=motion;q->mPosX=x-20;q->mPosY=y-20;q->mPosZ=q->mVelZ=q->mAccZ=0;
+ q->mVelX=float(std::cos(angle)*shot.sourceNormalSpeed41*kFusionBasePixelsX*.01);q->mVelY=float(-std::sin(angle)*shot.sourceNormalSpeed41*GetNativeFusionPixelsY(p->mBoard)*.01);q->mRotation=angle;q->mRotationSpeed=0;
  q->mShadowY=y+float(.7*GetNativeFusionPixelsY(p->mBoard));q->mX=int(q->mPosX);q->mY=int(q->mPosY);
  if(!AttachNativeTravelProjectile369(p,q,shot)){q->Die();return nullptr;}return q;
+}
+bool CaptureNativeSourceCactusFromPlant41(const Projectile*p,NativeProjectileData&out)
+{
+ if(!CactusSuperProjectile41(p))return !out.sourceCactusFromPlant41;
+ if(!out.sourceCactusFromPlant41)return true;auto*owner=CactusSuperFromPlant41(p);
+ // DTO-only absent-frame projection. Keep the host's actual allocated ref,
+ // including held/dead callback tails, until its generation is destroyed.
+ if(!owner||owner->mDead||!owner->mIsOnBoard||!NativeSourcePlantListed41(owner))out.sourceCactusFromPlant41=false;
+ return true;
 }
 Projectile* SpawnNativeSourceCactus41(Plant* p,float x,float y,int raw,bool high)
 {
@@ -1016,10 +1032,10 @@ bool GetNativeWater268ProjectileRect(const Projectile* p,Sexy::Rect& out)
 {
     if(!IsNativeWater268Projectile(p))return false;const auto* d=GetNativeProjectileData(p);FusionRecipientRect r;
     if(Cactus4Projectile41(p)){
-        const bool lantern=d->kind==38||d->kind==106;const double ox=lantern?-.114749774:-.015957542,oy=-4.4703484e-8;
-        const double w=lantern?.28635082:.26838857,h=.16374153,py=GetNativeFusionPixelsY(p->mBoard),c=std::cos(p->mRotation),s=std::sin(p->mRotation);
+        const bool ultimate=d->kind==100,lantern=d->kind==38||d->kind==106;const double ox=ultimate?0:lantern?-.114749774:-.015957542,oy=ultimate?0:-4.4703484e-8;
+        const double scale=ultimate?.2:1.7,w=ultimate?3.68:lantern?.28635082:.26838857,h=ultimate?1.7:.16374153,py=GetNativeFusionPixelsY(p->mBoard),c=std::cos(p->mRotation),s=std::sin(p->mRotation);
         double l=1e30,t=1e30,right=-1e30,bottom=-1e30;constexpr double signs[][2]={{-1,-1},{1,-1},{1,1},{-1,1}};
-        for(auto&q:signs){const double x=(ox+q[0]*w*.5)*1.7,y=(oy+q[1]*h*.5)*1.7;
+        for(auto&q:signs){const double x=(ox+q[0]*w*.5)*scale,y=(oy+q[1]*h*.5)*scale;
             const double px=p->mPosX+20+(c*x-s*y)*kFusionBasePixelsX,yy=p->mPosY+20-(s*x+c*y)*py;
             l=(std::min)(l,px);right=(std::max)(right,px);t=(std::min)(t,yy);bottom=(std::max)(bottom,yy);}
         out=Sexy::Rect(int(std::floor(l)),int(std::floor(t)),int(std::ceil(right-l)),int(std::ceil(bottom-t)));return true;

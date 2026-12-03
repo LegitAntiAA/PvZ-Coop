@@ -1,5 +1,9 @@
 // Actual Cactus parent and Lantern/Magnet leaves. Source41 only.
 namespace {
+bool CactusSuperBindings41(Plant*);
+bool CactusSuperFixed41(Plant*);
+Projectile*CactusSuperShoot41(Plant*,bool);
+bool Cactus4Bindings41(Plant*);
 bool Cactus4Plant41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceCactus4Kind41(d->kind);}
 const char*Cactus4Muzzle41(uint16_t kind,bool second)
@@ -12,7 +16,7 @@ bool Cactus4Bindings41(Plant*p)
     !GetNativeSourcePlantNodePoint(p,Cactus4Muzzle41(kind,false),x,y)||!GetNativeSourcePlantNodePoint(p,Cactus4Muzzle41(kind,true),x,y))return false;
  if(kind==1079&&(!GetNativeSourcePlantNodePoint(p,"LanternShine",x,y)||!EnsureNativeProjectileVisuals(p->mBoard,106)))return false;
  for(uint16_t sound:{3,4,80})if(!LawnNet::NetSourceSound284Ready(p->mApp,sound))return false;
- return EnsureNativeProjectileVisuals(p->mBoard,kind==1103?47:kind==1079?38:37);
+ return CactusSuperBindings41(p)&&EnsureNativeProjectileVisuals(p->mBoard,kind==933?100:kind==1191?102:kind==1103?47:kind==1079?38:37);
 }
 Zombie*Cactus4Search41(Plant*p)
 {
@@ -32,6 +36,7 @@ Zombie*Cactus4Search41(Plant*p)
   if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return z;}
  return nullptr;
 }
+#include "FusionSourceCactusSuper41.inc"
 bool Cactus4Laser41(Plant*p,bool air,float x,float y,int light)
 {
  Shooter33Owner41 owner(p);int raw=0;float px=0,py=0;
@@ -66,7 +71,8 @@ bool Cactus4Laser41(Plant*p,bool air,float x,float y,int light)
 }
 Projectile*Cactus4Shoot41(Plant*p,bool secondary)
 {
- if(!Cactus4Bindings41(p))return nullptr;Shooter33Owner41 owner(p);const auto kind=GetNativePlantData(p)->kind;
+ if(!Cactus4Bindings41(p))return nullptr;if(SourceUltimateCactus4Kind41(GetNativePlantData(p)->kind))return CactusSuperShoot41(p,secondary);
+ Shooter33Owner41 owner(p);const auto kind=GetNativePlantData(p)->kind;
  int raw=0,light=0;float x=0,y=0;if(!GetNativeSourceAttackDamage41(p,raw)||!GetNativeSourcePlantNodePoint(p,Cactus4Muzzle41(kind,secondary),x,y))return nullptr;
  if(kind==1079){if(!GetNativeSourcePlantLight31641(p,light))return nullptr;if(light>=2){(void)Cactus4Laser41(p,secondary,x,y,light);return nullptr;}}
  auto*q=CreateNativeSourceCactus4Projectile41(p,kind==1103?47:kind==1079?(light==1?38:106):37,raw,x,y,secondary?4:0,kind==1079&&light==1?3:1);
@@ -85,19 +91,26 @@ bool Cactus4AnimShoot41(Plant*p,Projectile*&returned,bool secondary=false)
 }
 bool Cactus4Event41(Plant*p,FusionSourceGraph313Event event,int32_t)
 {
+ if(SourceUltimateCactus4Kind41(GetNativePlantData(p)->kind)){
+  if(event==FusionSourceGraph313Event::PlantStartShooting41){GetNativePlantData(p)->batchMode=13;return true;}
+  if(event==FusionSourceGraph313Event::PlantEndShooting41){GetNativePlantData(p)->batchMode=0;return true;}}
  Projectile*q=nullptr;if(event==FusionSourceGraph313Event::PlantAnimShoot41)return Cactus4AnimShoot41(p,q);
  if(event==FusionSourceGraph313Event::PlantAnimShoot2_41)return Cactus4AnimShoot41(p,q,true);return false;
 }
 bool InitializeCactus4_41(Plant*p)
 {
  if(!Cactus4Bindings41(p))return false;auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
- const float origin=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f); // Awake372, independent factory348.
+ const float origin=RandRangeFloat(.9f,1.1f);if(SourceUltimateCactus4Kind41(d->kind))d->sourceShootingLevel41=200;
+ (void)RandRangeFloat(.9f,1.1f); // Awake372, independent factory348.
  const float countdown=def->attackIntervalSeconds!=0?def->attackIntervalSeconds*RandRangeFloat(.2f,.8f):0;
  if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::Shooter,countdown))return false;d=GetNativePlantData(p);
  d->sourceCactus4_41={};d->animationSpeed=origin;d->sourceAttack41.timeline.ready=true;
  d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;d->batchShotCount=d->batchMode=d->batchBagCount=d->batchRageTicks=0;
  d->idleSeconds=0;d->shootSeconds=-1;d->productionTicks=d->pendingProductionTicks=0;d->sourceAttributeCount41=0;
  p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->mState=STATE_READY;
+ // Actual933 OnCreate queues super;1191 override is RET. No marker fires
+ // before the next native Animator step. Glove moves never reinitialize.
+ if(d->kind==933)d->sourceCactus4_41.superQueued=true;
  return d->kind!=1079||InitializeNativeSourcePlantLight31641(p);
 }
 bool UpdateCactus4_41(Plant*p)
@@ -107,7 +120,9 @@ bool UpdateCactus4_41(Plant*p)
  if(d->sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter)return true;
  const bool active=Cactus4Bindings41(p)&&!p->mIsAsleep&&!p->mSquished&&!NativePlantDisabled363(p);
  if(!StepNativeSourceAttack41(p,.01f,1.f,false)||!active)return true;Shooter33Owner41 owner(p);
- if(!(p->mBoard->mMainCounter&1)){auto parent=d->sourceAttack41.parent;bool direct=false;
+ if(!(p->mBoard->mMainCounter&1)&&SourceUltimateCactus4Kind41(d->kind)){
+  if(!CactusSuperFixed41(p))return true;p=owner.P();if(!p)return true;d=GetNativePlantData(p);
+ }else if(!(p->mBoard->mMainCounter&1)){auto parent=d->sourceAttack41.parent;bool direct=false;
   if(!TryBeginSourceShooterFixed41(parent,.02f,true,direct))return true;d->sourceAttack41.parent=parent;
   if(direct){Projectile*q=nullptr;if(!Cactus4AnimShoot41(p,q))return true;}p=owner.P();if(!p)return true;d=GetNativePlantData(p);
   if(!TryFinishSourceShooterFixed41(d->sourceAttack41.parent,.02f,true))return true;}
@@ -120,8 +135,10 @@ bool UpdateCactus4_41(Plant*p)
 }
 }
 bool ReadNativeSourceCactus4Graph41(const Plant*p,FusionSourceGraph313Parameters&input)
-{const auto*d=GetNativePlantData(p);if(!d||!SourceCactus4Kind41(d->kind))return false;input.plantCactusRise41=d->sourceCactus4_41.rise;return true;}
-bool ConsumeNativeSourceCactus4Graph41(Plant*p,FusionSourceGraph313TriggerMask){return Cactus4Plant41(p);}
+{const auto*d=GetNativePlantData(p);if(!d||!SourceCactus4Kind41(d->kind))return false;input.plantCactusRise41=d->sourceCactus4_41.rise;
+ if(d->sourceCactus4_41.superQueued)input.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantSuper41);return true;}
+bool ConsumeNativeSourceCactus4Graph41(Plant*p,FusionSourceGraph313TriggerMask mask)
+{if(!Cactus4Plant41(p))return false;if(mask&FusionSourceGraph313Trigger(FusionSourceGraph313Param::PlantSuper41))GetNativePlantData(p)->sourceCactus4_41.superQueued=false;return true;}
 bool IsNativeSourceCactus4_41Plant(const Plant*p){return Cactus4Plant41(p);}
 bool RestoreNativeSourceCactus4_41Clock(Plant*p)
 {if(!Cactus4Plant41(p)||!Host(p)||p->mDead)return false;auto&s=GetNativePlantData(p)->sourceAttack41;s.countdown=s.interval;return true;}
@@ -138,3 +155,18 @@ bool GetNativeSourceCactus4_41Pose(const Plant*p,SourceAttackTimelinePose41&out)
 }
 
 bool InvokeNativeSourceCactus4AnimShoot2_41(Plant*p,Projectile*&q){return Cactus4AnimShoot41(p,q,true);}
+
+bool NativeSourceUltimateCactusStopped41(const Plant*p)
+{const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceUltimateCactus4Kind41(d->kind)&&NativePlantDisabled363(p);}
+bool NativeSourceUltimateCactusKilled41(Plant*p,Zombie*)
+{
+ auto*d=GetNativePlantData(p);if(!p||!d||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||p->mNetGhost||
+  !FusionUsesSource41Plant(d->kind)||!SourceUltimateCactus4Kind41(d->kind)||!NativeSourceDamage41WorldSupported(p->mBoard))return false;
+ const auto uid=p->mBoard->mPlants.DataArrayGetID(p);if(!uid||p->mBoard->mPlants.DataArrayTryToGet(uid)!=p)return false;
+ const uint32_t bits=uint32_t(d->sourceCactus4_41.killCount)+1u;
+ d->sourceCactus4_41.killCount=bits&0x80000000u?int32_t(int64_t(bits)-0x100000000LL):int32_t(bits);
+ // Exact [board+0x253] is BoardTag.rogueShooting. Current admitted ordinary
+ // world has it false; no Plant.starUp or report-derived substitute. The
+ // periodic modulo(sourceShootingLevel41) trigger belongs to that future mode.
+ return true; // Actual virtual OnAfterInitText is display-only.
+}

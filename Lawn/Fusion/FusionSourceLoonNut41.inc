@@ -72,7 +72,7 @@ bool UpdateNativeSourceLoonNut41(Projectile*p)
  const LoonKey41 key(p);auto*s=EditNativeWorldRemainder269AuxState(p);
  if(!s||!NativeWorldRemainder269AuxStateValid(*s)||!NativeSourceDamage41WorldSupported(key.b))return true;
  if(!s->ready){s->ready=true;LawnNet::NetPlaySourceSound284(key.app,53,.5f,1.f);if(!(p=key.Allocated())||p->mDead)return true;}
- const float right=float(key.b->GetCellCenterX(key.b->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX);
+ const float right=float(key.b->GetCellCenterX(key.b->GetColumnCount()-1,p->mRow)+2.35*kFusionBasePixelsX);
  if(p->mPosX+20>right){p->Die();return true;}
  const float previous=float((std::max)(0,p->mProjectileAge-1))*.01f,current=float(p->mProjectileAge)*.01f;
  const float dx=SourceLoonNut41RootPosition(current)-SourceLoonNut41RootPosition(previous);

@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeTemporalWallNut41.h"
 #include "Fusion/FusionNativeWallNut41.h"
 #include "Fusion/FusionNativeWallNutWeapons41.h"
 #include "Fusion/FusionNativeCornUmbrella41.h"
@@ -3228,6 +3229,7 @@ void Plant::UpdateAbilities()
         LawnFusion::UpdateNativePlant(this);
         return;
     }
+    if(LawnFusion::IsNativeSourceTemporalWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNutWeapon41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceWallNut41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceCornUmbrella41(this)){LawnFusion::UpdateNativePlant(this);return;}
@@ -3711,6 +3713,7 @@ void Plant::Update()
             Die();
 #endif
         
+        LawnFusion::UpdateNativeSourcePortalNutSnapshot1215_41(this);
         UpdateReanim();
     }
 }
@@ -6822,6 +6825,7 @@ int Plant::DistanceToClosestZombie()
 //0x4679B0
 void Plant::Die(int theFusionRemovalReason)
 {
+    if(LawnFusion::TryNativeSourcePortalNutDie1215_41(this,theFusionRemovalReason))return;
     if(const auto* d=LawnFusion::GetNativePlantData(this);d&&(d->crushFlags366&2)){mDead=true;RemoveEffects();return;}
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this,theFusionRemovalReason))return;
     const bool firstRemoval = !mDead;
@@ -7081,6 +7085,7 @@ bool Plant::IsUpgrade(SeedType theSeedtype)
 //0x467EF0
 Rect Plant::GetPlantRect()
 {
+    if(!LawnFusion::NativeSourceSquashNut1250CollidersEnabled41(this))return Rect(mX,mY,0,0);
     Rect rolling;if(LawnFusion::GetNativeRollingActor269Rect(this,rolling))return rolling;
     Rect aRect;
     if (LawnFusion::GetNativeBatchContactPlantRect(this,aRect)) return aRect;

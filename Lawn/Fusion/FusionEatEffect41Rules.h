@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 namespace LawnFusion {
-enum class SourceEatReaction41 : uint8_t { NoEffect, Garlic, Reflect50, Fire20, Butter2, PoisonGarlic, Kelp5, MindControlDie, MindControl, Reflect100 };
+enum class SourceEatReaction41 : uint8_t { NoEffect, Garlic, Reflect50, Fire20, Butter2, PoisonGarlic, Kelp5, MindControlDie, MindControl, Reflect100, ChronoNut1215 };
 struct SourceEatPolicy41 { uint16_t kind;SourceEatReaction41 reaction; };
 inline constexpr SourceEatPolicy41 kSourceEatPolicies41[]={
     {0,SourceEatReaction41::NoEffect},
@@ -429,6 +429,7 @@ inline constexpr SourceEatPolicy41 kSourceEatPolicies41[]={
     {1212,SourceEatReaction41::NoEffect},
     {1213,SourceEatReaction41::NoEffect},
     {1214,SourceEatReaction41::NoEffect},
+    {1215,SourceEatReaction41::ChronoNut1215},
     {1216,SourceEatReaction41::NoEffect},
     {1217,SourceEatReaction41::NoEffect},
     {1218,SourceEatReaction41::NoEffect},

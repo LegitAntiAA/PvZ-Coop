@@ -35,6 +35,7 @@
 #include "FusionSourceShooterGraphLeaf41Rules.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceCactus4_41Rules.h"
+#include "FusionNativeZombiePreflight280.h"
 #include "FusionAction266Rules.h"
 #include "FusionNativeLantern41.h"
 #include "FusionNativeWorldActors269.h"
@@ -1614,7 +1615,7 @@ bool GetNativeShooterBatchBaseVisualPose(const Plant* p,const char*& state,float
     return std::isfinite(elapsed)&&elapsed>=0;
 }
 bool NativeShooterBatchInvulnerable(const Plant* p)
-{const auto* d=GetNativePlantData(p);if(IsNativeSourceTower41(p))return NativeSourceTowerMineInvincible41(p)&&!NativePlantDisabled363(p);if(ThreeGatling1271Plant41(p))return d->sourceGatlingTimer41>0;if(NutGatling1423Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||Gatling41Plant(p))return !d->batchBagCount&&d->sourceGatlingTimer41>0;return d&&(SourceGatlingRage41(p)?(!d->batchBagCount&&p->mStateCountdown>0):FusionShooterBatchInvulnerable(d->kind,p->mStateCountdown));}
+{const auto* d=GetNativePlantData(p);if(d&&FusionUsesSource41Plant(d->kind)&&SourceUltimateCactus4Kind41(d->kind))return NativeSourceUltimateCactusStopped41(p);if(IsNativeSourceTower41(p))return NativeSourceTowerMineInvincible41(p)&&!NativePlantDisabled363(p);if(ThreeGatling1271Plant41(p))return d->sourceGatlingTimer41>0;if(NutGatling1423Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||Gatling41Plant(p))return !d->batchBagCount&&d->sourceGatlingTimer41>0;return d&&(SourceGatlingRage41(p)?(!d->batchBagCount&&p->mStateCountdown>0):FusionShooterBatchInvulnerable(d->kind,p->mStateCountdown));}
 void NativeShooterBatchChomperSwallowed(Plant* p)
 {
     const auto* d=GetNativePlantData(p);if(!d||d->kind!=1192||!Live(p))return;

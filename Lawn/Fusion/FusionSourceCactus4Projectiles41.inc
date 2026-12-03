@@ -2,9 +2,10 @@
 // the two Lantern prefabs keep their own IDs, collider offsets and hit caps.
 bool Cactus4Projectile41(const Projectile*p)
 {const auto*d=GetNativeProjectileData(p);return d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind)&&
- (d->sourceMovingWay41==0||d->sourceMovingWay41==4);}
+ (d->sourceMovingWay41==0||d->sourceMovingWay41==4||SourceUltimateCactus4Kind41(uint16_t(d->sourceFromType41))&&d->sourceMovingWay41==5);}
 bool Cactus4ProjectileHit41(Projectile*p,Zombie*z)
 {
+ if(CactusSuperHit41(p,z))return true;
  if(!Cactus4Projectile41(p))return false;
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  const auto shot=*GetNativeProjectileData(p);SourceTrackKey41 key(p);

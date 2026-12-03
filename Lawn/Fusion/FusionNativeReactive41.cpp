@@ -25,6 +25,7 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSnowBasic41.h"
 #include "FusionNativeReactive41.h"
+#include "FusionSourceZombieBossCategories41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNativeEquipment.h"
 #include "FusionNativeJackbox309Bridge.h"
@@ -473,6 +474,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourceSeaMine41.inc"
 #include "FusionSourcePeaMine1007_41.inc"
 #include "FusionSourcePotathisom41.inc"
+#include "FusionSourceDeathMine983_41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
 #include "FusionSourceDoomFume1043_41.inc"
@@ -486,6 +488,7 @@ bool InitializeNativeReactive41(Plant* p) {
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1364)return Potathisom41Initialize(p);
+ if(d->kind==983)return DeathMine983Initialize41(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
  if(d->kind==1043)return InitializeDoomFume1043_41(p);
@@ -550,6 +553,7 @@ bool UpdateNativeReactive41(Plant* p) {
  auto* d=GetNativePlantData(p);
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1364)return Potathisom41Update(p);
+ if(d->kind==983)return DeathMine983Update41(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
  if(d->kind==1043)return UpdateDoomFume1043_41(p);

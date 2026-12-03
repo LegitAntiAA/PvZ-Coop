@@ -14,6 +14,7 @@
 #include "FusionNativeShooterBatch.h"
 #include "FusionShooter267Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeSourceDamage315.h"
@@ -307,9 +308,9 @@ bool AttachNativeSourceBlow41(Zombie* z)
     if(d->kind==250&&!IsNativeSourcePortalBalloon250Fake41(z))return true; // Actual Blow.Start destroys only this component.
     if(!TryGetSourceBlow41Mode(d->kind,GetNativeFusionZombieStatus(z),NativeSourceBlown41BlocksHorizontal(z),mode))return false;
     const float vision=1.35f*float(z->mBoard->GetColumnCount()-1)-4.8f+4.f;
-    // Source AdvantureData.GetResult(40,1) returns false before list access
-    // unless raw LevelType10. Ordinary source campaign is raw0, so force=1.
-    d->sourceBlows41.push_back({0,vision,1,mode});return true;
+    if(!mode)AddNativeSourceStarMissionCount41(z->mBoard,40);
+    const float force=GetNativeSourceStarMissionResult41(z->mBoard,40,1)?1.2f:1.f;
+    d->sourceBlows41.push_back({0,vision,force,mode});return true;
 }
 void StartNativeSourceCactusBlover41(Plant*p){
  const auto*d=GetNativePlantData(p);if(!d||(d->kind!=1082&&d->kind!=912)||!FusionUsesSource41Plant(d->kind)||!Playing(p))return;

@@ -3,6 +3,8 @@
 #include "FusionNativeJackbox300.h"
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionNative.h"
+#include "FusionNativeBase41Bridge.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombieVisual.h"
@@ -125,7 +127,9 @@ bool PopEvent(Run& r)
             r.h.failed(r.board,"Jackbox24 post-retirement shared explosion failed; cannot replay.");
         return true;
     }
+    const auto missionSerial=GetNativeContextLifetimeSerial41(r.board);const auto missionEpoch=GetNativeContext(r.board)->epoch;
     if(!r.h.explode(r.board,e))return Fail(r,"SuperJackbox explosion failed after mutation; cannot replay.");
+    if(r.app->mBoard==r.board&&GetNativeContextLifetimeSerial41(r.board)==missionSerial&&GetNativeContext(r.board)&&GetNativeContext(r.board)->epoch==missionEpoch)AddNativeSourceStarMissionCount41(r.board,42);
     if(!Refresh(r))return true; // A synchronous source callback retired this exact generation.
     if(!TryDoubleFusionJackbox300Speed(30,GetNativeSourceZombieData(r.z)->originSpeed,doubled))
         return Fail(r,"SuperJackbox callback changed source speed outside the prepared once-only double.");

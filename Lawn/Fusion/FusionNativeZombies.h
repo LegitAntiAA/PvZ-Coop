@@ -63,6 +63,7 @@ struct NativeSourceZombieData
     int32_t sourceBaseAttackDamage41=50; // Actual Zombie.theAttackDamage0xD0 fallback; five mutable controllers retain their own sole field.
     float originSpeed=1.0f;
     float sourceHoleSpeed41=1.f; // Actual Zombie.holeSpeed(+12C), independent of base speed and status.
+    float sourceVoodooRate24741=1.f; // Actual VoodooDollZombie.rate(+0x2B8); DeathMine leader modifier.
     int32_t sourceVoodooType24741=0; // Actual VoodooZombie.get/setVoodooZombieType, including Nothing=-1.
     int32_t sourceRead41=0; // Actual Zombie.read(+100); ricochet state, separate from HP.
     uint8_t sourceArmedEye23341=0,sourceGoldGarg241Flags=0;
@@ -121,6 +122,8 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(data.kind),data.sourceHoleSpeed41))return false;
     if((!FusionUsesSource41Zombie(data.kind)&&!data.sourceColliderEnabled41)||!SourceBaseStatus41FieldsValid(data.kind,data.sourceBaseStatus41))return false;
     if(data.sourceRead41<0||(!FusionUsesSource41Zombie(data.kind)&&data.sourceRead41))return false;
+    if((data.sourceVoodooRate24741!=.5f&&data.sourceVoodooRate24741!=1.f&&data.sourceVoodooRate24741!=2.f)||
+       ((!FusionUsesSource41Zombie(data.kind)||data.kind!=247)&&data.sourceVoodooRate24741!=1.f))return false;
     if(!SourceVoodooZombieType24741Valid(data.sourceVoodooType24741)||
        ((!FusionUsesSource41Zombie(data.kind)||data.kind!=247)&&data.sourceVoodooType24741))return false;
     if(!SourceArmedEye23341Valid(data.kind,data.sourceArmedEye23341)||!SourceGoldGarg241FlagsValid(data.kind,data.sourceGoldGarg241Flags)||

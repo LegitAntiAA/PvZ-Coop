@@ -5,6 +5,7 @@
 class Board;class Plant;class Zombie;class Projectile;
 namespace LawnFusion
 {
+struct NativeProjectileData;
 // Admission is deliberately narrower than the source family catalog until
 // every additional source controller/leaf has a production implementation.
 bool IsNativeWater268ImplementedKind(uint16_t kind);
@@ -31,10 +32,11 @@ Projectile* SpawnNativeWater268Homing(Board* board,uint16_t kind,int row,int dam
 Zombie* FindNativeSourceCattail41Target(Plant*);
 Projectile* CreateNativeSourceTrack41(Plant*,uint16_t kind,int row,int raw,float x,float y,float angle,uint8_t way);
 Projectile* CreateNativeSourceGoldIce34_41(Board*,int row,int raw,float x,float y,uint32_t targetFullUid);
-Projectile* CreateNativeSourceCactus4Projectile41(Plant*,uint16_t kind,int raw,float x,float y,uint8_t way,int maxHits);
+Projectile* CreateNativeSourceCactus4Projectile41(Plant*,uint16_t kind,int raw,float x,float y,uint8_t way,int maxHits,bool actualFromPlant=false,float angle=0);
 Projectile* SpawnNativeSourceCactus41(Plant*,float x,float y,int rawDamage,bool airborne);
 Projectile* SpawnNativeSourceCactusFree41(Plant*,float x,float y,float angleRadians,int rawDamage);
 // Shared actual Kelp29/FireKelp30 collision and movement.
+bool CaptureNativeSourceCactusFromPlant41(const Projectile*,NativeProjectileData&);
 bool UpdateSourceKelp29(Projectile*);
 bool SourceKelp29Impact(Projectile*,Zombie*);
 bool NativeSourceFireSputter41Allowed(Zombie*);

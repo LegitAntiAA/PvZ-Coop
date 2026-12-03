@@ -146,6 +146,8 @@ bool IsNativeShooterBatchProjectile(const Projectile* projectile);
 bool IsNativeSourceJalaGatling312Projectile41(const Projectile*);
 bool IsNativeSourceShadow210_41(const Projectile*); // Own SmoothTrack12 angular velocity; skip stock spin.
 bool IsNativeSourceSmoothTrack12Projectile41(const Projectile*); // Genuine210 and242's actual smallSun8.
+bool NativeSourceUltimateCactusStopped41(const Plant*);
+bool NativeSourceUltimateCactusKilled41(Plant*,Zombie*);
 bool IsNativeSourceCactus4_41Plant(const Plant*);
 bool RestoreNativeSourceCactus4_41Clock(Plant*);
 bool GetNativeSourceCactus4_41Pose(const Plant*,SourceAttackTimelinePose41&);

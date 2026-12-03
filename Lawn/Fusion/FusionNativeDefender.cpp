@@ -1,3 +1,4 @@
+#include "FusionNativeTemporalWallNut41.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionAnimation.h"
 #include "FusionNativeProducer.h"
@@ -53,6 +54,8 @@
 #include "FusionNativeButter.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativeSourceDamage315.h"
+#include "FusionNativeSourceLaunch41.h"
+#include "FusionNativeProjection313.h"
 #include "FusionNativeAction266.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionEquipmentRules.h"
@@ -559,4 +562,5 @@ bool ApplyNativeSource41DefenderFeed(Plant* p,uint16_t incoming)
 
 #include "FusionSourceWallNut41.inc"
 #include "FusionSourceWallNutWeapons41.inc"
+#include "FusionSourceTemporalWallNut41.inc"
 }

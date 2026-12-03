@@ -13,6 +13,7 @@
 #include "FusionNativePoison.h"
 #include "FusionNativeFire.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeVisual.h"
 #include "FusionNativeShooterTiming.h"
 #include "FusionNativeFireActionBatch.h"
@@ -180,6 +181,7 @@ void Release(Projectile* p,uint16_t kind,bool death)
     auto* s=EditNativeStar269ProjectileState(p);auto* d=GetNativeProjectileData(p);if(!s||!d)return;
     FusionStar269Dispatch plan;if(!TryMakeFusionStar269Dispatch(kind,death,d->damage,s->trackSpeed,plan))return;
     if(d->sourceRevision41&&!ChangeNativeProjectileSourceMovingWay41(p,3))return;
+    if(kind==1084&&d->sourceRevision41)AddNativeSourceStarMissionCount41(p->mBoard,41);
     Unlink(p,*s);d->damage=plan.damage;d->specialType=plan.way;p->mMotionType=MOTION_HOMING;s->trackSpeed=plan.trackSpeed;s->colliderEnabled=true;
     LawnNet::NetTrace("Fusion Star269 release projectile=%u token=%u ownerKind=%u death=%d damage=%d speed=%.9g",p->mNetId,s->instanceToken,kind,death?1:0,d->damage,s->trackSpeed);
 }

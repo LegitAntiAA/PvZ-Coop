@@ -10,7 +10,9 @@ namespace LawnFusion
 // One bounded readiness policy for host entry, remote entry and live scheduler.
 // Public exposure and profile unlocks remain separate requirements.
 bool NativeSourceCampaignLevelReady41(FusionCampaign41Key,uint32_t cycle,std::string* error=nullptr,int coopDifficulty=1);
+bool HandleNativeSourceStarMissionSubmit41(Board*);
 void DrawNativeSourceStarMission41(Board*,Sexy::Graphics*);
+void RecordNativeSourceSunConsumed41(Board*,int32_t);
 void AddNativeSourceStarMissionCount41(Board*,int level,int32_t value=1);
 void ReportNativeSourceStarMissionDamage41(Board*,int report,int64_t damage,int sourceDamageType);
 bool GetNativeSourceStarMissionResult41(const Board*,int level,uint8_t result);

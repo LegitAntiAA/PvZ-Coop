@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionSourcePotathisom41Graph.h"
+#include "FusionSourceDeathMine983_41Rules.h"
 #include <cmath>
 namespace LawnFusion {
 struct SourcePotathisom41State {
@@ -17,9 +18,10 @@ inline bool SourcePotathisom41Fresh(const SourcePotathisom41State&s)
 }
 inline bool SourcePotathisom41FieldsValid(uint16_t kind,bool source,const SourcePotathisom41State&s)
 {
- if(!source||kind!=1364||!s.ready)return SourcePotathisom41Fresh(s);
+ if(!source||(kind!=1364&&kind!=983)||!s.ready)return SourcePotathisom41Fresh(s);
+ const auto&profile=kind==983?SourceDeathMine983Graph41::flashProfile:SourceMine1364Graph41::flashProfile;
  return std::isfinite(s.flashInterval)&&s.flashInterval>=.2f&&s.flashInterval<=6&&std::isfinite(s.flashTime)&&s.flashTime>=0&&s.flashTime<=6&&
-  !s.flash.shootQueued&&!s.flash.shoot2Queued&&SourcePlantGraph41TimelineValid(SourceMine1364Graph41::flashProfile,s.flash,s.flashEvents,false);
+  !s.flash.shootQueued&&!s.flash.shoot2Queued&&SourcePlantGraph41TimelineValid(profile,s.flash,s.flashEvents,false);
 }
 inline bool SourcePotathisom41AttackValid(const SourcePlantAttack41State&s,uint32_t events)
 {return s.policy==SourcePlantAttack41Policy::DamageOnly&&(s.timeline.ready?SourcePlantGraph41TimelineValid(SourceMine1364Graph41::mainProfile,s.timeline,events,false):events==0);}
