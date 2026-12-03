@@ -805,6 +805,7 @@ bool SnowLotus41Attribute(const NativePlant41Key& key)
 }
 void SnowLotus41Recover(Plant*p)
 {
+    AddNativeSourceStarMissionCount41(p->mBoard,64); // Actual effective AnimRecover includes inherited Shulk/Thorns overrides.
     NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;
     const int col=p->mPlantCol,row=p->mRow;std::vector<uint32_t> recipients;Plant*q=nullptr;
     while(key.board->mPlants.IterateNext(q))if(!q->mDead&&q->mIsOnBoard&&std::abs(q->mPlantCol-col)<=1&&std::abs(q->mRow-row)<=1)recipients.push_back(key.board->mPlants.DataArrayGetID(q));

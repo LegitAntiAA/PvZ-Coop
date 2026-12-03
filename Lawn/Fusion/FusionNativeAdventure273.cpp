@@ -14,6 +14,14 @@
 #include "../../Sexy.TodLib/TodCommon.h"
 #include "../Widget/NetUi.h"
 #include "FusionNative.h"
+#include "FusionNativeSnowMap41.h"
+#include "FusionNativePlacement.h"
+#include "FusionNativeReactive41.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativePlantwalker41.h"
+#include "FusionNativeLostMachine41.h"
+#include "FusionNativeFrozenPlant41.h"
 #include "FusionNativeCardCost41.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeConveyor308.h"
@@ -125,6 +133,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
         GetNativeFusionRowCount(b)==source->rows&&b->GetColumnCount()==source->columns;
 }
 #include "FusionNativeStarMission41.inc"
+#include "FusionNativeSnowMap41.inc"
 #include "FusionNativeCampaignRewards41.inc"
 bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
 {
@@ -219,6 +228,9 @@ bool UpdateNativeSourceAdventure273(Board* b)
     c->adventureTick=b->mMainCounter;
     if(!FusionAdventureSessionValid273(view))
     {Failed(b,"invalid authoritative source session");return true;}
+    if(!StepNativeSourceSnowMap41(b)){Failed(b,"source SnowMap/registered-LevelData receiver unavailable");return true;}
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
+    c=GetNativeContext(b);if(!c)return true;
     UpdateSourceStarMission41(b,false);
     if(view.run.over)
     {UpdateNativeFusionAdventureReward273(b,view.run);return true;}
@@ -247,7 +259,7 @@ bool UpdateNativeSourceAdventureSun273(Board* b)
     // Source LevelUpdate1803189F0 requires !isNight/!isConvey and fallSun.
     // This ordinary world excludes Tower/Indestructible/SeedRain controllers;
     // they must provide their own source policy before native admission.
-    if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
+    if(!source||!IsNativeSourceAdventureWorld342(b)||source->scene==1||source->scene==3||source->scene==40||GetNativeBankPolicy308(b)==FusionBankPolicy::SourceConveyor)return true;
     if(c->adventureSkySunTicks>0)--c->adventureSkySunTicks;
     b->mSunCountDown=c->adventureSkySunTicks;
     if(c->adventureSkySunTicks>0)return true;

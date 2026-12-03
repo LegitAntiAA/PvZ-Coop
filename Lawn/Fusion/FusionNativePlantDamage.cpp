@@ -29,6 +29,7 @@
 #include "FusionDrown343Rules.h"
 #include "../Projectile.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeTravelUltimate370.h"
 #include "FusionNativeCompanions269.h"
@@ -182,7 +183,7 @@ GridItem* FreezeNativeSourcePlant41(Plant* p,bool fire) {
 }
 bool ThawNativeFrozenPlant41(GridItem* g,uint8_t team) {
  if(!Frozen41Host(g)||team>1||g->mFusionFrozen41.set)return false;
- auto&f=g->mFusionFrozen41;f.set=true;const auto saved=f;Board*b=g->mBoard;const int col=g->mGridX,row=g->mGridY;const float x=g->mPosX;
+ auto&f=g->mFusionFrozen41;f.set=true;const auto saved=f;Board*b=g->mBoard;if(saved.deathTeam==0)AddNativeSourceStarMissionCount41(b,61);const int col=g->mGridX,row=g->mGridY;const float x=g->mPosX;
  if(NativeFrozenPlant41Bamboo(saved.kind))team=0;
  Plant*p=nullptr;while(b->IteratePlants(p))if(!p->mDead){const auto*d=GetNativePlantData(p);if(d&&d->kind==1234&&std::abs(p->mPlantCol-col)<=1&&std::abs(p->mRow-row)<=1){team=0;break;}}
  g->GridItemDie();
@@ -478,6 +479,10 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==33&&FusionUsesSource41Plant(33)&&BoundPlantDamage41(p)){
+        // Actual Shulkflower.TakeDamage: raw positive amount only; no base HP debit.
+        if(damage>0)AddNativeSourceStarMissionCount41(p->mBoard,63,damage);return true;
+    }
     if(!sourceNutDamageBaseDepth41&&NativeSourceUltimateCactusStopped41(p))return true;
     if(!sourceNutDamageBaseDepth41&&NativeSourceShield43Guarding41(p))damage=SourceShield43IncomingDamage41(damage);
     // ZombieEndoFlame.TakeDamage5D17F0 directly subtracts unchecked I32 raw.

@@ -20,6 +20,9 @@ bool InitializeNativeSourceBankCardCost41(Board*b,NativePacketData&data,const Na
  const bool night=d?(d->scene==1||d->scene==3||d->scene==40):b->StageIsNight();
  const bool mushroom=SourceCardNightExtra41Kind(data.kind);
  const int32_t surcharge=!night&&mushroom?(data.isExtra?150:75):0;
+ bool refundableSnow=false;const bool snow=d&&(d->scene==18||d->scene==20||d->scene==40);
+ if(SourceSeedLibrarySnowSurcharge41(data.kind,snow,refundableSnow))data.price=SourceCardCostAdd41(data.price,75);
+ if(refundableSnow)data.sourceCardCostFlags41|=SourceCardSnowCost41;
  const int32_t original=data.price;
  const auto result=[&](int level,int value){return GetNativeSourceStarMissionResult41(b,level,uint8_t(value));};
  // The native campaign's new talent profile is empty. Source talent3/11/15/

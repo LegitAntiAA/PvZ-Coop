@@ -51,7 +51,7 @@ bool EncodeFusionAdventureSession273(const FusionAdventureSession273& s,LawnNet:
         if(s.sourceMode41==10){b.WriteU32(uint32_t(s.profile.completedLevelsHigh41));b.WriteU32(uint32_t(s.profile.completedLevelsHigh41>>32));}
         if(s.sourceMode41==10){
             for(auto value:s.profile.sourceStarMissionResults41){b.WriteU32(uint32_t(value));b.WriteU32(uint32_t(value>>32));}
-            const auto&m=s.sourceStarMission41;b.WriteU32(uint32_t(m.count));b.WriteU32(uint32_t(m.submitCount));b.WriteF32(m.timer);b.WriteF32(m.previousSun);
+            const auto&m=s.sourceStarMission41;b.WriteU32(uint32_t(m.count));b.WriteU32(uint32_t(m.submitCount));b.WriteF32(m.timer);b.WriteF32(m.previousSample41);
             b.WriteU8(m.result);b.WriteU8(m.endResult);b.WriteU8(m.startEndResult);b.WriteU8((m.complete?1:0)|(m.end?2:0));
         }
         b.WriteU32(s.profile.cycle);b.WriteU16(s.profile.frontierLevel);
@@ -83,7 +83,7 @@ bool DecodeFusionAdventureSession273(LawnNet::NetBuffer& in,FusionAdventureSessi
         if(s.sourceMode41==10){
             for(auto&value:s.profile.sourceStarMissionResults41){if(!b.ReadU32(&low)||!b.ReadU32(&high))return false;value=uint64_t(low)|(uint64_t(high)<<32);}
             auto&m=s.sourceStarMission41;uint8_t flags=0;
-            if(!b.ReadU32(&low)||!b.ReadU32(&high)||!b.ReadF32(&m.timer)||!b.ReadF32(&m.previousSun)||!b.ReadU8(&m.result)||!b.ReadU8(&m.endResult)||!b.ReadU8(&m.startEndResult)||!b.ReadU8(&flags)||(flags&~3U))return false;
+            if(!b.ReadU32(&low)||!b.ReadU32(&high)||!b.ReadF32(&m.timer)||!b.ReadF32(&m.previousSample41)||!b.ReadU8(&m.result)||!b.ReadU8(&m.endResult)||!b.ReadU8(&m.startEndResult)||!b.ReadU8(&flags)||(flags&~3U))return false;
             m.count=std::bit_cast<int32_t>(low);m.submitCount=std::bit_cast<int32_t>(high);m.complete=bool(flags&1);m.end=bool(flags&2);
         }
         if(!b.ReadU32(&s.profile.cycle)||!b.ReadU16(&s.profile.frontierLevel)||

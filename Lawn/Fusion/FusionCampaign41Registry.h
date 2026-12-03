@@ -56,7 +56,7 @@ bool FusionCampaign41HasTag(const FusionCampaign41Settings&,FusionCampaign41Fiel
 bool FusionCampaign41InitialSettings(FusionCampaign41Key,FusionCampaign41Settings&);
 // Existing source actor rules for ordinary native story and Star strategy
 // boards. Mode8 has a separate registered-LevelData/weather contract.
-constexpr bool FusionCampaign41OrdinaryActorMode(uint8_t mode){return mode==0||mode==10;}
+constexpr bool FusionCampaign41OrdinaryActorMode(uint8_t mode){return mode==0||mode==8||mode==10;}
 bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor&,
     const FusionCampaign41Settings& before,FusionCampaign41Settings& after);
 bool TryGetFusionCampaign41Waves(FusionCampaign41Key,int cycle,int coopDifficulty,int&);

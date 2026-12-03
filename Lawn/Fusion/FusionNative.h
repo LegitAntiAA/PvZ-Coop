@@ -1,4 +1,6 @@
 #include "FusionSourceMelonScaredy1500_41Rules.h"
+#include "FusionNativeSnowMap41.h"
+#include "FusionSourceSeedLibraryCost41Data.h"
 #include "FusionSourcePlantShootEvent41Rules.h"
 #include "FusionSourceCardCost41Rules.h"
 #include "FusionSourcePotMove41Rules.h"
@@ -629,6 +631,12 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
 }
 inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
 {
+    // SnowMap writes raw unchecked I32 attributeCount+=59 on these true
+    // recipients. Validate every original clock/furnace/owner constraint with
+    // its fresh count, retaining the actual signed counter independently.
+    if(FusionUsesSource41Plant(d.kind)&&SourceSnowBoostCounter41Kind(d.kind)&&d.sourceAttributeCount41!=0){
+        auto fresh=d;fresh.sourceAttributeCount41=0;return NativePlantSourceAttribute41Valid(fresh);
+    }
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind)){
         const auto&c=d.sourceAttribute41;return SourceAttributeClock41Valid(c)&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.revision&&!c.completionPending&&
             (d.kind==1256?d.sourceAttributeCount41==0:d.sourceAttributeCount41>=0);
@@ -1047,6 +1055,7 @@ struct NativeContext
     int adventureTick = -1;
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
+    SourceSnowMap41Host sourceSnowMap41; // Host-only actual SnowMap and NightSnow tasks; no client duplicate clocks.
     bool sourceCampaignStartRewards41=false; // Host-only one OnGameStart callback; not a timer or snapshot mirror.
     int32_t sourceMoneyEarnedStatistics41=0; // HOST-only real BoardStatistics.moneyEarned.
     int32_t sourceSunConsumedStatistics41=0; // HOST-only real BoardStatistics.sunConsumed, reset with this Board.

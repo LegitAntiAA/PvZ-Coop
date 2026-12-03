@@ -37,7 +37,7 @@ bool PlanValid(const FusionCampaign342Plan& p)
     else if(!p.source||FindFusionSourceAdventure272(p.source->level)!=p.source)return false;
     const uint8_t scene=FusionCampaign342Scene(p);
     const uint8_t water=scene==21?51:scene==2||scene==3?uint8_t((1<<2)|(1<<3)):0;
-    return p.waterRows==water&&p.night==(scene==1||scene==3)&&p.maximumWaves>0;
+    return p.waterRows==water&&p.night==(scene==1||scene==3||scene==40)&&p.maximumWaves>0;
 }
 }
 uint8_t FusionCampaign342Rows(const FusionCampaign342Plan&p){return p.campaign41?p.campaign41->rows:p.source?p.source->rows:0;}
@@ -46,12 +46,12 @@ bool BuildFusionCampaign41SpawnPlan(FusionCampaign41Key key,uint32_t cycle,Fusio
 {
  if(key.mode==0)return BuildFusionCampaign342Plan(key.level,cycle,out,error,coop);
  const auto*d=FindFusionCampaign41(key);int waves=0;FusionCampaign41Geometry geometry;
- if(!d||d->registeredLevelData||!TryFusionCampaign41Geometry(*d,geometry)||!cycle||cycle>uint32_t((std::numeric_limits<int>::max)())||
+ if(!d||(d->registeredLevelData&&!(key.mode==8&&key.level>=10&&key.level<=18))||!TryFusionCampaign41Geometry(*d,geometry)||!cycle||cycle>uint32_t((std::numeric_limits<int>::max)())||
     !TryGetFusionCampaign41Waves(key,int(cycle),coop,waves)){
   if(error)*error="Source campaign actual scene/spawn descriptor unavailable.";return false;
  }
  FusionCampaign342Plan next;next.campaign41=d;next.maximumWaves=waves;
- next.waterRows=geometry.waterRows;next.night=d->scene==1||d->scene==3;
+ next.waterRows=geometry.waterRows;next.night=d->scene==1||d->scene==3||d->scene==40;
  for(auto kind:d->roster){std::vector<uint16_t> variants;if(!FusionCampaign342SpawnKinds(next,kind,variants))return false;for(auto v:variants)Add(next.possibleKinds,v);}
  out=std::move(next);if(error)error->clear();return true;
 }

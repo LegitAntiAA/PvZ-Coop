@@ -2,6 +2,7 @@
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeLastPlants269.h"
 #include "FusionNative.h"
+#include "FusionNativeSnowMap41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeZombiePreflight280.h"
 #include "FusionSourceZombieClosure280.h"
@@ -149,6 +150,11 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
             return Reject(a,"Source row/canonical-kind projection failed before birth.");
         projected.push_back(actual);
     }
+    const auto*scene=a.plan.campaign41;const auto serial=GetNativeContextLifetimeSerial41(b);auto*app=b->mApp;
+    if(scene&&(scene->scene==18||scene->scene==20)&&(wave%10==0||wave==a.plan.maximumWaves)){
+        if(!StartNativeSourceBigSnow41(b))return Reject(a,"Source huge-wave BigSnow receiver unavailable.");
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return true;
+    }
     std::vector<FusionAdventureScheduler273Health> health;health.reserve(projected.size());
     for(const auto& spawn:projected)
     {
@@ -185,7 +191,8 @@ bool NativeSourceCampaignLevelReady41(FusionCampaign41Key key,uint32_t cycle,std
  // Source19 Hammer/graves,22 plantingZombie,43 SeedRain and45 Indestructible/summon rules require their own controllers.
  // The other Night/Pool strategies use the genuine shared conveyor, column,
  // root-scale, source terrain and ordered ordinary placement receivers.
- if(!d||key.mode!=10||key.level<1||key.level>60||key.level==55||key.level==19||key.level==22||key.level==43||key.level==45){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ if(!d||!((key.mode==8&&key.level>=10&&key.level<=18)||(key.mode==10&&key.level>=1&&key.level<=72&&key.level!=55&&key.level!=67&&key.level!=71&&key.level!=19&&key.level!=22&&key.level!=43&&key.level!=45))){if(error)*error="Source campaign strategy batch is not admitted.";return false;}
+ if(key.mode==8&&(GetNativeSeedForPlant(4000)==SEED_NONE||(key.level!=10&&GetNativeSeedForPlant(4001)==SEED_NONE))){if(error)*error="Actual NightSnow4000/4001 helper factory unavailable.";return false;}
  FusionCampaign342Plan plan;FusionCampaign41WaveInput input;std::vector<uint16_t>deps;
  if(!BuildFusionCampaign41SpawnPlan(key,cycle,plan,error,coop)||!Input41(plan,int(cycle),2,coop,input,error)||
     !Dependencies41(plan,input,deps,error,true))return false;

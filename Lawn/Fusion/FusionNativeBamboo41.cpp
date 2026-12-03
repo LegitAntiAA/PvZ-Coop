@@ -1,6 +1,7 @@
 #include "FusionNativeBamboo41.h"
 #include "FusionNativeSpruce41.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePlantDamage.h"
 #include "FusionNativePlantDisable363.h"
@@ -87,7 +88,7 @@ bool Crash(Plant* p,Zombie* z) {
   // and Die0. Armor enum/reference facts remain for the real virtual pipeline.
   z->mBodyHealth=0;z->mHelmHealth=0;z->mShieldHealth=0;
   ApplyNativeSourceTypedDamage41(z,1,1,kind,false);
-  if(!w.Same())return finish();if((z=w.ZombieAt(zuid,zid)))RetireNativeSourceZombie313(z,0);
+  if(!w.Same())return finish();if((z=w.ZombieAt(zuid,zid))){RetireNativeSourceZombie313(z,0);if(w.Same())AddNativeSourceStarMissionCount41(w.b,66);}
  }else{
   // Source pooled109 steam is presentation, not an independent damage actor.
   float x=0,y=0;const bool pose=GetNativeSourcePlantNodePoint(p,"",x,y);const int order=p->mRenderOrder;

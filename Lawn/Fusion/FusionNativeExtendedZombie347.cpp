@@ -27,6 +27,7 @@
 #include "FusionAnimation.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNative.h"
+#include "FusionNativeSnowMap41.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeSourceClock313.h"
 #include "FusionNativeSourceDamage315.h"
@@ -392,6 +393,10 @@ bool InitializeNativeExtended347Fields(Zombie* z,NativeExtendedZombie313State& s
  if(FusionLostSnow41Kind(kind)){s.sourceStatus=kind==95?43:0;auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;return true;}
  if(FusionPickaxeUnderground41Kind(kind)){s.sourceStatus=12;s.attributeCountdown=kind==320?.03f:0;auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;v.pickaxeRiseColumn41=h.randomInt(z->mBoard,2,9);return true;}
  if(FusionJacksonA41Kind(kind)){s.sourceStatus=32;s.attributeCountdown=3;auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;return true;}
+ if(kind==86&&NativeSourceSnowMap41Present(z->mBoard)){
+  s.sourceStatus=43;if(!PlayNativeSourceGraph313(z,*h.graph.stateFor(z),0,"skating",0,h.graph))return false;
+  return StartNativeSourceBigSnow41(z->mBoard,true); // Actual SuperPenguin.Start QuickSnow.
+ }
  if(FusionSnowBroad41Kind(kind)){if(kind==57){s.sourceStatus=31;s.visible=false;h.graph.stateFor(z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Jump);}return true;}
  if(kind==259){s.attributeCountdown=2.5f;auto&v=GetNativeContext(z->mBoard)->nextZombies343[GetNativeSourceZombieData(z)->instanceToken];v={};v.initialized=true;return true;}
  if(kind==205||kind==206){s.sourceStatus=10;s.bombPresent=true;GetNativeSourceZombieData(z)->sourceStatusLevel=kind==205?-10:7;}

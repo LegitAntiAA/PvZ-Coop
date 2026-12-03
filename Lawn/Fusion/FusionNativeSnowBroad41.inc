@@ -26,9 +26,9 @@ bool UpdateSnowBroad41(Zombie*z,NativeExtendedZombie313State&s,const NativeExten
  const auto k=Kind(z);if(s.sourceStatus==1||GetNativeSourceZombieData(z)->beforeDying||!s.visible)return true;Owner owner(z);
  if(FusionPenguinBroad41Kind(k))
  {float x=0,y=0;if(!GetNativeSourceZombie269NodePoint(z,"axis",x,y))return false;
-  // This ordinary world has no SnowMap singleton/QuickSnow. The actual
-  // existing native row ice boundary is shared with Source14/16 road writers.
-  const bool ice=z->mBoard->mIceTimer[z->mRow]>0&&x>=z->mBoard->mIceMinX[z->mRow];
+  // Actual Penguin fixed/update uses either the real row-ice boundary or
+  // SnowMap.baofengxue. SuperPenguin.Start supplies its genuine QuickSnow.
+  const bool ice=NativeSourceBlizzard41(z->mBoard)||(z->mBoard->mIceTimer[z->mRow]>0&&x>=z->mBoard->mIceMinX[z->mRow]);
   if((s.sourceStatus==0&&ice)||(s.sourceStatus==43&&!ice)){s.sourceStatus=ice?43:0;if(!PlayNativeSourceGraph313(z,*h.graph.stateFor(z),0,ice?"skating":"walk",0,h.graph))return false;}
   if(s.sourceStatus==0){bool attacking=false;if(!h.baseContact(z,attacking))return false;z->mIsEating=attacking;return true;}}
  std::vector<NativeExtendedZombie313Ref> hits;if(!h.bodyContacts(z,hits))return false;

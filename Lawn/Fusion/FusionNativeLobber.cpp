@@ -23,6 +23,7 @@
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNative.h"
+#include "FusionNativeAdventure273.h"
 #include "../Net/NetFusionOrdinary7Smoke.h"
 #include "FusionNativeMorePlants269Backend.h"
 #include "FusionNativeShooterTiming.h"
@@ -554,7 +555,7 @@ bool FireNativeLobberProjectile(Plant* plant)
     if(solar){int initial=0;if(TryGetFusionShooterShotCounter(*FindFusionSolar269Timing(),data->animationSpeed,initial))GetNativePlantData(plant)->shootSeconds=(initial-plant->mShootingCounter)*.01f;}
     if(!solar)context->lobberAims.erase(found); // Legacy one-event ownership remains unchanged.
     const auto* profile = PlantProfile(data->kind,CornDenominator(data->kind) && plant->mState == STATE_KERNELPULT_BUTTER);
-    if(source41&&data->kind==38){auto*d=GetNativePlantData(plant);const bool charged=d->sourceAttributeCount41>0;if(charged)--d->sourceAttributeCount41;profile=FindFusionSource41LobberProfile(38,charged);}
+    if(source41&&data->kind==38){auto*d=GetNativePlantData(plant);const bool charged=d->sourceAttributeCount41>0;if(charged){--d->sourceAttributeCount41;AddNativeSourceStarMissionCount41(plant->mBoard,65);}profile=FindFusionSource41LobberProfile(38,charged);}
     const uint16_t payload=source41&&profile?profile->projectileKind:solar?FusionSolar269Projectile(NativeSolar269TravelUltimate22(plant)):profile?profile->projectileKind:0xffff;
     const auto* traits = profile ? FindFusionLobberProjectileTraits(payload) : nullptr;
     const bool kernel41=source41&&FindGeneratedKernel41(payload);

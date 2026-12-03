@@ -77,6 +77,7 @@ constexpr uint16_t m8l11Roster[] = {92,97};
 constexpr uint16_t m8l12Roster[] = {92,93,97};
 constexpr uint16_t m8l13Roster[] = {92,93,97,96};
 constexpr uint16_t m8l14Roster[] = {92,93,94,97};
+constexpr uint16_t m8l15Conveyor[]={1466,41,41,41,1465,1465,40,4001};
 constexpr uint16_t m8l15Roster[] = {92,93,99,94,97};
 constexpr uint16_t m8l16Roster[] = {92,95,93,99,94,97};
 constexpr uint16_t m8l17Roster[] = {92,96,95,97};
@@ -276,7 +277,7 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{8,12},40,5,10,10,0,m8l12Roster,{},{},true},
 {{8,13},40,5,10,20,0,m8l13Roster,{},{},true},
 {{8,14},40,5,10,10,0,m8l14Roster,{},{},true},
-{{8,15},40,5,10,20,0,m8l15Roster,{},{},true},
+{{8,15},40,5,10,20,0,m8l15Roster,m8l15Conveyor,{},true},
 {{8,16},40,5,10,20,0,m8l16Roster,{},{},true},
 {{8,17},40,5,10,20,0,m8l17Roster,{},{},true},
 {{8,18},40,5,10,30,0,m8l18Roster,{},{},true},

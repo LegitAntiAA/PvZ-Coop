@@ -56,8 +56,8 @@ uint8_t StarMissionTarget41(Board*b)
   // Source Unity Time.time: use the existing application update clock, including
   // paused/menu intervals, rather than a second mission countdown.
   const float now=float(b->mApp->mUpdateCount)*.01f,sun=float(b->mSunMoney);
-  if(m.timer<0||sun<m.previousSun||(m.timer>0&&now-m.timer>1)){m.timer=now;m.previousSun=sun;}
-  return m.timer>0&&now-m.timer<=1&&sun-m.previousSun>=250?1:0;
+  if(m.timer<0||sun<m.previousSample41||(m.timer>0&&now-m.timer>1)){m.timer=now;m.previousSample41=sun;}
+  return m.timer>0&&now-m.timer<=1&&sun-m.previousSample41>=250?1:0;
  }
  case 4:return c->sourceStarDamageTotals41[1004]>9999?1:0;
  case 5:{
@@ -127,6 +127,15 @@ uint8_t StarMissionTarget41(Board*b)
  case 53:{if(m.count>49)return 1;FusionCampaign41Settings settings;if(!QueryNativeSourceCampaignSettings41(b,settings))return 0;
   if(StarMissionEnemyCrossed41(b,settings.redLineColumn))m.endResult=0;return 0;}
  case 54:return !StarMissionHasCard41(b,1)?2:c->money>29999?1:0;
+ case 61:if(m.count>=5)return 1;if(StarMissionPlantCount41(b,35)>=10&&c->adventure.wave==c->adventure.maximumWaves)m.endResult=2;return 0;
+ case 62:return StarMissionPlantCount41(b,36)>=10?1:c->sourceStarDamageTotals41[36]>=30000?2:0;
+ case 63:{
+  if(m.count>=10000)return 1;const float now=float(b->mApp->mUpdateCount)*.01f,damage=float(c->sourceStarDamageTotals41[33]);
+  if(m.timer<0||m.previousSample41>damage||(m.timer>0&&now-m.timer>1)){m.timer=now;m.previousSample41=damage;}
+  return m.timer>0&&now-m.timer<=1&&damage-m.previousSample41>=1000?2:0;
+ }
+ case 64:if(m.count>=20)return 1;if(StarMissionPlantCount41(b,37)>=10&&c->adventure.wave==c->adventure.maximumWaves)m.endResult=2;return 0;
+ case 65:case 66:return m.count>=30?1:0;
  }
  return 0;
 }
@@ -150,10 +159,13 @@ bool HandleNativeSourceStarMissionSubmit41(Board*b)
  for(const auto&key:plants)if(key.kind==profile->kind)matching.push_back(key);
  auto*app=b->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=c->epoch;
  const auto same=[&](){return app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;};
+ if(profile->firstCount){if(matching.size()<profile->firstCount)return true;matching.resize(profile->firstCount);}
  // Source82C450 snapshots GetPlants(type,board), then Die0 in reverse order.
  // The returned count is the ORIGINAL list size, even if a callback removes
  // another matching plant. Source-null/dead generations are never rebound.
- for(auto i=matching.rbegin();i!=matching.rend();++i){if(!same())return true;if(auto*p=ResolveNativeAttributePlant41(*i))p->Die(0);if(!same())return true;}
+ if(profile->firstCount){ // Snow65/66 own onSubmit explicitly consumes first5 in forward source-list order.
+  for(const auto&key:matching){if(!same())return true;if(auto*p=ResolveNativeAttributePlant41(key))p->Die(0);if(!same())return true;}
+ }else for(auto i=matching.rbegin();i!=matching.rend();++i){if(!same())return true;if(auto*p=ResolveNativeAttributePlant41(*i))p->Die(0);if(!same())return true;}
  auto&m=GetNativeContext(b)->adventure.sourceStarMission41;
  m.submitCount=std::bit_cast<int32_t>(uint32_t(m.submitCount)+uint32_t(matching.size()));
  if(m.submitCount>=profile->need){m.result=profile->result;m.complete=true;LawnNet::NetPlaySourceSound284(app,125,.5f,1.f);}

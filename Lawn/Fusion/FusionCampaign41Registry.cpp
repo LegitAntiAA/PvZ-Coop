@@ -83,10 +83,14 @@ bool ApplyFusionCampaign41Setup(const FusionCampaign41Descriptor& d,
 }
 bool FusionCampaign41InitialSettings(FusionCampaign41Key key,FusionCampaign41Settings&output)
 {
- const auto*d=FindFusionCampaign41(key);if(!d||(d->scene>4&&d->scene!=21))return false;
+ const auto*d=FindFusionCampaign41(key);if(!d||(d->scene>4&&d->scene!=18&&d->scene!=20&&d->scene!=21&&d->scene!=40))return false;
  FusionCampaign41Settings before;
- constexpr int initialSun[]={500,150,300,150,300};before.sun=d->scene==21?300:initialSun[d->scene];
- return ApplyFusionCampaign41Setup(*d,before,output);
+ constexpr int initialSun[]={500,150,300,150,300};before.sun=d->scene==40?150:d->scene>=18?300:initialSun[d->scene];
+ if(!ApplyFusionCampaign41Setup(*d,before,output))return false;
+ // NightSnow6.OnBoardAwake: actual conveyor interval6/disableSelect/CardBankfalse.
+ if(key==FusionCampaign41Key{8,15}){output.cardBank=false;output.conveyorInterval=6;
+  output.tags|=FusionCampaign41TagBit(Field::isConvey)|FusionCampaign41TagBit(Field::disableSelectCard);}
+ return true;
 }
 bool TryGetFusionCampaign41Waves(FusionCampaign41Key key,int cycle,int coop,int& output)
 {

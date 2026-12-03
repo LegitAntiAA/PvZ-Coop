@@ -44,7 +44,7 @@ Result PreparePool41(const FusionCampaign41WaveInput& in,Prepared41& out,std::st
     if(!descriptor||in.sourceDifficulty<0||in.sourceDifficulty>5||
        !std::isfinite(in.settings.zombieCount)||in.settings.zombieCount<=0||
        !TryGetFusionCampaign41Waves(in.key,in.cycle,in.coopDifficulty,maximum))return fail(Result::Invalid,"invalid source campaign wave input");
-    if(descriptor->registeredLevelData||in.levelDataOverrides)return fail(Result::UnsupportedContext,"registered LevelData spawn windows/overrides require their exact adapter");
+    if((descriptor->registeredLevelData&&!(in.key.mode==8&&in.key.level>=10&&in.key.level<=18))||in.levelDataOverrides)return fail(Result::UnsupportedContext,"registered LevelData spawn windows/overrides require their exact adapter");
     if(in.fruitNinja2||in.rogueShooting||in.playerShooting||in.rogueLevel)
         return fail(Result::UnsupportedContext,"source FruitNinja2/player-shooting/rogue kind mutation helper not bound");
     // SetAllowZombieTypes86DD40 inserts the strategy's List into a HashSet.

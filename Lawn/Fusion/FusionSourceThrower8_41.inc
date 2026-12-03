@@ -109,7 +109,7 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
  const bool enhanced=!alternate&&profile->melonPot&&GetNativeDefenderPotKind(p)==1125;
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
  const uint8_t variant=d->kind==1126&&GetNativeDefenderCornDenominator(p,4)==2?1:0;
- if(waterCharged)--GetNativePlantData(p)->sourceAttributeCount41; // Actual WaterAloes.GetBulletType; mission65 is UI/global mission tail.
+ if(waterCharged){--GetNativePlantData(p)->sourceAttributeCount41;AddNativeSourceStarMissionCount41(p->mBoard,65);} // Actual WaterAloes.GetBulletType.
  auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,variant,true,d->kind,p,.4f,false,status,capacity);
  if(!q)return nullptr;
  const SourceThrowerChild41Ref child(q);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);

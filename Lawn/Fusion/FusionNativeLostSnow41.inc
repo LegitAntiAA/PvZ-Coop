@@ -14,7 +14,13 @@ bool UpdateLostSnow41(Zombie*z,NativeExtendedZombie313State&s,const NativeExtend
   if(LostSnow41Alive(z)){const char*state=Kind(z)==95?"walk":phase==1?"walk2":"walk";if(!PlayNativeSourceGraph313(z,*h.graph.stateFor(z),0,state,0,h.graph))return false;}
   if(Kind(z)==96){if(phase==1&&!z->mMindControlled){v.lostBreakPhase41=2;v.lostBreakTicks41=600;}else if(phase==2)GetNativeSourceZombieData(z)->sourceLostBroken41=false;}}
  if(!LostSnow41Alive(z))return true;
- if(Kind(z)==95&&s.sourceStatus==43){std::vector<NativeExtendedZombie313Ref>hits;if(!h.bodyContacts(z,hits))return false;Owner owner(z);for(const auto&hit:hits){bool reacted=false;if(!h.eatContact(z,hit,reacted))return false;z=owner.Get();if(!z)return true;}return true;}
+ if(Kind(z)==95&&s.sourceStatus==43){std::vector<NativeExtendedZombie313Ref>hits;if(!h.bodyContacts(z,hits))return false;Owner owner(z);for(const auto&hit:hits){bool reacted=false;if(!h.eatContact(z,hit,reacted))return false;z=owner.Get();if(!z)return true;
+   if(!hit.zombie&&NativeSourceSnowMap41Present(z->mBoard)){
+    auto*p=z->mBoard->mPlants.DataArrayTryToGet(hit.localUID);const auto*d=GetNativePlantData(p);
+    // LostPenguin.OnTriggerStay checks actual isCrashed(+21A), not invincibility.
+    if(p&&d&&(d->crushFlags366&2)&&!SourcePlantwalkerSnowExcluded41(d->kind))if(!StartNativeSourceBigSnow41(z->mBoard))return false;
+   }
+  }return true;}
  bool attacking=false;if(!h.baseContact(z,attacking))return false;z->mIsEating=attacking;return true;
 }
 }
