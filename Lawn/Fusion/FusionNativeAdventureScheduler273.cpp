@@ -150,10 +150,10 @@ bool Spawn(void* user,int wave,std::span<const FusionAdventureScheduler273Spawn>
             return Reject(a,"Source row/canonical-kind projection failed before birth.");
         projected.push_back(actual);
     }
-    const auto*scene=a.plan.campaign41;const auto serial=GetNativeContextLifetimeSerial41(b);auto*app=b->mApp;
+    const auto*scene=a.plan.campaign41;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;auto*app=b->mApp;
     if(scene&&(scene->scene==18||scene->scene==20)&&(wave%10==0||wave==a.plan.maximumWaves)){
         if(!StartNativeSourceBigSnow41(b))return Reject(a,"Source huge-wave BigSnow receiver unavailable.");
-        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return true;
+        if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return true;
     }
     std::vector<FusionAdventureScheduler273Health> health;health.reserve(projected.size());
     for(const auto& spawn:projected)

@@ -46,15 +46,15 @@ bool SnowRegisteredStart41(Board*b)
 {
  auto*c=GetNativeContext(b);if(c->adventure.sourceMode41!=8)return true;
  const auto level=c->adventure.run.level;SnowWorld41 world(b);
+ if(level==14){static constexpr int preplants[][3]={{3,2,1467},{4,2,1469}};for(const auto&cell:preplants){
+   if(!TryCreateNativeSourceFreeSet41(b,cell[0],cell[1],uint16_t(cell[2])))return false;if(!world.Same())return true;
+  }}
  std::vector<int>rows;for(int row=0;row<GetNativeFusionRowCount(b);++row)rows.push_back(row);
  for(int i=0;i<SnowBirdCount41(level);++i){const int choice=RandRangeInt(0,int(rows.size())-1),row=rows[size_t(choice)];rows.erase(rows.begin()+choice);
   const int column=RandRangeInt(b->GetColumnCount()-5,b->GetColumnCount()-2);
   Plant*result=nullptr;const auto status=TryCreateNativeSourceSetPlant41(b,column,row,4001,result);
   if(!world.Same())return true;if(status==NativeSourceExistingPlacement41Result::Unavailable)return false;
  }
- if(level==14){static constexpr int preplants[][3]={{3,2,1467},{4,2,1469}};for(const auto&cell:preplants){
-   if(!TryCreateNativeSourceFreeSet41(b,cell[0],cell[1],uint16_t(cell[2])))return false;if(!world.Same())return true;
-  }}
  if(level==10&&!StartNativeSourceBigSnow41(b,true))return false;
  return true;
 }

@@ -228,8 +228,9 @@ bool UpdateNativeSourceAdventure273(Board* b)
     c->adventureTick=b->mMainCounter;
     if(!FusionAdventureSessionValid273(view))
     {Failed(b,"invalid authoritative source session");return true;}
+    const auto snowEpoch=c->epoch;
     if(!StepNativeSourceSnowMap41(b)){Failed(b,"source SnowMap/registered-LevelData receiver unavailable");return true;}
-    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial)return true;
+    if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=snowEpoch)return true;
     c=GetNativeContext(b);if(!c)return true;
     UpdateSourceStarMission41(b,false);
     if(view.run.over)
