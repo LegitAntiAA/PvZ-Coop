@@ -1,3 +1,4 @@
+#include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeUmbrella.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNative.h"
@@ -44,7 +45,7 @@ bool Live(const Plant* plant)
 bool Umbrella(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return Live(plant) && data && (IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
+    return Live(plant) && data && (IsNativeSourceBloverUmbrella1204_41(plant)||IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
 }
 bool KnownAxis(NativeUmbrellaVerticalAxis axis)
 { return axis == NativeUmbrellaVerticalAxis::PlanarY || axis == NativeUmbrellaVerticalAxis::LobZ; }
@@ -55,13 +56,15 @@ bool Incoming(Projectile* projectile, Plant* attacked, const NativeUmbrellaProje
         !projectile->mBoard->mPaused && Playing(projectile->mBoard) &&
         attacked->mBoard == projectile->mBoard && view->generation && view->generation == Generation(projectile) &&
         view->bulletRow == projectile->mRow && KnownAxis(view->verticalAxis) &&
-        FusionFindBullet(view->sourceKind) && FusionUmbrellaCanIntercept(view->sourceKind,view->sourceWay,
+        FusionFindBullet(view->sourceKind) && (NativeSourceBloverUmbrella1204Shot41(projectile)||FusionUmbrellaCanIntercept(view->sourceKind,view->sourceWay,
             view->isZombieBullet,view->hitLatched,view->bulletRow,target->kind,
-            attacked->mPlantCol,attacked->mRow,attacked->mPlantCol,attacked->mRow,true,1.0f);
+            attacked->mPlantCol,attacked->mRow,attacked->mPlantCol,attacked->mRow,true,1.0f));
 }
-bool Eligible(Plant* umbrella, Plant* attacked, const NativeUmbrellaProjectileView& view,
+bool Eligible(Projectile* projectile,Plant* umbrella, Plant* attacked, const NativeUmbrellaProjectileView& view,
     NativeUmbrellaEligibility eligibility)
 {
+    if(IsNativeSourceBloverUmbrella1204_41(umbrella))return Host(umbrella)&&Umbrella(umbrella)&&
+        CanBlockNativeSourceBloverUmbrella1204_41(projectile,attacked,umbrella);
     float animatorSpeed = 0;
     const auto* target = GetNativePlantData(attacked);
     const auto* data = GetNativePlantData(umbrella);
@@ -88,8 +91,8 @@ Plant* FindNativeUmbrellaForTarget(Projectile* projectile, Plant* attacked,
         for (int column = (std::max)(0,attacked->mPlantCol-1); column <= (std::min)(board->GetColumnCount()-1,attacked->mPlantCol+1); ++column)
         {
             PlantsOnLawn layers{}; board->GetPlantsOnLawn(column,row,&layers);
-            Plant* candidates[] = {layers.mNormalPlant,layers.mUnderPlant,layers.mPumpkinPlant};
-            for (auto* plant : candidates) if (Eligible(plant,attacked,*view,eligibility)) return plant;
+            Plant* candidates[] = {layers.mNormalPlant,layers.mUnderPlant,layers.mPumpkinPlant,layers.mFlyingPlant};
+            for (auto* plant : candidates) if (Eligible(projectile,plant,attacked,*view,eligibility)) return plant;
         }
     return nullptr;
 }
@@ -97,7 +100,7 @@ bool TryNativeUmbrellaIntercept(Projectile* projectile, Plant* attacked, Plant* 
     const NativeUmbrellaProjectileView* view, NativeUmbrellaEligibility eligibility,
     FusionUmbrellaBlockState& state, FusionUmbrellaPoseState& pose, bool& startPose)
 {
-    if (!Incoming(projectile,attacked,view) || !Eligible(umbrella,attacked,*view,eligibility)) return false;
+    if (!Incoming(projectile,attacked,view) || !Eligible(projectile,umbrella,attacked,*view,eligibility)) return false;
     const float vertical = view->verticalAxis == NativeUmbrellaVerticalAxis::LobZ ? projectile->mVelZ : projectile->mVelY;
     if (!std::isfinite(projectile->mVelX) || !std::isfinite(vertical)) return false;
     if (!TryBeginFusionUmbrellaBlock(view->generation,Generation(umbrella),projectile->mBoard->mMainCounter,state,pose,startPose)) return false;

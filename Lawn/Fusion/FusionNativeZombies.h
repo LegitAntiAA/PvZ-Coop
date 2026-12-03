@@ -56,6 +56,7 @@ struct NativeSourceZombieData
     int32_t sourceKelpTimes41=0;
     float sourceKelpRemaining41=0;
     int32_t sourceEndoflameBlocks41=0; // Actual259 blockCount.
+    bool sourceSnowBoss22841=false; // Actual UltimateSnowZombie.boss2B8; independent of actor kind.
     bool sourceJacksonHeadFlip26141=false; // Actual UltimateJacksonTurn linked head Transform.Rotate Y180.
     float sourceAirCrashCount41=0; // Actual KirovAirship/Kirov_a.CurrentCount, independent of statusLevel.
     uint16_t kind=0xffff;
@@ -149,6 +150,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
     else if(!(data.sourceStorm33941==SourceStorm339State41{}))return false;
     if((data.kind!=53||!FusionUsesSource41Zombie(53))&&data.sourceDisablePlant53Stopped41)return false;
     if((data.kind!=261||!FusionUsesSource41Zombie(261))&&data.sourceJacksonHeadFlip26141)return false;
+    if(data.sourceSnowBoss22841&&(data.kind!=228||!FusionUsesSource41Zombie(228)))return false;
     if(data.sourceFireFlyCount41>20)return false;
     if(!MiasmaSourceLayerValid41(data.collisionLayer41))return false;
     if((!FusionUsesSource41Zombie(data.kind)||data.kind==94||data.kind==132||data.kind==220||data.kind==241||data.kind==249)&&data.sourceBaseAttackDamage41!=50)return false;

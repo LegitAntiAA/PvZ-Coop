@@ -1,3 +1,4 @@
+#include "FusionSourceBloverUmbrella1204_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativeSnowMap41.h"
 #include "FusionSourceSeedLibraryCost41Data.h"
@@ -502,7 +503,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==935&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||s.timeline.ready||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1318&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||s.baseDamage||s.damage||!SourceShooterParent41Fresh(s.parent)))return false;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1374&&(s.policy!=SourcePlantAttack41Policy::DamageOnly||!SourceShooterParent41Fresh(s.parent)))return false;
-    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
+    if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;
         const bool cattail=FusionUsesSource41Plant(d.kind)&&d.kind==1478&&(phase==5||phase==6)&&
@@ -614,6 +615,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&SourcePotPlainLobber41Kind(d.kind))return
         SourceShooterParent41Fresh(s.parent)&&!s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&
         !s.selfSpeed&&!s.countdown&&!s.timeline.ready&&SourceAttackTimeline41Valid(SourcePlantAttack41Policy::Unbound,s.timeline);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1204)return SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount);
     if(SourceCornUmbrella41Kind(d.kind))return SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant)return d.kind==1350&&SourceShooterParent41Fresh(s.parent)&&
         !s.shootSpeedWritten&&!s.shootSpeed&&!s.selfSpeedPresent&&(s.timeline.ready?SourcePumpkinTimeline41Valid(d.kind,s.timeline,d.batchShotCount):true);

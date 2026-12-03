@@ -101,6 +101,16 @@ bool ApplyNativeSourceCampaignGameStart41(Board*b)
  if(!CampaignRewards41(b)||b->mApp->NetIsClient())return true;
  auto*c=GetNativeContext(b);if(c->sourceCampaignStartRewards41)return true;
  c->sourceCampaignStartRewards41=true;CampaignRewardWorld41 world(b);
+ if(c->sourceCampaign41Key==FusionCampaign41Key{10,71}){
+  // AnimUIOver.Die: exact row2, root sentinel9.9, actual UltimateSnowZombie228.
+  NativeSourceZombieSpawnRequest request;request.kind=228;request.row=2;request.positioned=true;
+  request.shadowX=float(b->GetCellCenterX(b->GetColumnCount()-1,2))+2.6f*kFusionBasePixelsX;
+  auto*z=SpawnNativeSourceZombie(b,request);if(!world.Same())return true;auto*d=GetNativeSourceZombieData(z);
+  if(!z||!d||d->kind!=228)return false;
+  float rootX=0,rootY=0;if(!GetNativeSourceZombie269NodePoint(z,"",rootX,rootY))return false;
+  z->mPosX+=request.shadowX-rootX;z->mX=int(z->mPosX);
+  z->mBodyMaxHealth=z->mBodyHealth=90000;d->health=90000;d->sourceBaseAttackDamage41=100;d->sourceSnowBoss22841=true;
+ }
  if(GetNativeSourceStarMissionResult41(b,49,1)&&!ApplyNativeSourceStarCardDiscount49_41(b))return false;
  if(GetNativeSourceStarMissionResult41(b,15,1)){
   // Source884480 is GetBoxXFromColumn(0), not a random-box selector.

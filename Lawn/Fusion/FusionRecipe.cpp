@@ -459,6 +459,7 @@ const FusionRecipe kRecipes[] =
     {22, 26, 1359}, // Fusion4.1 source acquisition
     {22, 28, 1360}, // Fusion4.1 source acquisition
     {22, 29, 1181}, // Blower + Garlic -> GarlicBlover
+    {22, 30, 1204}, // Fusion4.1 source acquisition
     {22, 32, 1361}, // Fusion4.1 source acquisition
     {22, 999, 5000}, // Fusion4.1 source acquisition
     {22, 1168, 1471}, // Fusion4.1 source acquisition
@@ -596,6 +597,7 @@ const FusionRecipe kRecipes[] =
     {30, 11, 1455}, // Fusion4.1 source acquisition
     {30, 20, 1185}, // Umbrellaleaf + Plantern -> LanternUmbrella
     {30, 21, 1186}, // Umbrellaleaf + Cactus -> CactusUmbrella
+    {30, 22, 1204}, // Fusion4.1 source acquisition
     {30, 26, 1128}, // Umbrellaleaf + Cabbagepult -> CabbageUmbrella
     {30, 28, 1115}, // Umbrellaleaf + Cornpult -> CornUmbrella
     {30, 29, 1127}, // Umbrellaleaf + Garlic -> GarlicUmbrella

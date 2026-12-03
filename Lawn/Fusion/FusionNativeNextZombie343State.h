@@ -25,6 +25,7 @@ struct NativeNextZombie343State
     bool swordInvulnerable24441=false,swordDied24441=false;
     std::vector<NativeSwordToolJob24441>swordTools24441;std::vector<uint16_t>swordShovelled24441;
     std::vector<NativeEternal41Contact>swordEnter24441;std::vector<std::pair<int,float>>swordExplosions24441;
+    float snowBossTimer22841=30; // Actual private bossTimer2BC, host only.
     int32_t snowAttribute22841=100;std::vector<float>snowVolleys22841;
     bool fleetStarted41=false,legionSuppressStart41=false,legionRetired41=false,legionBodyRemoved41=false;
     NativeEternal41Contact legionPair41{},legionNext41{}; // Actual nullable Legion references, full generations.

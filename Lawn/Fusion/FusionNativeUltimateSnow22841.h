@@ -1,7 +1,7 @@
 #pragma once
 class Zombie;
 namespace LawnFusion {
-// True means the actual ordinary source228 getter is bound. Unsupported
-// shooting/Travel worlds return false; callers must not invent a boss value.
+// Actual boss field; unsupported worlds do not invent its value.
+bool NativeSourceSnowBossStand22841(const Zombie*,bool& stand);
 bool TryGetNativeSourceSnowBoss22841(const Zombie*,bool& boss);
 }

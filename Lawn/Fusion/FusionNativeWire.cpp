@@ -454,7 +454,7 @@ template<class IO>void Fields(IO&io,SourceStorm339State41&s)
 }
 template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
 {
-    io.U16(v.kind); io.U32(v.instanceToken);io.U8(v.sourceBaseStatus41);io.Bool(v.sourceColliderEnabled41);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);if(FusionUsesSource41Zombie(v.kind)&&v.kind==247)io.F32(v.sourceVoodooRate24741);else if(v.sourceVoodooRate24741!=1.f)io.valid=false;io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
+    io.U16(v.kind); io.U32(v.instanceToken);if(FusionUsesSource41Zombie(v.kind)&&v.kind==228)io.Bool(v.sourceSnowBoss22841);else if(v.sourceSnowBoss22841)io.valid=false;io.U8(v.sourceBaseStatus41);io.Bool(v.sourceColliderEnabled41);io.U8(v.sourceArmedEye23341);io.U8(v.sourceGoldGarg241Flags);io.U8(v.sourceDrownGargWeapons41);io.F32(v.originSpeed);io.F32(v.sourceHoleSpeed41);if(!SourceHoleSpeed41Valid(FusionUsesSource41Zombie(v.kind),v.sourceHoleSpeed41))io.valid=false;io.I32(v.sourceRead41);io.I32(v.sourceVoodooType24741);if(FusionUsesSource41Zombie(v.kind)&&v.kind==247)io.F32(v.sourceVoodooRate24741);else if(v.sourceVoodooRate24741!=1.f)io.valid=false;io.F32(v.health);io.Bool(v.sourceLostBroken41);io.Bool(v.sourceCurse13);
     auto&timeBomb=v.sourceTimeBomb41;io.Bool(timeBomb.present);io.F32(timeBomb.seconds);io.F32(timeBomb.offsetX);io.F32(timeBomb.offsetY);io.I32(timeBomb.damage);io.I32(timeBomb.report);if(!SourceTimeBomb41Valid(timeBomb)||(timeBomb.report!=-1&&!FusionFindPlant(timeBomb.report)))io.valid=false;
     if(v.sourceBallistaBombs41.size()>65535){io.valid=false;return;}
     uint16_t bombs=uint16_t(v.sourceBallistaBombs41.size());io.U16(bombs);if(!io.valid)return;
@@ -1146,6 +1146,11 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             if(!v.sourceAttack41.timeline.ready||!SourceLanternPea41AttackValid(v.kind,v.sourceAttack41,v.batchShotCount)||
                !SourceLanternPea41AttributeValid(v.sourceAttribute41,v.sourceAttributeCount41)||v.batchMode||v.batchBagCount||v.batchRageTicks||v.damageStage||
                v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.waterTargetId||v.waterTargetToken)return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1204){
+            if(!v.sourceAttack41.timeline.ready||!SourceBloverUmbrella1204AttackValid41(v.sourceAttack41,v.batchShotCount)||
+               (v.batchMode!=0&&v.batchMode!=19)||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||v.damageStage||v.waterTargetId||v.waterTargetToken)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&SourceCornUmbrella41Kind(v.kind)){

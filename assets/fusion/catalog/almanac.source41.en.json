@@ -2853,6 +2853,14 @@
       "sourceFieldsSha256": "adb758df7a173deb0147fc06bb5595ea83bbc74b9d3d4c0a8160dfd4b9354e66"
     },
     {
+      "id": 1204,
+      "name": "Hoverleaf",
+      "introduce": "<align=left><color=black>After resigning, Hoverleaf embarked on a journey around the world. \"Sailing with the wind to the places your heart desires, isn't that very romantic?\" He compiled his experiences into a book, which received praise from all walks of life.</color>",
+      "info": "Hoverleaf can only protect its own tile, with the benefit of not taking up a normal space!\n\n<color=black>Special: </color><color=#8B0000>Flying plant. He shares the same traits as Umbrella Leaf, but can only protect the plant right below it.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Umbrella Leaf + Blover</color>\n",
+      "sourceFieldsSha256": "2aedcd3d80346792abd6f270866ab087a1dc01b962db027bdc379002ba275823"
+    },
+    {
       "id": 1205,
       "name": "Hypno Pumpkin",
       "introduce": "<align=left><color=black>Many plants were curious about how Hypno Pumpkin had only subdued one zombie. \"I'm a dedicated person, so of course I need a dedicated zombie,\" Hypno Pumpkin said, scratching his head.</color>",

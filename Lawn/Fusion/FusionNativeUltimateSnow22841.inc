@@ -80,6 +80,14 @@ bool UpdateSnow22841(Zombie*z,NativeExtendedZombie313State&s)
  if(!n->ultimateHorseStarted41){if(owner.b->mMainCounter<=s.bornFrame)return true;n->ultimateHorseStarted41=true;}
  auto volleys=std::move(n->snowVolleys22841);n->snowVolleys22841.clear();for(float seconds:volleys){seconds-=.01f;
   if(seconds>0)n->snowVolleys22841.push_back(seconds);else{if(!SnowVolley22841(z))return false;z=owner.Get();if(!z)return true;n=FleetState41(z);if(!n)return false;}}
+ if(GetNativeSourceZombieData(z)->sourceSnowBoss22841){
+  n->snowBossTimer22841-=.01f;
+  if(n->snowBossTimer22841<0){
+   // UltimateSnowZombie.MoveUpdate6FE2A0 calls actual virtual67 Garliced(false,false).
+   if(!BeginNativeSourceGarliced41(z,false))return false;
+   z=owner.Get();if(!z)return true;n=FleetState41(z);if(!n)return false;n->snowBossTimer22841=30;
+  }
+ }
  if(s.attributeCountdown>0){s.attributeCountdown=(std::max)(0.f,s.attributeCountdown-.01f);if(s.attributeCountdown==0&&s.sourceStatus!=1){
   n->snowAttribute22841=std::bit_cast<int32_t>(uint32_t(n->snowAttribute22841)+1u);
   if(n->snowAttribute22841==5&&!FleetTrigger41(z,FusionSourceGraph313Param::SnowShoot3_41))return false;
@@ -106,8 +114,13 @@ bool TryGetNativeSourceSnowBoss22841(const Zombie*z,bool&boss)
 {
  const auto*d=GetNativeSourceZombieData(z);
  if(!z||!d||d->kind!=228||!FusionUsesSource41Zombie(228)||!NativeSourceDamage41WorldSupported(z->mBoard))return false;
- // Actual prefab boss=false. Own Awake/Start/ctor never write true. The
- // true writer is ShootingManager's explicit228 spawn/cast, outside the
- // admitted OrdinaryAdventureDefault source-damage profile above.
- boss=false;return true;
+ boss=d->sourceSnowBoss22841;return true;
+}
+bool NativeSourceSnowBossStand22841(const Zombie*z,bool&stand)
+{
+ bool boss=false;if(!TryGetNativeSourceSnowBoss22841(z,boss))return false;stand=false;if(!boss)return true;
+ float x=0,y=0;if(!NativeSourcePoint313(z,"Shadow",x,y))return false;
+ const float column=(x+5.6f)/1.35f;
+ if(!std::isfinite(column)||double(column)<-2147483648.||double(column)>=2147483648.)return false;
+ stand=int(column)<=9;return true;
 }

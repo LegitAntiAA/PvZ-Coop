@@ -1,3 +1,4 @@
+#include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeZombies.h"
@@ -151,6 +152,11 @@ bool Capture(Zombie* z,Plant* p)
 }
 bool Umbrella(Plant* p,Zombie* z)
 {
+ if(IsNativeSourceBloverUmbrella1204_41(p)){
+  if(!BlockBungiNativeSourceBloverUmbrella1204_41(p,z))return false;
+  auto*state=EditNativeHeavyZombie313B(z);if(!state)return false;
+  state->status=state->bungee.status=24;if(Kind(z)==63)state->bungeeBlocked41=true;return true;
+ }
  auto* d=GetNativePlantData(p);
  if(!d||!IsNativeUmbrellaBatch(p)||p->mDead||!p->mIsOnBoard||!std::isfinite(d->animationSpeed)||d->animationSpeed==0)return false;
  if(IsNativeSourceCornUmbrella41(p)&&NativePlantDisabled363(p))return false;

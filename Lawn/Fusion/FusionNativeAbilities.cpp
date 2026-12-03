@@ -1,3 +1,4 @@
+#include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
@@ -106,6 +107,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceTemporalWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceTemporalWallNut41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNutWeapon41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNutWeapon41(plant))plant->Die(255);return;}
     if(IsNativeSourceWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceWallNut41(plant))plant->Die(255);return;}
+    if(IsNativeSourceBloverUmbrella1204_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBloverUmbrella1204_41(plant))plant->Die(255);return;}
     if(IsNativeSourceCornUmbrella41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceCornUmbrella41(plant))plant->Die(255);return;}
     if(IsNativeSourceThreeSpike41(plant)){InitializeNativeSourceThreeSpike41(plant);return;}
     if(IsNativeSourceShooterController41(plant)){
@@ -347,6 +349,7 @@ void UpdateNativePlant(Plant* plant)
     if(UpdateNativeSourceTemporalWallNut41(plant))return;
     if(UpdateNativeSourceWallNutWeapon41(plant))return;
     if(UpdateNativeSourceWallNut41(plant))return;
+    if(UpdateNativeSourceBloverUmbrella1204_41(plant))return;
     if(UpdateNativeSourceCornUmbrella41(plant))return;
     if(IsNativeSourceLanternController41(plant)){(void)UpdateNativeSourceLanternController41(plant);return;}
     if(IsNativeSourceShooterController41(plant)){
