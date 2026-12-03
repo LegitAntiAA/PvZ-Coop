@@ -6,7 +6,12 @@ bool Enemy(Plant*p){float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))re
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!z||z->mDead||!d||z->mMindControlled||std::abs(z->mRow-p->mRow)>1)continue;
   switch(GetNativeFusionZombieStatus(z)){case 1:case 3:case 7:case 9:case 10:case 12:case 16:case 20:case 21:case 22:case 23:case 24:case 44:continue;default:break;}
   float zx=0,zy=0;if(GetNativeSourceZombie269NodePoint(z,"",zx,zy)&&zx>x&&zx<right)return true;
- }return false;
+ }
+ // Inherited Plant.Shootable checks SearchBoss and SearchGoldMagnet after
+ // the ThreePeater's own ordinary target search, independently of target row.
+ for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+  if(z&&!z->mDead&&d&&(d->kind==44||d->kind==46)&&GetNativeFusionZombieStatus(z)!=21)return true;}
+ return NativeGoldMagnet269CanTrigger(p);
 }
 const char* ShootNode(Plant*p){return GetNativePlantData(p)->kind==962?"Body/ThreePeater_mouth_1":"headPos2/Shoot";}
 bool Muzzle(Plant*p,float&x,float&y){if(!GetNativeSourcePlantNodePoint(p,ShootNode(p),x,y))return false;x+=.1f*float(kFusionBasePixelsX);return true;}
