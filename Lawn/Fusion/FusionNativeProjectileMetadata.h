@@ -463,7 +463,7 @@ inline bool NativeProjectileMetadataValidClassRaw41(const NativeProjectileData& 
         !data.isZombieBullet&&!data.sourceShootByZombie41&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted&&
         ((data.sourceMovingWay41==0&&motion==MOTION_STRAIGHT)||(data.sourceMovingWay41==3&&motion==MOTION_HOMING));
 
-    if(data.sourceRevision41&&((data.kind==186&&data.sourceFromType41==1343)||
+    if(data.sourceRevision41&&((data.kind==55&&data.sourceFromType41==1363)||(data.kind==186&&data.sourceFromType41==1343)||
        ((data.kind==196||data.kind==197)&&data.sourceFromType41==1363)||
        (data.kind==200&&data.sourceFromType41==1375)||((data.kind==242||data.kind==52)&&data.sourceFromType41==1439)||
        (data.kind==203&&data.sourceFromType41==1378)||(data.kind==260&&data.sourceFromType41==1491)||(data.kind==120&&data.sourceFromType41==1210)||

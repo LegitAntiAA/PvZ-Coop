@@ -1,5 +1,6 @@
 #include "FusionSourceThornsAloes1409_41Rules.h"
 #include "FusionSourceSolarLunar41Rules.h"
+#include "FusionSourceSquashPumpkin1202_41Rules.h"
 #include "FusionSourcePuffSquash1370_41Rules.h"
 #include "FusionSourceSquashRemainder41Graph.h"
 #include "FusionSourceMagnetSquashNut5008_41Rules.h"
@@ -385,6 +386,7 @@ struct NativePlantData
     std::vector<SourceFumeRain41State> sourceFumeRain41;
     int32_t sourceManualDisableCount41=0; // Actual TryBeDisable(timer0) leases; no timer alias.
     uint8_t sourcePuffPlace41=0; // Actual Plant.puffPlace(+134), source Puff domain only; native mX/mY own the offset.
+    SourceLittleSquashRef41 sourceLittleSquash1202_41; // Actual SquashPumpkin.littleSquash reference, no parent lifetime binding.
     SourcePuffSquash1370State41 sourcePuffSquash1370_41;
 };
 inline bool NativePlantSourceTags41Valid(const NativePlantData& data)
@@ -397,6 +399,8 @@ inline bool NativeSourcePlantNegativeHealth41(const NativePlantData& d)
 {return NativeSourcePortalNutNegativeHealth1215_41(d)||(FusionUsesSource41Plant(d.kind)&&d.kind==1346);}
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
+    if(!SourceLittleSquashRef41Valid(data.sourceLittleSquash1202_41)||
+       ((!FusionUsesSource41Plant(data.kind)||data.kind!=1202)&&(data.sourceLittleSquash1202_41.id||data.sourceLittleSquash1202_41.token)))return false;
     if(data.sourcePuffPlace41>2||((!FusionUsesSource41Plant(data.kind)||!IsFusionSourcePuffKind(data.kind))&&data.sourcePuffPlace41))return false;
     if(FusionUsesSource41Plant(data.kind)&&data.kind==940?!SourceSpring940FieldsValid41(data.sourceSpring940_41):!SourceSpring940Fresh41(data.sourceSpring940_41))return false;
     if(!std::isfinite(data.sourcePortalNutInvuln1215_41)||data.sourcePortalNutInvuln1215_41<0||data.sourcePortalNutInvuln1215_41>3||
@@ -861,6 +865,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceCabbageCannon41Kind(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==943){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&FindSourceThrower41(d.kind)){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&(d.kind==1411||(d.kind==1491?(d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=14):!d.sourceAttributeCount41));}
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==1202)return neutral&&SourcePumpkin41ClockValid(1202,d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1349)return neutral&&SourcePumpkin41ClockValid(1349,d.sourceAttribute41)&&!d.sourceAttributeCount41;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1413){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1435||d.kind==1436))return neutral&&SourcePumpkin41ClockValid(d.kind,d.sourceAttribute41)&&

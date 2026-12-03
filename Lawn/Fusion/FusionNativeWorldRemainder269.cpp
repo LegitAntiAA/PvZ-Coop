@@ -1,5 +1,8 @@
 #include "FusionNativeDefender.h"
 #include "FusionNativeSolarLunar41.h"
+#include "FusionNativeSquashPumpkin1202_41.h"
+#include "FusionSourceSquashPumpkin1202_41Rules.h"
+#include "FusionNativeFinish363.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include "FusionNativeGoldSquashShadow41.h"

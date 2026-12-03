@@ -270,9 +270,11 @@ void FastShootNativeSourceIceCabbage1375_41(Plant*p)
 }
 bool CanEmitNativeSourceLobberCopy41(Board*b,uint16_t kind,int report,int damage,bool enhanced,uint8_t status)
 {
- return Winter957World(b)&&damage>=0&&((report==1343&&kind==59&&!status)||(report==1439&&(kind==242||kind==52)&&!enhanced&&!status)||
+ return Winter957World(b)&&damage>=0&&((report==1363&&kind==55&&!enhanced&&!status)||(report==1343&&kind==59&&!status)||(report==1439&&(kind==242||kind==52)&&!enhanced&&!status)||
   (report==1378&&kind==203&&!enhanced&&status<=2))&&
-  FusionUsesSource41Plant(uint16_t(report))&&PrepareNativeGeneratedLobber41(b,kind);
+  FusionUsesSource41Plant(uint16_t(report))&&
+  (kind==55?(EnsureNativeProjectileVisuals(b,55)&&EnsureNativeGeneratedKernel41Effects(b,55)):
+   kind==59?EnsureNativeProjectileVisuals(b,59):PrepareNativeGeneratedLobber41(b,kind));
 }
 Projectile* EmitNativeSourceLobberCopy41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,uint16_t kind,int damage,int report,bool enhanced,uint8_t status)
 {

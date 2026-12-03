@@ -322,7 +322,7 @@ void LoadAnimation(FusionAnimation& animation, LawnApp* app, const std::filesyst
 uint16_t EmbeddedProjectileModelKey(uint16_t kind)
 {return kind==9||kind==13||kind==15||kind==21||kind==22||kind==24||kind==30||kind==97?uint16_t(3000+kind):0;}
 int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
-{if(family==NativeWorldRemainder269Family::SolarLunar41)return type<=2?76+type:-1;if(family==NativeWorldRemainder269Family::CannonExplodeSplat41)return type==0?74:-1;if(family==NativeWorldRemainder269Family::GoldSquashShadow41)return type==0?73:-1;if(family==NativeWorldRemainder269Family::SubMelon41)return type==0?72:-1;if(family==NativeWorldRemainder269Family::LittleSquash41)return type==0?71:-1;if(family==NativeWorldRemainder269Family::LoonNut41)return type<sourceLoonNut41Profiles.size()?59+type:-1;
+{if(family==NativeWorldRemainder269Family::SolarLunar41)return type<=2?76+type:-1;if(family==NativeWorldRemainder269Family::CannonExplodeSplat41)return type==0?74:-1;if(family==NativeWorldRemainder269Family::GoldSquashShadow41)return type==0?73:-1;if(family==NativeWorldRemainder269Family::SubMelon41)return type==0?72:-1;if(family==NativeWorldRemainder269Family::LittleSquash41)return type==0?71:type<=6?78+type:-1;if(family==NativeWorldRemainder269Family::LoonNut41)return type<sourceLoonNut41Profiles.size()?59+type:-1;
  if(family==NativeWorldRemainder269Family::PotatoSeed41)return type==0?58:-1;
  if(family==NativeWorldRemainder269Family::FlyingDragon979_41)return type==0?57:-1;
  if(family==NativeWorldRemainder269Family::Tentacle960_41)return type<=3?53+type:-1;
@@ -333,10 +333,10 @@ int WorldAuxVisualKey(NativeWorldRemainder269Family family,uint8_t type)
  if(family!=NativeWorldRemainder269Family::Meteorite)return -1;
  switch(type){case 0:return 10;case 1:return 11;case 2:return 12;case 5:return 47;case 6:return 50;default:return -1;}}
 const char* WorldAuxPackage(int key)
-{if(key==76)return "aux-source41-solar";if(key==77)return "aux-source41-lunar";if(key==78)return "aux-source41-red-lunar";if(key==75)return "aux-source41-gold-black-hole141";if(key==74)return "aux-source41-cannon-explode-splat";if(key==73)return "plant-source41-1503";if(key==72)return "aux-source41-submelon";if(key==71)return "aux-source41-little-squash-butter";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].package;switch(key){case 58:return "aux-source41-potato-seed";case 57:return "aux-source41-flying-dragon979";case 53:return "aux-source41-tentacle-0";case 54:return "aux-source41-tentacle-1";case 55:return "aux-source41-tentacle-2";case 56:return "aux-source41-tentacle-3";case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
+{if(key>=79&&key<=84){static constexpr const char* names[]={"aux-source41-little-squash-1","aux-source41-little-squash-2","aux-source41-little-squash-3","aux-source41-little-squash-4","aux-source41-little-squash-5","aux-source41-little-squash-6"};return names[key-79];}if(key==76)return "aux-source41-solar";if(key==77)return "aux-source41-lunar";if(key==78)return "aux-source41-red-lunar";if(key==75)return "aux-source41-gold-black-hole141";if(key==74)return "aux-source41-cannon-explode-splat";if(key==73)return "plant-source41-1503";if(key==72)return "aux-source41-submelon";if(key==71)return "aux-source41-little-squash-butter";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].package;switch(key){case 58:return "aux-source41-potato-seed";case 57:return "aux-source41-flying-dragon979";case 53:return "aux-source41-tentacle-0";case 54:return "aux-source41-tentacle-1";case 55:return "aux-source41-tentacle-2";case 56:return "aux-source41-tentacle-3";case 0:return "world269-lourfly";case 10:return "world269-item-10";case 11:return "world269-item-11";
   case 12:return "world269-item-12";case 47:return "world269-item-47";case 48:return "aux-source41-connect-portal";case 49:return "aux-source41-portal-ball";case 50:return "aux-source41-doomstar6";case 51:return "aux-source41-little-cabbage-squash";case 52:return "aux-source41-portal-corn-black-hole";default:return nullptr;}}
 const char* WorldAuxSource(int key)
-{if(key==76)return "Resources/items/Solar.prefab";if(key==77)return "Resources/items/Lunar.prefab";if(key==78)return "Resources/items/RedLunar.prefab";if(key==75)return "Resources/particle/anim/blackhole/BlackHole_gold.prefab";if(key==74)return "Resources/plants/cobcannon/ultimateexplodecannon/PopCorn.prefab";if(key==73)return "Resources/Plants/Squash/GoldSquash/GoldSquashprefab.prefab";if(key==72)return "Resources/plants/cobcannon/ultimatemeloncannon/submelon/SubMelon.prefab";if(key==71)return "Resources/items/littlesquash/LittleSquash_butter.prefab";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].resource;switch(key){
+{if(key>=79&&key<=84){static constexpr const char* names[]={"Resources/items/littlesquash/LittleSquash.prefab","Resources/items/littlesquash/LittleSquash_jala.prefab","Resources/items/littlesquash/LittleSquash_lour.prefab","Resources/items/littlesquash/LittleSquash_melon.prefab","Resources/items/littlesquash/LittleSquash_nuclear.prefab","Resources/items/littlesquash/LittleSquash_corn.prefab"};return names[key-79];}if(key==76)return "Resources/items/Solar.prefab";if(key==77)return "Resources/items/Lunar.prefab";if(key==78)return "Resources/items/RedLunar.prefab";if(key==75)return "Resources/particle/anim/blackhole/BlackHole_gold.prefab";if(key==74)return "Resources/plants/cobcannon/ultimateexplodecannon/PopCorn.prefab";if(key==73)return "Resources/Plants/Squash/GoldSquash/GoldSquashprefab.prefab";if(key==72)return "Resources/plants/cobcannon/ultimatemeloncannon/submelon/SubMelon.prefab";if(key==71)return "Resources/items/littlesquash/LittleSquash_butter.prefab";if(key>=59&&key<71)return sourceLoonNut41Profiles[size_t(key-59)].resource;switch(key){
  case 58:return "Resources/plants/doomshroom/potatodoom/Bullet_potato.prefab";
  case 57:return "Resources/plants/cherrybomb/cherryjalapeno/bamboodragon/flyingdragon/FlyingDragon.prefab";
  case 53:return "Resources/plants/seashroom/ultimateseashroom/tentacle/Tentacle.prefab";
@@ -373,6 +373,7 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; bool cosmeticParticlesDeferred=false; };
 const PlantPackage plantPackages[] = {
 PlantPackage{218,"plant-source41-218","portrait-source41-218"},
+PlantPackage{1202,"plant-source41-1202","portrait-source41-1202",true},
 PlantPackage{1417,"plant-source41-1417","portrait-source41-1417"},
 PlantPackage{1337,"plant-source41-1337","portrait-source41-1337"},
 PlantPackage{1459,"plant-source41-1459","portrait-source41-1459"},
@@ -2498,12 +2499,14 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
    if(key==74&&(!proof.empty()||source.at("nodes").size()!=4||source.at("sprites").size()!=3||!source.at("ignoredBindings").empty()))throw std::runtime_error("source PopCorn hierarchy differs");
    if(key==73&&(!proof.empty()||source.at("nodes").size()!=6||source.at("sprites").size()!=5||!source.at("ignoredBindings").empty()||!source.at("applyRootMotion").get<bool>()))throw std::runtime_error("source GoldSquash clone hierarchy differs");
    if(key==71&&(!proof.empty()||source.at("nodes").size()!=5||source.at("sprites").size()!=2||!source.at("ignoredBindings").empty()||source.at("applyRootMotion").get<bool>()))throw std::runtime_error("source LittleSquash butter hierarchy differs");
+   if(key>=79&&key<=84){static constexpr size_t nodes[]={7,7,5,5,10,5},sprites[]={5,5,2,2,6,2};
+    if(!proof.empty()||source.at("nodes").size()!=nodes[key-79]||source.at("sprites").size()!=sprites[key-79]||!source.at("ignoredBindings").empty()||source.at("applyRootMotion").get<bool>())throw std::runtime_error("source own LittleSquash hierarchy differs");}
    if(key==58&&(!proof.empty()||source.at("nodes").size()!=1||source.at("sprites").size()!=1||!source.at("ignoredBindings").empty()))throw std::runtime_error("source PotatoSeed hierarchy differs");
    if(key==57&&(proof.size()!=2||source.at("nodes").size()!=6||source.at("sprites").size()!=4||!source.at("ignoredBindings").empty()))throw std::runtime_error("source FlyingDragon hierarchy differs");
    if(key==49&&proof.size()!=4)throw std::runtime_error("source PortalBall particle component count differs");
   if(key==50&&proof.size()!=2)throw std::runtime_error("source DoomStar particle component count differs");
    if((key==52||key==75)&&proof.size()!=2)throw std::runtime_error("source BlackHole particle component count differs");
-    if((key<59||key>=71)&&(key<76||key>78)&&key!=75&&key!=74&&key!=73&&key!=72&&key!=71&&key!=58&&key!=57&&key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52&&(key<53||key>56))
+    if((key<79||key>84)&&(key<59||key>=71)&&(key<76||key>78)&&key!=75&&key!=74&&key!=73&&key!=72&&key!=71&&key!=58&&key!=57&&key!=0&&key!=48&&key!=49&&key!=50&&key!=51&&key!=52&&(key<53||key>56))
   {
    if(proof.size()!=(key==47?4u:2u))throw std::runtime_error("source Meteorite particle component count differs");
    if(!EnsureNativeEmbedded269ProjectileModel(mImpl->app->mBoard,uint16_t(4000+key),path.string(),&error))return false;
@@ -2534,7 +2537,7 @@ bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family
     else if(key>=53&&key<=56){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("grab")!=0||model->GetStateLayer("idle2")!=0)throw std::runtime_error("source Tentacle controller differs");}
     else if(key==73){if(model->IsStatic()||model->GetStateLayer("appear")!=0||model->GetStateLayer("super")!=0||model->GetStateLayer("jumppop")!=0||model->GetStateSpeed("jumppop",0)!=1.8f||std::abs(model->GetStateDurationSeconds("appear",1)-.6f)>1e-5f||model->GetStateDurationSeconds("super",1)!=.75f)throw std::runtime_error("source GoldSquash clone controller differs");}
     else if(key==72){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateDurationSeconds("idle",1)!=2.f)throw std::runtime_error("source SubMelon controller differs");}
-    else if(key==71){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("jump")!=0||model->GetStateLayer("jumppop")!=0||model->GetStateSpeed("jumppop",0)!=1.8f||model->GetStateDurationSeconds("idle",1)!=2.f)throw std::runtime_error("source LittleSquash butter controller differs");}
+    else if(key==71||(key>=79&&key<=84)){if(model->IsStatic()||model->GetStateLayer("idle")!=0||model->GetStateLayer("jump")!=0||model->GetStateLayer("jumppop")!=0||model->GetStateSpeed("jumppop",0)!=1.8f||model->GetStateDurationSeconds("idle",1)!=2.f)throw std::runtime_error("source LittleSquash butter controller differs");}
     else if(key>=59&&key<71){
      if(model->IsStatic()||model->GetStateLayer("walk")!=0||model->GetStateSpeed("walk",0)!=1.f||
         model->GetStateDurationSeconds("walk",1)!=1.f||source.at("controller").at("states").size()!=1||!model->GetEvents("walk").empty())throw std::runtime_error("source LoonNut walk controller differs");
@@ -2581,8 +2584,9 @@ bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
   found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+20-p->mY,1,phase.state,phase.seconds,nullptr,-1,1,&options);return true;
  }
  if(state->family==NativeWorldRemainder269Family::LittleSquash41){
-  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(71);if(found==mImpl->worldAux.end())return true;
+  if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(WorldAuxVisualKey(state->family,state->type));if(found==mImpl->worldAux.end())return true;
   SourceAttackTimelinePose41 phase;if(!GetNativeSourceLittleSquash41Pose(p,phase))return true;auto options=CompanionOptions(p);options.extraStates.clear();
+  constexpr int bulletLayers[]={8,16,25,33,41,49};options.sortingGroupOverrides.push_back({"",bulletLayers[p->mRow],0});
   options.nodeWorldPositions={{"Shadow",.006f,(p->mPosY+20-p->mShadowY)/float(GetNativeFusionPixelsY(p->mBoard))}};
   if(phase.outgoing)options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
   found->second->DrawPose(g,p->mPosX+20-p->mX,p->mPosY+20-p->mY,1,phase.state,phase.seconds,nullptr,-1,1,&options);return true;

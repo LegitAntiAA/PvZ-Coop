@@ -308,6 +308,8 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     if(!NativePlantSourceDamage41Valid(v))io.valid=false;
     io.F32(v.sourceWetRemaining41);io.F32(v.sourceWetContribution41);io.F32(v.sourceAttackTickFraction41);
     if(FusionUsesSource41Plant(v.kind)&&v.kind==978)io.F32(v.sourcePotTailTimer978_41);else if(v.sourcePotTailTimer978_41!=0)io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1202){io.U16(v.sourceLittleSquash1202_41.id);io.U32(v.sourceLittleSquash1202_41.token);}
+    else if(v.sourceLittleSquash1202_41.id||v.sourceLittleSquash1202_41.token)io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&IsFusionSourcePuffKind(v.kind))io.U8(v.sourcePuffPlace41);else if(v.sourcePuffPlace41)io.valid=false;
     FieldsSourcePlantAttack41<std::is_same_v<IO,Reader>>(io,v.sourceAttack41,SourceSolarLunar41Kind(v.kind)||v.kind==1370||SourceSquashTail4Kind41(v.kind)||v.kind==1495||v.kind==953||v.kind==943||v.kind==940||v.kind==1417||v.kind==1458||v.kind==915||v.kind==964||v.kind==903||SourcePeaPult41Kind(v.kind)||v.kind==1500||SourceCactus4Kind41(v.kind)||v.kind==1175||v.kind==1347||v.kind==999||v.kind==1064||v.kind==42||v.kind==235||v.kind==1469||v.kind==960||v.kind==362||v.kind==1290||v.kind==309||v.kind==946||v.kind==356||v.kind==975||v.kind==1453);
     if(SourceCornUmbrella41SecondLayerKind(v.kind)){
@@ -667,8 +669,8 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
         auto&s=v.littleSquash41;io.I32(s.damage);io.U8(s.status);io.U8(s.crashes);io.F32(s.timer);auto&t=s.timeline;
         io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
         io.Bool(t.shootQueued);io.Bool(t.shoot2Queued);io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);
-        io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(s.events);
-        if(!SourceLittleSquash41Valid(s))io.valid=false;
+        io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U16(s.events);io.U16(s.report);io.U8(s.callback);io.U16(s.owner.id);io.U32(s.owner.token);io.U16(s.callbackLastChild.id);io.U32(s.callbackLastChild.token);
+        if(!SourceLittleSquash41TypeValid(v.type,s))io.valid=false;
     }else if(!SourceLittleSquash41Fresh(v.littleSquash41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::LoonNut41){
         auto&s=v.loonNut41;io.I32(s.damage);io.I32(s.hitCount);io.U8(s.direction);io.Bool(s.hit);
@@ -1245,6 +1247,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==218){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1202){if(!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v)||v.sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||v.sourceAttack41.timeline.ready||v.batchMode||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken)return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1150){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1307){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==236){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!v.sourceAttribute41.ready||!NativePlantSourceAttribute41Valid(v))return false;continue;}
@@ -1803,6 +1806,16 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(d.family==NativeWorldRemainder269Family::SolarLunar41&&((d.type==0?++solarCount41:++lunarCount41)>1))return false;
         if(d.family==NativeWorldRemainder269Family::Radiation41&&++radiationCount41>1)return false;
         if(d.family==NativeWorldRemainder269Family::WinterCloud41&&++winterCloudCount41>1)return false;
+        if(d.family==NativeWorldRemainder269Family::LittleSquash41&&d.type){
+            const auto&v=d.littleSquash41;
+            const auto owner=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==v.owner.id&&p.data.instanceToken==v.owner.token;});
+            if(owner!=frame.plants.end()&&owner->data.kind!=1202)return false;
+            // Destroyed parents and last children may legitimately be absent.
+            const auto child=std::find_if(frame.worldRemainder269Aux.begin(),frame.worldRemainder269Aux.end(),[&](const auto&q){return q.id==v.callbackLastChild.id&&q.data.instanceToken==v.callbackLastChild.token;});
+            if(child!=frame.worldRemainder269Aux.end()&&(child->data.family!=NativeWorldRemainder269Family::LittleSquash41||child->data.littleSquash41.owner.id!=v.owner.id||child->data.littleSquash41.owner.token!=v.owner.token))return false;
+            for(const auto&q:frame.worldRemainder269Aux)if(q.data.family==NativeWorldRemainder269Family::LittleSquash41){const auto&other=q.data.littleSquash41;
+                if(other.owner.id==v.owner.id&&other.owner.token==v.owner.token&&(other.callbackLastChild.id!=v.callbackLastChild.id||other.callbackLastChild.token!=v.callbackLastChild.token))return false;}
+        }
         const bool tentacle=d.family==NativeWorldRemainder269Family::Tentacle960_41;
         const auto tentacleZombie=[&](auto ref){return !ref.id||std::any_of(frame.sourceZombies.begin(),frame.sourceZombies.end(),[&](const auto&z){return z.id==ref.id&&z.data.instanceToken==ref.token&&FusionUsesSource41Zombie(z.data.kind);});};
         if(tentacle&&(!tentacleZombie(d.tentacle960_41.targetZombie)||std::any_of(d.jumpTargets41.begin(),d.jumpTargets41.end(),[&](auto ref){return !tentacleZombie(ref);})))return false;

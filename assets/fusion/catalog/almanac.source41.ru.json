@@ -3088,6 +3088,15 @@
       "sourceFieldsSha256": "1a754993334bc77e1aee40f8ece8c1c76309693cd5a6c3fcb9ecfbd8070d452c"
     },
     {
+      "id": 1202,
+      "name": "Кабачковая тыква",
+      "introduce": "<align=left><color=black>Кабачковая тыква никому не уступает в армрестлинге, усердно учится пускать каменные блинчики и отлично выбирает камни. Одна беда: она ужасно боится воды и на берегу может лишь смотреть на чужие броски.</color>",
+      "info": "Кабачковая тыква перенимает свойства кабачков внутри и призывает маленьких кабачков!\n\n<color=black>Прочность: </color><color=#8B0000>4000</color>\n<color=black>Урон: </color><color=#8B0000>225</color>\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Кабачки внутри перестают обнаруживать врагов.\n<color=black>•</color> Когда внутри находится кабачок или кабачковое дерево, появляется малыш, который прыгает вперёд, обнаруживает цели на расстоянии 1,5 клетки и наносит урон при приземлении. Исчезает после шести прыжков; новый появляется через 3 с после исчезновения предыдущего.\n<color=black>•</color> Эффект зависит от растения внутри:\n— Кабачки и кабачкоорех: 1/8 исходного урона.\n— Тыквомёт: при приземлении бросает арбуз с исходным уроном.\n— Кабачковое дерево: урон 225.\n— Маслокабачкомёт: при приземлении с вероятностью 25% бросает масло с исходным уроном.\n— Адское кабачковое дерево: урон 1800 и огненная полоса при каждом приземлении.\n— Кабачок Большого сжатия: вишнёвый взрыв при каждом приземлении и кольцо из 12 космических обломков при последнем. Урон — 1/8 исходного.\n<color=black>•</color> В водных линиях способности не работают.</color>",
+      "cost": "Рецепт: <color=#8B0000>Кабачок > Тыква</color>\n",
+      "sourceFieldsSha256": "bc046baeebee5dcf10c90165f4201c36d33d1194f224b9b54fb634edc0dda985",
+      "seedType": 1202
+    },
+    {
       "id": 1203,
       "name": "Baby Corn",
       "info": "Baby Corn has a chance to throw a small butter that shrinks zombies.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Has a 25% chance to throw a small butter that deals 40 damage, which shrinks the size and health of non-shrunken zombies by a factor of 0.7, otherwise it will be stunned for 1.5s, while Imps are killed instantly. Prioritizes zombies that are not shrunken.</color>",

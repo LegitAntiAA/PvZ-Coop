@@ -3077,6 +3077,14 @@
       "sourceFieldsSha256": "1a754993334bc77e1aee40f8ece8c1c76309693cd5a6c3fcb9ecfbd8070d452c"
     },
     {
+      "id": 1202,
+      "name": "Squash Pumpkin",
+      "introduce": "<align=left><color=black>Squash Pumpkin has never met a match in arm wrestling, has diligently learned various techniques for skipping stones, and is very good at selecting stones—his only bane is that he is very afraid of water and can only watch others skip stones.</color>",
+      "info": "Squash Pumpkin can take the attack properties of Squash plants inside and use them to summon Squash minions!\n\n<color=black>Toughness: </color><color=#8B0000>4000</color>\n<color=black>Damage: </color><color=#8B0000>225</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Squash plants in Squash Pumpkins lose their ability to detect enemies.\n<color=black>•</color> When there are Squash or Squashwood plants in Squash Pumpkin, a baby squash with a maximum jump distance of 1.5 tiles is spawned and jumps forward, damaging zombies when it lands. It disappears after 6 jumps and regenerates 3s after the last baby squash disappears.\n<color=black>•</color> Depending on the type of Squash inside it, the baby squashes have different effects:\n- Squashes and Squash-nut: Baby squash does 1/8 the original damage.\n- Gourd-pult: Baby squash drops a melon on landing that does the same damage.\n- Squashwood: Baby squash does 225 damage.\n- Butternut-pult: Baby squash has a 25% chance to drop a butter on landing that does the same damage.\n- Infernal Squashwood: Baby squash does 1800 damage and releases a Jalapeno effect each time it lands.\n- Big Crunch Squash: Baby squash releases a Cherry Bomb effect each time it lands and also a ring of 12 pieces of Cosmic Debris the last time. Both do 1/8 the original damage.\n<color=black>•</color> Abilities do not work in water lanes.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Squash > Pumpkin</color>\n",
+      "sourceFieldsSha256": "bc046baeebee5dcf10c90165f4201c36d33d1194f224b9b54fb634edc0dda985"
+    },
+    {
       "id": 1203,
       "name": "Baby Corn",
       "info": "Baby Corn has a chance to throw a small butter that shrinks zombies.\n\n<color=black>Damage: </color><color=#8B0000>20/3s</color>\n<color=black>Special: </color><color=#8B0000>Short plant. Has a 25% chance to throw a small butter that deals 40 damage, which shrinks the size and health of non-shrunken zombies by a factor of 0.7, otherwise it will be stunned for 1.5s, while Imps are killed instantly. Prioritizes zombies that are not shrunken.</color>",

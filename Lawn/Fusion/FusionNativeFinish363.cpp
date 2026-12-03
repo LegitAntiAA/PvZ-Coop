@@ -72,7 +72,7 @@ bool StartSquash(Zombie* z,Plant* p)
 }
 bool CanApplyNativeSourceFireLine363(Board* b,int row,bool hostile,std::string* error,int sourceReport,int capturedRaw,bool fix)
 {if(capturedRaw<0||!CanApplyNativeSourcePotFireRow41(b,row))return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra)){if(error)*error="Source FireLine whole target/death/conversion closure unavailable";return false;}return LawnNet::NetSourceSound284Ready(b->mApp,42);}
-bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport,int capturedRaw,bool fix)
+bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport,int capturedRaw,bool fix,bool shake)
 {
  if(capturedRaw<0||!CanApplyNativeSourcePotFireRow41(b,row))return false;std::vector<uint32_t> targets;FusionSourceDeathBudget319 extra;if(!FirePlan(b,row,hostile,targets,extra))return false;
  auto* app=b->mApp;const uint32_t epoch=GetNativeContext(b)->epoch;
@@ -107,7 +107,7 @@ bool ApplyNativeSourceFireLine363(Board* b,int row,bool hostile,int sourceReport
  GridItem* grid=nullptr;while(b->IterateGridItems(grid))if(!grid->mDead&&grid->mGridItemType==GRIDITEM_LADDER&&grid->mGridY==row)grid->GridItemDie();
  std::vector<uint32_t> ice;Projectile* p=nullptr;while(b->IterateProjectiles(p)){const auto* d=GetNativeSourceObstacle313(p);if(!p->mDead&&p->mRow==row&&d&&(d->kind==FusionSourceObstacle313Kind::MachineBall||d->kind==FusionSourceObstacle313Kind::BossBall)&&d->variant==1)ice.push_back(b->mProjectiles.DataArrayGetID(p));}
  for(auto id:ice)if((p=b->mProjectiles.DataArrayTryToGet(id))&&!p->mDead)p->Die();
- b->mIceTimer[row]=(std::min)(b->mIceTimer[row],20);b->DoFwoosh(row);LawnNet::NetBroadcastFwoosh(app,row);LawnNet::NetPlaySourceSound284(app,42,.5f);b->ShakeBoard(3,3);return true;
+ b->mIceTimer[row]=(std::min)(b->mIceTimer[row],20);b->DoFwoosh(row);LawnNet::NetBroadcastFwoosh(app,row);LawnNet::NetPlaySourceSound284(app,42,.5f);if(shake)b->ShakeBoard(3,3);return true;
 }
 bool EnsureNativeFinish363Resources(Board* b,uint16_t k,std::string* error)
 {

@@ -1,4 +1,5 @@
 #include "FusionNativeThornsAloes1409_41.h"
+#include "FusionNativeSquashPumpkin1202_41.h"
 #include "FusionNativePuffSquash1370_41.h"
 #include "FusionSourcePuffSquash1370_41Rules.h"
 #include "FusionNativeSunStar1307_41.h"
@@ -666,6 +667,7 @@ void Squash(Plant* plant)
     if(source41&&sourceKey.kind==965){AdvanceNativeAttributeClock41(plant,.01f,SourceNuclearSquashAttribute41);plant=ResolveNativeAttributePlant41(sourceKey);if(!plant)return;data=GetNativePlantData(plant);}
     if (plant->mState==STATE_NOTREADY)
     {
+        if(source41&&NativeSourceSquashPumpkin1202Holds41(plant))return;
         Zombie* z=nullptr; Zombie* closest=nullptr; double distance=0; float px=0,py=0;
         if (!(source41?GetNativeSourcePlantNodePoint(plant,"",px,py):Ground(plant,px,py))) return;
         while (plant->mBoard->IterateZombies(z))

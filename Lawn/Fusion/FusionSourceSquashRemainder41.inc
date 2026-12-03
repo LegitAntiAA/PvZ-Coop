@@ -56,7 +56,7 @@ bool ReparentCrown(Plant*p)
 }
 bool BodyUpdate(Plant*p)
 {
- auto*d=GetNativePlantData(p);auto&s=d->sourceUmbrellaSquash1495_41;const auto*shell=GetNativePlantData(p->mBoard->GetPumpkinAt(p->mPlantCol,p->mRow));const bool held=shell&&shell->kind==1202&&!p->mBoard->IsPoolSquare(p->mPlantCol,p->mRow);
+ auto*d=GetNativePlantData(p);auto&s=d->sourceUmbrellaSquash1495_41;const bool held=NativeSourceSquashPumpkin1202Holds41(p);
  if(s.blockCount>=3&&!s.squashReady&&!s.blocking&&!held){if(!ReparentCrown(p))return false;s.squashReady=true;s.exhaustQueued=true;}
  if(!s.squashReady||s.jumping||held)return true;auto*z=BodyTarget(p);if(!z)return true;SourceIronVector41 target,own;if(!ZombiePoint(z,target)||!PlantPoint(p,"Shadow",own))return false;
  d->waterTargetId=z->mNetId;d->waterTargetToken=p->mBoard->mZombies.DataArrayGetID(z);if(!PlantPoint(p,"",s.root))return false;s.originalTarget=target;s.row=uint8_t(z->mRow);s.jumpTick=uint32_t(p->mBoard->mMainCounter);s.jumping=true;

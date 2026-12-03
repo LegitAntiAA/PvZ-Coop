@@ -108,7 +108,7 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
     }
     if(!SourceSubMelon41Fresh(s.subMelon41))return false;
     if(s.family==NativeWorldRemainder269Family::LittleSquash41){
-        return SourceLittleSquash41Valid(s.littleSquash41)&&!s.type&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&
+        return SourceLittleSquash41TypeValid(s.type,s.littleSquash41)&&(s.type?FusionUsesSource41Plant(1202):FusionUsesSource41Plant(978))&&FusionUsesSource41Plant(s.littleSquash41.report)&&!s.parent.id&&!s.parent.token&&!s.parentDamage&&
           !s.nextShotAge&&!s.shots&&!s.sun&&!s.impacted&&(s.ready||s.ageTicks<=1)&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
           !s.sourceSniperMeteorite41&&s.sourceMeteoriteFromType41==-1&&SourceLoonNut41Fresh(s.loonNut41)&&
           SourcePotatoSeed41Fresh(s.potatoSeed41)&&SourceFlyingDragon979Fresh41(s.flyingDragon979_41)&&SourceTentacle960_41Fresh(s.tentacle960_41)&&

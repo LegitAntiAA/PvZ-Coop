@@ -12,7 +12,7 @@ bool EnsureNativeFinish363Resources(Board*,uint16_t,std::string* error=nullptr);
 bool InitializeNativeFinish363(Zombie*);
 bool UpdateNativeFinish363(Zombie*);
 bool CanApplyNativeSourceFireLine363(Board*,int row,bool hostile,std::string* error=nullptr,int sourceReport=-1,int capturedRaw=1800,bool fix=false);
-bool ApplyNativeSourceFireLine363(Board*,int row,bool hostile,int sourceReport=-1,int capturedRaw=1800,bool fix=false);
+bool ApplyNativeSourceFireLine363(Board*,int row,bool hostile,int sourceReport=-1,int capturedRaw=1800,bool fix=false,bool shake=true);
 bool InitializeNativeSquashItem363(Projectile*,uint8_t column,bool fire);
 bool UpdateNativeSquashItem363(Projectile*);
 bool NativeSquashItem363Pose(const Projectile*,const NativeSourceObstacle313Data&,const char*& state,float& samplerSeconds);

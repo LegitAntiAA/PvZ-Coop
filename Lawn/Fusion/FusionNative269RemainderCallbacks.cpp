@@ -43,7 +43,7 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
 {
     if(family==NativeWorldRemainder269Family::SolarLunar41)return BoardValid(b)&&type<=2&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,95);
     if(family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41||family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return BoardValid(b)&&type==0; // Dynamic current Bullet model is preflighted from the actual frozen layers.
-    if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
+    if(family==NativeWorldRemainder269Family::LittleSquash41)return BoardValid(b)&&type<=6&&EnsureNativeWorldRemainder269AuxVisual(b,family,type)&&LawnNet::NetSourceSound284Ready(b->mApp,74);
     if(family==NativeWorldRemainder269Family::SubMelon41)return BoardValid(b)&&type==0&&EnsureNativeWorldRemainder269AuxVisual(b,family,0)&&LawnNet::NetSourceSound284Ready(b->mApp,41);
     if(family==NativeWorldRemainder269Family::GoldSquashShadow41){
         if(!BoardValid(b)||type||!EnsureNativeWorldRemainder269AuxVisual(b,family,0)||!EnsureNativeSourceEffect269(b,1))return false;

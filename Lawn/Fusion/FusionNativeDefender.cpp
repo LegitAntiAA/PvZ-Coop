@@ -1,3 +1,7 @@
+#include "FusionNativeSquashPumpkin1202_41.h"
+#include "FusionSourceSquashPumpkin1202_41Rules.h"
+#include "FusionNativeLittleSquash41.h"
+#include "FusionNativeBase41Bridge.h"
 #include "FusionNativeMagnetSquashNut5008_41.h"
 #include <bit>
 #include "FusionNativeElementWallNut41.h"
@@ -312,6 +316,7 @@ bool UpdateNativeSourceScaredyNut41(Plant* p)
     return true;
 }
 #include "FusionNativePumpkinExtra41.inc"
+#include "FusionSourceSquashPumpkin1202_41.inc"
 #include "FusionNativeSourcePumpkin41.inc"
 #include "FusionNativeHypnoPumpkin41.inc"
 #include "FusionSourcePeaPumpkin41.inc"
@@ -335,7 +340,7 @@ bool UpdateNativeSource41Defender(Plant* p)
  auto* d=GetNativePlantData(p);const auto* profile=Profile(p);
  if(SourcePumpkin41ClockKind(d->kind)){
   NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
-  AdvanceNativeAttributeClock41(p,.01f,SourcePumpkinAttribute41);
+  AdvanceNativeAttributeClock41(p,.01f,d->kind==1202?NativeSourceSquashPumpkin1202Attribute41:SourcePumpkinAttribute41);
   p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);
  }
  if(d->kind==1287){UpdateNativeIcePot41(p);return true;}
@@ -374,6 +379,8 @@ void InitializeNativeDefender(Plant* plant)
         if(SourceHypnoPumpkin41Kind(profile->kind)&&!InitializeHypnoPumpkin41(plant)){plant->Die(255);return;}
         if(profile->kind==1318&&!InitializeSourcePeaPumpkin41(plant)){plant->Die(255);return;}
         if(SourcePumpkinAttack41Kind(profile->kind)&&!InitializePumpkinAttack41(plant)){plant->Die(255);return;}
+        if(profile->kind==1202){data->sourceLittleSquash1202_41={};data->sourceAttributeCount41=0;data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};
+            if(!InitializeNativeSourceAttack41(plant,SourcePlantAttack41Policy::DamageOnly,0.f)){plant->Die(255);return;}}
         if(profile->kind==1349){data->sourceAttribute41={true,3.f,-1.f,0.f,false,0};plant->mPlantHealth=plant->mPlantMaxHealth/4;} // Own Awake setter then Start quarter-HP prefix.
         if(profile->kind==1413){data->sourceAttributeCount41=0;data->batchMode=0;data->shootSeconds=0;
             if(!InitializeNativeSourceAttack41(plant,SourcePlantAttack41Policy::DamageOnly,0.f)){plant->Die(255);return;}}

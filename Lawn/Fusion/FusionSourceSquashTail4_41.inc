@@ -130,7 +130,7 @@ bool UpdateNativeSourceSquashTail4_41(Plant*p)
  SquashTail4Motion41(p);
  if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  bool shadows=false;for(const auto&ref:d->sourceSquashTail4_41.shadows)shadows|=ref.id!=0;
- if(!(key.board->mMainCounter&1)&&!d->sourceSquashTail4_41.invincible&&!d->sourceSquashTail4_41.summoning&&!shadows){
+ if(!(key.board->mMainCounter&1)&&!NativeSourceSquashPumpkin1202Holds41(p)&&!d->sourceSquashTail4_41.invincible&&!d->sourceSquashTail4_41.summoning&&!shadows){
   float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return true;
   const float range=key.kind==1463?5.f:3.f,cx=x+.5f*float(kFusionBasePixelsX);float distance=(std::numeric_limits<float>::max)();Zombie*selected=nullptr;
   std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(key.board,order))return true;

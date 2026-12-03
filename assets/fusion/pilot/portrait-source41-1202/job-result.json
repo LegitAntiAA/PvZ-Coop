@@ -1,0 +1,25 @@
+{
+  "domain": "plant",
+  "kind": 1202,
+  "role": "preview",
+  "prefab": "Resources/Plants/Pumpkin/SquashPumpkin/SquashPumpkinpreview.prefab",
+  "output": "models/ccb4573e56e02d12caaa0680",
+  "artifactBase": "work/fusion/v41/automation/bulkcontent41/full-001",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "15c2f927a9b708fd7a18d052be092ab6a588996de3fd8ab440461de9a894121a",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 0,
+  "seconds": 0.28103099996224046
+}

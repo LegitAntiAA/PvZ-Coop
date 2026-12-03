@@ -519,6 +519,7 @@ const FusionRecipe kRecipes[] =
     {24, 9, 1200}, // Reviewed source4.1 shared passive-family acquisition
     {24, 10, 1436}, // Fusion4.1 source acquisition
     {24, 11, 1371}, // Fusion4.1 source acquisition
+    {24, 13, 1202}, // Fusion4.1 source acquisition
     {24, 14, 1435}, // Fusion4.1 source acquisition
     {24, 16, 1413}, // Fusion4.1 source acquisition
     {24, 17, 1464}, // Fusion4.1 source acquisition
