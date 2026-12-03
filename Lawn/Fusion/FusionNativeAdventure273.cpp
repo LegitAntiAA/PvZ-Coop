@@ -14,6 +14,7 @@
 #include "../../Sexy.TodLib/TodCommon.h"
 #include "../Widget/NetUi.h"
 #include "FusionNative.h"
+#include "FusionNativeCardCost41.h"
 #include "FusionNativeRoof350.h"
 #include "FusionNativeConveyor308.h"
 #include "FusionNativeAdventureScheduler273.h"

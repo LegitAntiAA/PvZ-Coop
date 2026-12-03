@@ -101,6 +101,7 @@ bool ApplyNativeSourceCampaignGameStart41(Board*b)
  if(!CampaignRewards41(b)||b->mApp->NetIsClient())return true;
  auto*c=GetNativeContext(b);if(c->sourceCampaignStartRewards41)return true;
  c->sourceCampaignStartRewards41=true;CampaignRewardWorld41 world(b);
+ if(GetNativeSourceStarMissionResult41(b,49,1)&&!ApplyNativeSourceStarCardDiscount49_41(b))return false;
  if(GetNativeSourceStarMissionResult41(b,15,1)){
   // Source884480 is GetBoxXFromColumn(0), not a random-box selector.
   for(int row=0;row<GetNativeFusionRowCount(b);++row){
@@ -112,7 +113,11 @@ bool ApplyNativeSourceCampaignGameStart41(Board*b)
    z->mPosX+=request.shadowX-x;z->mX=int(z->mPosX); // Actual ROOT coordinate, not its nonzero Shadow offset.
   }
  }
- if(GetNativeSourceStarMissionResult41(b,49,1)||GetNativeSourceStarMissionResult41(b,54,2))return false; // Exact later card-discount/money reward receiver, not neutralized.
+ if(GetNativeSourceStarMissionResult41(b,54,2)&&b->mSunMoney>100){
+  const int32_t old=b->mSunMoney;b->mSunMoney=100;
+  const int32_t delta=std::bit_cast<int32_t>((uint32_t(old)-100U)*50U);
+  if(!CreditNativeSourceMoney41(b,float(delta)))return false;
+ }
  return true;
 }
 bool ApplyNativeSourceCampaignZombieData41(Board*b,Zombie*z,bool friendly,NativeSourceZombieData&data)

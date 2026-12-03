@@ -31,6 +31,7 @@
 #include "FusionNativeJackbox309Bridge.h"
 #include "FusionReactiveContact41Geometry.generated.h"
 #include "FusionNative.h"
+#include "FusionNativeCardCost41.h"
 #include "FusionNativeAdventure273.h"
 #include "FusionNativeWire.h"
 #include "FusionNativePoison.h"
@@ -475,8 +476,10 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 #include "FusionSourcePeaMine1007_41.inc"
 #include "FusionSourcePotathisom41.inc"
 #include "FusionSourceDeathMine983_41.inc"
+#include "FusionSourceIceMine1401_41.inc"
 #include "FusionSourceObsidianJalapeno1173_41.inc"
 #include "FusionSourcePresentZombie250_41.inc"
+#include "FusionSourceCoffee211_41.inc"
 #include "FusionSourceDoomFume1043_41.inc"
 #include "FusionSourceGrave41.inc"
 #include "FusionSourcePotatoSquashBody1353_41.inc"
@@ -489,8 +492,10 @@ bool InitializeNativeReactive41(Plant* p) {
  if(SourceGrave41Kind(d->kind))return Grave41Initialize(p);
  if(d->kind==1364)return Potathisom41Initialize(p);
  if(d->kind==983)return DeathMine983Initialize41(p);
+ if(d->kind==1401)return IceMine1401Initialize41(p);
  if(d->kind==1173)return InitializeObsidianJala1173_41(p);
  if(d->kind==250)return InitializePresentZombie250_41(p);
+ if(d->kind==211)return InitializeCoffee211_41(p);
  if(d->kind==1043)return InitializeDoomFume1043_41(p);
  if(d->kind==1353)return InitializePotatoSquashBody1353_41(p);
  if(d->kind==1426)return InitializeBloverMine1426_41(p);
@@ -554,8 +559,10 @@ bool UpdateNativeReactive41(Plant* p) {
  if(SourceGrave41Kind(d->kind))return Grave41Update(p);
  if(d->kind==1364)return Potathisom41Update(p);
  if(d->kind==983)return DeathMine983Update41(p);
+ if(d->kind==1401)return IceMine1401Update41(p);
  if(d->kind==1173)return UpdateObsidianJala1173_41(p);
  if(d->kind==250)return UpdatePresentZombie250_41(p);
+ if(d->kind==211)return UpdateCoffee211_41(p);
  if(d->kind==1043)return UpdateDoomFume1043_41(p);
  if(d->kind==1353)return UpdatePotatoSquashBody1353_41(p);
  if(d->kind==1426)return UpdateBloverMine1426_41(p);

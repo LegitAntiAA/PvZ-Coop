@@ -1,4 +1,5 @@
 #include "FusionSourcePlantShootEvent41Rules.h"
+#include "FusionSourceCardCost41Rules.h"
 #include "FusionSourcePotMove41Rules.h"
 #include "FusionSourcePotathisom41State.h"
 #include "FusionSourceShooter33Rules.h"
@@ -137,6 +138,7 @@ namespace LawnNet { class NetJackbox309Audio; }
 namespace LawnFusion
 {
 struct SourceCornUmbrellaHost41;
+struct SourceIceMineHost41;
 // Source4.1 runtime prefabs have one base Plant component and no derived or
 // child MonoBehaviour: these five do not inherit their older231 name behavior.
 inline bool SourcePlainPlant41Kind(uint16_t kind)
@@ -495,12 +497,14 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         const bool necro=FusionUsesSource41Plant(d.kind)&&d.kind==228&&SourceNecroflame228AttackValid41(s,d.batchShotCount);
         const bool walker=FusionUsesSource41Plant(d.kind)&&SourceTumble41Kind(d.kind)&&SourcePlantwalker41AttackValid(s,d.batchShotCount);
         const bool grave=FusionUsesSource41Plant(d.kind)&&SourceGrave41Kind(d.kind)&&SourceGrave41AttackValid(s,d.batchShotCount);
+        const bool iceMine=FusionUsesSource41Plant(d.kind)&&d.kind==1401&&SourceIceMine1401AttackValid41(s,d.batchShotCount);
         const bool deathMine=FusionUsesSource41Plant(d.kind)&&d.kind==983&&SourceDeathMine983AttackValid41(s,d.batchShotCount);
         const bool potathisom=FusionUsesSource41Plant(d.kind)&&d.kind==1364&&SourcePotathisom41AttackValid(s,d.batchShotCount);
+        const bool coffee=FusionUsesSource41Plant(d.kind)&&d.kind==211&&SourceCoffee211AttackValid41(s,d.batchShotCount);
         const bool zombiePresent=FusionUsesSource41Plant(d.kind)&&d.kind==250&&SourcePresentZombie250AttackValid41(s,d.batchShotCount);
         const bool potatoSquashBody=FusionUsesSource41Plant(d.kind)&&d.kind==1353&&SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
         const bool doomFume=FusionUsesSource41Plant(d.kind)&&d.kind==1043&&SourceDoomFume1043AttackValid41(s,d.batchShotCount);
-        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine)return false;
+        if(!scaredy&&!cattail&&!pumpkin&&!peaPumpkin&&!drone&&!threeSpike&&!necro&&!tower&&!walker&&!grave&&!potathisom&&!coffee&&!zombiePresent&&!doomFume&&!potatoSquashBody&&!deathMine&&!iceMine)return false;
     }
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==1448||d.kind==1478)&&d.sourceSniper41.ready&&
        (s.policy!=SourcePlantAttack41Policy::DamageOnly||!s.timeline.ready))return false;
@@ -577,8 +581,10 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
         !s.shootSpeedWritten&&!s.selfSpeedPresent&&!s.timeline.nearZombie;
     if(d.kind==1353)return SourcePotatoSquashBody1353AttackValid41(s,d.batchShotCount);
     if(d.kind==250)return SourcePresentZombie250AttackValid41(s,d.batchShotCount);
+    if(d.kind==211)return SourceCoffee211AttackValid41(s,d.batchShotCount);
     if(d.kind==1043)return SourceDoomFume1043AttackValid41(s,d.batchShotCount);
     if(SourceGrave41Kind(d.kind))return SourceGrave41AttackValid(s,d.batchShotCount);
+    if(d.kind==1401)return SourceIceMine1401AttackValid41(s,d.batchShotCount);
     if(d.kind==983)return SourceDeathMine983AttackValid41(s,d.batchShotCount);
     if(d.kind==1364)return SourcePotathisom41AttackValid(s,d.batchShotCount);
     if(s.policy==SourcePlantAttack41Policy::PlainPlant&&d.kind==1007)return SourcePeaMine1007AttackValid41(s,d.batchShotCount);
@@ -879,8 +885,9 @@ struct NativePacketData
     bool isExtra = false;
     uint8_t owner = 0xff;
     uint8_t randomOrigin = 0;
-    int price = 0;
-    float rechargeSeconds = 0.0f;
+    int price = 0; // Actual mutable CardUI.theSeedCost; selection price is its native initial policy.
+    float rechargeSeconds = 0.0f; // Actual mutable CardUI.fullCD.
+    uint8_t sourceCardCostFlags41=0; // snowAddCost/nightAddCost, Source-only.
 };
 
 struct NativeZombieColdData
@@ -978,6 +985,8 @@ struct NativeContext
     std::unordered_map<uint32_t,NativeBigNutFixedCrash41Ref> sourceBigNutFixedCrash41; // Host delegate refs; no client simulation/wire.
     std::unordered_map<uint32_t,SourcePlantDamageAlias41> sourcePlantDamageAliases41; // Host-only actual Dictionary references.
     std::unordered_map<uint32_t,std::shared_ptr<SourceCornUmbrellaHost41>> sourceCornUmbrella41;
+    int32_t sourceIceMineNext41=0; // Host-only async invocation identity.
+    std::unordered_map<int32_t,std::shared_ptr<SourceIceMineHost41>> sourceIceMineJobs41;
     std::vector<SourceDelayedAction41> sourceDelayedActions41; // Host-only actual callbacks; Context lifetime, never snapshot/adoption.
     NativeContext();
     ~NativeContext();
@@ -1011,6 +1020,7 @@ struct NativeContext
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
     bool sourceCampaignStartRewards41=false; // Host-only one OnGameStart callback; not a timer or snapshot mirror.
+    int32_t sourceMoneyEarnedStatistics41=0; // HOST-only real BoardStatistics.moneyEarned.
     int32_t sourceSunConsumedStatistics41=0; // HOST-only real BoardStatistics.sunConsumed, reset with this Board.
     std::unordered_map<uint16_t,int64_t> sourceStarDamageTotals41; // Host-only actual DamageReporter totals by source PlantType; no damage application/clock.
     uint32_t adventureMissionPlantUID = 0; // Host-private full Plant generation for source Tutor4/7; never FNS.

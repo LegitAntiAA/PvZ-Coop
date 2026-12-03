@@ -87,7 +87,7 @@ bool CrashedNativeSourcePotathisom41(Plant*p)
  if(p->mDead||p->mNetGhost||p->mApp->NetIsClient())return true;(void)Potathisom41Explode(p);return true;
 }
 bool NativeSourcePotathisomInvincible41(const Plant*p)
-{const auto*d=GetNativePlantData(p);return d&&(d->kind==1364||d->kind==983)&&FusionUsesSource41Plant(d->kind)&&d->sourcePotathisom41.invincible;}
+{const auto*d=GetNativePlantData(p);return d&&(d->kind==1364||d->kind==983||d->kind==1401)&&FusionUsesSource41Plant(d->kind)&&d->sourcePotathisom41.invincible;}
 bool GetNativeSourcePotathisomPose41(const Plant*p,SourceAttackTimelinePose41&out,bool flash)
 {
  const auto*d=GetNativePlantData(p);if(!d||d->kind!=1364||!FusionUsesSource41Plant(1364))return false;

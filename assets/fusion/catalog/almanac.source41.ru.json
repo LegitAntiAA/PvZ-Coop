@@ -357,6 +357,14 @@
       "sourceFieldsSha256": "712067771ce227fa4ce46cb1abbe173bddf896e9da9edbfe8a859afe9bd160d3"
     },
     {
+      "id": 211,
+      "name": "Кофейное зерно",
+      "introduce": "«Эй, ребята, эй! — кричит Кофейное зерно. — Эй! Как дела? Кто это? Эй! Вы видели ту штуку? Какую штуку? Ого! Львы!» Да, Кофейное зерно и правда очень возбудимое.",
+      "info": "Кофейное зерно помогает растениям справляться с трудностями путешествий.\n\n• Летающее растение.\n• До конца уровня освобождает базовые растения на своей клетке от повышения стоимости карточек, вызванного снежной картой и дневными условиями.",
+      "cost": "Цена: 75.\nПерезарядка: 30 с.",
+      "sourceFieldsSha256": "b8ac1d2d687fb343be7054dc484f6cb70b9df62be00b88680d7107f3612259fc"
+    },
+    {
       "id": 212,
       "name": "Jack-in-the-Box",
       "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
@@ -4267,6 +4275,14 @@
       "introduce": "<align=left><color=black>\"Our popcorn is made from 100% natural ingredients!\" Popcorn-pult proudly advertises. However, customers often question his claim, mostly because his butter seems permanently burning-hot and impossible to cool.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Kernel-pult</color>\n",
       "sourceFieldsSha256": "14c53e2ef1eb32dc9e2f6e69860b0e5aa5d322649a3d0d8c4fd18b4613e71ff4"
+    },
+    {
+      "id": 1401,
+      "name": "Ледяная мина",
+      "introduce": "«Я настоящая звезда поля боя, — думает Ледяная мина. — А звезда всегда появляется в самый последний момент». Перед торжественным смотром она закапывается в прохладную землю, чтобы отдохнуть, но непременно оставляет снаружи свою безупречную причёску.",
+      "info": "При подготовке выпускает волну холода, которая передаётся между близко стоящими зомби. При срабатывании выпускает её снова.\n\nУрон: 1800.\n• При подготовке и взрыве замораживает зомби в области 3×3 на 4 с, нанося треть урона.\n• От поражённых зомби холод распространяется на соседние клетки следующими волнами.",
+      "cost": "Скрещивание: Картофельная мина + Ледогриб.",
+      "sourceFieldsSha256": "0b2910584b645ad4d07afd559e251763e298d2d648fe94dbf80a6a0dfbd738a4"
     },
     {
       "id": 1402,

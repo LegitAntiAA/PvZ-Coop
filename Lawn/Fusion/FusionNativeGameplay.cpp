@@ -9,6 +9,7 @@
 #include "FusionNativeReactive41.h"
 #include "FusionSourceSquash41Rules.h"
 #include "FusionNative.h"
+#include "FusionNativeCardCost41.h"
 #include "FusionSourcePumpkin41Rules.h"
 #include "FusionNativeChomper268.h"
 #include "FusionNativeShooterBatch.h"
@@ -512,6 +513,7 @@ bool SyncPackets(Board* board, NativeContext& context)
         data.randomOrigin = selected.randomOrigin;
         data.price = selected.price;
         data.rechargeSeconds = selected.rechargeSeconds;
+        if(!InitializeNativeSourceBankCardCost41(board,data,oldData))return false;
         metadata.emplace(packet.mNetId, data);
         packets.push_back(packet);
     }
@@ -631,6 +633,7 @@ template <typename T, typename Value> void Prune(DataArray<T>& array, std::unord
 }
 }
 
+#include "FusionNativeCardCost41.inc"
 bool NativeSourceFlyCellInteraction41Allowed(const Plant* flying)
 {
     if(!flying)return true;

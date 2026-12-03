@@ -357,6 +357,14 @@
       "sourceFieldsSha256": "712067771ce227fa4ce46cb1abbe173bddf896e9da9edbfe8a859afe9bd160d3"
     },
     {
+      "id": 211,
+      "name": "Coffee Bean",
+      "introduce": "<align=left><color=black>\"Hey, guys, hey!\" says Coffee Bean. \"Hey! What's up? Who's that? Hey! Didja see that thing? What thing? Whoa! Lions!\" Yep, Coffee Bean sure does get excited.</color>",
+      "info": "Coffee Bean helps plants overcome \"traveller's diarrhea.\"\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Flying plant.\n<color=black>•</color> For this level, all base plants on the tile under a Coffee Bean are exempt from the seed packet price increases caused by the snow map and daytime settings.</color>",
+      "cost": "Cost: <color=#8B0000>75</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "b8ac1d2d687fb343be7054dc484f6cb70b9df62be00b88680d7107f3612259fc"
+    },
+    {
       "id": 212,
       "name": "Jack-in-the-Box",
       "info": "The Jack-in-the-Box can fuse with certain plants, allowing them to generate or defend against Jack-in-the-Box explosions.\n\n<color=black>Toughness: </color><color=#8B0000>2000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Can be placed (planted) on the ground like a normal plant, or used as a fusion ingredient.</color>",
@@ -4267,6 +4275,14 @@
       "introduce": "<align=left><color=black>\"Our popcorn is made from 100% natural ingredients!\" Popcorn-pult proudly advertises. However, customers often question his claim, mostly because his butter seems permanently burning-hot and impossible to cool.</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Jalapeno + Kernel-pult</color>\n",
       "sourceFieldsSha256": "14c53e2ef1eb32dc9e2f6e69860b0e5aa5d322649a3d0d8c4fd18b4613e71ff4"
+    },
+    {
+      "id": 1401,
+      "name": "Ice Mine",
+      "introduce": "<align=left><color=black>\"I am the true star of the battlefield,\" Ice Mine thinks. \"And a star always makes his entrance at the very last moment.\" Before the grand review, he even buries himself in cool soil to rest, but not without making sure his perfect hairstyle stays untouched above ground.</color>",
+      "info": "Ice Mine releases a wave of ice when arming that can chain from zombie to zombie if they are close enough, it also does this on death!\n\n<color=black>Damage: </color><color=#8B0000>1800</color>\n<color=black>Special: </color><color=#8B0000>On arming and detonation, triggers an ice blast that freezes zombies in a 3×3 area for 4s, dealing 1/3 damage, and triggers secondary smaller ice blasts in adjacent tiles containing zombies.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Potato Mine + Ice-shroom</color>\n",
+      "sourceFieldsSha256": "0b2910584b645ad4d07afd559e251763e298d2d648fe94dbf80a6a0dfbd738a4"
     },
     {
       "id": 1402,

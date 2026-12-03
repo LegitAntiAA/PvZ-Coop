@@ -2,6 +2,7 @@
 #include "FusionNativeMoney.h"
 #include "FusionMoneyRules.h"
 #include "FusionNative.h"
+#include "FusionNativeCardCost41.h"
 #include "FusionProducerRules.h"
 #include "../Board.h"
 #include "../Plant.h"
@@ -69,6 +70,13 @@ bool CreditNativeMoneyCoin(Coin* coin)
         return true;
     }
     if (!value) return true; // Kept money-tagged until prune: duplicate ScoreCoin is handled, not credited again.
+    if(NativeSourceCardUI41World(coin->mBoard)){
+        if(!CreditNativeSourceMoney41(coin->mBoard,float(value))){
+            if(auto*c=GetNativeContext(coin->mBoard))c->adventure.schedulerFailed=true;
+            LawnNet::NetTrace("Source GetMoney receipt unavailable coin=%u value=%d",coin->mNetId,value);
+        }
+        return true; // Claimed native coin never falls through to Classic money.
+    }
     auto* context = GetNativeContext(coin->mBoard); int after = 0;
     if (!context || !TryCreditFusionMoney(context->money,value,after))
     {

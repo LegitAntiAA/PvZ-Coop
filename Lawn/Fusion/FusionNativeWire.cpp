@@ -134,7 +134,8 @@ template <typename IO> void Fields(IO& io, FusionBankPacket& v)
 }
 template <typename IO> void Fields(IO& io, NativePacketData& v)
 {
-    io.U16(v.selectionId); io.U16(v.kind); io.Bool(v.isExtra); io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.price); io.F32(v.rechargeSeconds);
+    io.U16(v.selectionId); io.U16(v.kind); io.Bool(v.isExtra); io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.price); io.F32(v.rechargeSeconds);io.U8(v.sourceCardCostFlags41);
+    if(!SourceCardCostFlags41Valid(v.sourceCardCostFlags41)||(!FusionUsesSource41Plant(v.kind)&&v.sourceCardCostFlags41))io.valid=false;
 }
 template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
@@ -184,6 +185,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
         io.Bool(t.blending);uint8_t previous=uint8_t(t.outgoing);io.U8(previous);t.outgoing=SourceAttackPhase41(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.secondaryEvents);
     }
     if(!SourcePeaMine1007FieldsValid41(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePeaMine1007_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==1401){auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);}
     if(FusionUsesSource41Plant(v.kind)&&(v.kind==1364||v.kind==983)){
         auto&s=v.sourcePotathisom41;io.Bool(s.ready);io.Bool(s.isAready);io.Bool(s.invincible);io.F32(s.flashInterval);io.F32(s.flashTime);
         auto&t=s.flash;io.Bool(t.ready);uint8_t phase=uint8_t(t.phase);io.U8(phase);t.phase=SourceAttackPhase41(phase);io.U32(t.loops);io.F32(t.seconds);
@@ -932,17 +934,19 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     for (const auto& record : frame.packets)
     {
         const auto& v = record.data;
+        const bool sourceCard=FusionUsesSource41Plant(v.kind)&&bankPolicy==FusionBankPolicy::Selected;
+        if(!SourceCardCostFlags41Valid(v.sourceCardCostFlags41)||(!sourceCard&&v.sourceCardCostFlags41))return false;
         if ((bankPolicy==FusionBankPolicy::SourceConveyor?v.owner!=0xff:v.owner>=kFusionBankPlayers) || v.randomOrigin > 10 || !std::isfinite(v.rechargeSeconds)) return false;
         const auto selected = std::find_if(frame.selection.packets.begin(), frame.selection.packets.end(), [&](const auto& p) { return p.id == v.selectionId; });
         if (!v.selectionId || !selectionIds.insert(v.selectionId).second || selected == frame.selection.packets.end() || selected->kind != v.kind || selected->isExtra != v.isExtra ||
-            selected->owner != v.owner || selected->randomOrigin != v.randomOrigin || selected->price != v.price || selected->rechargeSeconds != v.rechargeSeconds) return false;
+            selected->owner != v.owner || selected->randomOrigin != v.randomOrigin || (!sourceCard&&(selected->price != v.price || selected->rechargeSeconds != v.rechargeSeconds))) return false;
         if (v.kind == kFusionNoPlant)
         {
             if (!v.randomOrigin || v.isExtra || v.price || v.rechargeSeconds != 0 || frame.selection.phase == FusionBankPhase::Playing) return false;
             continue;
         }
         const auto card = std::find_if(eligible.begin(), eligible.end(), [&](const auto& c) { return c.kind == v.kind && c.isExtra == v.isExtra; });
-        if (!SupportedPlant(v.kind) || card == eligible.end() || v.price != FusionBankPacketCost(card->baseCost, v.randomOrigin) || v.rechargeSeconds != card->rechargeSeconds) return false;
+        if (!SupportedPlant(v.kind) || card == eligible.end() || (!sourceCard&&(v.price != FusionBankPacketCost(card->baseCost, v.randomOrigin) || v.rechargeSeconds != card->rechargeSeconds))||v.rechargeSeconds<0||double(v.rechargeSeconds)*100.>(std::numeric_limits<int>::max)()) return false;
     }
     std::set<uint32_t> instanceTokens;
     for (const auto& record : frame.plants)
@@ -1014,6 +1018,13 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                !SourceGrave41OffsetValid(v.kind,true,v.sourceGraveOffsetY41)||v.batchMode||v.batchBagCount||v.batchRageTicks||
                v.damageStage||v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||
                (v.shootSeconds!=-1&&(v.shootSeconds<0||v.shootSeconds>4.511f)))return false;
+            continue;
+        }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==1401){
+            if(!v.sourcePotathisom41.ready||!SourcePotathisom41FieldsValid(v.kind,true,v.sourcePotathisom41)||
+               !v.sourceAttack41.timeline.ready||!SourceIceMine1401AttackValid41(v.sourceAttack41,v.batchShotCount)||
+               !SourceReactive41ClockValid(1401,v.sourceAttribute41)||(v.batchMode!=0&&v.batchMode!=29&&v.batchMode!=30)||v.batchBagCount||v.batchRageTicks||v.damageStage||
+               v.productionTicks||v.pendingProductionTicks||v.waterTargetId||v.waterTargetToken||v.shootSeconds!=-1||v.idleSeconds)return false;
             continue;
         }
         if(FusionUsesSource41Plant(v.kind)&&v.kind==983){

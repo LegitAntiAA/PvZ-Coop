@@ -152,7 +152,7 @@ bool TryMakeFusionEnvironmentEligibleCard280(FusionPlantId kind, bool extra, boo
 {
     FusionBankEligibleCard card;
     if(!TryMakeFusionEligibleCard(kind,extra,card))return false;
-    if(!night&&!shooting&&((kind>=6&&kind<=11)||kind==19||kind==25))
+    if(!night&&!shooting&&(((kind>=6&&kind<=11)||kind==19||kind==25)||(FusionUsesSource41Plant(kind)&&((kind>=42&&kind<=44)||(kind>=358&&kind<=360)||kind==362))))
     {
         const int surcharge=extra?150:75;
         if(card.baseCost>(std::numeric_limits<int>::max)()-surcharge)return false;
