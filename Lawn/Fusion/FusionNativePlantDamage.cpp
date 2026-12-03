@@ -1,3 +1,4 @@
+#include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeUltimateGloom910_41.h"
@@ -73,7 +74,7 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     return NativeSourceDamage41WorldSupported(board);
 }
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
-{return (kind==1048||kind==931||kind==1349||kind==1470)&&FusionUsesSource41Plant(kind);}
+{return (kind==1048||kind==931||kind==1349||kind==1470||kind==945)&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -124,6 +125,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
         const float scaled=float(damage)*factor;
         damage=!std::isfinite(scaled)||double(scaled)<-2147483648.||double(scaled)>=2147483648.?(std::numeric_limits<int>::min)():int(scaled);
     }
+    damage=NativeSourcePortalNut945DamageInput41(p,damage);
     if(data->kind==1470&&FusionUsesSource41Plant(1470))damage=SourceWaterShield1470Damage41(damage,data->sourceAttributeCount41);
     if(data->kind==1349&&FusionUsesSource41Plant(1349))damage=SourcePuffPumpkinDamage41(damage,p->mPlantHealth,p->mPlantMaxHealth);
     int resolved=0;size_t used=0;
@@ -137,6 +139,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
     if(state.undead&&SourcePlantDamage41Subtract(p->mPlantHealth,damage)<=0)
     {state.undead=false;damage=p->mPlantHealth-1;}
     state.lastTakeDamageTime=0;data->sourceDamage41=state;
+    if(!NativeSourcePortalNut945ShieldDecreased41(p,absorbed))return true;
     SaveNativeSourceMelonNutDamage41(p,damage);
     if(damage>0)return false;
     p->mRecentlyEatenCountdown=50;NativePlantHealthChanged(p);return true;

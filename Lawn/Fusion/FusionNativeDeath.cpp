@@ -1,3 +1,4 @@
+#include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeMagnetNut1279_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
@@ -201,6 +202,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RetainNativeSourcePortalNut945Owner41(plant);
     RetainNativeSourceAbyssSword300Damage41(plant);
     RemoveNativeSourceCattailLour926_41(plant);
     NativeSourceFlyingThree962Removing41(plant,sourceReason);

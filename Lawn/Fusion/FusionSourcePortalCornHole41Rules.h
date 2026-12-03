@@ -12,6 +12,7 @@ struct SourcePortalCornHole41State {
 // Additional actual fields of BlackHole_gold. totalTime/existTime have identical
 // initial values and Update writers in ordinary worlds, so one clock is canonical.
 struct SourceGoldBlackHole141_41State {
+ int32_t sourceNutOwnerMax945_41=0; // Actual managed onGetBullet target.maxHealth; retained after Unity destruction.
  int32_t shootLevel=0;bool garlic=false,dying=false;
  float timer=0,existTime=0,rootScale=1,dieSeconds=0;
 };
@@ -25,11 +26,11 @@ inline bool SourcePortalCornHole41Fresh(const SourcePortalCornHole41State&s)
 inline bool SourcePortalCornHole41Report(int report)
 {return report==-1||report==1210||report==1369||report==1417||report==943;}
 inline bool SourcePortalCornHole41Valid(const SourcePortalCornHole41State&s)
-{return s.ready?s.damage>=0&&SourcePortalCornHole41Report(s.report)&&(!s.detonated||s.started):SourcePortalCornHole41Fresh(s);}
+{return s.ready?s.damage>=0&&(SourcePortalCornHole41Report(s.report)||s.report==945)&&(!s.detonated||s.started):SourcePortalCornHole41Fresh(s);}
 inline bool SourceGoldBlackHole141Fresh41(const SourceGoldBlackHole141_41State&s)
-{return !s.shootLevel&&!s.garlic&&!s.dying&&!s.timer&&!s.existTime&&s.rootScale==1.f&&!s.dieSeconds;}
+{return !s.sourceNutOwnerMax945_41&&!s.shootLevel&&!s.garlic&&!s.dying&&!s.timer&&!s.existTime&&s.rootScale==1.f&&!s.dieSeconds;}
 inline bool SourceGoldBlackHole141Valid41(const SourceGoldBlackHole141_41State&s)
-{return s.shootLevel>=0&&std::isfinite(s.timer)&&s.timer>=0&&s.timer<=3.52f&&
+{return s.sourceNutOwnerMax945_41>=0&&s.shootLevel>=0&&std::isfinite(s.timer)&&s.timer>=0&&s.timer<=3.52f&&
  std::isfinite(s.existTime)&&s.existTime>=0&&s.existTime<=8.02f&&std::isfinite(s.rootScale)&&s.rootScale>=1&&
  std::isfinite(s.dieSeconds)&&s.dieSeconds>=0&&s.dieSeconds<=.51f&&(s.dying||!s.dieSeconds);}
 inline bool SourceHoleSpeed41Valid(bool source,float speed)

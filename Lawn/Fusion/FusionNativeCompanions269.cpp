@@ -1,3 +1,4 @@
+#include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeWallNut41.h"
 #include "FusionNativeFireActionBatch.h"
 #include "FusionNativeTravelConsumers369.h"
@@ -314,6 +315,7 @@ bool AdjustNativeCompanions269Damage(Plant* p,int& damage,int sourceType)
 }
 bool TryActivateNativeSuperSun269(Plant* p)
 {
+    if(IsNativeSourcePortalNut945_41(p))return ActivateNativeSourcePortalNut945_41(p);
     if(IsNativeSourceWallNut41(p))return ActivateNativeSourceWallNut41(p);
     if(!Playing(p)||!Live(p)||!GetNativePlantData(p)||GetNativePlantData(p)->kind!=905||!CanCreateNativeRollingActor269(p->mBoard,251))return false;
     const int cost=FusionSuperSun269SummonCost(HasNativeCompanions269Trait(p,NativeCompanions269Trait::Advanced4));

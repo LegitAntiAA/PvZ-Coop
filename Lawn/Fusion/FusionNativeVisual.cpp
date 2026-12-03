@@ -419,6 +419,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{945,"plant-source41-945","portrait-source41-945",true},
 PlantPackage{1279,"plant-source41-1279","portrait-source41-1279",true},
 PlantPackage{956,"plant-source41-956","portrait-source41-956",true},
 PlantPackage{958,"plant-source41-958","portrait-source41-958",true},
@@ -4323,6 +4324,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
             constexpr const char*paths[]={"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"};
             for(unsigned i=0;i<3;++i)out.options.nodeActivityOverrides.push_back({paths[i],data->damageStage==i});
         }
+        if(data->kind==945)out.options.nodeActivityOverrides.push_back({"1",data->sourcePortalNut945_41.holeVision});
         if(SourceWallNut41JalaKind(data->kind))out.options.extraStates.push_back({"fire",data->idleSeconds/data->animationSpeed,1,1.f});
     }
     if(data->kind==251&&FusionUsesSource41Plant(251)){

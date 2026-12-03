@@ -2,7 +2,7 @@ namespace MagnetNut1279Native41 {
 struct World {LawnApp*app;Board*b;uint32_t epoch;uint64_t serial;explicit World(Board*board):app(board->mApp),b(board),epoch(GetNativeContext(board)->epoch),serial(GetNativeContextLifetimeSerial41(board)){}bool Same()const{if(!app||app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return false;const auto*c=GetNativeContext(b);return c&&c->epoch==epoch&&!c->adventureTeardown;}};
 struct BulletRef {uint16_t id=0;uint32_t token=0;};
 Projectile* Bullet(const World&w,uint16_t id,uint32_t token){if(!w.Same()||!id||!token)return nullptr;auto*p=w.b->mProjectiles.DataArrayTryToGet(token);const auto*d=GetNativeProjectileData(p);return p&&p->mNetId==id&&d&&d->sourceRevision41?p:nullptr;}
-bool Active(Plant*p){return !p->mDead&&!NativeSourcePlantAnimatorStopped36341(p)&&GetNativeSourceAttackSpeedFactor41(p)>0&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;}
+bool Active(Plant*p){return !p->mDead&&!NativeSourcePlantAnimatorStopped36341(p)&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;}
 bool Search(Plant*p){
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;World world(key.board);float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"Shoot",x,y))return false;
  std::vector<BulletRef> candidates;Projectile*q=nullptr;

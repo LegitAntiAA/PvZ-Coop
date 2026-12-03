@@ -1,3 +1,4 @@
+#include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIFVBlover961_41.h"
@@ -1137,6 +1138,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
                 SourceCornFume41Kind(data->kind)&&FusionUsesSource41Plant(data->kind)?ActivateNativeSourceCornFume41(plant):
                 data->kind==312&&FusionUsesSource41Plant(312)?TryActivateNativeSourceJalaGatling312_41(plant):
                 data->kind==1347&&FusionUsesSource41Plant(1347)?ChangeNativeSourceAllPeater1347Type41(plant):
+                CanActivateNativeSourcePortalNut945_41(plant)?ActivateNativeSourcePortalNut945_41(plant):
                 CanActivateNativeSourceWallNut41(plant)?ActivateNativeSourceWallNut41(plant):
                 CanActivateNativeSourceLanternPea41(plant)?ClickNativeSourceLanternPea41(plant):
                 FusionUsesSource41Plant(data->kind)&&SourcePumpkin41ClickKind(data->kind)?TryActivateNativeSourcePumpkin41(plant):

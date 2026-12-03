@@ -4,7 +4,7 @@ Plant* WallNut41Allocated(const NativePlant41Key&key)
 bool WallNut41Bindings(Plant*p)
 {
  return IsNativeSourceWallNut41(p)&&Host(p)&&NativeSourcePlantDamage41WorldSupported(p->mBoard)&&
-  ((GetNativePlantData(p)->kind==1151||GetNativePlantData(p)->kind==1279)||(EnsureNativePlantVisuals(p->mBoard,251)&&EnsureNativeSourceEffect269(p->mBoard,11)))&&
+  ((GetNativePlantData(p)->kind==1151||GetNativePlantData(p)->kind==1279||GetNativePlantData(p)->kind==945)||(EnsureNativePlantVisuals(p->mBoard,251)&&EnsureNativeSourceEffect269(p->mBoard,11)))&&
   (GetNativePlantData(p)->kind!=963||EnsureNativeWorldRemainder269Assets(p->mBoard,NativeWorldRemainder269Family::LoonNut41,uint8_t(SourceLoonNut41Variant(1006))));
 }
 void WallNut41BirthFX(Plant*p)
@@ -116,7 +116,7 @@ bool UpdateNativeSourceWallNut41(Plant*p)
  (void)AdvanceNativeSourcePlantGraph41(key,*FindSourceWallNut41Profile(key.kind),.01f,false,WallNut41Event);return true;
 }
 bool CanActivateNativeSourceWallNut41(const Plant*p)
-{return IsNativeSourceWallNut41(p)&&GetNativePlantData(p)->kind!=1151&&GetNativePlantData(p)->kind!=1279&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)->sourceAttack41.timeline.ready;}
+{return IsNativeSourceWallNut41(p)&&GetNativePlantData(p)->kind!=1151&&GetNativePlantData(p)->kind!=1279&&GetNativePlantData(p)->kind!=945&&p->mApp&&p->mApp->mBoard==p->mBoard&&!p->mDead&&p->mIsOnBoard&&GetNativePlantData(p)->sourceAttack41.timeline.ready;}
 void NativeSourceWallNutOnGetSun41(Board*b)
 {
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourcePlantDamage41WorldSupported(b))return;

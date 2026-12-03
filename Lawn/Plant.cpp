@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeUltimatePortalNut945_41.h"
 #include "Fusion/FusionNativeHypnoCattail993_41.h"
 #include "Fusion/FusionNativeUltimateMagnet944_41.h"
 #include "Fusion/FusionNativeDiamondImitater227_41.h"
@@ -6882,6 +6883,7 @@ int Plant::DistanceToClosestZombie()
 void Plant::Die(int theFusionRemovalReason)
 {
     if(LawnFusion::TryNativeSourceLegionDie4000_41(this,theFusionRemovalReason))return;
+    if(LawnFusion::TryNativeSourcePortalNut945Die41(this,theFusionRemovalReason))return;
     if(LawnFusion::TryNativeSourcePortalNutDie1215_41(this,theFusionRemovalReason))return;
     if(const auto* d=LawnFusion::GetNativePlantData(this);d&&(d->crushFlags366&2)){mDead=true;RemoveEffects();return;}
     if(LawnFusion::NativeRollingActor269SuppressSourceDie(this,theFusionRemovalReason))return;

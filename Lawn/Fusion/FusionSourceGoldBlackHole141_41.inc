@@ -62,13 +62,16 @@ bool Gold141Attract41(const PortalCornHoleWorld41&w)
   const int sum=GeneratedLobber41Signed(uint32_t(s->portalCornHole41.damage)+uint32_t(int(extra)));if(sum<0)return false; // Existing signed315 capability boundary.
   s->goldBlackHole141_41.timer=0;s->portalCornHole41.damage=sum;
   s->goldBlackHole141_41.rootScale+=std::exp(s->goldBlackHole141_41.rootScale*-2.f)*1.1f;
-  // onGetBullet is null for this genuine141 prefab/Hit producer. No virtual class substitution.
+  // Genuine141 has null onGetBullet; nut945 binds its real managed callback.
+  if(s->portalCornHole41.report==945&&!OnNativeSourcePortalNut945Bullet41(w.P(),p))return false;
+  if(!w.P())return true;p=w.b->mProjectiles.DataArrayTryToGet(ref.uid);if(!p||p->mDead||p->mNetId!=ref.net)return true;
   p->Die();if(!w.P())return true;
  }return true;
 }
 bool Gold141Detonate41(const PortalCornHoleWorld41&w)
 {
  auto*p=w.P();if(!p)return false;const auto state=*GetNativeWorldRemainder269AuxState(p);if(state.portalCornHole41.detonated){p->Die();return true;}
+ if(state.portalCornHole41.report==945){EditNativeWorldRemainder269AuxState(p)->portalCornHole41.detonated=true;LawnNet::NetPlaySourceSound284(w.app,state.goldBlackHole141_41.existTime>5.f?41:40,state.goldBlackHole141_41.existTime>5.f?.5f:.2f,1.f);w.b->ShakeBoard(3,3);if(auto*live=w.P())live->Die();return true;} // Actual nut early Destroy before NPC blast/final AttrackUpdate.
  std::vector<NativePoisonRecipient41>targets;if(!Gold141GatherZombies41(w,targets,true))return false;
  for(const auto&r:targets)if(auto*z=ResolveNativePoisonRecipient41(r);z&&!z->mDead)
   if(!CanApplyNativeSourceCharred315(z,state.portalCornHole41.damage,nullptr,state.portalCornHole41.report,false))return false;

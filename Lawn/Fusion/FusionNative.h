@@ -1,3 +1,4 @@
+#include "FusionSourceUltimatePortalNut945_41State.h"
 #include "FusionSourceMagnetNut1279_41State.h"
 #include "FusionSourceHypnoCattail993_41Rules.h"
 #include "FusionSourceDeathChomper956_41Rules.h"
@@ -406,6 +407,7 @@ struct NativePlantData
     SourceSeaMine41State sourceSeaMine41;
     SourcePeaMine1007State41 sourcePeaMine1007_41;
     SourceSquashTail4State41 sourceSquashTail4_41;
+    SourcePortalNut945State41 sourcePortalNut945_41;
     SourceMagnetNut1279State41 sourceMagnetNut1279_41;
     SourceMagnetNutState5008_41 sourceMagnetNut5008_41;
     SourceUmbrellaSquash1495State41 sourceUmbrellaSquash1495_41;
@@ -461,6 +463,7 @@ inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
     if(!SourceMelonScaredy1500FieldsValid41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceMelonScaredy1500_41))return false;
     if(!SourceThreeMine1240Fields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceThreeMine1240_41))return false;
     if(!SourceTreasure1296Fields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceTreasureMine1296_41))return false;
+    if(FusionUsesSource41Plant(data.kind)&&data.kind==945){if(data.sourcePortalNut945_41.ready?!SourcePortalNut945Valid41(data.sourcePortalNut945_41):!SourcePortalNut945Fresh41(data.sourcePortalNut945_41))return false;}else if(!SourcePortalNut945Fresh41(data.sourcePortalNut945_41))return false;
     if(FusionUsesSource41Plant(data.kind)&&data.kind==1279){if(data.sourceMagnetNut1279_41.ready?!SourceMagnetNut1279Valid41(data.sourceMagnetNut1279_41):!SourceMagnetNut1279Fresh41(data.sourceMagnetNut1279_41))return false;}else if(!SourceMagnetNut1279Fresh41(data.sourceMagnetNut1279_41))return false;
     if(!SourceVisualPlantPairFields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourceVisualPlantPair41))return false;
     if(!SourcePumpinerChestFields41(data.kind,FusionUsesSource41Plant(data.kind),data.sourcePumpinerChest41))return false;
