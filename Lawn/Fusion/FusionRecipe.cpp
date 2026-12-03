@@ -989,6 +989,7 @@ const FusionRecipe kRecipes[] =
     {1168, 22, 1471}, // Fusion4.1 source acquisition
     {1168, 1070, 1484}, // Fusion4.1 source acquisition
     {1173, 1173, 977}, // Fusion4.1 source acquisition
+    {1174, 1241, 951}, // Fusion4.1 source acquisition
     {1175, 1302, 960}, // Fusion4.1 source acquisition
     {1179, 222, 979}, // Fusion4.1 source acquisition
     {1180, 1060, 1074}, // IceCaltrop + SpikeRock -> IceSpikeRock

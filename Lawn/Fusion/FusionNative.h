@@ -92,6 +92,7 @@
 #include "FusionSourceElementWallNut41Rules.h"
 #include "FusionSourceLotus41Rules.h"
 #include "FusionSourceChomper41Rules.h"
+#include "FusionSourceBigChomper951_41Rules.h"
 #include "FusionNativeQing208.h"
 #include "FusionFriendlyHint377Rules.h"
 #include "FusionNativeBoss361Bridge.h"
@@ -606,6 +607,9 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1487&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceBigSpike1487AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==218&&s.policy!=SourcePlantAttack41Policy::Unbound)return
         SourcePudding218AttackValid41(s,d.batchShotCount,d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.idleSeconds&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==951&&s.policy!=SourcePlantAttack41Policy::Unbound)return
+        SourceBigChomper951AttackValid41(s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&
+        d.shootSeconds==-1&&!d.idleSeconds&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((SourceStarBloverStorage41(d.kind)&&SourceBloverFamily3Attack41Valid(d.kind,s,d.batchShotCount))||(d.kind==1150&&SourceGoldMagnet1150AttackValid41(s,d.batchShotCount))||(d.kind==236&&SourceFrozenPear236AttackValid41(s,d.batchShotCount))||(d.kind==1307&&SourceSunStar1307AttackValid41(s,d.batchShotCount))||(d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==953&&SourceUltimateExplodeCannon953Attack41Valid(s,d.batchShotCount))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
         const auto phase=uint8_t(s.timeline.phase),outgoing=uint8_t(s.timeline.outgoing);
         const bool scaredy=FusionUsesSource41Plant(d.kind)&&d.kind==1448&&phase<=4&&outgoing<=4;

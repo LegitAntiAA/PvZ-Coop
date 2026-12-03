@@ -8,8 +8,8 @@ namespace LawnFusion {
 // Actual4.1 Chomper.CheckZombie524600 / BiteEvent5244D0 / ctor523420.
 // Shared by later derived Chomper handlers; membership is capability, not admission.
 inline bool SourceChomper41Kind(uint16_t k)
-{switch(k){case 5:case 1011:case 1012:case 1014:case 1015:case 1016:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:case 1458:return true;default:return false;}}
-inline bool SourceChomper41DerivedKind(uint16_t k){switch(k){case 1015:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:return true;default:return false;}}
+{switch(k){case 951:case 5:case 1011:case 1012:case 1014:case 1015:case 1016:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:case 1458:return true;default:return false;}}
+inline bool SourceChomper41DerivedKind(uint16_t k){switch(k){case 951:case 1015:case 1174:case 1192:case 1241:case 1335:case 1456:case 1462:case 1486:return true;default:return false;}}
 inline bool SourceChomper41SimpleKind(uint16_t k){return k==5||k==1011||k==1012||k==1014||k==1016||SourceChomper41DerivedKind(k);}
 struct SourceChomperDerived41State {float digestInterval=0,mineWait=-1,lanternWait=-1,growthWait=-1;};
 inline bool SourceChomperDerived41StateValid(uint16_t k,bool source,const SourceChomperDerived41State&s)
@@ -35,7 +35,7 @@ inline bool SourceChomper41Gargantuar(uint16_t k)
 inline const FusionChomperProfile* FindSourceChomper41Profile(uint16_t kind)
 {
  // Serialized actual runtime5 overrides ctor40s with30s; derived1012/1014 retain40s.
- static const auto profiles=[] {std::array<FusionChomperProfile,13> a{};constexpr uint16_t ids[]={5,1011,1012,1014,1015,1016,1174,1192,1241,1335,1456,1462,1486};for(size_t i=0;i<a.size();++i){const auto*base=FindFusionChomperProfile(ids[i]);a[i]=*(base?base:FindFusionChomperProfile(5));a[i].kind=ids[i];if(ids[i]==1011)a[i].digestTicks=3000;if(ids[i]==1015)a[i].digestTicks=2000;if(ids[i]==1192)a[i].digestTicks=6000;if(ids[i]>=1241)a[i].digestTicks=4000;if(ids[i]==1486){a[i].biteDuration=1.05;a[i].chewDuration=1.2;a[i].swallowDuration=1;}}return a;}();
+ static const auto profiles=[] {std::array<FusionChomperProfile,14> a{};constexpr uint16_t ids[]={5,1011,1012,1014,1015,1016,1174,1192,1241,1335,1456,1462,1486,951};for(size_t i=0;i<a.size();++i){const auto*base=FindFusionChomperProfile(ids[i]==951?1174:ids[i]);a[i]=*(base?base:FindFusionChomperProfile(5));a[i].kind=ids[i];if(ids[i]==1011)a[i].digestTicks=3000;if(ids[i]==1015)a[i].digestTicks=2000;if(ids[i]==1192)a[i].digestTicks=6000;if(ids[i]>=1241)a[i].digestTicks=4000;if(ids[i]==951){a[i].biteSeconds=.8333333;a[i].chewSeconds=1.1666666;a[i].biteDuration=1.3333334;a[i].chewDuration=1.3333334;a[i].swallowDuration=2;a[i].swallowStateSpeed=.8;a[i].recovery=8000;}if(ids[i]==1486){a[i].biteDuration=1.05;a[i].chewDuration=1.2;a[i].swallowDuration=1;}}return a;}();
  for(const auto& p:profiles)if(p.kind==kind)return &p;return nullptr;
 }
 inline bool TryGetSourceChomper41Timing(uint16_t kind,float speed,FusionChomperTiming& out)

@@ -1,3 +1,6 @@
+#include "FusionNativeBigChomper951_41.h"
+#include "FusionSourceBigChomper951_41Rules.h"
+#include "FusionNativeLantern41.h"
 #include "FusionNativeZombie313Dispatch.h"
 #include "NativeSpecialZombie269.h"
 #include "FusionNativeCornCaltrop1337_41.h"
@@ -169,6 +172,7 @@ Zombie* FindChomperTarget(Plant* plant)
 }
 
 #include "FusionSourceChomperDerived41.inc"
+#include "FusionSourceBigChomper951_41.inc"
 #include "FusionSourceCornCaltrop1337_41.inc"
 #include "FusionSourceFumeChomper1458_41.inc"
 #include "FusionSourceCaltropKelp1237_41.inc"
@@ -200,6 +204,7 @@ bool GetNativeChomperVisualPose(const Plant* plant, const char*& sourceState, fl
 {
     if (!IsNativeChomper(plant)) return false;
     const auto* data = GetNativePlantData(plant);
+    if(data->kind==951&&FusionUsesSource41Plant(951))return false;
     if (data->kind == 5&&!SourceChomper41(plant)) return false; // Preserve the accepted native5 body path.
     if(data->kind==1011 && data->batchRageTicks>0)
     {
@@ -263,6 +268,7 @@ void InitializeNativeBasePlant(Plant* plant)
             else TryGetFusionShooterInitialTicks(*FindFusionBaseTimingProfile(1011),RandRangeFloat(.2f,.8f),plant->mTargetX);
             plant->mTargetY=0;
         }
+        if(data->kind==951&&!InitializeNativeSourceBigChomper951_41(plant))return;
         if(data->kind==1174)plant->mTargetX=0; // Host-only original digest length, not a second countdown.
     }
     else if (!InitializeNativeShooterTiming(plant, *BaseTiming(plant), true)) return;
@@ -294,6 +300,7 @@ void UpdateNativeBasePlantPhase(Plant* plant)
     auto* data = GetNativePlantData(plant);
     if (IsNativeChomper(plant))
     {
+        if(data->kind==951&&FusionUsesSource41Plant(951))return;
         if (data->kind == 5&&!SourceChomper41(plant)) return; // No old5 metadata/timing/RNG changes.
         if(data->kind==1011){data->batchRageTicks=static_cast<uint16_t>((std::max)(0,plant->mTargetY));data->batchMode=data->batchRageTicks?1:0;}
         data->idleSeconds += .01f;
@@ -365,6 +372,7 @@ Zombie* FindNativeBaseShooterTarget(Plant* plant, int row)
 bool UpdateNativeChomper(Plant* plant)
 {
     if (!IsNativeChomper(plant)) return false;
+    if(UpdateNativeSourceBigChomper951_41(plant))return true;
     if (!HostPlant(plant)) return true;
     const auto* data = GetNativePlantData(plant);
     const uint16_t kind = data->kind;

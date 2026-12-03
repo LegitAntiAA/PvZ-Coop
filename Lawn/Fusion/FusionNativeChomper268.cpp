@@ -51,7 +51,7 @@ namespace LawnFusion
 namespace
 {
 bool Current(const Plant* p)
-{return p&&p->mApp&&p->mBoard&&p->mApp->mBoard==p->mBoard&&p->mIsOnBoard&&IsNativeFusionBoard(p->mBoard)&&GetNativePlantData(p);}
+{return p&&p->mApp&&p->mBoard&&p->mApp->mBoard==p->mBoard&&p->mIsOnBoard&&IsNativeFusionBoard(p->mBoard)&&GetNativePlantData(p)&&!(GetNativePlantData(p)->kind==951&&FusionUsesSource41Plant(951));}
 bool Host(const Plant* p)
 {return Current(p)&&!p->mDead&&!p->mNetGhost&&!p->mApp->NetIsClient()&&CanApplyNativeFusionGameplay(p->mBoard);}
 bool Target(Zombie* z)

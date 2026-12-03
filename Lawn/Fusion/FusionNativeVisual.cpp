@@ -1,4 +1,5 @@
 #include "FusionNativeSuperFurnace1234_41.h"
+#include "FusionNativeBigChomper951_41.h"
 #include "FusionNativePinkOnion973_41.h"
 #include "FusionNativeKelpRemainder41.h"
 #include "FusionNativeThornsAloes1409_41.h"
@@ -825,6 +826,7 @@ PlantPackage{934,"plant-source41-934","portrait-source41-934"},
 PlantPackage{1056,"plant-source41-1056","portrait-source41-1056",false},
 PlantPackage{242,"plant-source41-242","portrait-source41-242"},
 PlantPackage{1174,"plant-source41-1174","portrait-source41-1174"},
+PlantPackage{951,"plant-source41-951","portrait-source41-951"},
 PlantPackage{1175,"plant-source41-1175","portrait-source41-1175"},
 PlantPackage{1347,"plant-source41-1347","portrait-source41-1347"},
 PlantPackage{1082,"plant-source41-1082","portrait-source41-1082",false},
@@ -1920,7 +1922,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
             }
         }
     }
-    if (FindFusionStrongChomperProfile(package.kind))
+    if (FindFusionStrongChomperProfile(package.kind)&&!(package.kind==951&&FusionUsesSource41Plant(951)))
         for(int stage=0;stage<3;++stage)
         {
             visual->damageOptions[stage]=visual->options;
@@ -3323,7 +3325,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     if (data->kind == kNutShooter) options = &visual.damageOptions[FusionNutShooterDamageStage(plant->mPlantHealth)];
     else if (data->kind == kSunNut || data->kind == kCherryNut || data->kind == kPotatoNut)
         options = &visual.damageOptions[FusionSunNutStage(plant->mPlantHealth)];
-    else if ((data->kind == 1012 || FindFusionStrongChomperProfile(data->kind)) && data->damageStage <= 2)
+    else if ((data->kind == 1012 || (FindFusionStrongChomperProfile(data->kind)&&!(data->kind==951&&FusionUsesSource41Plant(951)))) && data->damageStage <= 2)
         options = &visual.damageOptions[data->damageStage];
     else if ((FusionDefenderHasDamageStages(data->kind) || data->kind == 29) && data->damageStage <= 2)
         options = &visual.damageOptions[data->damageStage];
@@ -4179,6 +4181,11 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     if(data->kind==1198&&FusionUsesSource41Plant(1198)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceJalaStar1198Pose41(plant,phase))return false;
+        out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
+    }
+    if(IsNativeSourceBigChomper951_41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceBigChomper951Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
     }

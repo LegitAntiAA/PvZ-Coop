@@ -5,7 +5,7 @@ bool DerivedChomper41(const Plant* p)
 bool ChomperBoss41(uint16_t k)
 {constexpr uint16_t a[]={43,44,46,212,218,219,220,221,222,223,224,228,229,230,231,234,235,243,244,249,259,260,261,339};return std::find(std::begin(a),std::end(a),k)!=std::end(a);}
 float ChomperRange41(const Plant*p)
-{const auto&d=*GetNativePlantData(p);switch(d.kind){case 1015:case 1486:return 1;case 1174:return 4;case 1462:return 3;case 1456:return 2.f+float(d.sourceAttributeCount41-1)*.5f;default:return 2;}}
+{const auto&d=*GetNativePlantData(p);switch(d.kind){case 1015:case 1486:return 1;case 951:case 1174:return 4;case 1462:return 3;case 1456:return 2.f+float(d.sourceAttributeCount41-1)*.5f;default:return 2;}}
 bool ChomperCheck41(const Plant*p,Zombie*z)
 {
  const auto*d=GetNativeSourceZombieData(z);if(!d||z->mDead||z->mNetGhost)return false;
@@ -45,15 +45,15 @@ bool ChomperDerivedBite41(Plant*p,const FusionChomperTiming& timing)
  bool eat=z&&zd&&!z->mDead&&!zd->beforeDying&&(GetNativeFusionZombieStatus(z)<1||GetNativeFusionZombieStatus(z)>3)&&(kind==1335||!z->mMindControlled);
  // IceChomper.BiteEvent calls base BiteEvent only while its locked victim has Freeze2.
  if(kind==1462&&(!z||z->mIceTrapCounter<=0))eat=false;
- if(kind==1174)eat=z&&zd&&!z->mDead&&!z->mMindControlled;
- const bool bigEntered=kind==1174&&z&&zd&&!z->mDead;
+ if((kind==1174||kind==951))eat=z&&zd&&!z->mDead&&!z->mMindControlled;
+ const bool bigEntered=(kind==1174||kind==951)&&z&&zd&&!z->mDead;
  const bool boss=zd&&ChomperBoss41(zd->kind),garg=zd&&SourceChomper41Gargantuar(zd->kind);
- const bool block=eat&&(kind==1174?boss:kind==1456?(boss||(garg&&GetNativePlantData(p)->sourceAttributeCount41<=2)):garg);
+ const bool block=eat&&((kind==1174||kind==951)?boss:kind==1456?(boss||(garg&&GetNativePlantData(p)->sourceAttributeCount41<=2)):garg);
  const bool hypnoReward=eat&&!block&&kind==1335&&z->mMindControlled;
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return true;
  if(hypnoReward&&!CanCreateNativeDroppedCard269(key.board,8,0))return true;
  std::vector<ZombieID> victims;float total=0;
- if(kind==1174&&z&&zd&&!z->mDead){
+ if((kind==1174||kind==951)&&z&&zd&&!z->mDead){
   if(eat&&!block)total=float(GetNativeFusionZombieHealth(z))+float(z->mHelmHealth);
   Zombie*other=nullptr;while(key.board->IterateZombies(other)){
    const auto*s=GetNativeSourceZombieData(other);if(other==z||!s||other->mDead||other->mRow!=p->mRow||!ChomperCheck41(p,other)||ChomperBoss41(s->kind)||s->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
@@ -72,10 +72,10 @@ bool ChomperDerivedBite41(Plant*p,const FusionChomperTiming& timing)
  LawnNet::NetPlaySourceSound284(p->mApp,49,.5f,1.f);
  if(chomp){
   float digest=GetNativePlantData(p)->sourceChomperDerived41.digestInterval;
-  if(kind==1174)digest=std::log((std::max)(1.f,total))*3.f+8.f;
+  if((kind==1174||kind==951))digest=std::log((std::max)(1.f,total))*3.f+8.f;
   if(kind==1241){int light=0;if(QueryNativeSourceTerrainLight41(key.board,p->mPlantCol,p->mRow,light))digest=(std::max)(10.f,digest-float(light*10));}
   if(hypnoReward){(void)CreateNativeDroppedCard269(key.board,8,0,x,y-float(.5*GetNativeFusionPixelsY(key.board)));digest*=.25f;}
-  if(!ChomperAssign41(p,digest))return true;if(kind==1174)p->mTargetX=int(std::ceil(digest*100));p->mState=STATE_CHOMPER_BITING_GOT_ONE;p->mStateCountdown=timing.chew-timing.bite;p->mLaunchCounter=int(std::ceil(digest*100));
+  if(!ChomperAssign41(p,digest))return true;if((kind==1174||kind==951))p->mTargetX=int(std::ceil(digest*100));p->mState=STATE_CHOMPER_BITING_GOT_ONE;p->mStateCountdown=timing.chew-timing.bite;p->mLaunchCounter=int(std::ceil(digest*100));
   if(kind==1192)ChomperDoom41(p);
   if(kind==1462&&ResolveNativeAttributePlant41(key))(void)ApplyNativeSourceGlobalFreeze41(key.board,iceX,iceY,100);
  }else {p->mState=STATE_CHOMPER_BITING_MISSED;p->mStateCountdown=timing.biteEnd-timing.bite;p->mLaunchCounter=0;}

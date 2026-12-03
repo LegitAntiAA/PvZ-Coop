@@ -488,6 +488,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951))damage=(std::min)(damage,8000); // Actual594540 self maker/report-1/fixfalse; incoming DamageType is retained.
     if(!sourceNutDamageBaseDepth41)if(const auto*d=GetNativePlantData(p);d&&d->kind==33&&FusionUsesSource41Plant(33)&&BoundPlantDamage41(p)){
         // Actual Shulkflower.TakeDamage: raw positive amount only; no base HP debit.
         if(damage>0)AddNativeSourceStarMissionCount41(p->mBoard,63,damage);return true;
@@ -602,6 +603,7 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 }
 void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
 {
+ if(const auto*d=GetNativePlantData(p);d&&d->kind==951&&FusionUsesSource41Plant(951)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Own virtual replaces the external maker with self; no Zombie-maker callback.
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;}
  if(NativeSourceShield43Guarding41(p)){
   damage=SourceShield43IncomingDamage41(damage);

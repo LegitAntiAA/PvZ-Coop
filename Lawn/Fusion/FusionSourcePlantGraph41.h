@@ -38,7 +38,7 @@ inline bool SourcePlantGraph41TimelineStructural(SourcePlantAttack41Policy polic
  if(!t.blending)return outgoing==0&&!t.outgoingLoops&&!t.outgoingSeconds&&!t.fadeElapsed&&!t.fadeDuration;
  return valid(outgoing)&&std::isfinite(t.outgoingSeconds)&&t.outgoingSeconds>=0&&
   std::isfinite(t.fadeElapsed)&&std::isfinite(t.fadeDuration)&&t.fadeElapsed>=0&&t.fadeElapsed<t.fadeDuration&&
-  t.fadeDuration>0&&t.fadeDuration<=.5f;
+  t.fadeDuration>0&&t.fadeDuration<=.5f*1.3333334f;
 }
 inline bool SourcePlantGraph41TimelineValid(const SourcePlantGraph41Profile&p,const SourceAttackTimeline41&t,uint32_t events,bool secondTrigger)
 {
