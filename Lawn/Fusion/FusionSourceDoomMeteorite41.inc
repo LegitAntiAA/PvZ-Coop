@@ -1,9 +1,9 @@
 namespace {
 struct DoomMeteoriteWorld41 {
- Board*b;LawnApp*app;uint64_t serial;uint32_t epoch,uid;uint16_t net;
- explicit DoomMeteoriteWorld41(Projectile*p):b(p->mBoard),app(p->mApp),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId){}
+ Board*b;LawnApp*app;uint64_t serial;uint32_t epoch,uid;uint16_t net;uint8_t type;
+ explicit DoomMeteoriteWorld41(Projectile*p,uint8_t expectedType=6):b(p->mBoard),app(p->mApp),serial(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId),type(expectedType){}
  bool Same()const{const auto*c=app&&app->mBoard==b&&serial==GetNativeContextLifetimeSerial41(b)?GetNativeContext(b):nullptr;return c&&c->epoch==epoch&&!c->adventureTeardown;}
- Projectile* Owner()const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto& map=GetNativeContext(b)->worldRemainder269Aux;const auto it=map.find(uid);return p&&p->mNetId==net&&it!=map.end()&&it->second.instanceToken==uid&&it->second.family==NativeWorldRemainder269Family::Meteorite&&it->second.type==6?p:nullptr;}
+ Projectile* Owner()const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto& map=GetNativeContext(b)->worldRemainder269Aux;const auto it=map.find(uid);return p&&p->mNetId==net&&it!=map.end()&&it->second.instanceToken==uid&&it->second.family==NativeWorldRemainder269Family::Meteorite&&it->second.type==type?p:nullptr;}
 };
 bool ImpactSourceDoomMeteorite41(Projectile*p,NativeWorldRemainder269AuxState& state)
 {

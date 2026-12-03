@@ -3,7 +3,7 @@ bool StarWater41(const Plant*p)
 int StarLight41(const Plant*p)
 {int light=0;if(p)QueryNativeSourceTerrainLight41(p->mBoard,p->mPlantCol,p->mRow,light);return light;}
 bool StarAuto41(const Plant*p)
-{return SourceStarPlant41(p)&&GetNativePlantData(p)->kind==1081&&StarLight41(p)>=2;}
+{return SourceStarPlant41(p)&&(GetNativePlantData(p)->kind==1081||GetNativePlantData(p)->kind==1104)&&StarLight41(p)>=2;}
 bool StarGround41(int s)
 {return s>=0&&(s>=3&&s<=13?(s==4||s==5||s==6||s==8||s==11):s>=16&&s<=24?(s==17||s==18||s==19||s==22):s!=44);}
 bool StarTargetCenter41(Zombie*z,float&x,float&y)
@@ -21,7 +21,7 @@ bool StarDerivedTarget41(Plant*p,Zombie*&target)
    if(d&&!z->mDead&&!d->beforeDying&&GetNativeFusionZombieStatus(z)!=1&&GetNativeFusionZombieHealth(z)>0&&StarGround41(GetNativeFusionZombieStatus(z))){target=z;break;}}
   return true;
  }
- if(kind!=1085&&(kind!=1081||StarLight41(p)==0))return false;
+ if(kind!=1085&&((kind!=1081&&kind!=1104)||StarLight41(p)==0))return false;
  std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return true;
  const float vision=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)+1.85*kFusionBasePixelsX);
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);float x=0,y=0;if(!d||z->mDead||z->mMindControlled||!GetNativeSourceZombie269NodePoint(z,"",x,y)||x>=vision)continue;
@@ -40,5 +40,6 @@ bool StarCanHit41(Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);const auto*zd=GetNativeSourceZombieData(z);if(!d||!zd||!z||z->mDead||z->mMindControlled||zd->collisionLayer41!=MiasmaSourceLayer41::Zombie)return false;
  if(d->kind==42)return GetNativeFusionZombieStatus(z)==10;
+ if(d->kind==48&&d->sourceMovingWay41==3&&d->sourceBulletStatus41!=4&&z->mRow!=p->mRow)return false;
  return SourceStar41CanHit(GetNativeFusionZombieStatus(z),z->mMindControlled,z->mRow-p->mRow,d->sourceMovingWay41);
 }

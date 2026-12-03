@@ -182,9 +182,11 @@ bool ImpactSourceSniperMeteorite41(Projectile* p,NativeWorldRemainder269AuxState
  if(auto*q=carrier())q->Die();return true;
 }
 bool ImpactSourceDoomMeteorite41(Projectile*,NativeWorldRemainder269AuxState&);
+bool ImpactSourceSuperStarMeteorite41(Projectile*,NativeWorldRemainder269AuxState&);
 void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 {
     if(ImpactSourceDoomMeteorite41(p,s))return;
+    if(ImpactSourceSuperStarMeteorite41(p,s))return;
     if(ImpactSourceSniperMeteorite41(p,s))return;
     if(s.impacted)return;s.impacted=true; // Set before callbacks which can retire actors.
     const auto snapshot=s;const float x=p->mPosX+20,y=p->mPosY+20;
@@ -208,6 +210,7 @@ void Impact(Projectile* p,NativeWorldRemainder269AuxState& s)
 }
 }
 #include "FusionSourceDoomMeteorite41.inc"
+#include "FusionSourceSuperStarMeteorite41.inc"
 bool IsNativeWorldRemainder269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&IsNativeFusionBoard(p->mBoard)&&(d->kind==909||d->kind==926||d->kind==918);}
 bool InitializeNativeWorldRemainder269Plant(Plant* p)
@@ -280,16 +283,19 @@ bool ActivateNativeWorldRemainder269Meteorite(Board* b)
 {
     if(!b||!b->mApp||b->mApp->NetIsClient()||b->mPaused||!CanApplyNativeFusionGameplay(b)||!InitializeNativeWorldRemainder269Board(b))return false;
     auto* s=EditNativeWorldRemainder269BoardState(b);if(b->mMainCounter<s->activeDeadline||!Count(b,1104)||!EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::Meteorite,1))return false;
-    s->activeDeadline=b->mMainCounter+5000;s->pending.push_back({b->mMainCounter+50,1});SummonPose(b,1104);return true;
+    s->activeDeadline=b->mMainCounter+5000;s->pending.push_back({b->mMainCounter+50,1});SummonPose(b,1104);
+    if(FusionUsesSource41Plant(1104))LawnNet::NetPlaySourceSound284(b->mApp,83,1.f,1.f);return true;
 }
 Projectile* CreateNativeWorldRemainder269Meteorite(Board* b,uint8_t type)
 {
     bool sun=false;if(!b||!b->mApp||b->mApp->NetIsClient()||!IsNativeFusionBoard(b)||(type!=0&&type!=1&&type!=2&&type!=5)||!EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::Meteorite,type)||!QueryNativeWorldRemainder269Solar(b,sun))return nullptr;
-    const int rows=GetNativeFusionRowCount(b);const float minY=rows%2?float(b->GridToPixelY(0,rows/2)+50):float((b->GridToPixelY(0,rows/2-1)+b->GridToPixelY(0,rows/2))*.5+50);
+    const int rows=GetNativeFusionRowCount(b);float minY=rows%2?float(b->GridToPixelY(0,rows/2)+50):float((b->GridToPixelY(0,rows/2-1)+b->GridToPixelY(0,rows/2))*.5+50);
+    if(FusionUsesSource41Plant(1104)&&type<=1)minY-=.5f*float(GetNativeFusionPixelsY(b));
     auto* p=CreateNativeAuxiliary269Carrier(b,rows/2,BoardX(b,-5.7f),BoardY(b,9));if(!p)return nullptr;
     auto* s=EditNativeWorldRemainder269AuxState(p,true);if(!s){p->Die();return nullptr;}
     *s={};s->family=NativeWorldRemainder269Family::Meteorite;s->instanceToken=b->mProjectiles.DataArrayGetID(p);s->targetY=minY;s->type=type;s->sun=sun;
-    p->mVelX=float(.07*kFusionBasePixelsX);p->mVelY=0;p->mVelZ=p->mAccZ=0;p->mRotation=0;p->mRotationSpeed=-pi*.01f;return p;
+    p->mVelX=float(.07*kFusionBasePixelsX);p->mVelY=0;p->mVelZ=p->mAccZ=0;p->mRotation=0;p->mRotationSpeed=-pi*.01f;
+    if(FusionUsesSource41Plant(1104)&&type<=1)LawnNet::NetPlaySourceSound284(b->mApp,95,1.f,1.f);return p;
 }
 bool CanCreateNativeSourceSniperMeteorite41(Board*b,int damage)
 {

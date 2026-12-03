@@ -723,7 +723,7 @@ PlantPackage{1157,"batch269-1157","portrait269-1157"},
 PlantPackage{1166,"plant-source41-1166","portrait-source41-1166",false},
 PlantPackage{1169,"plant-source41-1169","portrait-source41-1169",false},
 PlantPackage{1178,"plant-source41-1178","portrait-source41-1178",true},
-PlantPackage{1104,"batch-1104","portrait-batch-1104"},
+PlantPackage{1104,"plant-source41-1104","portrait-source41-1104",true},
 PlantPackage{916,"plant-source41-916","portrait-source41-916"},
 PlantPackage{923,"plant-source41-923","portrait-source41-923"},
 PlantPackage{1148,"plant-source41-1148","portrait-source41-1148"},
@@ -1104,7 +1104,7 @@ ProjectilePackage{14,"projectile-source41-14","idle",0.0f},
 ProjectilePackage{43,"projectile-source41-43","idle",0.0f},
 ProjectilePackage{44,"projectile-source41-44","idle",0.0f},
 ProjectilePackage{45,"projectile-source41-45","idle",0.0f},
-ProjectilePackage{48,"projectile-batch-48","idle",0.0f},
+ProjectilePackage{48,"projectile-source41-48","idle",0.0f},
 
 ProjectilePackage{42,"projectile-source41-42","idle",0.0f},
 ProjectilePackage{6,"projectile-source41-6","r",0.0f},
@@ -1561,7 +1561,7 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
     for(const auto& animator:plant.value("sourceAnimators",Json::array()))
         if(!animator.value("primary",false)&&animator.value("enabled",false))visual->independentAnimators314.push_back(animator.at("path").get<std::string>());
     for(const auto& sprite:plant.at("sprites"))visual->capturedSpritePaths314.push_back(plant.at("nodes").at(sprite.at("node").get<int>()).at("path").get<std::string>());
-    if((package.kind==1104||package.kind==1089)&&particleProof.empty())
+    if(((package.kind==1104&&!FusionUsesSource41Plant(1104))||package.kind==1089)&&particleProof.empty())
     {
         const auto& bounded=plant.at("boundedDormantParticles");
         const auto& proofs=bounded.at("proofs");size_t systems=0;
@@ -4055,7 +4055,7 @@ bool DrawNativeFusionPlantOverlay(Sexy::Graphics* graphics,Plant* plant)
 bool NativePlantVisualStateSupported(const Plant* plant,std::string* error)
 {
     const auto* data=GetNativePlantData(plant);bool okay=true;const char* why="";
-    if(data&&data->kind==1104&&GetNativeFireLightLevel(plant)!=0)
+    if(data&&data->kind==1104&&!FusionUsesSource41Plant(1104)&&GetNativeFireLightLevel(plant)!=0)
     {okay=false;why="source1104 visual admission is ordinary-light0 only; light/Meteorite particle branches pending";}
     if(data&&data->kind==1089&&!FusionUsesSource41Plant(data->kind)&&data->damageStage!=0)
     {okay=false;why="source1089 visual admission is damage-stage0 only; active damage-dust branches pending";}

@@ -64,6 +64,8 @@ bool EnsureNativeWorldRemainder269Assets(Board* b,NativeWorldRemainder269Family 
     int value=0;
     if(!TryGetFusionSourceSunValue(0,value)||value!=25)return false; // Native SUN image/value, not projectile0.
     const uint16_t kind=type==1?48:type==2||type==5?49:39;
+    if(FusionUsesSource41Plant(1104)&&type<=1)
+        for(uint16_t sound:{uint16_t(41),uint16_t(83),uint16_t(95)})if(!LawnNet::NetSourceSound284Ready(b->mApp,sound))return false;
     const uint16_t effect=type==2?51:type==5?98:49;
     return EnsureNativeProjectileVisuals(b,kind)&&EnsureNativeSourceEffect269(b,effect);
 }

@@ -2125,6 +2125,14 @@
       "sourceFieldsSha256": "db84e9d9994ee70d08c5d4bcbacfd9c1b3758347fdad8fcb68bd8d992ef72c27"
     },
     {
+      "id": 1104,
+      "name": "Stardrop",
+      "introduce": "<align=left><color=black>Stardrop's favorite nights? The ones where fog takes a break and lets him chat with the stars. \"They totally get me,\" he says, convinced they're just as drawn to him as he is to them. One day, he's sure, one will drop down and say hello. Until then? He'll keep talking.",
+      "info": "Stardrop can summon a meteor that deals devastating damage across the lawn.\n\n<color=black>Damage: </color><color=#8B0000>60×5/3s</color>\n<color=#99582a>Lumos System: </color><color=#8B0000>Lumos levels 1 to 3 has the same effect as Starglow. Upon reaching Lumos Level 4, summons a Lumos meteor that has a separate 50s cooldown from the original meteor. Lumos meteor does 1800 damage upon impact and splits into 180 homing lumos stars that each do 40 damage.</color>\n<color=#666699>Magnetic System: </color><color=#8B0000>Each plant connected to the Magnetic System will increase the damage of the stars by 5%, up to a maximum of 100%.</color>\n<color=black>Special: </color><color=#8B0000>For 1/4/7/10/13 Stardrops on the lawn, a meteor spawns every 50/40/35/30/25s, dealing 1800 damage and breaking into 180 stars that each deal 20 damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Plantern + Magnet-shroom + Starfruit</color>\n",
+      "sourceFieldsSha256": "138740fbac1d20d2a53fa93177623430a3187e42a42f88efaa9be6f8f0d55b4c"
+    },
+    {
       "id": 1105,
       "name": "Snow Repeater",
       "info": "Snow Repeater shoots two snow peas in quick succession.\n\n<color=black>Damage: </color><color=#8B0000>20×2/1.5s</color>\n<color=#0077b6>Cryo System: </color><color=#8B0000>Each attack adds 10 Cryo points.</color>\n<color=black>Special: </color><color=#8B0000>Tap to auto-fuse with a free Peashooter 15s after planting.</color>",
