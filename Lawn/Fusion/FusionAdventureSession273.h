@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionAdventureProgress273.h"
+#include "FusionSourceNpcCards22Rules.h"
 #include <cstdint>
 
 namespace LawnNet { class NetBuffer; }
@@ -19,6 +20,7 @@ struct FusionAdventureSession273
     bool hugeWarning=false,schedulerFailed=false;
     uint8_t sourceMode41=0; // Actual source0/8/10 key; mode0 native/classic progress is not reused.
     SourceStarMission41View sourceStarMission41;
+    SourceNpcCards22View41 sourceNpcCards22_41;
 };
 bool FusionAdventureSessionValid273(const FusionAdventureSession273&);
 bool EncodeFusionAdventureSession273(const FusionAdventureSession273&,LawnNet::NetBuffer&);

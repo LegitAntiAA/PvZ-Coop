@@ -65,7 +65,8 @@ bool ApplyNativeSourceCoffeeCardCosts211_41(Board*b,int col,int row)
 bool ApplyNativeSourceStarCardDiscount49_41(Board*b)
 {
  if(!NativeSourceCardUI41World(b)||!NativeSourceDamage41WorldSupported(b)||b->mApp->NetIsClient())return false;
- auto*c=GetNativeContext(b);unsigned count=0;
+ auto*c=GetNativeContext(b);if(c->sourceCampaign41Key==FusionCampaign41Key{10,22})return true; // Actual first6 cards are NPCs; their prices derive the same saved49.First below.
+ unsigned count=0;
  // Source uses active CardSlotManager slots. The native co-op slot mapping is
  // canonical selection order shared by every peer, not the per-viewer layout.
  // Native per-viewer SeedBank sorting must not decide the six recipients.

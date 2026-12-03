@@ -1062,6 +1062,7 @@ struct NativeContext
     int adventureEnemyCount = 0;
     std::unordered_set<uint32_t> adventureEnemies; // Host generations, retired exactly once on death/MC.
     SourceSnowMap41Host sourceSnowMap41; // Host-only actual SnowMap and NightSnow tasks; no client duplicate clocks.
+    std::array<int8_t,4> sourceNpcCardCursor22_41{{-1,-1,-1,-1}}; // Viewer-local selected UI card; no actor reference or wire.
     bool sourceCampaignStartRewards41=false; // Host-only one OnGameStart callback; not a timer or snapshot mirror.
     int32_t sourceMoneyEarnedStatistics41=0; // HOST-only real BoardStatistics.moneyEarned.
     int32_t sourceSunConsumedStatistics41=0; // HOST-only real BoardStatistics.sunConsumed, reset with this Board.

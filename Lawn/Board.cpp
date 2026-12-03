@@ -2536,7 +2536,7 @@ void Board::InitLawnMowers()
 //0x40BD30
 bool Board::ChooseSeedsOnCurrentLevel()
 {
-    if(LawnFusion::GetNativeBankPolicy308(this)==LawnFusion::FusionBankPolicy::SourceConveyor)return false;
+    if(LawnFusion::GetNativeBankPolicy308(this)==LawnFusion::FusionBankPolicy::SourceConveyor||LawnFusion::NativeSourceNpcCardBank22_41(this))return false;
 	if (LawnFusion::IsNativeFusionBoard(this)) return true;
 	if (mApp->IsChallengeWithoutSeedBank() || HasConveyorBeltSeedBank())
 		return false;

@@ -262,6 +262,7 @@ bool ValidCommand(const FusionCommand& command)
     case FusionCommandKind::EquipmentUse:
         return command.sourceId&&command.sourceToken&&command.column<32&&command.row<10;
     case FusionCommandKind::EquipmentCancel: return (command.sourceId!=0)==(command.sourceToken!=0);
+    case FusionCommandKind::SourceNpcCard22_41:return command.kind==kFusionNoPlant&&!command.isExtra&&!command.enabled&&command.packetId>=1&&command.packetId<=7&&command.column<32&&command.row<10&&!command.sourceId&&!command.sourceToken&&!command.targetId&&!command.targetToken;
     case FusionCommandKind::SourceMissionSubmit41:return !command.sourceId&&!command.sourceToken;
     case FusionCommandKind::BossTrophy366:return command.sourceId&&command.sourceToken;
     case FusionCommandKind::BossHammer366:return !command.sourceId&&!command.sourceToken&&command.boardTargetX>=0&&command.boardTargetX<=4095&&command.boardTargetY>=0&&command.boardTargetY<=4095;
@@ -295,6 +296,7 @@ template <typename IO> void CommandFields(IO& io, FusionCommand& command)
         io.U16(command.sourceId); io.U32(command.sourceToken); break;
     case FusionCommandKind::EquipmentUse:
         io.U16(command.sourceId); io.U32(command.sourceToken); io.U8(command.column); io.U8(command.row); break;
+    case FusionCommandKind::SourceNpcCard22_41:io.U16(command.packetId);io.U8(command.column);io.U8(command.row);break;
     case FusionCommandKind::SourceMissionSubmit41:break;
     case FusionCommandKind::BossTrophy366:io.U16(command.sourceId);io.U32(command.sourceToken);break;
     case FusionCommandKind::BossHammer366:io.I16(command.boardTargetX);io.I16(command.boardTargetY);break;

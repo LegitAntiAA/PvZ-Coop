@@ -315,6 +315,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
+    if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return true; // Actual standalone source239/361 cards; genuine receiver already admitted.
     if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return true;
     if(kind==35&&FusionUsesSource41Plant(kind))return true;
     return (kind==36&&FusionUsesSource41Plant(kind))||kind==250||kind==243||kind==248||kind==256||kind==241||kind==244||kind==245||kind<=15||kind==25 || kind == 33 || kind == 16 || kind == 17 || kind == 18 || kind == 19 || kind == 30 ||

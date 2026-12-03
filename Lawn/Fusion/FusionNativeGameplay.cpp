@@ -976,11 +976,13 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         context->sourceDamageProfile41=LawnFusionGenerated41::SourceDamage41WorldProfile::OrdinaryAdventureDefault;
     const auto*sourceDescriptor=context->adventure.enabled?FindFusionCampaign41(context->sourceCampaign41Key):nullptr;
     if(context->adventure.enabled&&!sourceDescriptor)return false;
+    const bool npcCards22=context->adventure.enabled&&context->sourceCampaign41Key==FusionCampaign41Key{10,22};
     const bool conveyor=GetNativeBankPolicy308(board)==FusionBankPolicy::SourceConveyor;
     for (size_t index = 0; !conveyor&&index < FusionPlantCount(); ++index)
     {
         const auto* plant = FusionPlantAt(index);
         if (!plant || !IsNativeBasePlantKind(plant->id)) continue;
+        if(npcCards22&&std::find(std::begin(sourcePlantCards22_41),std::end(sourcePlantCards22_41),plant->id)==std::end(sourcePlantCards22_41))continue;
         const FusionPlantId kind = plant->id;
         if(context->adventure.enabled)
         {
@@ -1004,6 +1006,7 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         }
         for (bool extra : {false, true})
         {
+            if(npcCards22&&extra)continue;
             FusionBankEligibleCard card;
             // Use the source scene before the borrowed native layout is configured.
             // Ordinary Adventure has no shooting-board tag.
@@ -1022,6 +1025,16 @@ bool InitializeNativeBoardContext(Board* board, uint32_t epoch, uint32_t seed,
         context->selectionCommitted=true;
     }
     else if (!context->selection.Open(epoch, difficulty, context->eligible, activeMask, kNativeFusionBankCapacity)) return false;
+    if(npcCards22){
+        // Exact four ordinary cards from NightSub4.InitCard, then the seven
+        // independent typed NPC cards. Keep existing native co-op ownership quotas.
+        size_t next=0;for(int slot=0;slot<4;++slot)if(activeMask&(1u<<slot)){
+            const auto quota=context->selection.State().quotas[slot];
+            for(unsigned i=0;i<quota;++i)if(next>=std::size(sourcePlantCards22_41)||!context->selection.Choose(epoch,slot,sourcePlantCards22_41[next++],false))return false;
+        }
+        for(int slot=0;slot<4;++slot)if(activeMask&(1u<<slot))if(!context->selection.SetReady(epoch,slot,true))return false;
+        if(!context->selection.CommitIntro(epoch))return false;context->selectionCommitted=true;
+    }
     board->mFusionNative = std::move(context);
     std::string visualError;
     if (!InitializeNativeVisuals(board, &visualError))
@@ -1049,6 +1062,7 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
         !Active(context->selection.State(), slot)) return false;
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);
     if(command.action==FusionCommandKind::SourceMissionSubmit41)return HandleNativeSourceStarMissionSubmit41(board);
+    if(command.action==FusionCommandKind::SourceNpcCard22_41)return HandleNativeSourceNpcCardCommand22_41(board,slot,command);
     if(command.action==FusionCommandKind::AdventureRewardCollect)
         return HandleNativeSourceAdventureRewardCommand273(board,slot,command);
     if(command.action==FusionCommandKind::DroppedCardPickup||command.action==FusionCommandKind::DroppedCardPutDown||command.action==FusionCommandKind::DroppedCardPlant)

@@ -4,6 +4,7 @@
 #include "FusionCampaign41Registry.h"
 #include <string>
 class Board;class Zombie;class Coin;
+namespace LawnFusion {struct FusionCommand;}
 namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
@@ -11,6 +12,10 @@ namespace LawnFusion
 // Public exposure and profile unlocks remain separate requirements.
 bool NativeSourceCampaignLevelReady41(FusionCampaign41Key,uint32_t cycle,std::string* error=nullptr,int coopDifficulty=1);
 bool HandleNativeSourceStarMissionSubmit41(Board*);
+bool NativeSourceNpcCardBank22_41(const Board*);
+bool HandleNativeSourceNpcCardCommand22_41(Board*,int slot,const FusionCommand&);
+void DrawNativeSourceNpcCards22_41(Board*,Sexy::Graphics*);
+bool HandleNativeSourceNpcCardPointer22_41(Board*,int button,int x,int y);
 void DrawNativeSourceStarMission41(Board*,Sexy::Graphics*);
 void RecordNativeSourceSunConsumed41(Board*,int32_t);
 void AddNativeSourceStarMissionCount41(Board*,int level,int32_t value=1);

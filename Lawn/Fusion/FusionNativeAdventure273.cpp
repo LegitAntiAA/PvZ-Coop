@@ -36,6 +36,7 @@
 #include "../Board.h"
 #include "../Zombie.h"
 #include "../Coin.h"
+#include "../SeedPacket.h"
 #include "../MessageWidget.h"
 #include "../Net/NetCommon.h"
 #include "../Net/NetManager.h"
@@ -135,6 +136,7 @@ bool IsNativeSourceAdventureWorld342(const Board* b)
 }
 #include "FusionNativeStarMission41.inc"
 #include "FusionNativeSnowMap41.inc"
+#include "FusionNativeNpcCards22_41.inc"
 #include "FusionNativeCampaignRewards41.inc"
 bool QueryNativeSourceCampaignSettings41(const Board*b,FusionCampaign41Settings&out)
 {
@@ -241,6 +243,7 @@ bool UpdateNativeSourceAdventure273(Board* b)
     if(!StepNativeSourceSnowMap41(b)){Failed(b,"source SnowMap/registered-LevelData receiver unavailable");return true;}
     if(rewardApp->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=rewardSerial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=snowEpoch)return true;
     c=GetNativeContext(b);if(!c)return true;
+    StepNpcCards22_41(b);
     UpdateSourceStarMission41(b,false);
     if(view.run.over)
     {UpdateNativeFusionAdventureReward273(b,view.run);return true;}
@@ -354,7 +357,9 @@ bool HandleNativeSourceAdventureRewardCommand273(Board* b,int slot,const FusionC
 }
 bool HandleNativeSourceAdventurePointer273(Board* b,int button,int x,int y)
 {
-    if(!IsNativeSourceAdventure273(b)||button<=0||!Playing(b)||b->mTimeStopCounter>0)return false;
+    if(!IsNativeSourceAdventure273(b)||!button||!Playing(b)||b->mTimeStopCounter>0)return false;
+    if(HandleNativeSourceNpcCardPointer22_41(b,button,x,y))return true;
+    if(button<=0)return false;
     const auto&session=GetNativeContext(b)->adventure;const auto&run=session.run;
     if(session.sourceMode41==10&&FindSourceStarSubmit41(run.level)&&!session.sourceStarMission41.complete&&!session.sourceStarMission41.end&&
         StarMissionSubmitRect41(b).Contains(x,y)){
