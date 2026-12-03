@@ -20,8 +20,8 @@ bool IsNativeSourcePudding218_41(const Plant*p){const auto*d=GetNativePlantData(
 bool InitializeNativeSourcePudding218_41(Plant*p){
  using namespace Pudding218Native41;if(!IsNativeSourcePudding218_41(p)||!Host(p))return false;auto*d=GetNativePlantData(p);if(d->sourceAttack41.timeline.ready)return true;
  d->animationSpeed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f); // Actual Awake372, then factory348; interval0 has no countdown draw.
- if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;d=GetNativePlantData(p);SourceAttributeClock41 clock;
- if(!TryAssignSourceAttributeCountdown41(d->sourceAttribute41,1.5f,clock))return false;d->sourceAttribute41=clock;d->sourceAttribute41.ready=true;d->sourceAttributeCount41=0;
+ if(!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0))return false;d=GetNativePlantData(p);SourceAttributeClock41 clock=d->sourceAttribute41;clock.ready=true;
+ if(!TryAssignSourceAttributeCountdown41(clock,1.5f,clock))return false;d->sourceAttribute41=clock;d->sourceAttributeCount41=0;
  d->sourceAttack41.timeline.ready=true;d->sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
  d->batchMode=d->damageStage=0;d->batchShotCount=d->batchBagCount=d->batchRageTicks=d->productionTicks=d->pendingProductionTicks=0;d->waterTargetId=d->waterTargetToken=0;d->idleSeconds=0;d->shootSeconds=-1;
  p->mState=STATE_READY;p->mStateCountdown=p->mLaunchCounter=p->mShootingCounter=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;
