@@ -1,3 +1,4 @@
+#include "FusionNativeVector219_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateMagnet944_41.h"
@@ -732,6 +733,7 @@ PlantPackage{1230,"plant-source41-1230","portrait-source41-1230"},
 PlantPackage{1222,"plant-source41-1222","portrait-source41-1222",true},
 PlantPackage{1221,"plant-source41-1221","portrait-source41-1221",true},
 PlantPackage{1220,"plant-source41-1220","portrait-source41-1220"},
+PlantPackage{219,"plant-source41-219","portrait-source41-219"},
 PlantPackage{1219,"plant-source41-1219","portrait-source41-1219"},
 PlantPackage{1217,"plant-source41-1217","portrait-source41-1217"},
 PlantPackage{1213,"plant-source41-1213","portrait-source41-1213"},
@@ -1610,7 +1612,7 @@ struct NativeVisuals::Impl
     std::unique_ptr<FusionAnimation> sourceScaryGold22041,sourceScaryGoldHammer22041;
     std::array<std::unique_ptr<FusionAnimation>,10> sourceGraves41;
     std::map<int,std::unique_ptr<FusionAnimation>> companions;
-    std::unique_ptr<FusionAnimation> laserBall269,sourceTimeBomb41;
+    std::unique_ptr<FusionAnimation> laserBall269,sourceTimeBomb41,sourceCornerTip21941;
     std::unique_ptr<FusionAnimation> bigSpike1487; // Immutable pure child model; canonical instances live on their real parent.
     std::map<int,std::unique_ptr<FusionAnimation>> worldAux; // Asset cache only; no actor/clock domain.
     std::map<uint16_t, std::unique_ptr<ProjectileVisual>> projectiles;
@@ -2299,6 +2301,14 @@ bool NativeVisuals::Load(LawnApp* app, std::string& error)
     { if (app) app->CleanSharedImages(); error = stage+exception.what(); return false; }
 }
 
+bool NativeVisuals::EnsureSourceCornerTip21941(std::string& error){
+ if(!mImpl){error="source CornerTip visual context unavailable";return false;}if(mImpl->sourceCornerTip21941){error.clear();return true;}
+ try{const auto path=mImpl->root/"source-corner-tip219-41"/"animation.json";const auto source=ReadPackage(path);
+  if(source.at("sourcePrefab")!="Resources/items/CobCannon_target.prefab"||source.at("nodes").size()!=1||source.at("sprites").size()!=1||!source.at("ignoredBindings").empty())throw std::runtime_error("source CornerTip item16 proof differs");
+  auto model=std::make_unique<FusionAnimation>();LoadAnimation(*model,mImpl->app,path,{},&source);if(!model->IsStatic())throw std::runtime_error("source CornerTip unexpected Animator");mImpl->sourceCornerTip21941=std::move(model);error.clear();return true;
+ }catch(const std::exception&ex){error=ex.what();return false;}
+}
+bool NativeVisuals::DrawSourceCornerTip21941(Sexy::Graphics*g)const{if(!mImpl||!mImpl->sourceCornerTip21941||!g)return false;mImpl->sourceCornerTip21941->DrawPose(g,0,0,float(kNativePixelsPerWorldUnit),nullptr,0,nullptr,-1,1);return true;}
 bool NativeVisuals::EnsureSourceTimeBomb41(std::string& error) {
  if(!mImpl){error="source TimeBomb visual context unavailable";return false;}if(mImpl->sourceTimeBomb41){error.clear();return true;}
  try {
@@ -2592,6 +2602,7 @@ bool GetNativeSourceDerivedPlant269NodeActivity(const Plant* p,const char* path,
 #include "FusionSourceBigSpike1487Visual41.inc"
 bool NativeVisuals::EnsureWorldRemainderAux(NativeWorldRemainder269Family family,uint8_t type,std::string& error)
 {
+ if(family==NativeWorldRemainder269Family::Corner219_41){error.clear();return mImpl&&type==0;}
  if(family==NativeWorldRemainder269Family::SquashResidue41){error.clear();return mImpl&&type==0;}
  const int key=WorldAuxVisualKey(family,type);if(!mImpl||key<0){error="unsupported source world AUX model";return false;}
  if(mImpl->worldAux.contains(key)){error.clear();return true;}
@@ -2680,6 +2691,7 @@ FusionAnimationDrawOptions Ifv961AuxOptions(const Projectile*p)
 bool NativeVisuals::DrawWorldRemainderAux(Sexy::Graphics* g,Projectile* p) const
 {
  const auto* state=GetNativeWorldRemainder269AuxState(p);if(!state)return false;
+ if(state->family==NativeWorldRemainder269Family::Corner219_41)return true; // Actual empty GameObject+CircleCollider, no presentation body.
  if(state->family==NativeWorldRemainder269Family::BigSword300_41){
   if(!mImpl||!g||p->mDead)return true;const auto found=mImpl->worldAux.find(87);if(found==mImpl->worldAux.end())return true;auto options=CompanionOptions(p);options.extraStates.clear();
   options.nodeWorldPositions.push_back({"",0,0});options.nodeRotations.push_back({"",0,true});
@@ -3003,6 +3015,7 @@ bool NativeVisuals::Ensure(std::span<const uint16_t> plantKinds, std::span<const
     {
         if (!mImpl || !mImpl->app) throw std::runtime_error("native Fusion visual index is unavailable");
         const auto needs = CollectVisualNeeds(plantKinds,projectileKinds);
+        if(std::find(needs.plants.begin(),needs.plants.end(),219)!=needs.plants.end()&&FusionUsesSource41Plant(219)){if(!EnsureSourceCornerTip21941(error)||!LawnNet::NetSourceSound284Ready(mImpl->app,26))throw std::runtime_error(error.empty()?"Source219 item16/audio unavailable":error);}
         Impl pending;
         for (auto kind : needs.plants)
             if (const auto* package = PlantPackageFor(kind))
@@ -3756,6 +3769,9 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
     }
     else grabAnchors.erase(generation);
     out={baseState,actionState,baseSeconds,actionSeconds,*options};
+    if(FusionUsesSource41Plant(data->kind)&&data->kind==219){const auto&s=data->sourceVector219_41;const auto&t=data->sourceAttack41.timeline;out.baseState="idle";out.actionState=nullptr;out.baseSeconds=t.ready?t.seconds/data->animationSpeed:0;out.actionSeconds=-1;out.options.baseBlend.reset();
+     if(s.startPhase)out.options.nodeLocalScales.push_back({"body",{(s.facing==0||s.facing==3)?-2.f:2.f,2.f,2.f}});if(s.startPhase)out.options.nodeRotations.push_back({"body",s.facing>=2?1.5707963267948966f:0.f,true});out.options.spriteColorOverrides.push_back({"body",s.green?std::array<float,4>{0,1,0,1}:std::array<float,4>{1,1,1,1}});
+    }
     if(FusionUsesSource41Plant(data->kind)&&data->kind==957){
         const auto&s=data->sourceWinterMelon95741;
         const auto state=[](SourceWinterMelon957Phase phase){switch(phase){

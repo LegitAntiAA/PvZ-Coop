@@ -112,6 +112,7 @@ struct NativeSnapshotFrame
     uint64_t sourceTreasureCells1296_41=0;
     SourcePumpinerDictionary41 sourceEndChestDictionary41;
     SourcePumpinerChestOpen41 sourcePumpinerChestOpen41;
+    std::vector<SourceCorner219GridCell41> sourceCornerGrid219_41;
     float sourceSolarCountDown41=30.f;
     bool sourceMagicSnowUpgrade41=false;
     uint32_t epoch = 0;

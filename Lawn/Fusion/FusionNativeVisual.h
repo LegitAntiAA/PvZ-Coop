@@ -57,6 +57,8 @@ public:
     bool EnsurePortrait(uint16_t kind, std::string& error);
     bool EnsureEquipment(uint8_t factoryType,std::string& error,bool source41=false);
     bool DrawEquipment(Sexy::Graphics* graphics,Coin* coin) const;
+    bool EnsureSourceCornerTip21941(std::string& error);
+    bool DrawSourceCornerTip21941(Sexy::Graphics*) const;
     bool EnsureSourceTimeBomb41(std::string& error);
     bool DrawSourceTimeBomb41(Sexy::Graphics*,Zombie*) const;
     bool EnsureFertilize269(std::string& error);

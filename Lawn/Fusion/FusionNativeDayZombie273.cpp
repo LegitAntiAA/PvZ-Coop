@@ -262,6 +262,7 @@ void Pole(Zombie* z,NativeDayZombie273State& state,const NativeDayZombie273Hooks
 #include "FusionNativeNutExtra41.inc"
 bool IsNativeDayZombie273(const Zombie* z)
 {return z&&z->mBoard&&IsNativeFusionBoard(z->mBoard)&&FindFusionDayZombie273Profile(Kind(z));}
+bool StartNativeSourceCornerPoleJump219_41(Zombie*z){if(!z||z->mDead||z->mNetGhost||!z->mApp||z->mApp->mBoard!=z->mBoard||z->mApp->NetIsClient()||!FusionUsesSource41Zombie(Kind(z))||!FusionDayZombie273Pole(Kind(z)))return false;auto*s=EditNativeDayZombie273(z);return s&&s->status==2&&StartPoleJump(z,*s);}
 bool InitializeNativeDayZombie273(Zombie* z)
 {
     if(!IsNativeDayZombie273(z))return false;if(!Host(z))return true;

@@ -1,4 +1,5 @@
 #include "FusionNativeHypnoCattail993_41.h"
+#include "FusionNativeVector219_41.h"
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeTools268.h"
 #include "FusionNativeSpring940_41.h"
@@ -30,7 +31,7 @@ namespace LawnFusion
 namespace
 {
 bool CanSelectSourceOrCannon268(const Plant*p)
-{return CanAimNativeSourceHypnoCattail993_41(p)||CanAimNativeSourceIFVBlover961_41(p)||CanAimNativeSourceSpring940_41(p)||CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeSourceLanternSplit984_41(p)||CanAimNativeCannon268(p);}
+{return CanAimNativeSourceHypnoCattail993_41(p)||CanAimNativeSourceVector219_41(p)||CanAimNativeSourceIFVBlover961_41(p)||CanAimNativeSourceSpring940_41(p)||CanSelectNativeSourceUltimateIceDoom41(p)||CanSelectNativeSourceJalaPuff41(p)||CanAimNativeSourceBigSniper946_41(p)||CanAimNativeSourceLanternSplit984_41(p)||CanAimNativeCannon268(p);}
 bool Current(Board* b){return b&&b->mApp&&b->mApp->mBoard==b&&IsNativeFusionBoard(b);}
 bool Host(Board* b){return Current(b)&&!b->mApp->NetIsClient();}
 int LocalSlot(Board* b){return b->mApp->NetActive()&&b->mApp->mNetManager?b->mApp->mNetManager->GetMySlot():0;}
@@ -192,6 +193,7 @@ bool HandleNativeTools268Command(Board* b,int slot,const FusionCommand& command)
         if(command.action==FusionCommandKind::SourceIFVAim961_41){if(!AimNativeSourceIFVBlover961_41(p,command.column,command.row,command.enabled))return false;}
         else if(CanAimNativeSourceIFVBlover961_41(p))return false;
         else if(IsNativeSourceHypnoCattail993_41(p)){if(!AimNativeSourceHypnoCattail993_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
+        else if(IsNativeSourceVector219_41(p)){if(!AimNativeSourceVector219_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
         else if(IsNativeSourceUltimateIceDoom41(p)){if(!CommitNativeSourceUltimateIceDoomTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(IsNativeSourceJalaPuff41(p)){if(!CommitNativeSourceJalaPuffTarget41(p,command.boardTargetX,command.boardTargetY))return false;}
         else if(CanAimNativeSourceLanternSplit984_41(p)){if(!AimNativeSourceLanternSplit984_41(p,b->PixelToGridX(command.boardTargetX,command.boardTargetY),b->PixelToGridY(command.boardTargetX,command.boardTargetY)))return false;}
@@ -327,7 +329,7 @@ bool HandleNativeTools268Pointer(Board* b,int button,int x,int y)
         b->ClearCursor();b->mApp->SubmitNativeFusionCommand(command);return true;
     }
     if(cursor->mCursorType!=CURSOR_TYPE_NORMAL)return false;
-    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||(!IsNativeCannon268(p)&&!IsNativeSourceJalaPuff41(p)&&!CanAimNativeSourceHypnoCattail993_41(p)&&!CanAimNativeSourceIFVBlover961_41(p)))return false;
+    Plant* p=b->ToolHitTest(x,y);const auto* d=GetNativePlantData(p);if(!p||(!IsNativeCannon268(p)&&!IsNativeSourceJalaPuff41(p)&&!CanAimNativeSourceHypnoCattail993_41(p)&&!CanAimNativeSourceIFVBlover961_41(p)&&!IsNativeSourceVector219_41(p)))return false;
     if(LocalPlant(b,p,slot)&&CanSelectSourceOrCannon268(p)&&d&&!GetNativeContext(b)->gloveHolds[slot].plantId)
     {b->ClearCursor();cursor->mCobCannonPlantID=static_cast<PlantID>(b->mPlants.DataArrayGetID(p));cursor->mCursorType=CURSOR_TYPE_COBCANNON_TARGET;}
     return true;

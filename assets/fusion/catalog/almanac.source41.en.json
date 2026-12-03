@@ -429,6 +429,14 @@
       "sourceFieldsSha256": "577754bea36947c64cc89bfbbe40ff7586ae69acf180978478c9a03328bd2cca"
     },
     {
+      "id": 219,
+      "name": "Signpost Arrow",
+      "introduce": "<align=left><color=black>Signpost Arrows are essential components of conveyor systems. Thanks to them, seed packets keep flowing steadily from the back lines to the front. Even when removed from conveyors, they still retain their ability to direct movement.</color>",
+      "info": "Zombies, please follow the directions. No pushing; move in an orderly fashion.\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Cannot be moved by the Glove.\n<color=black>•</color> Click to select another Signpost Arrow in the same lane or column and set it as the destination.\n<color=black>•</color> Zombies that touch it will be redirected toward the set destination.\n<color=black>•</color> Used in Sort-a-Zombie & Super Level Editor for making TD levels.\n<color=black>•</color> Outside of the editor, it transforms into an Imitater seed packet upon spawning.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "d86c671f0b8c59ddef21a608ddb2986b4a3471ae0d616d3fc02dd94f451d80c9"
+    },
+    {
       "id": 221,
       "name": "Fusion Animation",
       "introduce": "<align=left><color=black></color>",

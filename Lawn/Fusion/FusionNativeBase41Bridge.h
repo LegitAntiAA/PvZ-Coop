@@ -10,6 +10,9 @@ namespace LawnFusion
 // Root supplies this from the monotonic host-local NativeContext lifetime.
 // It is not a network epoch, simulation clock, save field or source variable.
 uint64_t GetNativeContextLifetimeSerial41(const Board*);
+// Source Plant.getActive4D63B0. In ordinary worlds get_workSpeed4D7C00 is1;
+// attackSpeedAdder is a different field and must not stop non-attack work.
+bool NativeSourcePlantActiveOrdinary41(const Plant*);
 // Callback-scoped identities, never pointers retained across native callbacks.
 struct NativePlant41Key
 {

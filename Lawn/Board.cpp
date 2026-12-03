@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeVector219_41.h"
 #include "Fusion/FusionNativePuffPlace41.h"
 #include "Fusion/FusionNativeElementWallNut41.h"
 #include "Fusion/FusionNativeTower41.h"
@@ -7960,6 +7961,7 @@ void Board::UpdateGame()
 
 	mMainCounter++;
 	LawnFusion::UpdateNativeFireLight(this);
+    LawnFusion::StepNativeSourceVector219_41(this);
     LawnFusion::UpdateNativeWorldRemainder269Board(this);
     LawnFusion::UpdateNativeSourceNpcDoom41(this);
 	UpdateSunSpawning();

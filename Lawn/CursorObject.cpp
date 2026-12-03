@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeVector219_41.h"
 #include "Board.h"
 #include "Cutscene.h"
 #include "ZenGarden.h"
@@ -358,6 +359,9 @@ bool CursorObject::DrawContent(Graphics* g, CursorType theCursorType,
 
     case CursorType::CURSOR_TYPE_COBCANNON_TARGET:
     {
+        if(auto*p=mBoard->mPlants.DataArrayTryToGet(mCobCannonPlantID);LawnFusion::IsNativeSourceVector219_41(p)){
+            auto*c=LawnFusion::GetNativeContext(mBoard);aDrewCursor=c&&c->visuals&&c->visuals->DrawSourceCornerTip21941(g);break;
+        }
         HitResult aHitResult;
         mBoard->MouseHitTest(theMouseX, theMouseY, &aHitResult);
         if (aHitResult.mObjectType == GameObjectType::OBJECT_TYPE_NONE && theMouseY >= 80)

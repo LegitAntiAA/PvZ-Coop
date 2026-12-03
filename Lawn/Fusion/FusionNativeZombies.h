@@ -19,6 +19,7 @@
 #include "FusionSourceVoodoo24741Rules.h"
 #include <vector>
 #include "FusionCatalog.h"
+#include "FusionSourceVector219_41Rules.h"
 #include "FusionSourceDamage41Rules.h"
 #include "FusionSource41ArmorFacts.h"
 #include "../Net/NetCommon.h"
@@ -71,6 +72,7 @@ struct NativeSourceZombieData
     int32_t sourceRead41=0; // Actual Zombie.read(+100); ricochet state, separate from HP.
     uint8_t sourceArmedEye23341=0,sourceGoldGarg241Flags=0;
     uint8_t sourceDrownGargWeapons41=0; // Actual76/240 weapon renderer/count state, no separate clock.
+    SourceCorner219Ref41 sourceTargetCorner219_41; // Actual Zombie.targetCorner(+1C0).
     uint8_t sourceTowards41=255; // Actual Towards0/1 only for base/Day actors;255 retains the existing family policy.
     float submarineShootSeconds311=0;bool submarineShooting311=false;
     uint8_t submarinePhase313=0;float submarineShootSeconds313=0;bool submarineShooting313=false;
@@ -136,6 +138,7 @@ inline bool NativeSourceZombieDataValid(const NativeSourceZombieData& data,int m
        (data.kind==76&&data.sourceDrownGargWeapons41!=0&&data.sourceDrownGargWeapons41!=7))return false;
     if(!FusionTrainingDummy54ViewValid(data.sourceTrainingDummy54)||
        ((!FusionUsesSource41Zombie(data.kind)||data.kind!=54)&&data.sourceTrainingDummy54!=FusionTrainingDummy54View{}))return false;
+    if(!SourceCorner219RefShape41(data.sourceTargetCorner219_41)||(!FusionUsesSource41Zombie(data.kind)&&(data.sourceTargetCorner219_41.id||data.sourceTargetCorner219_41.token)))return false;
     if(data.sourceTowards41!=255&&(data.sourceTowards41>1||!FusionUsesSource41Zombie(data.kind)))return false;
     if(!std::isfinite(data.sourceHypnoArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceHypnoArmor41!=0))return false;
     if(!std::isfinite(data.sourceLevitationArmor41)||(!FusionUsesSource41Zombie(data.kind)&&data.sourceLevitationArmor41!=0))return false;

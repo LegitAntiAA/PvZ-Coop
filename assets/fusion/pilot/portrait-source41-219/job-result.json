@@ -1,0 +1,24 @@
+{
+  "domain": "plant",
+  "kind": 219,
+  "role": "preview",
+  "prefab": "Resources/Plants/_Other/VectorPlant/VectorPlantpreview.prefab",
+  "output": "models/c37627662af4383b82fd01a5",
+  "initializerCoverage": "Not assessed",
+  "materialCoverage": "Raw source retained; compiled native shader parity not assessed",
+  "rawComponents": {
+    "1": 1,
+    "4": 1,
+    "212": 1
+  },
+  "status": "StrictArt",
+  "modelSha256": "c706b7fae3bee210cece9d95855c0a4814461a9e17a5919645f1dfceef37e5af",
+  "ignoredBindings": [],
+  "deferredComponents": [],
+  "nodes": 1,
+  "sprites": 1,
+  "clips": 0,
+  "sourceInputs": 5,
+  "textureLinks": 1,
+  "seconds": 0.028378200018778443
+}

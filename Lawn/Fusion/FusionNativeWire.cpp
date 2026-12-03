@@ -356,6 +356,7 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
       io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.flashEvents);
       if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}if(!SourceTreasure1296Shape41(s))io.valid=false;
     }else if(!SourceTreasure1296Fresh41(v.sourceTreasureMine1296_41))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==219){auto&s=v.sourceVector219_41;io.U16(s.corner.id);io.U32(s.corner.token);io.U8(s.facing);io.U8(s.startPhase);io.Bool(s.green);if(!SourceVector219Shape41(s))io.valid=false;}else if(!SourceVector219Fresh41(v.sourceVector219_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&SourceVisualPlantPair41Kind(v.kind)){auto&s=v.sourceVisualPlantPair41;if constexpr(std::is_same_v<IO,Reader>)s={};io.Bool(s.started);
       if(v.kind==217){io.I32(s.holographicType);if(s.holographicImages.size()>65535){io.valid=false;return;}uint16_t n=uint16_t(s.holographicImages.size());io.U16(n);if constexpr(std::is_same_v<IO,Reader>){if(size_t(n)>io.b.Remaining()/2){io.valid=false;return;}s.holographicImages.resize(n);}for(auto&k:s.holographicImages)io.U16(k);}
       else{io.F32(s.mixedElapsed);io.F32(s.centerX);io.F32(s.centerY);io.I32(s.column);io.I32(s.row);io.I32(s.result);if(s.materials.size()>65535){io.valid=false;return;}uint16_t n=uint16_t(s.materials.size());io.U16(n);if constexpr(std::is_same_v<IO,Reader>){if(size_t(n)>io.b.Remaining()/10){io.valid=false;return;}s.materials.resize(n);}for(auto&m:s.materials){io.U16(m.kind);io.F32(m.angle);io.F32(m.radius);}}
@@ -633,7 +634,7 @@ template <typename IO> void Fields(IO& io, NativeSourceZombieData& v)
     io.F32(v.projectileVx60);io.F32(v.projectileVy60);io.F32(v.projectileAx60);io.F32(v.projectileAy60);io.F32(v.projectileAngle60);
     io.U8(v.submarinePhase313);io.F32(v.submarineShootSeconds313);io.Bool(v.submarineShooting313);
     io.F32(v.submarineShootSeconds311);io.Bool(v.submarineShooting311);
-    io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);io.U8(v.sourceTowards41);
+    io.Bool(v.vehicleStopped);io.Bool(v.sourcePaperReturning59);io.Bool(v.sourceSpeedAura41);io.U8(v.sourceTowards41);if(FusionUsesSource41Zombie(v.kind)){io.U16(v.sourceTargetCorner219_41.id);io.U32(v.sourceTargetCorner219_41.token);}else if(v.sourceTargetCorner219_41.id||v.sourceTargetCorner219_41.token)io.valid=false;
     io.Bool(v.beforeDying);io.Bool(v.sourceLoveEffect41);io.U8(v.sourceFireFlyCount41);
     if(FusionUsesSource41Zombie(v.kind)&&v.kind!=94&&v.kind!=132&&v.kind!=220&&v.kind!=241&&v.kind!=249)io.I32(v.sourceBaseAttackDamage41);else if(v.sourceBaseAttackDamage41!=50)io.valid=false;
     io.I32(v.sourceLevel41);io.I32(v.sourceStatusLevel);io.I32(v.sourceKelpTimes41);io.F32(v.sourceKelpRemaining41);io.F32(v.sourceAirCrashCount41);io.I32(v.sourceEndoflameBlocks41);if(v.kind==261)io.Bool(v.sourceJacksonHeadFlip26141);if(v.kind==53)io.Bool(v.sourceDisablePlant53Stopped41);if(v.kind==339)Fields(io,v.sourceStorm33941);
@@ -723,6 +724,9 @@ template <typename IO> void Fields(IO& io,SourceConnectPortal41State& v)
     for(auto& ball:v.balls){io.F32(ball.x);io.F32(ball.y);io.F32(ball.moveSpeed);io.F32(ball.rotateSpeed);io.F32(ball.angle);io.U8(ball.portal);io.U8(ball.direction);}
     if(!SourceConnectPortal41StateValid(v))io.valid=false;
 }
+template<class IO>void FieldsSourceCornerGrid219_41(IO&io,std::vector<SourceCorner219GridCell41>&v){
+ if(v.size()>60){io.valid=false;return;}uint8_t count=uint8_t(v.size());io.U8(count);if constexpr(std::is_same_v<IO,Reader>){if(count>60||size_t(count)>io.b.Remaining()/7){io.valid=false;return;}v.resize(count);}for(auto&r:v){io.U8(r.cell);io.U16(r.corner.id);io.U32(r.corner.token);}if(!SourceCorner219GridShape41(v))io.valid=false;
+}
 template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
 {
     uint8_t family=uint8_t(v.family);io.U8(family);v.family=NativeWorldRemainder269Family(family);
@@ -746,6 +750,7 @@ template <typename IO> void Fields(IO& io,NativeWorldRemainder269AuxState& v)
      auto&gold=v.goldBlackHole141_41;if(v.type==1){if(hole.report==945)io.I32(gold.sourceNutOwnerMax945_41);else if(gold.sourceNutOwnerMax945_41)io.valid=false;io.I32(gold.shootLevel);io.Bool(gold.garlic);io.Bool(gold.dying);io.F32(gold.timer);io.F32(gold.existTime);io.F32(gold.rootScale);io.F32(gold.dieSeconds);if(!SourceGoldBlackHole141Valid41(gold))io.valid=false;}else if(!SourceGoldBlackHole141Fresh41(gold))io.valid=false;}
     if(v.family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41){auto&s=v.umbrellaSquash1495_41;io.Bool(s.ready);Fields(io,s.motion);for(auto&f:s.basis)io.F32(f);Fields(io,s.frozen);if(!SourceUmbrellaSquash1495ProjectileValid41(s))io.valid=false;}else if(!SourceUmbrellaSquash1495ProjectileFresh41(v.umbrellaSquash1495_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)Fields(io,v.magnetNutVisual5008_41);else if(!SourceMagnetNutVisual5008Fresh41(v.magnetNutVisual5008_41))io.valid=false;
+    if(v.family==NativeWorldRemainder269Family::Corner219_41){auto&s=v.corner219_41;io.Bool(s.ready);io.Bool(s.disposed);io.I32(s.column);io.U16(s.next.id);io.U32(s.next.token);io.Bool(s.jump);io.Bool(s.turn);io.I32(s.road);if(!SourceCorner219Shape41(s))io.valid=false;}else if(!SourceCorner219Fresh41(v.corner219_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::BigSword300_41){auto&s=v.bigSword300_41;io.F32(s.moveSpeed);io.F32(s.existTimer);io.U8(s.phase);io.F32(s.remaining);if(!SourceBigSword300Valid41(s,v.impacted))io.valid=false;}else if(!SourceBigSword300Fresh41(v.bigSword300_41))io.valid=false;
     if(v.family==NativeWorldRemainder269Family::IFVWingman961_41){auto&s=v.ifvWingman961_41;io.Bool(s.ready);io.Bool(s.nearTarget);io.Bool(s.hasTarget);io.Bool(s.shooting);io.U8(s.column);io.U8(s.row);io.F32(s.speed);
      auto&t=s.timeline;io.Bool(t.ready);uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.events);
@@ -1387,6 +1392,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             }
             continue;
         }
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==219){if(!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==961){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&(v.kind==1234||v.kind==5004)){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1487){if(!v.sourceAttack41.timeline.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
@@ -1983,6 +1989,12 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         // is live in this frame, only the original full generation may bind.
         return live==frame.plants.end()||(live->data.kind==926&&live->data.instanceToken==ref.token);
     };
+    if(!SourceCorner219GridShape41(frame.sourceCornerGrid219_41))return false;
+    const auto corner219=[&](SourceCorner219Ref41 ref){if(!SourceCorner219RefShape41(ref))return false;if(!ref.id)return true;return std::any_of(frame.worldRemainder269Aux.begin(),frame.worldRemainder269Aux.end(),[&](const auto&q){return q.id==ref.id&&q.data.instanceToken==ref.token&&q.data.family==NativeWorldRemainder269Family::Corner219_41;});};
+    for(auto&r:frame.sourceCornerGrid219_41){if(r.cell/10>=NativeFusionRowsForBackground(frame.background)||!corner219(r.corner))return false;const auto q=std::find_if(frame.worldRemainder269Aux.begin(),frame.worldRemainder269Aux.end(),[&](const auto&q){return q.id==r.corner.id;});if(q==frame.worldRemainder269Aux.end()||q->data.corner219_41.column!=r.cell%10)return false;}
+    for(auto&r:frame.plants)if(r.data.kind==219&&FusionUsesSource41Plant(219)&&!corner219(r.data.sourceVector219_41.corner))return false;
+    for(auto&r:frame.sourceZombies)if(!corner219(r.data.sourceTargetCorner219_41))return false;
+    for(auto&r:frame.worldRemainder269Aux)if(r.data.family==NativeWorldRemainder269Family::Corner219_41&&!corner219(r.data.corner219_41.next))return false;
     unsigned radiationCount41=0,winterCloudCount41=0,solarCount41=0,lunarCount41=0;
     for(const auto& record:frame.worldRemainder269Aux)
     {
@@ -2098,7 +2110,7 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Vector(writer, copy.packets); Vector(writer, copy.plants); Vector(writer, copy.projectiles); Vector(writer, copy.coldZombies); Vector(writer, copy.butterZombies); Vector(writer, copy.zombieActions); Vector(writer, copy.coins);
     GloveFields(writer, copy);
     writer.I32(copy.money);
-    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);FieldsSourcePumpinerDictionary41(writer,copy.sourceEndChestDictionary41);writer.U16(copy.sourcePumpinerChestOpen41.owner.id);writer.U32(copy.sourcePumpinerChestOpen41.owner.token);writer.U8(copy.sourcePumpinerChestOpen41.slot);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
+    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(writer,copy.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(writer,copy.sourceEndChestDictionary41);writer.U16(copy.sourcePumpinerChestOpen41.owner.id);writer.U32(copy.sourcePumpinerChestOpen41.owner.token);writer.U8(copy.sourcePumpinerChestOpen41.slot);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
     if(!EncodeFusionAdventureSession273(copy.adventure,metadata))return false;
     Vector(writer, copy.garlicZombies);
     Vector(writer, copy.sourceZombies);
@@ -2179,7 +2191,7 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Vector(reader, decoded.packets, 32); Vector(reader, decoded.plants, 1024); Vector(reader, decoded.projectiles, 1024); Vector(reader, decoded.coldZombies, 1024); Vector(reader, decoded.butterZombies, 1024); Vector(reader, decoded.zombieActions, 1024); Vector(reader, decoded.coins, 1024);
     GloveFields(reader, decoded);
     reader.I32(decoded.money);
-    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);FieldsSourcePumpinerDictionary41(reader,decoded.sourceEndChestDictionary41);reader.U16(decoded.sourcePumpinerChestOpen41.owner.id);reader.U32(decoded.sourcePumpinerChestOpen41.owner.token);reader.U8(decoded.sourcePumpinerChestOpen41.slot);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
+    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(reader,decoded.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(reader,decoded.sourceEndChestDictionary41);reader.U16(decoded.sourcePumpinerChestOpen41.owner.id);reader.U32(decoded.sourcePumpinerChestOpen41.owner.token);reader.U8(decoded.sourcePumpinerChestOpen41.slot);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
     if(reader.valid)reader.valid=DecodeFusionAdventureSession273(metadata,decoded.adventure);
     Vector(reader, decoded.garlicZombies, 1024);
     Vector(reader, decoded.sourceZombies, 1024);

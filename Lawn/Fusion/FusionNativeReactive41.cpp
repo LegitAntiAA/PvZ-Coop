@@ -1,3 +1,4 @@
+#include "FusionNativeVector219_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeSetCoin41.h"
 #include "FusionNativeProjection313.h"
@@ -167,7 +168,7 @@ void StepNativeSourceIceDoomFreeze41(Board* b)
 
 namespace {
 bool ApplyBombExtra41(Plant*);
-bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(SourceVisualPlantPair41Kind(d->kind)||SourcePumpinerChest41Kind(d->kind)||d->kind==1296||d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
+bool Owned(const Plant* p) {const auto* d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&(d->kind==219||SourceVisualPlantPair41Kind(d->kind)||SourcePumpinerChest41Kind(d->kind)||d->kind==1296||d->kind==940||SourceCornFume41Kind(d->kind)||d->kind==1369||d->kind==1303||d->kind==250||SourceGrave41Kind(d->kind)||d->kind==40||d->kind==1384||d->kind==977||d->kind==1212||d->kind==2||SourceSeedEffect41Kind(d->kind)||SourceBombExtra41Kind(d->kind)||SourceReactive41ClockKind(d->kind)||SourceContactReactive41Kind(d->kind));}
 struct Ref {uint32_t uid;uint16_t id;};
 struct World {
  Board* b;LawnApp* app;uint64_t serial;uint32_t epoch;
@@ -517,6 +518,7 @@ bool ApplyNativeSourcePotatoArea41(Board*b,float x,float y,int row,int raw,int r
 
 #include "FusionSourceTreasureMine1296_41.inc"
 #include "FusionSourceVisualPlantPair41.inc"
+// Vector219 has no Animator; implementation shares the genuine Corner world receiver.
 #include "FusionSourcePumpinerChest41.inc"
 #include "FusionSourcePumpinerChestMenu41.inc"
 #include "FusionSourceSuperHypno41.inc"
@@ -568,6 +570,7 @@ bool InitializeNativeReactive41(Plant* p) {
  if(GetNativePlantData(p)->kind==940)return InitializeNativeSourceSpring940_41(p);
  if(!InitializeNativeSourceAttack41(p,GetNativePlantData(p)->kind==1007?SourcePlantAttack41Policy::PlainPlant:SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto* d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f); // Base Awake RNG precedes derived Mine Awake.
+ if(d->kind==219)return InitializeNativeSourceVector219_41(p);
  if(SourceVisualPlantPair41Kind(d->kind))return InitializeNativeSourceVisualPlantPair41(p);
  if(SourcePumpinerChest41Kind(d->kind))return InitializeNativeSourcePumpinerChest41(p);
  if(d->kind==1296)return InitializeNativeSourceTreasureMine1296_41(p);
@@ -645,6 +648,7 @@ bool UpdateNativeReactive41(Plant* p) {
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  if(!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  auto* d=GetNativePlantData(p);
+ if(d->kind==219)return UpdateNativeSourceVector219_41(p);
  if(SourceVisualPlantPair41Kind(d->kind))return UpdateNativeSourceVisualPlantPair41(p);
  if(SourcePumpinerChest41Kind(d->kind))return UpdateNativeSourcePumpinerChest41(p);
  if(d->kind==1296)return UpdateNativeSourceTreasureMine1296_41(p);

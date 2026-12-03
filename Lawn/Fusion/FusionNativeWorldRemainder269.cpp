@@ -1,3 +1,7 @@
+#include "../MessageWidget.h"
+#include "FusionNativePlantDisable363.h"
+#include "FusionNativeDayZombie273.h"
+#include "FusionNativeVector219_41.h"
 #include "FusionNativeAbyssSword300_41.h"
 #include "FusionNativeIFVBlover961_41.h"
 #include "FusionNativeUltimateStar909_41.h"
@@ -478,11 +482,13 @@ bool MoveNativeWorldRemainder269GenericHoming(Projectile* p,float speed)
 #include "FusionSourceCattailLour926World41.inc"
 #include "FusionSourceGoldSquashShadow41.inc"
 #include "FusionSourceBigSword300_41.inc"
+#include "FusionSourceVector219_41.inc"
 bool UpdateNativeWorldRemainder269Aux(Projectile* p)
 {
     if(!IsNativeWorldRemainder269Aux(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorldRemainder269AuxState(p);s->ageTicks=p->mProjectileAge;
     if(s->family==NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41)return UpdateNativeSourceUmbrellaSquash1495Projectile41(p);
     if(s->family==NativeWorldRemainder269Family::MagnetSquashNutVisual5008_41)return UpdateNativeSourceMagnetNutVisual5008_41(p);
+    if(s->family==NativeWorldRemainder269Family::Corner219_41)return true; // Actual empty Mono: no Bullet.Update/renderer/lifetime.
     if(s->family==NativeWorldRemainder269Family::BigSword300_41)return UpdateNativeSourceBigSword300_41(p);
     if(s->family==NativeWorldRemainder269Family::IFVWingman961_41)return UpdateNativeSourceIFVWingman961_41(p);
     if(s->family==NativeWorldRemainder269Family::CattailLourFly41)return UpdateNativeSourceCattailLourFly926_41(p);

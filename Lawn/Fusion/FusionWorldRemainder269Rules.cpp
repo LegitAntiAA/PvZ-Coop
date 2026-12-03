@@ -43,6 +43,17 @@ bool NativeWorldRemainder269AuxStateValid(const NativeWorldRemainder269AuxState&
 {
     if(!s.instanceToken||s.ageTicks<0||s.nextShotAge<0||!std::isfinite(s.targetX)||!std::isfinite(s.targetY)||
        std::abs(s.targetX)>4096||std::abs(s.targetY)>4096||((s.parent.id==0)!=(s.parent.token==0)))return false;
+    if(s.family!=NativeWorldRemainder269Family::Corner219_41&&!SourceCorner219Fresh41(s.corner219_41))return false;
+    if(s.family==NativeWorldRemainder269Family::Corner219_41){
+        if(!SourceCorner219Shape41(s.corner219_41)||s.type||s.parent.id||s.parent.token||s.parentDamage||s.targetX||s.targetY||s.ready||s.impacted)return false;
+        return SourceBigSword300Fresh41(s.bigSword300_41)&&SourceSolarLunar41Fresh(s.solarLunar41)&&!s.nextShotAge&&!s.shots&&!s.sun&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&
+          !s.sourceSniperMeteorite41&&s.sourceMeteoriteFromType41==-1&&SourceIFVWingman961Fresh41(s.ifvWingman961_41)&&SourceCattailLourFly926Fresh41(s.lourFly926_41)&&
+          SourceCannonExplodeSplat41Fresh(s.cannonExplodeSplat41)&&SourceFireOcean41Fresh(s.fireOcean41)&&SourceGoldSquashShadow41Fresh(s.goldSquashShadow41)&&
+          SourceUmbrellaSquash1495ProjectileFresh41(s.umbrellaSquash1495_41)&&SourceMagnetNutVisual5008Fresh41(s.magnetNutVisual5008_41)&&SourceGoldBlackHole141Fresh41(s.goldBlackHole141_41)&&
+          SourceSubMelon41Fresh(s.subMelon41)&&SourceLittleSquash41Fresh(s.littleSquash41)&&SourceLoonNut41Fresh(s.loonNut41)&&SourcePotatoSeed41Fresh(s.potatoSeed41)&&
+          SourceFlyingDragon979Fresh41(s.flyingDragon979_41)&&SourceTentacle960_41Fresh(s.tentacle960_41)&&SourceRadiation41Fresh(s.radiation41)&&SourceWinterCloud41Fresh(s.winterCloud41)&&
+          !s.connectPortal41.ready&&SourceConnectPortal41StateValid(s.connectPortal41)&&!s.squashResidue41.ready&&SourceSquashResidue41Valid(s.squashResidue41)&&SourceLittleCabbage41Fresh(s.littleCabbage41)&&SourcePortalCornHole41Fresh(s.portalCornHole41);
+    }
     if(s.family==NativeWorldRemainder269Family::BigSword300_41){
         if(!SourceBigSword300Valid41(s.bigSword300_41,s.impacted)||!SourceSolarLunar41Fresh(s.solarLunar41)||s.type||s.parentDamage<0||(!s.ready&&(s.impacted||s.targetX||s.targetY||s.bigSword300_41.existTimer||s.bigSword300_41.moveSpeed!=20)))return false;
         return !s.nextShotAge&&!s.shots&&!s.sun&&s.jumpTargets41.empty()&&!s.jumpCursor41&&!s.jumpLive41&&!s.jumpSpeed41&&

@@ -8,6 +8,7 @@
 #include "FusionNativeLantern41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBase41Bridge.h"
+#include "FusionNativePlantDisable363.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeLobber.h"
 #include "FusionNative.h"
@@ -25,6 +26,12 @@
 
 namespace LawnFusion
 {
+bool NativeSourcePlantActiveOrdinary41(const Plant*p)
+{
+ const auto*d=GetNativePlantData(p);
+ return p&&d&&FusionUsesSource41Plant(d->kind)&&p->mApp&&p->mApp->mBoard==p->mBoard&&
+  !p->mDead&&NativeSourceDamage41WorldSupported(p->mBoard)&&!NativeSourcePlantAnimatorStopped36341(p);
+}
 namespace
 {
 bool Scope(const LawnApp* app,const Board* board)

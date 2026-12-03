@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeVector219_41.h"
 #include "Fusion/FusionNativePinkOnion973_41.h"
 #include "Fusion/FusionNativeKelpRemainder41.h"
 #include "Fusion/FusionNextZombie343Rules.h"
@@ -5096,6 +5097,7 @@ void Zombie::UpdateLadder()
 void Zombie::UpdateZombieWalking()
 {
     if(LawnFusion::IsNativeZombie313(this))return; // Source Update/graph already consumed movement once.
+    LawnFusion::NativeSourceCorner219MoveScope41 cornerMove219(this);
     if (LawnFusion::NativeWater268ZombieMovementHeld(this)) return;
     if (LawnFusion::UpdateNativeSourceZombieWalking(this)) return;
     if (ZombieNotWalking())
@@ -5332,6 +5334,7 @@ void Zombie::CheckForZombieStep()
 //0x52AD30
 void Zombie::UpdateZombiePosition()
 {
+    if(LawnFusion::NativeSourceCorner219Moving41(this)){if(!LawnFusion::IsNativeZombie313(this))UpdateZombieWalking();return;} // Vertical source axis must not be pulled back to a stock lane.
     if(LawnFusion::IsNativeZombie313(this))return; // Keep source axis/altitude; no stock lane correction.
     if (mZombieType == ZombieType::ZOMBIE_BUNGEE || mZombieType == ZombieType::ZOMBIE_BOSS || 
         mZombiePhase == ZombiePhase::PHASE_RISING_FROM_GRAVE || mZombieHeight == ZombieHeight::HEIGHT_ZOMBIQUARIUM)
@@ -5938,7 +5941,7 @@ void Zombie::UpdatePlaying()
     if(LawnFusion::IsNativeSpecialZombie269Vehicle(this))
     {
         if(const auto* d=LawnFusion::GetNativeSourceZombieData(this);d&&(d->kind==314||d->kind==313||d->kind==311))LawnFusion::UpdateNativeSpecialZombie269(this);
-        LawnFusion::MoveNativeSpecialZombie269Vehicle(this,LawnFusion::GetNativeSourceZombie269NodePoint);
+        {LawnFusion::NativeSourceCorner219MoveScope41 cornerVehicleMove219(this);LawnFusion::MoveNativeSpecialZombie269Vehicle(this,LawnFusion::GetNativeSourceZombie269NodePoint);}
         LawnFusion::UpdateNativeSpecialZombie269VehicleContacts(this,LawnFusion::GetNativeSourceZombie269NodePoint,
             LawnFusion::GetNativeSpecialZombie269PlantTraits);
         if(mDead)return;

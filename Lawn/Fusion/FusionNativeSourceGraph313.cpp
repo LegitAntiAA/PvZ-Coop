@@ -1,3 +1,4 @@
+#include "FusionNativeVector219_41.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeSourceGraph313.h"
 #include "FusionNativeAnimatorRoot41.h"
@@ -193,7 +194,7 @@ bool Step(Run& r,uint8_t layer)
         const uint8_t outgoing=v.outgoing;
         if(!Write(r.z,layer,phase,end,r.h))return false;r.s->cursors[layer]=end;
         if(blending){FusionSourceGraph313View next;if(!AdvanceFusionSourceGraph313Fade(*g,v,oa,ob,dt,next))return false;r.s->outgoingCursors[layer]=ob;v=next;}
-        if(delta&&!r.h.moveRootDelta(r.z,delta))return false;if(!Refresh(r))return true;
+        if(delta){NativeSourceCorner219MoveScope41 cornerMove(r.z);if(!r.h.moveRootDelta(r.z,delta))return false;}if(!Refresh(r))return true;
         if(blending&&!Markers(r,layer,outgoing,oa,ob,false))return false;if(!Refresh(r))return true;
         if(r.s->revisions[layer]==revision&&!Markers(r,layer,phase,a,end,false))return false;if(!Refresh(r))return true;
         remaining=(std::max)(0.f,remaining-dt);

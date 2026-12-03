@@ -94,7 +94,7 @@ bool UpdateNativeSourcePortalNut945_41(Plant*p){
  if(!IsNativeSourcePortalNut945_41(p))return false;if(!Host(p)||p->mDead||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
  const auto ref=GetNativePlantData(p)->sourcePortalNut945_41.hole;if(ref.id&&!PortalNut945Native41::Hole(PortalNut945Native41::World(key.board),ref)){if(!PortalNut945Native41::End(key))return true;p=PortalNut945Native41::Allocated(key);if(!p)return true;}
  if(!NativeSourcePlantAnimatorStopped36341(p)){if(AdvanceNativeAttributeClock41(p,.01f,[](const NativePlant41Key&){return true;})==NativeAttributeStep41Result::Refused)return true;p=PortalNut945Native41::Allocated(key);if(!p)return true;}
- if(!(key.board->mMainCounter&1)&&!NativeSourcePlantAnimatorStopped36341(p)){if(!PortalNut945Native41::Fixed(key))return true;p=PortalNut945Native41::Allocated(key);if(!p)return true;}
+ if(!(key.board->mMainCounter&1)&&NativeSourcePlantActiveOrdinary41(p)){if(!PortalNut945Native41::Fixed(key))return true;p=PortalNut945Native41::Allocated(key);if(!p)return true;}
  if(!StepNativeSourceWallNutFixed41(p))return true;ReplaceNativeSourceWallNutSprite41(p);auto*d=GetNativePlantData(p);d->idleSeconds+=.01f*d->sourceTowerNutSpeed41;
  (void)AdvanceNativeSourcePlantGraph41(key,*FindSourceWallNut41Profile(945),.01f,false,[](Plant*,FusionSourceGraph313Event,int32_t){return false;});return true;
 }

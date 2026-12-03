@@ -32,6 +32,7 @@ struct NativeDayZombie273State
 };
 // Root supplies one sparse map in NativeContext keyed by actual DataArray UID,
 // with prune/reset/adopt/hash/validation beside sourceZombies. No local actor list.
+bool StartNativeSourceCornerPoleJump219_41(Zombie*);
 NativeDayZombie273State* EditNativeDayZombie273(Zombie*,bool create=false);
 const NativeDayZombie273State* GetNativeDayZombie273(const Zombie*);
 // The host controller owns its live Reanimation, not a copied wire head clock.
