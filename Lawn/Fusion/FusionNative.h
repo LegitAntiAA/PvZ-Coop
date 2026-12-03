@@ -416,7 +416,7 @@ inline bool NativeSourcePlantNegativeHealth41(const NativePlantData& d)
 {return NativeSourcePortalNutNegativeHealth1215_41(d)||(FusionUsesSource41Plant(d.kind)&&d.kind==1346);}
 inline bool NativePlantSourceDamage41Valid(const NativePlantData& data)
 {
-    if((FusionUsesSource41Plant(d.kind)&&d.kind==926)?(d.sourceCattailLourCount926_41<0||d.sourceCattailLourCount926_41>101):d.sourceCattailLourCount926_41!=0)return false;
+    if((FusionUsesSource41Plant(data.kind)&&data.kind==926)?(data.sourceCattailLourCount926_41<0||data.sourceCattailLourCount926_41>101):data.sourceCattailLourCount926_41!=0)return false;
     if(!SourceLittleSquashRef41Valid(data.sourceLittleSquash1202_41)||
        ((!FusionUsesSource41Plant(data.kind)||data.kind!=1202)&&(data.sourceLittleSquash1202_41.id||data.sourceLittleSquash1202_41.token)))return false;
     if(data.sourcePuffPlace41>2||((!FusionUsesSource41Plant(data.kind)||!IsFusionSourcePuffKind(data.kind))&&data.sourcePuffPlace41))return false;
