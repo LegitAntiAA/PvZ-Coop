@@ -417,6 +417,7 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.I32(v.sourceAttributeCount41);
     if(NativeProjectileHasSourceTarget41Fields(v)){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
     io.F32(v.sourceProjectileScale41);
+    if(v.sourceRevision41&&SourceSuperMelonButterPKind41(v.kind))io.I32(v.sourceMelonButterP41);else if(v.sourceMelonButterP41)io.valid=false;
     if(!NativeProjectileSource41FieldsValid(v))io.valid=false;
 }
 

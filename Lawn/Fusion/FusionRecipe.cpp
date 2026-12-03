@@ -176,6 +176,7 @@ const FusionRecipe kRecipes[] =
     {6, 30, 1301}, // Fusion4.1 source acquisition
     {6, 31, 1446}, // Fusion4.1 source acquisition
     {6, 32, 1280}, // Reviewed Fusion4.1 ordinary lobber acquisition
+    {6, 914, 952}, // Fusion4.1 source acquisition
     {6, 977, 990}, // Fusion4.1 source acquisition
     {6, 1020, 1152}, // SmallPuff + IronPea -> IronPuff
     {6, 1030, 1019}, // SmallPuff + DoubleShooer -> DoublePuff
@@ -756,6 +757,7 @@ const FusionRecipe kRecipes[] =
     {938, 11, 5007}, // Fusion4.1: GoldHypnoDoom + DoomShroom -> GoldHypnoDoom_sp
     {944, 1, 974}, // Fusion4.1 source acquisition
     {948, 13, 902}, // Fusion4.1 source acquisition
+    {952, 32, 914}, // Fusion4.1 source acquisition
     {956, 4, 983}, // Fusion4.1 source acquisition
     {957, 11, 981}, // Fusion4.1 source acquisition
     {958, 19, 996}, // Fusion4.1 source acquisition

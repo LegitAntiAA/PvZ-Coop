@@ -8,6 +8,8 @@
 #include "FusionNativeWire.h"
 #include "FusionNativePlacement.h"
 #include "FusionNativeMelonScaredy1500_41.h"
+#include "FusionNativeUltimateMelon914_41.h"
+#include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"
 #include "FusionNativePotMove41.h"
 #include "FusionNativePlantDisable363.h"
@@ -195,12 +197,12 @@ namespace
 {
 Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
     uint16_t kind,int damage,bool enhanced,uint8_t variant=0,bool source41=false,int fromType=-1,const Plant* capturedEmitter=nullptr,float sourceRootScale=.4f,
-    bool copiedCapture=false,uint8_t sourceStatus=0,int sourceCapacity=0,const SourcePultSprite41*sourceSprite=nullptr,int shootingLevel111=0)
+    bool copiedCapture=false,uint8_t sourceStatus=0,int sourceCapacity=0,const SourcePultSprite41*sourceSprite=nullptr,int shootingLevel111=0,int ultimateButterP=0)
 {
     const bool kernel41=source41&&FindGeneratedKernel41(kind);
     const bool generated41=source41&&FindGeneratedLobber41(kind);
     const bool ordinary41=source41&&FusionSource41LobberProjectile(kind);
-    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&kind!=111&&kind!=264&&kind!=265&&kind!=266&&kind!=267&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&(kind!=71||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
+    if(source41&&((!kernel41&&!generated41&&!ordinary41)||(enhanced&&!SourceUltimateMelon914Payload41(kind)&&!(kind>=61&&kind<=64)&&kind!=111&&kind!=264&&kind!=265&&kind!=266&&kind!=267&&kind!=268&&kind!=176&&kind!=59&&!SourceThrowerEmissionSputter41(kind))||(variant&&((kind!=71&&kind!=162)||variant>1))||damage<0||!NativeSourceDamage41WorldSupported(board)||
         row<0||row>=GetNativeFusionRowCount(board)||!std::isfinite(baseline)||!std::isfinite(launch.spawn.x)||!std::isfinite(launch.spawn.y)||
         !std::isfinite(launch.velocityX)||!std::isfinite(launch.velocityY)||!std::isfinite(launch.accelerationY)||(launch.accelerationY<0||(launch.accelerationY==0&&!(kind==59&&(fromType==-1||fromType==1343))))||
         (fromType!=-1&&!FusionFindPlant(fromType))))return nullptr;
@@ -210,7 +212,8 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
     if((!profile&&!kernel41) || board->mProjectiles.mSize>=board->mProjectiles.mMaxSize || !EnsureNativeProjectileVisuals(board,kind))return nullptr;
     auto* p=board->AddProjectile(int(launch.spawn.x-20),int(launch.spawn.y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,kernel41?(FindGeneratedKernel41(kind)->butterCarrier?PROJECTILE_BUTTER:PROJECTILE_KERNEL):profile->nativeType);
     if(!p)return nullptr;
-    NativeProjectileData d;d.kind=kind;d.damage=damage;if(kind==111)d.sourceShootingLevel111_41=shootingLevel111;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
+    NativeProjectileData d;d.kind=kind;d.damage=damage;d.sourceMelonButterP41=ultimateButterP;
+    if(source41&&SourceUltimateMelon914Bullet41(kind))d.sourceProjectileScale41=sourceStatus==9?.8f:.4f;if(kind==111)d.sourceShootingLevel111_41=shootingLevel111;if(sourceSprite)d.sourcePultSprite41=*sourceSprite;d.melonEnhanced=enhanced;d.effectVariant=variant;
     d.sourceCapturedAttack41=copiedCapture;d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;
     if(source41&&(kind==200||kind==137)&&capturedEmitter){const auto*owner=GetNativePlantData(capturedEmitter);if(!owner||owner->kind!=(kind==137?1227:1375)){p->Die();return nullptr;}
         d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}
@@ -219,7 +222,7 @@ Projectile* EmitLobberChild(Board* board,int row,float baseline,const FusionLobb
             d.sourceParentId41=capturedEmitter->mNetId;d.sourceParentToken41=owner->instanceToken;}}
     p->mMotionType=MOTION_LOBBED;
     if(source41&&!PrepareNativeProjectileSource41(d,fromType,8)){p->Die();return nullptr;}
-    if(source41&&(kind==221||kind==111)){d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;}
+    if(source41&&(kind==221||kind==111||SourceUltimateMelon914Bullet41(kind))){d.sourceBulletStatus41=sourceStatus;d.sourcePierceMaxHits41=sourceCapacity;}
     if(copiedCapture)d.sourceCapturedAttack41=true;
     if(capturedEmitter)(void)MarkNativeSourceCapturedAttack41(d,capturedEmitter);
     if(!AttachNativeProjectile(board,p,d)){p->Die();return nullptr;}
@@ -266,6 +269,12 @@ float NativeSourceLobberShadowY41(Board*b,float x,int row)
  const float py=float(GetNativeFusionPixelsY(b));float y=float(b->GridToPixelY(0,0)+50+row*(b->StageHasRoof()||GetNativeFusionRowCount(b)==6?85:100));
  const float sx=(x-float(b->GetCellCenterX(0,0)))/float(kFusionBasePixelsX)-4.8f;if(b->StageHasRoof()&&sx<=1.5f)y-=(sx*.22f-.33f)*py;return y;
 }
+Projectile* EmitNativeSourceUltimateMelon914Projectile41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,
+ uint16_t kind,int raw,int report,bool enhanced,uint8_t status,int butterP,const Plant*owner)
+{
+ if(!SourceUltimateMelon914Payload41(kind)&&!(kind>=61&&kind<=64))return nullptr;
+ return EmitLobberChild(b,row,baseline,launch,kind,raw,enhanced,0,true,report,owner,.4f,true,status,0,nullptr,0,butterP);
+}
 Projectile* EmitNativeSourceSpringMelon111_41(Board*b,int row,float baseline,const FusionLobberLaunch&launch,int raw,int report,uint8_t status,int level,bool enhanced,const Plant*owner,bool copied)
 {
  if(status!=0&&status!=7)return nullptr;
@@ -285,6 +294,7 @@ Projectile* EmitNativeSourceWinterMelon176_41(Board*b,int row,float baseline,con
 #include "FusionSourceThrower8_41.inc"
 #include "FusionSourceSetBulletChild41.inc"
 #include "FusionSourceMelonScaredy1500_41.inc"
+#include "FusionSourceUltimateMelon914_41.inc"
 #include "FusionSourcePeaPult41.inc"
 #include "FusionSourceDoomCorn1411.inc"
 Projectile* EmitNativeSource41KernelChild(Board* board,int row,float baseline,const FusionLobberLaunch& launch,
@@ -544,6 +554,7 @@ bool FireNativeThreeMelon41(Plant* parent)
 bool FireNativeLobberProjectile(Plant* plant)
 {
     if(IsNativeSourcePeaPult41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourcePeaPult41(plant,false,q);return true;}
+    if(IsNativeSourceUltimateMelon914_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceUltimateMelon914_41(plant,false,q);return true;}
     if(IsNativeSourceMelonScaredy1500_41(plant)){Projectile*q=nullptr;(void)InvokeNativeSourceMelonScaredy1500_41(plant,false,q);return true;}
     if (!IsNativeLobber(plant)) return false;
     if(SourceThrower8_41(plant)){(void)ShootNativeSourceThrower8_41(plant);return true;}
@@ -662,8 +673,8 @@ bool FireNativeLobberProjectile(Plant* plant)
         born->melonEnhanced=!profile->alternate&&GetNativeSourceMelonSputter41(plant);
         if(plantKind==1126){
             // UniqueEffect627060 captures live butterP (2 or4 from actual Pot)
-            // in the existing child chance projection; no Source/legacy alias.
-            born->effectVariant=GetNativeDefenderCornDenominator(plant,4)==2?1:0;
+            // in the canonical Bullet_superMelon.p field; Classic keeps its old branch.
+            born->sourceMelonButterP41=current->sourceButterP41;
             if(RandRangeInt(0,99)<42)plant->mLaunchCounter=10;
         }
         bullet=*born;

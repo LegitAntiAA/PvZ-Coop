@@ -608,12 +608,21 @@ inline bool NativeProjectileMetadataValidCore(const NativeProjectileData& data,
     if(data.sourceRevision41&&data.kind==9)
         return data.damage>=0&&type==PROJECTILE_PUFF&&SourcePuff41PhaseValid(data.sourceMovingWay41,motion==MOTION_STRAIGHT,motion==MOTION_PUFF,!data.specialType)&&
             !data.sunOnHit&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&!data.melonEnhanced&&!data.effectVariant&&!data.isZombieBullet&&!data.hitLatched&&!data.umbrellaed&&!data.goldAttracted;
+    if(data.sourceRevision41&&SourceUltimateMelon914Payload41(data.kind)){
+        const auto*profile=FindFusionSource41LobberProjectileProfile(data.kind);
+        return profile&&NativeProjectileSource41FieldsValid(data)&&data.sourceMovingWay41==8&&data.damage>=0&&
+            type==profile->nativeType&&motion==MOTION_LOBBED&&data.sourceCapturedAttack41&&
+            SourceCapturedAttack41Report(data.sourceFromType41,data.kind,0,0)&&
+            !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
+            (data.kind==162?data.effectVariant<=1:!data.effectVariant)&&!data.isZombieBullet&&!data.sourceShootByZombie41&&
+            !data.hitLatched&&!data.goldAttracted&&!data.sourceParentId41&&!data.sourceParentToken41;
+    }
     if(data.sourceRevision41&&FindGeneratedLobber41(data.kind))
     {
         const auto* p=FindFusionSource41LobberProjectileProfile(data.kind);const auto* g=FindGeneratedLobber41(data.kind);
         return p&&data.sourceMovingWay41==8&&data.damage>=0&&type==p->nativeType&&motion==MOTION_LOBBED&&
             !data.sunOnHit&&!data.specialType&&!data.fireState&&!data.lastTorchId&&!data.lastTorchToken&&
-            (!data.melonEnhanced||g->splashMode!=255||data.kind==174||data.kind==223)&&((data.kind==71||data.kind==157)?data.effectVariant<=1:!data.effectVariant)&&!data.isZombieBullet&&!data.hitLatched&&
+            (!data.melonEnhanced||g->splashMode!=255||data.kind==174||data.kind==223||(data.sourceCapturedAttack41&&data.kind>=61&&data.kind<=64))&&(data.kind==157?data.effectVariant<=1:!data.effectVariant)&&!data.isZombieBullet&&!data.hitLatched&&
             !data.goldAttracted;
     }
     if(data.sourceRevision41&&FindGeneratedKernel41(data.kind))

@@ -8,6 +8,7 @@ struct SourceThrowerChild41Ref {
  Projectile* Get()const{if(!Same())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);
   return p&&!p->mDead&&p->mNetId==net&&d&&d->kind==kind&&d->sourceRevision41?p:nullptr;}
 };
+void UltimateMelon914Unique41(Plant*,Projectile*);
 bool Thrower41PublicOwner(Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&Host(p)&&!p->mDead&&p->mIsOnBoard&&FusionUsesSource41Plant(d->kind)&&FindSourceThrowerEmission41(d->kind)&&Winter957World(p->mBoard);}
 bool SourceThrower8_41(const Plant*p)
@@ -108,19 +109,24 @@ Projectile* Thrower41One(Plant*p,int row,float dx,bool alternate,uint8_t status,
   if(!std::isfinite(extra)||extra<0||double(extra)>(std::numeric_limits<int>::max)()-damage)return nullptr;damage+=int(extra);}
  const bool enhanced=!alternate&&profile->melonPot&&GetNativeDefenderPotKind(p)==1125;
  const int capacity=kind==200?(std::clamp)(p->mBoard->mSunMoney/200+1,2,6):kind==260?1:0;
- const uint8_t variant=d->kind==1126&&GetNativeDefenderCornDenominator(p,4)==2?1:0;
+ const uint8_t variant=0; // Source71 stores its actual p separately from appearance variants.
  if(waterCharged){--GetNativePlantData(p)->sourceAttributeCount41;AddNativeSourceStarMissionCount41(p->mBoard,65);} // Actual WaterAloes.GetBulletType.
  auto*q=EmitLobberChild(p->mBoard,row,baseline,launch,kind,damage,enhanced,variant,true,d->kind,p,.4f,false,status,capacity);
  if(!q)return nullptr;
  const SourceThrowerChild41Ref child(q);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
  if(relayUid)GetNativeContext(p->mBoard)->lobberPlantTargets[p->mBoard->mProjectiles.DataArrayGetID(q)]=relayUid;
  if(alternate&&d->kind==1363)GetNativePlantData(p)->batchBagCount=0; // Actual GetBulletType2 hides its butter object.
+ if(SourceUltimateMelon914Kind41(d->kind)){
+  (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline,*profile,enhanced);p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();
+  q=child.Get();if(q)UltimateMelon914Unique41(p,q);p=ResolveNativeAttributePlant41(key);
+  if(p)LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);return child.Get();
+ }
  LawnNet::NetPlaySourceSound284(p->mApp,uint16_t(RandRangeInt(3,4)),.5f,1.f);
  (void)Thrower8PumpkinMelon41(p,row,mx,my,baseline,*profile,enhanced);
  p=ResolveNativeAttributePlant41(key);if(!p)return child.Get();d=GetNativePlantData(p);
  if(d->kind==1196){auto*live=GetNativePlantData(p);SourceAttributeClock41 next;
   if(TryAssignSourceAttributeCountdown41(live->sourceAttribute41,1,next))live->sourceAttribute41=next;live->sourceMelonFumeTimer41=0;}
- if(d->kind==1126&&RandRangeInt(0,99)<42)p->mLaunchCounter=10; // Its current native countdown receiver, not DamageOnly's neutral F32.
+ if(d->kind==1126){GetNativeProjectileData(q)->sourceMelonButterP41=d->sourceButterP41;if(RandRangeInt(0,99)<42)p->mLaunchCounter=10;} // Its current native countdown receiver, not DamageOnly's neutral F32.
  return child.Get();
 }
 Projectile* Thrower8One41(Plant*p,int row,float dx,bool alternate,uint8_t status)

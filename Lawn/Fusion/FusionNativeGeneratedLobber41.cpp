@@ -1,5 +1,7 @@
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativePeaPult41.h"
+#include "FusionNativeUltimateMelon914_41.h"
+#include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionNativeFireOcean41.h"
 #include "FusionNativeKinematics41.h"
 #include "FusionNativeSourceLifecycle313.h"
@@ -58,6 +60,7 @@ namespace {
 bool WideLobber41Kind(uint16_t k){switch(k){case 56:case 57:case 70:case 74:case 75:case 76:case 77:case 78:case 79:case 81:case 82:return true;default:return false;}}
 bool EnsureWideLobberEffects41(Board* b,uint16_t k)
 {
+ if(SourceUltimateMelon914Payload41(k))return PrepareGeneratedLobber41Sounds(k,[&](uint16_t sound){return LawnNet::NetSourceSound284Ready(b->mApp,sound);})&&EnsureNativeLobberEffect41(b,(k==72||k==252)?58:57);
  if(k==111)return LawnNet::NetSourceSound284Ready(b->mApp,40)&&LawnNet::NetSourceSound284Ready(b->mApp,59)&&LawnNet::NetSourceSound284Ready(b->mApp,60);
  if(k==137)return EnsureNativeSourceEffect269(b,24)&&EnsureNativeLobberEffect41(b,0);
  if(k==120)return EnsureNativeWorldRemainder269Assets(b,NativeWorldRemainder269Family::PortalCornBlackHole41,0);
@@ -209,7 +212,7 @@ struct LobberOps41 {
  void Effect(uint16_t source)
  {
   if(!Same()||!ready)return;
-  const auto* z=Z(true);const int effectRow=hasTarget&&kind!=52?(z?z->mRow:targetRow):row;
+  const auto* z=Z(true);const int effectRow=hasTarget&&kind!=52&&kind!=72&&kind!=252&&kind!=159?(z?z->mRow:targetRow):row;
   SpawnWideLobberEffect41(board,source,x,y+(kind==86?.3f*float(GetNativeFusionPixelsY(board)):0),
    Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,effectRow,1),true);
  }
@@ -338,7 +341,7 @@ struct LobberOps41 {
  void SuperMelonChildren()
  {
   auto*p=P();if(!p||!Playing())return;
-  const int chance=GetNativeProjectileData(p)->effectVariant?2:4;
+  const int chance=GetNativeProjectileData(p)->sourceMelonButterP41;
   const float baseY=p->mPosY+20,gravity=p->mAccZ,vx=p->mVelX,vz=p->mVelZ;
   const int outputRow=targetRow;
   FusionLobberLaunch a;a.spawn={x,y-.3*GetNativeFusionPixelsY(board)};a.accelerationY=gravity;
@@ -346,7 +349,7 @@ struct LobberOps41 {
   auto*first=EmitNativeSource41LobberChild(board,outputRow,baseY,a,70,80,report);
   if(first)GetNativeProjectileData(first)->melonEnhanced=enhanced;
   if(!Playing())return;
-  const bool butter=Sexy::Rand(chance)==0;
+  const bool butter=chance<=0||Sexy::Rand(chance)==0;
   a.velocityX=vx*.3f;a.velocityY=-std::abs(vz)*.3f;
   auto*second=EmitNativeSource41LobberChild(board,outputRow,baseY,a,butter?67:66,butter?160:140,report);
   if(second)GetNativeProjectileData(second)->melonEnhanced=enhanced;
@@ -400,6 +403,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceLobber8Leaf41.inc"
 #include "FusionSourcePeaCabbage266Receiver41.inc"
 #include "FusionSourceSpringMelon111_41.inc"
+#include "FusionSourceUltimateMelon914Projectiles41.inc"
 bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 {
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
@@ -407,6 +411,7 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
 
  const auto* data=GetNativeProjectileData(p);
  if(!data||!data->sourceRevision41||!FindGeneratedLobber41(data->kind))return false;
+ if(SourceUltimateMelon914Payload41(data->kind))return Ultimate914Impact41(p,z);
  if(data->kind==111)return Spring111Impact41(p,z);
  if(data->kind==137&&!z)return ApplyNativeSourceLotusRecover137Land41(p);
  if(data->kind==266)return PeaCabbage266Impact41(p,z);
@@ -441,7 +446,7 @@ bool NativeGeneratedLobber41Contact(Projectile* p)
  if(GetNativeProjectileData(p)->kind==176)return Winter176Contact41(p);
  if(Lobber8Leaf41Kind(GetNativeProjectileData(p)->kind))return Lobber8Leaf41Contact(p);
  const auto* data=GetNativeProjectileData(p);GeneratedKernel41Rect rect{};
- const float headScale=(data->kind==265||data->kind==267)?(std::max)(data->sourcePultSprite41.x,data->sourcePultSprite41.y):1.f;
+ const float headScale=SourceUltimateMelon914Bullet41(data->kind)?data->sourceProjectileScale41/(data->kind==159?.3f:.4f):(data->kind==265||data->kind==267)?(std::max)(data->sourcePultSprite41.x,data->sourcePultSprite41.y):1.f;
  if(!TryGeneratedLobber41Rect(data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,kFusionLobberPixelsX,GetNativeFusionPixelsY(p->mBoard),rect,headScale))return true;
  const uint32_t uid=p->mBoard->mProjectiles.DataArrayGetID(p);auto* c=GetNativeContext(p->mBoard);
  std::vector<std::pair<float,Ref41>> targets;Zombie* z=nullptr;

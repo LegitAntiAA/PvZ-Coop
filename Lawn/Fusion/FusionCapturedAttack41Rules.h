@@ -1,6 +1,7 @@
 #pragma once
 #include "FusionSourceCabbageCaltrop1417_41Rules.h"
 #include "FusionSourceSetBulletChild41Rules.h"
+#include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionSourceShooterGroup41Rules.h"
 #include "FusionCatalog.h"
 #include "FusionSourceSpruce41Rules.h"
@@ -34,6 +35,8 @@ inline bool SourceCapturedAttack41Payload(uint16_t k)
 }
 inline bool SourceCapturedAttack41Origin(int from,uint16_t k)
 {
+    if(SourceUltimateMelon914Origin41(from,k)&&FusionUsesSource41Plant(uint16_t(from)))return true;
+    if(from==1417&&FusionUsesSource41Plant(1417)&&((k>=61&&k<=64)||SourceUltimateMelon914Payload41(k)))return true;
     if(from<0||!FusionUsesSource41Plant(uint16_t(from))||!SourceCapturedAttack41Payload(k))return false;
     if(SourceCactus4ProjectileOrigin41(from,k))return true;
     if(from==915&&k==85)return true;

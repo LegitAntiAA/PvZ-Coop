@@ -17,6 +17,9 @@ struct GeneratedLobber41Profile
     bool pierces,sunRotation;
 };
 inline constexpr GeneratedLobber41Profile generatedLobber41Profiles[]={
+    {72,58,58,4,2,false,false},{252,58,58,4,2,false,false},
+    {159,57,57,4,255,false,false},{160,65535,65535,4,255,false,false},
+    {161,57,57,4,255,false,false},{162,57,57,4,255,true,true},{163,57,57,4,255,false,false},
     {111,105,105,6,5,false,false},
     {137,0,24,4,255,false,false},
     {264,55,55,1,0,false,false},
@@ -126,12 +129,16 @@ inline bool GeneratedLobber41SplashTarget(int status,int rowDelta,bool controlle
 // Bullet_melon.cctor allocates BOTH Physics2D query and target arrays at50.
 inline constexpr int kGeneratedLobber41OverlapCapacity=50;
 inline int GeneratedLobber41InitialLimit(uint16_t kind,int wallet)
-{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63||kind==56||kind==57||kind==157?3:kind==70?2:1;}
+{return kind==53?(std::clamp)(wallet/200+1,2,6):kind==63||kind==56||kind==57||kind==157||kind==162?3:kind==70?2:1;}
 inline bool TryGeneratedLobber41AfterCallback(int prior,int currentCapacity,bool& retire)
 {if(prior<0||currentCapacity<1)return false;retire=int64_t(prior)+1>=currentCapacity;return true;}
 template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready ready)
 {
  if(!FindGeneratedLobber41(kind))return false;
+ if(kind==160)return ready(98)&&ready(99);
+ if(kind==161)return ready(100);
+ if(kind==72||kind==252)return ready(40)&&ready(104)&&ready(105);
+ if(kind==159||kind==162||kind==163){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
  if(kind==120)return ready(95)&&ready(100)&&ready(40);
  if(kind==186||kind==196||kind==197||kind==203)return ready(74)&&ready(75);
  if(kind==211){for(unsigned id:{0U,1U,2U,12U,13U,14U,15U})if(!ready(uint16_t(id)))return false;return true;}
@@ -143,9 +150,16 @@ template<class Ready> bool PrepareGeneratedLobber41Sounds(uint16_t kind,Ready re
  if(kind==63)return ready(0)&&ready(1)&&ready(2);
  return ready(104)&&ready(105);
 }
-struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;};
+struct GeneratedLobber41Shape {uint16_t kind;float scale,width,height,offsetX,offsetY;const char* prefab;float circleRadius=0;float rootX=0,rootY=0;const char*rotatingNode="Sprite";};
 inline constexpr GeneratedLobber41Shape generatedLobber41Shapes[]={
-    {111,.54f,1.5247226f,1.2702997f,.023409933f,-.0037617683f,"Resources/bullet/prefabs/Bullet_springMelon.prefab"},
+    {72,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_ultimateMelon.prefab"},
+    {252,.4f,2.2239718f,1.7006075f,-.003484249f,-.07547948f,"Resources/bullet/prefabs/Bullet_ultimateMelon1.prefab",0,0,0,"sprite"},
+    {159,.3f,1,1,0,0,"Resources/bullet/prefabs/Bullet_ultimatePuff.prefab",0,.424f,.981f},
+    {160,.3f,1,1,0,0,"Resources/bullet/prefabs/Bullet_corn_ulti.prefab",0,2.116f,1.017f},
+    {161,.3f,1,1,0,0,"Resources/bullet/prefabs/Bullet_butter_ulti.prefab",0,1.682f,0.963f},
+    {162,.3f,1,1,0,0,"Resources/bullet/prefabs/Bullet_cabbage_ulti.prefab",0,1.311f,0.974f},
+    {163,.3f,1,1,0,0,"Resources/bullet/prefabs/Bullet_melon_ulti.prefab",0,0.94f,0.966f},
+    {111,.54f,1.5247226f,1.2702997f,.023409933f,-.0037617683f,"Resources/bullet/prefabs/Bullet_springMelon.prefab",0,1.064f,1.115f,"Sprites"},
     {137,1.f,.4067508f,.3553408f,-.011647761f,.0046491474f,"Resources/bullet/prefabs/Bullet_iceBlock_recover.prefab"},
     {265,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaMelonHead.prefab",.32f},
     {267,1.f,.64f,.64f,0,0,"Resources/bullet/prefabs/Bullet_peaCabbageHead.prefab",.32f},
@@ -220,7 +234,7 @@ inline bool TryGeneratedLobber41NativeBounce(int priorHits,float& vx,float& nati
 inline float GeneratedLobber41RotationStep(uint16_t kind,int boardTick,float vx,unsigned sourceWay)
 {
  if(boardTick<0||boardTick%2)return 0;
- if(kind==264||kind==265||kind==266||kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
+ if(kind==161||kind==163||kind==264||kind==265||kind==266||kind==186||kind==196||kind==197||kind==203)return 0; // Actual plain Bullet inheritance; no cabbage RotateUpdate.
  if(const auto* p=FindGeneratedLobber41(kind);p&&p->sunRotation)return -500.f*.02f*float(3.14159265358979323846/180.);
  return GeneratedKernel41RotationStep(boardTick,vx,sourceWay);
 }

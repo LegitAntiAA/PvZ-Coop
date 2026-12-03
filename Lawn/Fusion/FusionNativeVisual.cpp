@@ -13,6 +13,8 @@
 #include "FusionNativeLotusAloes1227_41.h"
 #include "FusionNativePeaPult41.h"
 #include "FusionNativeMelonScaredy1500_41.h"
+#include "FusionNativeUltimateMelon914_41.h"
+#include "FusionSourceUltimateMelon914_41Rules.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeTemporalWallNut41.h"
 #include "FusionNativeWallNut41.h"
@@ -382,6 +384,8 @@ PlantPackage{1496,"plant-source41-1496","portrait-source41-1496"},
 PlantPackage{1401,"plant-source41-1401","portrait-source41-1401"},
 PlantPackage{211,"plant-source41-211","portrait-source41-211"},
 PlantPackage{1250,"plant-source41-1250","portrait-source41-1250",true},
+PlantPackage{914,"plant-source41-914","portrait-source41-914"},
+PlantPackage{952,"plant-source41-952","portrait-source41-952"},
 PlantPackage{1215,"plant-source41-1215","portrait-source41-1215",true},
 PlantPackage{983,"plant-source41-983","portrait-source41-983"},
 PlantPackage{1262,"plant-source41-1262","portrait-source41-1262",true},
@@ -803,7 +807,6 @@ PlantPackage{1123,"plant-source41-1123","portrait-source41-1123"},
 PlantPackage{1132,"plant-source41-1132","portrait-source41-1132"},
 PlantPackage{1139,"plant-source41-1139","portrait-source41-1139",false},
 PlantPackage{1142,"plant-source41-1142","portrait-source41-1142",false},
-PlantPackage{914,"batch-914","portrait-batch-914"},
 PlantPackage{1013,"plant-source41-1013","portrait-source41-1013",true},
 PlantPackage{903,"plant-source41-903","portrait-source41-903",true},
 PlantPackage{921,"plant-source41-921","portrait-source41-921",true},
@@ -1054,6 +1057,13 @@ ProjectilePackage{224,"projectile-source41-224","idle",0.0f},
 ProjectilePackage{184,"projectile-source41-184","Solar",0.0f},
 ProjectilePackage{178,"projectile-source41-178","idle",0.0f},
 ProjectilePackage{179,"projectile-source41-179","idle",0.0f},
+ProjectilePackage{72,"projectile-source41-72","idle",0.0f},
+ProjectilePackage{252,"projectile-source41-252","idle",0.0f},
+ProjectilePackage{159,"projectile-source41-159","idle",0.0f},
+ProjectilePackage{160,"projectile-source41-160","idle",0.0f},
+ProjectilePackage{161,"projectile-source41-161","idle",0.0f},
+ProjectilePackage{162,"projectile-source41-162","idle",0.0f},
+ProjectilePackage{163,"projectile-source41-163","idle",0.0f},
 ProjectilePackage{111,"projectile-source41-111","springMelon_idle",0.0f},
 ProjectilePackage{146,"projectile-source41-146","idle",0.0f},
 ProjectilePackage{209,"projectile-source41-209","idle",0.0f},
@@ -1151,7 +1161,6 @@ ProjectilePackage{41,"projectile-source41-41","idle",0.0f},
 ProjectilePackage{65,"projectile-batch-65","idle",0.0f},
 ProjectilePackage{68,"projectile-batch-68","idle",0.0f},
 ProjectilePackage{69,"projectile-batch-69","idle",0.0f},
-ProjectilePackage{72,"projectile-batch-72","idle",0.0f},
 ProjectilePackage{73,"projectile-batch-73","idle",0.0f},
 ProjectilePackage{77,"projectile-source41-77","idle",0.0f},
 ProjectilePackage{79,"projectile-source41-79","idle",0.0f},
@@ -1939,6 +1948,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     if (package.kind == 90)
         visual->options.spriteReplacements.push_back({"",source.at("extraSpriteGuids").at("Resources/bullet/bulletspirtes/IronPeaBullet.asset").get<std::string>(),1.0f,1.0f,1.0f,false});
     visual->state = package.state;
+    if(SourceUltimateMelon914Payload41(package.kind))visual->options.nodeWorldPositions.push_back({"",0,0}); // Real SetBullet overwrites prefab root position.
     if(package.kind==111){visual->state="springMelon_idle";visual->options.nodeWorldPositions.push_back({"",0,0});} // SetBullet overwrites the prefab root world position.
     if(!visual->animation.IsStatic()&&visual->animation.GetStateSpeed(package.state)<=0)
         throw std::runtime_error("native Fusion projectile is missing its required source state");
@@ -1999,12 +2009,12 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     {
         const auto& root=source.at("nodes").at(source.at("root").get<int>());const auto& boxes=source.at("colliders");
         if(source.at("sourcePrefab")!=shape->prefab||(package.kind!=111&&!visual->animation.IsStatic())||boxes.size()!=1||
-           std::abs(root.at("position").at("x").get<double>()-(package.kind==111?1.064:0.))>1e-6||std::abs(root.at("position").at("y").get<double>()-(package.kind==111?1.115:0.))>1e-6||root.at("position").at("z")!=0||
+           std::abs(root.at("position").at("x").get<double>()-shape->rootX)>1e-6||std::abs(root.at("position").at("y").get<double>()-shape->rootY)>1e-6||root.at("position").at("z")!=0||
            root.at("rotation").at("x")!=0||root.at("rotation").at("y")!=0||root.at("rotation").at("z")!=0||root.at("rotation").at("w")!=1||
            std::abs(root.at("scale").at("x").get<double>()-shape->scale)>1e-7||std::abs(root.at("scale").at("y").get<double>()-shape->scale)>1e-7||
            std::abs(boxes[0].at("offset").at("x").get<double>()-shape->offsetX)>1e-7||std::abs(boxes[0].at("offset").at("y").get<double>()-shape->offsetY)>1e-7||
            std::abs(boxes[0].at("size").at("x").get<double>()-shape->width)>1e-7||std::abs(boxes[0].at("size").at("y").get<double>()-shape->height)>1e-7||
-           source.at("nodes").at(1).at("path")!=(package.kind==111?"Sprites":"Sprite"))throw std::runtime_error("source4.1 Lobber exact root/box/rotating child differs");
+           source.at("nodes").at(1).at("path")!=shape->rotatingNode)throw std::runtime_error("source4.1 Lobber exact root/box/rotating child differs");
     }
     if(const auto* kernel=FindGeneratedKernel41(package.kind))
     {
@@ -2630,7 +2640,8 @@ bool NativeVisuals::SourceProjectileBox41(const Projectile* p,FusionAnimationBox
  const auto*d=GetNativeProjectileData(p);if(!mImpl||!p||p->mDead||!d||!d->sourceRevision41)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto&v=*found->second;auto ids=v.animation.RootBoxColliderIds303();const auto id=v.sourceBox41?v.sourceBox41:ids.size()==1?ids[0]:0;if(!id)return false;auto options=v.options;
- options.nodeRotations.push_back({d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});
+ if(SourceUltimateMelon914Bullet41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/(d->kind==159?.3f:.4f);
+ options.nodeRotations.push_back({FindGeneratedLobber41Shape(d->kind)?FindGeneratedLobber41Shape(d->kind)->rotatingNode:d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});
  const bool okay=v.animation.TryGetBoxCollider303(id,out,v.state,p->mProjectileAge*.01f,nullptr,-1,1,&options);
  if(okay&&(d->kind==182||NativeSourceHamburger243ProjectileTuple41(*d)&&d->kind==28)&&d->sourceMovingWay41==15)out.enabled=false;return okay;
 }
@@ -2642,8 +2653,9 @@ bool NativeVisuals::GetSourceProjectileNodePoint(const Projectile* p,const char*
  const auto* d=GetNativeProjectileData(p);if(!mImpl||!d||!EmbeddedProjectileModelKey(d->kind)||!node||p->mDead)return false;
  const auto found=mImpl->projectiles.find(d->kind);if(found==mImpl->projectiles.end())return false;
  const auto& visual=*found->second;auto options=visual.options;
+ if(d->sourceRevision41&&SourceUltimateMelon914Bullet41(d->kind))options.rootScaleMultiplier=d->sourceProjectileScale41/(d->kind==159?.3f:.4f);
  options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(p->mBoard))};
- options.nodeRotations.push_back({d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});float sx=0,sy=0;
+ options.nodeRotations.push_back({FindGeneratedLobber41Shape(d->kind)?FindGeneratedLobber41Shape(d->kind)->rotatingNode:d->kind==256?"Sprite":"",NativeSourceHamburger243ProjectileTuple41(*d)&&(d->kind==55||SourceHamburger243MelonPayload41(d->kind))?0.f:p->mRotation,true});float sx=0,sy=0;
  if(!visual.animation.TryGetNodeOffset(node,sx,sy,visual.state,0,nullptr,-1,1,&options))return false;
  const auto& basis=options.boardBasis;x=p->mPosX+20+basis[0]*sx+basis[2]*sy;
  y=p->mPosY+p->mPosZ+20+basis[1]*sx+basis[3]*sy;return std::isfinite(x)&&std::isfinite(y);
@@ -3849,6 +3861,13 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         out.options.nodeActivityOverrides.push_back({"Body/PeaHead",!data->sourcePeaPult41.headThrown});
     }
+    if(IsNativeSourceUltimateMelon914_41(plant)&&data->sourceAttack41.timeline.ready){
+        SourceAttackTimelinePose41 phase;if(!GetNativeSourceUltimateMelon914Pose41(plant,phase))return false;
+        out.options.baseBlend.reset();
+        if(data->kind==914){out.baseState="idle";out.baseSeconds=data->idleSeconds/data->animationSpeed;out.actionState=phase.state;out.actionSeconds=phase.state?phase.seconds:-1;}
+        else {out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;
+            if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};}
+    }
     if(IsNativeSourceMelonScaredy1500_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceMelonScaredy1500Pose41(plant,phase))return false;
         out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
@@ -4355,6 +4374,7 @@ bool NativeVisuals::SourceProjectileRect41(const Projectile* p,Sexy::Rect& out) 
     const float elapsed=data->kind==8?p->mProjectileAge*.01f:
         p->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846);
     auto queryOptions=visual.options;
+    if(data->sourceRevision41&&SourceUltimateMelon914Bullet41(data->kind))queryOptions.rootScaleMultiplier=data->sourceProjectileScale41/(data->kind==159?.3f:.4f);
     if(data->sourceRevision41&&data->kind==176){queryOptions.rootScaleMultiplier=data->sourceProjectileScale41/.4f;queryOptions.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}
     FusionAnimationBoxCollider303 box;
     if(!visual.animation.TryGetBoxCollider303(visual.sourceBox41,box,visual.state,elapsed,nullptr,-1,1,&queryOptions)||
@@ -4424,6 +4444,7 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     const float elapsed = NativeSourceHamburger243ProjectileTuple41(*data)?projectile->mProjectileAge*.01f:source41Clock?projectile->mRotation*SourceProjectileAnimationDuration41(data->kind)/float(2*3.14159265358979323846):
         data->kind==8?(data->specialType==16?0.f:projectile->mProjectileAge*.01f):data->kind == 12 || data->kind == 4 || data->kind == 5 || data->kind == 6 || data->kind == 20 || data->kind == 35 || data->kind == 87 ? projectile->mProjectileAge*.01f : visual.radiansPerSecond == 0.0f ? 0.0f : projectile->mRotation/visual.radiansPerSecond;
     auto options = visual.options;
+    if(data->sourceRevision41&&SourceUltimateMelon914Bullet41(data->kind))options.rootScaleMultiplier=data->sourceProjectileScale41/(data->kind==159?.3f:.4f);
     if(data->sourceRevision41&&data->kind==176){options.rootScaleMultiplier=data->sourceProjectileScale41/.4f;options.nodeActivityOverrides.push_back({"Sprite/Bullet_BlackHole_gold",false});}
     if(data->kind==127)
     {options.useBoardBasis=true;options.boardBasis={kFieldPixelsX,0,0,-float(GetNativeFusionPixelsY(projectile->mBoard))};}
@@ -4452,7 +4473,8 @@ bool NativeVisuals::DrawProjectile(Sexy::Graphics* graphics, Projectile* project
     if(data->sourceRevision41&&(data->kind==265||data->kind==267))options.nodeLocalScales.push_back({"",{data->sourcePultSprite41.x,data->sourcePultSprite41.y,1.f}});
     if(data->sourceRevision41&&data->kind==268){options.nodeLocalScales.push_back({"Sprite",{data->sourcePultSprite41.x,data->sourcePultSprite41.y,1.f}});options.nodeRotations.push_back({"Sprite",data->sourcePultSprite41.angle+projectile->mRotation,true});}
     else if(data->sourceRevision41&&data->kind==111)options.nodeRotations.push_back({"Sprites",projectile->mRotation,true});
-    else if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)||(data->sourceRevision41&&FindGeneratedLobber41(data->kind))) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
+    else if(data->sourceRevision41&&FindGeneratedLobber41Shape(data->kind))options.nodeRotations.push_back({FindGeneratedLobber41Shape(data->kind)->rotatingNode,projectile->mRotation});
+    else if ((lobber && lobber->sourceRotation)||FindGeneratedKernel41(data->kind)) options.nodeRotations.push_back({"Sprite", projectile->mRotation});
     if(IsNativeCannon268Projectile(projectile))
     {
         options.nodeRotations.push_back({"Sprite",projectile->mRotation,true});

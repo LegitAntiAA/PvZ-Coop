@@ -1,4 +1,4 @@
-﻿#include "FusionNativeProjectileBuff369.h"
+#include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativeProducer.h"
 #include "FusionNativeDefender.h"
@@ -164,7 +164,7 @@ void Endo(Plant* p)
 bool ApplyNativeSourceStarUp41(Plant*p)
 {
  if(!Host(p))return false;auto*d=GetNativePlantData(p);if(!FusionUsesSource41Plant(d->kind)||d->sourceStarUp41)return false;
- if(d->kind==901){d->sourceStarUp41=true;return true;} // Actual OnStarUp3EE010 RETtrue; no254 counter/health side effects.
+ if(d->kind==901||SourceUltimateMelon914Kind41(d->kind)){d->sourceStarUp41=true;return true;} // Actual OnStarUp3EE010 RETtrue; no254 counter/health side effects.
  if(d->kind!=254)return false;
  d->sourceAttributeCount41=0;p->mPlantHealth=(std::min)(p->mPlantHealth,p->mPlantMaxHealth);d->sourceStarUp41=true;return true;
 }
