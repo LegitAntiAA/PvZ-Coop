@@ -102,7 +102,9 @@ bool InitializeNativeSourcePrism34_41(Plant*p){using namespace Prism34Native41;
 }
 bool UpdateNativeSourcePrism34_41(Plant*p){using namespace Prism34Native41;
  if(!IsNativeSourcePrism34_41(p))return false;if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
- World w(p);if(!w.Same())return true;if(!NativePlantDisabled363(p)&&!p->mIsAsleep){
+ World w(p);if(!w.Same())return true;
+ if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;p=w.PlantNow();if(!p)return true;
+ if(!NativePlantDisabled363(p)&&!p->mIsAsleep){
   (void)AdvanceNativeAttributeClock41(p,.01f,Attribute);p=w.PlantNow();if(!p)return true;
   auto*d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(w.key,SourcePrism34Graph41::profile,.01f,false,Event);
  }return true;

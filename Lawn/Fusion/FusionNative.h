@@ -1,3 +1,4 @@
+#include "FusionSourceGiftUtility41Rules.h"
 #include "FusionSourcePrism34_41Rules.h"
 #include "FusionSourceKelpRemainder41Rules.h"
 #include "FusionSourceThornsAloes1409_41Rules.h"
@@ -586,6 +587,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&d.kind==940&&s.policy!=SourcePlantAttack41Policy::Unbound)return (d.batchMode==0||d.batchMode==17)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=.4166667f&&SourceSpring940AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceSquashRemainder41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceSquashRemainderAttack41Valid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1370&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourcePuffSquash1370AttackValid41(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&SourceGiftUtility41Kind(d.kind)&&s.policy!=SourcePlantAttack41Policy::Unbound)return SourceGiftUtilityAttackValid41(d.kind,s,d.batchShotCount)&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==218&&s.policy!=SourcePlantAttack41Policy::Unbound)return
         SourcePudding218AttackValid41(s,d.batchShotCount,d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.idleSeconds&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken;
     if(s.policy==SourcePlantAttack41Policy::DamageOnly&&s.timeline.ready&&!(FusionUsesSource41Plant(d.kind)&&((d.kind==1150&&SourceGoldMagnet1150AttackValid41(s,d.batchShotCount))||(d.kind==236&&SourceFrozenPear236AttackValid41(s,d.batchShotCount))||(d.kind==1307&&SourceSunStar1307AttackValid41(s,d.batchShotCount))||(d.kind==5008&&SourceMagnetNut5008Attack41Valid(s,d.batchShotCount))||(d.kind==1459&&SourcePuffChomper1459AttackValid41(s,d.batchShotCount,d.batchMode))||(d.kind==953&&SourceUltimateExplodeCannon953Attack41Valid(s,d.batchShotCount))||(d.kind==964&&SourceUltimateMelon964Attack41Valid(s,d.batchShotCount))||(d.kind==1204&&SourceBloverUmbrella1204AttackValid41(s,d.batchShotCount))||(SourceCornUmbrella41Kind(d.kind)&&SourceCornUmbrellaAttack41Valid(d.kind,s,d.batchShotCount))||(SourceWallNut41Kind(d.kind)&&SourceWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceElementWallNut41Kind(d.kind)&&SourceElementWallNutAttack41Valid(d.kind,s,d.batchShotCount))||(SourceTemporalWallNut41Kind(d.kind)&&SourceTemporalWallNut41AttackValid(d.kind,s,d.batchShotCount))||(SourceWallNutWeapon41Kind(d.kind)&&SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount))))){
@@ -787,6 +789,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1451){const auto&c=d.sourceAttribute41;return neutral&&!d.sourceAttributeCount41&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.deathEventFlags<=1;}
+    if(FusionUsesSource41Plant(d.kind)&&SourceGiftUtility41Kind(d.kind))return neutral&&!d.sourceAttributeCount41&&SourceGiftUtilityClockValid41(d.kind,d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==218)return neutral&&SourcePudding218ClockValid41(d.sourceAttribute41,d.sourceAttributeCount41,d.sourceAttack41.timeline.ready);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==1150)return neutral&&!d.sourceAttributeCount41&&SourceGoldMagnet1150ClockValid41(d.sourceAttribute41);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==236)return neutral&&!d.sourceAttributeCount41&&SourceFrozenPear236ClockValid41(d.sourceAttribute41);

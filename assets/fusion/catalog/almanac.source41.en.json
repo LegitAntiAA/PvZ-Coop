@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "1fcc93cdb08855984fe5a87ca17accbc48f5dd6cef9cf821bda50949b0f5147e"
     },
     {
+      "id": 233,
+      "name": "Frozen Giftbox",
+      "introduce": "<align=left><color=black>Among all the gift boxes in the shop, the frozen one is the least loved. Why? Well… it's known for being the victim of <i>cold</i> treatments.</color>",
+      "info": "Frozen Giftboxes are a little cheaper than others, but come with frozen plants instead.\n\n<color=black>Special: </color><color=#8B0000>Spawns a random frozen base plant.</color>",
+      "cost": "Cost: <color=#8B0000>50</color>\nRecharge: <color=#8B0000>15s</color>\n",
+      "sourceFieldsSha256": "d25c6c6a41f566a08d9f7c40c4f31ee7b841e2b8f2ea86cb4c4d86caa7cc9aea"
+    },
+    {
       "id": 234,
       "name": "Diamond Mine",
       "info": "Diamond Mine is a Mine that's as hard and as rare as diamonds.\n\n<color=#4A2900>Usage Condition: Odyssey: Randomized | Easter Egg plant with very rare chance of appearing</color>\n<color=black>Toughness: </color><color=#8B0000>32000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Anti-crush, takes no more than 200 damage per hit.\n<color=black>•</color> Produces 500 points on damage phase transitions and on death.</color>",
@@ -563,6 +571,14 @@
       "info": "Assemble the burger as instructed by the labels!\n\n<color=blue>PvZ: Hybrid Edition Collab Plant</color>\n<color=black>Damage: </color><color=#8B0000>20×2/3s</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Sun Output: </color><color=#8B0000>25/25s</color>\n<color=black>Special: </color><color=#8B0000> Tall plant. Fires random projectiles. Upgrade by fusing with Cactus, Melon-pult, and Winter Melon (in order) to reach the highest level.</color><color=black>\n\n|</color> Cactus Upgrade <color=black>|</color> Level: 0 → 1\n<color=black>•</color> Toughness: 1000 → 2000\n<color=black>•</color> Attack Interval: 3 → 2.5\n<color=black>•</color> Num. of Shots: 2 → 4\n<color=black>•</color> New Projectiles: Spike, Butter, Squash\n\n<color=black>|</color> Melon-pult Upgrade <color=black>|</color> Level: 1 → 2\n<color=black>•</color> Toughness: 2000 → 3000\n<color=black>•</color> Attack Damage: 30 → 40\n<color=black>•</color> Num. of Shots: 4 → 6\n<color=black>•</color> New Projectiles: Hot Melon, Melon\n\n<color=black>|</color> Winter Melon Upgrade <color=black>|</color> Level: 2 → 3\n<color=black>•</color> Toughness: 3000 → 4000\n<color=black>•</color> Attack Interval: 2.5 → 2\n<color=black>•</color> Num. of Shots: 6 → 8\n<color=black>•</color> New Projectiles: Winter Melon, Snow Pea, Snow Spore, Doomspike",
       "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>30s</color>\n",
       "sourceFieldsSha256": "9d311a399e530c782ce04c89213a6f3ace8d4f513173db5755198804db58abfa"
+    },
+    {
+      "id": 245,
+      "name": "Imitater",
+      "introduce": "<align=left><color=black>\"I remember the Zombie Wars back in 76\", says Imitater in a raspy, old-man's voice. \"Back then, we didn't have all these fancy peashooters and jalapenos. All we had was guts. Guts and a spoon.\"</color>",
+      "info": "Imitater can make copies of your plants!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Plant Imitater on a plant or fusion to receive a free seed packet of that plant.\n<color=black>•</color> Cannot imitate pots, pads, pumpkins, drones, or Legendary Harvest mode plants. \n<color=black>•</color> Failure returns an Imitater seed packet.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>5 mins</color>\n",
+      "sourceFieldsSha256": "94a59ce189e1563781ad0e2beb50d2cb0e1650dee91a91b4801d91f255c5c883"
     },
     {
       "id": 248,

@@ -19,6 +19,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(kind==233&&FusionUsesSource41Plant(233))return SEED_CHERRYBOMB;
     if(kind==1370&&FusionUsesSource41Plant(1370))return SEED_PUFFSHROOM;
     if(kind==1495&&FusionUsesSource41Plant(1495))return SEED_UMBRELLA;
     if(kind==1409&&FusionUsesSource41Plant(kind))return SEED_CABBAGEPULT;
@@ -342,6 +343,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
+    if(SourceGiftUtility41Kind(kind)&&FusionUsesSource41Plant(kind))return true;
     if(FusionUsesSource41Plant(kind)&&SourceGrave41Kind(kind))return true; // Actual standalone source239/361 cards; genuine receiver already admitted.
     if(FusionUsesSource41Plant(kind)&&FusionSource41BucketPlant(kind))return true;
     if(kind==35&&FusionUsesSource41Plant(kind))return true;

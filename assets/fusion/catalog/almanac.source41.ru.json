@@ -485,6 +485,14 @@
       "sourceFieldsSha256": "1fcc93cdb08855984fe5a87ca17accbc48f5dd6cef9cf821bda50949b0f5147e"
     },
     {
+      "id": 233,
+      "name": "Замороженный подарок",
+      "introduce": "<align=left><color=black>Из всех подарочных коробок в магазине замороженную любят меньше всего. Почему? Что ж… с ней обычно обращаются довольно холодно.</color>",
+      "info": "Замороженные подарки немного дешевле обычных, но растения внутри покрыты льдом.\n\n<color=black>Особенность: </color><color=#8B0000>Создаёт случайное замороженное базовое растение.</color>",
+      "cost": "Стоимость: <color=#8B0000>50</color>\nПерезарядка: <color=#8B0000>15 с</color>\n",
+      "sourceFieldsSha256": "d25c6c6a41f566a08d9f7c40c4f31ee7b841e2b8f2ea86cb4c4d86caa7cc9aea"
+    },
+    {
       "id": 234,
       "name": "Diamond Mine",
       "info": "Diamond Mine is a Mine that's as hard and as rare as diamonds.\n\n<color=#4A2900>Usage Condition: Odyssey: Randomized | Easter Egg plant with very rare chance of appearing</color>\n<color=black>Toughness: </color><color=#8B0000>32000</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant (evades straight-firing projectiles).\n<color=black>•</color> Anti-crush, takes no more than 200 damage per hit.\n<color=black>•</color> Produces 500 points on damage phase transitions and on death.</color>",
@@ -563,6 +571,14 @@
       "info": "Собирайте бургер по подсказкам на этикетках!\n\nСовместное растение с PvZ: Hybrid Edition.\nУрон: 20×2 каждые 3 с. Прочность: 1000. Производство солнца: 25 каждые 25 с.\nВысокое растение. Стреляет случайными снарядами. Последовательно улучшается Кактусом, Арбузопультой и Зимней арбузопультой.\n\nКактус, уровень 0 → 1:\n• Прочность: 1000 → 2000.\n• Интервал атаки: 3 → 2,5 с.\n• Снарядов в залпе: 2 → 4.\n• Новые снаряды: шип, масло, кабачок.\n\nАрбузопульта, уровень 1 → 2:\n• Прочность: 2000 → 3000.\n• Урон: 30 → 40.\n• Снарядов в залпе: 4 → 6.\n• Новые снаряды: горячий арбуз и арбуз.\n\nЗимняя арбузопульта, уровень 2 → 3:\n• Прочность: 3000 → 4000.\n• Интервал атаки: 2,5 → 2 с.\n• Снарядов в залпе: 6 → 8.\n• Новые снаряды: ледяной арбуз, ледяной горох, ледяная спора, дум-шип.",
       "cost": "Цена: 150 солнца. Перезарядка: 30 с.",
       "sourceFieldsSha256": "9d311a399e530c782ce04c89213a6f3ace8d4f513173db5755198804db58abfa"
+    },
+    {
+      "id": 245,
+      "name": "Имитатор",
+      "introduce": "<align=left><color=black>«Помню войны с зомби в семьдесят шестом, — хрипит Имитатор. — Тогда не было всех этих модных горохострелов и халапеньо. Только отвага. Отвага и ложка».</color>",
+      "info": "Имитатор умеет делать копии ваших растений!\n\n<color=black>Особенности: </color><color=#8B0000>\n<color=black>•</color> Посадите Имитатора на растение или гибрид, чтобы получить его бесплатную карточку.\n<color=black>•</color> Нельзя копировать горшки, кувшинки, тыквы, дроны и растения режима легендарного урожая.\n<color=black>•</color> При неудаче возвращает карточку Имитатора.</color>",
+      "cost": "Стоимость: <color=#8B0000>100</color>\nПерезарядка: <color=#8B0000>5 мин</color>\n",
+      "sourceFieldsSha256": "94a59ce189e1563781ad0e2beb50d2cb0e1650dee91a91b4801d91f255c5c883"
     },
     {
       "id": 248,
