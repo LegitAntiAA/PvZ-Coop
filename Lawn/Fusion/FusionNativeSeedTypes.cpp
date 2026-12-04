@@ -25,6 +25,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     if(kind==223&&FusionUsesSource41Plant(223))return SEED_WALLNUT;
     if(kind==904&&FusionUsesSource41Plant(904))return SEED_FUMESHROOM;
     if(kind==910&&FusionUsesSource41Plant(910))return SEED_GLOOMSHROOM;
+    if(kind==942&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
     if(SourceHypnoCattail993Kind41(kind)&&FusionUsesSource41Plant(kind))return SEED_PEASHOOTER;
     if(kind==227&&FusionUsesSource41Plant(227))return SEED_PEASHOOTER;
     if(SourcePresentGift41Kind(kind)&&FusionUsesSource41Plant(kind))return kind==229?SEED_BLOVER:SEED_PEASHOOTER;
@@ -361,6 +362,7 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
 bool IsNativeBasePlantKind(FusionPlantId kind)
 {
     if(kind==944&&FusionUsesSource41Plant(944))return true;
+    if(kind==942&&FusionUsesSource41Plant(kind))return true;
     if(SourceHypnoCattail993Kind41(kind)&&FusionUsesSource41Plant(kind))return true;
     if(kind==227&&FusionUsesSource41Plant(227))return true;
     if(SourcePresentGift41Kind(kind)&&FusionUsesSource41Plant(kind))return true;

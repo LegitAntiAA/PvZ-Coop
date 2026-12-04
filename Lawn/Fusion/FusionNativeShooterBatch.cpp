@@ -1,3 +1,4 @@
+#include "FusionNativeIFVIronPuff942_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeUltimateFume904_41.h"
@@ -1200,6 +1201,7 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourceSeaMelee5_41.inc"
 #include "FusionSourceSniperGatling309_41.inc"
 #include "FusionSourceSniperLeaves41.inc"
+#include "FusionSourceIFVIronPuff942_41.inc"
 #include "FusionSourceShadow210_41.inc"
 #include "FusionSourceColdSplit3Projectiles41.inc"
 #include "FusionSourceShooterGraphLeafProjectiles41.inc"
@@ -1320,6 +1322,7 @@ bool ShootNativeSourcePotBonus41(Plant*p,bool animShoot,Projectile*& returned)
 }
 bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 {
+ if(IsNativeSourceIFVIronPuff942_41(p))return GetNativePlantData(p)->sourceIFVIronPuff942_41.ready&&IFVIronPuff942Native41::Bindings(const_cast<Plant*>(p));
  if(IsNativeSourceUltimateGatling927_41(p))return CanInvokeNativeSourceUltimateGatling927_41(p);
  if(IsNativeSourceUltimateCattail958_41(p))return CanInvokeNativeSourceUltimateCattail958_41(p);
  if(IsNativeSourceUltimateFume904_41(p))return CanInvokeNativeSourceUltimateFume904_41(p);
@@ -1359,6 +1362,7 @@ bool CanInvokeNativeSourceShooterAnimShoot41(const Plant*p)
 }
 bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 {
+ if(IsNativeSourceIFVIronPuff942_41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
  if(IsNativeSourceThreePeaterLeaf41(p)||IsNativeSourcePeaPult41(p)||IsNativeSourceThornsAloes1409_41(p)||IsNativeSourceSolarLunar41(p)||IsNativeSourceCabbageCannon41(p)||IsNativeSourceUltimateCorn943_41(p)||IsNativeSourceUltimateMelon914_41(p)||IsNativeSourceMelonScaredy1500_41(p)||Cactus4Plant41(p)||Hamburger243Plant41(p)||ShooterTail5Plant41(p)||Jala312Plant41(p)||Bamboo979Plant41(p)||LanternPea41Plant(p)||DirectTail8Plant41(p)||SniperLeaves41Plant(p)||SeaMelee5Plant41(p)||NutGatling1423Plant41(p)||ThreeGatling1271Plant41(p)||ShooterGrowth3Plant41(p)||PeaMineGatling41Plant(p)||BloverGatling41Plant(p)||GloomGatling41Plant(p)||SPThree41Plant(p)||ShooterGraphLeaf41Plant(p)||GatlingLeaf41Plant(p)||Shooter33Plant41(p)){interval=GetNativePlantData(p)->sourceAttack41.interval;return std::isfinite(interval)&&interval>0;}
  if(!CanInvokeNativeSourceShooterAnimShoot41(p))return false;
  const auto*d=GetNativePlantData(p);const auto*def=FusionFindPlant(d->kind);if(!def||!def->hasStats)return false;
@@ -1370,6 +1374,7 @@ bool QueryNativeSourceShooterInterval41(const Plant*p,float& interval)
 }
 bool InvokeNativeSourceShooterAnimShoot41(Plant*p,Projectile*&returned)
 {
+ if(IsNativeSourceIFVIronPuff942_41(p))return InvokeNativeSourceIFVIronPuff942Shoot41(p,1,true,returned);
  if(IsNativeSourceUltimateGatling927_41(p))return InvokeNativeSourceUltimateGatling927_41(p,false,true,returned);
  if(IsNativeSourceUltimateCattail958_41(p))return InvokeNativeSourceUltimateCattail958Shoot2_41(p,returned);
  if(IsNativeSourceUltimateFume904_41(p))return InvokeNativeSourceUltimateFume904_41(p,true,returned);

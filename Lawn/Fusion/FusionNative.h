@@ -1,7 +1,8 @@
-﻿#include "FusionSourceOrdinaryCurse3500_41Rules.h"
+#include "FusionSourceOrdinaryCurse3500_41Rules.h"
 #include "FusionSourceCannonPosition41Rules.h"
 #include "FusionSourceUltimatePortalNut945_41State.h"
 #include "FusionSourceMagnetNut1279_41State.h"
+#include "FusionSourceIFVIronPuff942_41Rules.h"
 #include "FusionSourceHypnoCattail993_41Rules.h"
 #include "FusionSourceRigMesh41.h"
 #include "FusionSourceDeathChomper956_41Rules.h"
@@ -439,6 +440,7 @@ struct NativePlantData
     SourceBloverPulse41State sourceBloverPulse41;
     bool sourceHurricaneBlowed99841=false;
     SourceCherryBlover1244_41State sourceCherryBlover1244_41;
+    SourceIFVIronPuff942State41 sourceIFVIronPuff942_41;
     SourceHypnoCattail993State41 sourceHypnoCattail993_41;
     SourceRigHistory41 sourceHypnoCattailRig993_41;
     std::vector<SourceFumeRain41State> sourceFumeRain41;
@@ -573,6 +575,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(!SourceFumeRain41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceFumeRain41))return false;
     if(d.sourceHurricaneBlowed99841&&(!FusionUsesSource41Plant(d.kind)||d.kind!=998))return false;
     if(!SourceHypnoCattailRigHistoryValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHypnoCattailRig993_41)||(!d.sourceHypnoCattail993_41.skillBoneOverride&&(d.sourceHypnoCattailRig993_41.effectsLocalX||d.sourceHypnoCattailRig993_41.effectsLocalY)))return false;
+    if(!SourceIFVIronPuff942Valid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceIFVIronPuff942_41))return false;
     if(!SourceHypnoCattail993Valid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHypnoCattail993_41))return false;
     if(!SourceCherryBlover1244_41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCherryBlover1244_41))return false;
     if(!SourceBloverPulse41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceBloverPulse41))return false;
@@ -759,6 +762,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     }
     if(s.policy==SourcePlantAttack41Policy::Unbound)return true;
     if(FusionUsesSource41Plant(d.kind)&&SourceCornFume41Kind(d.kind))return s.baseDamage==(d.kind==991?300:40)&&(d.kind==991?(d.batchMode==0||d.batchMode==25):!d.batchMode)&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&d.shootSeconds==-1&&(d.kind==991?(std::isfinite(d.idleSeconds)&&d.idleSeconds>=0&&d.idleSeconds<=1):!d.idleSeconds)&&SourceCornFume41AttackValid(s,d.batchShotCount);
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==942)return d.sourceIFVIronPuff942_41.ready&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceIFVIronPuff942AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==944)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceUltimateMagnet944AttackValid41(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceHypnoCattail993Kind41(d.kind))return d.sourceHypnoCattail993_41.ready&&!d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceHypnoCattail993AttackValid41(s);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==961)return !d.batchMode&&!d.batchBagCount&&!d.batchRageTicks&&!d.damageStage&&d.shootSeconds==-1&&!d.productionTicks&&!d.pendingProductionTicks&&!d.waterTargetId&&!d.waterTargetToken&&SourceIFVBlover961AttackValid41(s,d.batchShotCount);
@@ -1010,6 +1014,7 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
         const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
             ((d.kind==1467||d.kind==1469)?d.sourceAttributeCount41>=0:!d.sourceAttributeCount41);
     }
+    if(FusionUsesSource41Plant(d.kind)&&d.kind==942){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=5;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==243){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&!d.sourceAttributeCount41;}
     if(FusionUsesSource41Plant(d.kind)&&(d.kind==939||d.kind==1302)){
         const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.last>=0&&c.maximum==-1&&!c.completionPending&&!c.revision&&

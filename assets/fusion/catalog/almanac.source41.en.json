@@ -1269,6 +1269,14 @@
       "sourceFieldsSha256": "567a4ba3b07dba99c05916a782b3d3e52e8dfa906b9e9bb8889d6eb9a7ff8a5b"
     },
     {
+      "id": 942,
+      "name": "Buck-shroom Squad",
+      "introduce": "<align=left><color=black>The Buck-shrooms' worst fear finally came true—they really did get stuck to a Magnet-shroom, and no one's been able to pull them off. But maybe it’s a blessing in disguise. With all the materials the Magnet-shroom collected, they've upgraded their gear and become a true \"Steel Battalion.\"</color>",
+      "info": "Buck-shroom Squad is a multi-purpose squad skilled in rapid fire knockback, anti-air, and sniping!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>6000</color>\n<color=black>Damage: </color><color=#8B0000>80×4/1s (Machine gun); 240/2s (Flak cannon); 400/3s (Sniper)</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Metal plant. \n<color=black>•</color> Machine gun rounds knock back targets and deal additional damage based on the current HP of their Type 2 armor.\n<color=black>•</color> The flak cannon targets only air units in its lane, dealing knockback and same-tile splash damage.\n<color=black>•</color> The sniper attack shares the same traits as Snipea.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Sniper always headshots with a 1/3 chance to trigger rapid-fire, but attack CD increased to 7.5s\n2. Flak cannon knockback ×2, splash damage ×3 | Buck-strike Squadron Subspecies Unlocked</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Magnet-shroom > Buck-shroom×3</color>\n",
+      "sourceFieldsSha256": "60739113df814f7404455da023655f6d431f21f881e0b94c351b4f6d01eaf4a0"
+    },
+    {
       "id": 943,
       "name": "Cosmo-pult",
       "introduce": "<align=left><color=black>He was born at the dawn of the universe, his age beyond reckoning. From the primordial void, he plucked three stars to orbit him as moons—treasures not even black holes could steal. Now, the old one finds joy in toying with this cosmic keepsake, as ancient as he is.</color>",

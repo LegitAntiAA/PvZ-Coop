@@ -1034,6 +1034,11 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
     for(const auto& record:frame.plants)
     {
         const auto kind=record.data.kind;
+        if(kind==942&&LawnFusion::FusionUsesSource41Plant(942)){
+            auto*p=board->NetGetGhostPlant(record.id);const auto&ref=record.data.sourceIFVIronPuff942_41.sniper;
+            auto*z=ref.id?board->NetGetGhostZombie(ref.id):nullptr;const auto*d=LawnFusion::GetNativeSourceZombieData(z);
+            p->mTargetZombieID=z&&d&&d->instanceToken==ref.token?board->ZombieGetID(z):ZOMBIEID_NULL;
+        }
         if(kind==15||kind==1049||kind==1050||kind==1051||kind==1066||kind==1156||kind==992||((kind==309||kind==1175)&&LawnFusion::FusionUsesSource41Plant(kind))||(LawnFusion::FusionUsesSource41Plant(kind)&&(LawnFusion::FindSourceThrowerEmission41(kind)||LawnFusion::SourceHypnoPumpkin41Kind(kind)||LawnFusion::SourceUltimateChomper41Kind(kind))))
         {
             auto* p=board->NetGetGhostPlant(record.id);auto* z=record.data.waterTargetId?board->NetGetGhostZombie(record.data.waterTargetId):nullptr;

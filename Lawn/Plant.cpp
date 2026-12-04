@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeIFVIronPuff942_41.h"
 #include "Fusion/FusionNativeUltimatePortalNut945_41.h"
 #include "Fusion/FusionNativeHypnoCattail993_41.h"
 #include "Fusion/FusionNativeUltimateMagnet944_41.h"
@@ -3250,6 +3251,7 @@ void Plant::UpdateAbilities()
     if(LawnFusion::IsNativeSourcePresentGift41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateGloom910_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateMagnet944_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceIFVIronPuff942_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceHypnoCattail993_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceIFVBlover961_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceBigChomper951_41(this)){LawnFusion::UpdateNativePlant(this);return;}

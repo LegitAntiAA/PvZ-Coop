@@ -805,6 +805,7 @@ const FusionRecipe kRecipes[] =
     {957, 11, 981}, // Fusion4.1 source acquisition
     {958, 19, 996}, // Fusion4.1 source acquisition
     {959, 13, 965}, // Fusion4.1 source acquisition
+    {961, 25, 942}, // Fusion4.1 source acquisition
     {963, 16, 969}, // Fusion4.1 source acquisition
     {964, 28, 915}, // Fusion4.1 source acquisition
     {965, 2, 959}, // Fusion4.1 source acquisition
@@ -992,6 +993,7 @@ const FusionRecipe kRecipes[] =
     {1148, 1128, 916}, // SuperUmbrella + CabbageUmbrella -> EmeraldUmbrella
     {1149, 1160, 940}, // Fusion4.1 source acquisition
     {1150, 1055, 932}, // GoldMagnet + ThreeTorch -> GoldThreeTorch
+    {1152, 25, 942}, // Fusion4.1 source acquisition
     {1153, 0, 1065}, // SplitPuff + Peashooter -> GatlingPuff
     {1153, 1034, 908}, // SplitPuff + SnowPeaShooter -> SnowGatlingPuff
     {1157, 1026, 924}, // HypnoMagnet + SuperHypno -> UltimateHypno

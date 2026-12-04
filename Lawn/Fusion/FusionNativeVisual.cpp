@@ -1,3 +1,4 @@
+#include "FusionNativeIFVIronPuff942_41.h"
 #include "FusionNativeVector219_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeUltimateGatling927_41.h"
@@ -424,6 +425,7 @@ PlantPackage{915,"plant-source41-915","portrait-source41-915"},
 PlantPackage{964,"plant-source41-964","portrait-source41-964",true},
 PlantPackage{965,"plant-source41-965","portrait-source41-965"},
 PlantPackage{1366,"plant-source41-1366","portrait-source41-1366"},
+PlantPackage{942,"plant-source41-942","portrait-source41-942"},
 PlantPackage{945,"plant-source41-945","portrait-source41-945",true},
 PlantPackage{1279,"plant-source41-1279","portrait-source41-1279",true},
 PlantPackage{956,"plant-source41-956","portrait-source41-956",true},
@@ -1648,7 +1650,7 @@ struct NativeVisuals::Impl
     std::map<uint32_t,AttachedClock> attachedClocks; // Presentation only, keyed by full native generation.
     struct GrabAnchor { uint16_t target=0;uint32_t token=0;float x=0,y=0;int order=0;bool hasOrder=false; }; // Parent-local Board-pixel offset from the rendered source root.
     std::map<uint32_t,GrabAnchor> grabAnchors; // Presentation only, full native plant generation.
-    struct FramePlant { PlantPose pose;float rootX=0,rootY=0;bool overlay=false,overlayQueued=false,laser=false;int order=0; };
+    struct FramePlant { PlantPose pose;float rootX=0,rootY=0;bool overlay=false,overlayQueued=false,laser=false,ifvHeart942=false;int order=0; };
     std::map<uint32_t,FramePlant> framePlants;
     std::vector<FusionAnimationMask> frameMasks;
     std::vector<FusionMask269View> frameMaskViews;
@@ -3819,7 +3821,7 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         if(data->kind==1375||data->kind==1439)out.options.extraStates.push_back({"fire",fireSeconds,1,1.f});
         if(data->kind==1363)out.options.nodeActivityOverrides.push_back({"Cabbagepult_cabbage/Cabbagepult_cabbage_2",data->batchBagCount!=0});
     }
-    if(data->sourceAttack41.timeline.ready&&!IsNativeSourceAbyssSword300_41(plant)&&!IsNativeSourceDeathChomper956_41(plant)&&!IsNativeSourceUltimateGatling927_41(plant)&&!IsNativeSourceUltimateCattail958_41(plant)&&!IsNativeSourceApple223_41(plant)&&!IsNativeSourceUltimateFume904_41(plant)&&!IsNativeSourceUltimateGloom910_41(plant)&&!IsNativeSourceHolyStar311_41(plant)&&!IsNativeSourceUltimateStar909_41(plant)&&data->kind!=944&&data->kind!=961&&!IsNativeSourceSuperFurnace1234_41(plant)&&!IsNativeSourceBloverFamily3_41(plant)&&data->kind!=973&&!IsNativeSourceBigSpike1487_41(plant)&&!IsNativeSourceGiftUtility41(plant)&&!IsNativeSourceGoldScaryPot220_41(plant)&&!IsNativeSourceDiamondImitater227_41(plant)&&!IsNativeSourcePresentGift41(plant)&&data->kind!=34&&!IsNativeSourcePuffSquash1370_41(plant)&&!IsNativeSourceSquashRemainder41(plant)&&data->kind!=5008&&data->kind!=218&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1150&&data->kind!=1307&&data->kind!=236&&data->kind!=962&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&data->kind!=5003&&!IsNativeSourceKelpCore41(plant)&&data->kind!=1409&&!SourceSolarLunar41Kind(data->kind)&&!SourceCabbageCannon41Kind(data->kind)&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=953&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
+    if(data->sourceAttack41.timeline.ready&&data->kind!=942&&!IsNativeSourceAbyssSword300_41(plant)&&!IsNativeSourceDeathChomper956_41(plant)&&!IsNativeSourceUltimateGatling927_41(plant)&&!IsNativeSourceUltimateCattail958_41(plant)&&!IsNativeSourceApple223_41(plant)&&!IsNativeSourceUltimateFume904_41(plant)&&!IsNativeSourceUltimateGloom910_41(plant)&&!IsNativeSourceHolyStar311_41(plant)&&!IsNativeSourceUltimateStar909_41(plant)&&data->kind!=944&&data->kind!=961&&!IsNativeSourceSuperFurnace1234_41(plant)&&!IsNativeSourceBloverFamily3_41(plant)&&data->kind!=973&&!IsNativeSourceBigSpike1487_41(plant)&&!IsNativeSourceGiftUtility41(plant)&&!IsNativeSourceGoldScaryPot220_41(plant)&&!IsNativeSourceDiamondImitater227_41(plant)&&!IsNativeSourcePresentGift41(plant)&&data->kind!=34&&!IsNativeSourcePuffSquash1370_41(plant)&&!IsNativeSourceSquashRemainder41(plant)&&data->kind!=5008&&data->kind!=218&&data->kind!=1417&&data->kind!=1459&&data->kind!=1369&&data->kind!=1150&&data->kind!=1307&&data->kind!=236&&data->kind!=962&&data->kind!=1047&&data->kind!=943&&data->kind!=1372&&data->kind!=5003&&!IsNativeSourceKelpCore41(plant)&&data->kind!=1409&&!SourceSolarLunar41Kind(data->kind)&&!SourceCabbageCannon41Kind(data->kind)&&!SourceUltimateMelon914Kind41(data->kind)&&data->kind!=1237&&data->kind!=1458&&data->kind!=953&&data->kind!=915&&data->kind!=964&&data->kind!=1157&&!IsNativeSourceElementWallNut41(plant)&&!IsNativeSourceWallNut41(plant)&&!IsNativeSourceWallNutWeapon41(plant)&&data->kind!=4000&&data->kind!=4001&&data->kind!=1401&&data->kind!=983&&!IsNativeSourceTemporalWallNut41(plant)&&data->kind!=1353&&data->kind!=1170&&data->kind!=1043&&data->kind!=250&&data->kind!=211&&data->kind!=1227&&data->kind!=1364&&!SourceGrave41Kind(data->kind)&&data->kind!=1007&&!IsNativeSourceSquashTail4_41(plant)&&data->kind!=1232&&!IsNativeSourceBloverUmbrella1204_41(plant)&&!IsNativeSourceCornUmbrella41(plant)&&!IsNativeSourceLanternPea41(plant)&&!IsNativeSourceTower41(plant)&&data->kind!=228&&data->kind!=1064&&data->kind!=1318&&data->kind!=1374&&!FindSourceShooter33Profile41(data->kind)&&data->kind!=1500&&!SourcePeaPult41Kind(data->kind)&&!SourceCactus4Kind41(data->kind)&&!SourceShooterGrowth3_41Kind(data->kind)&&!FindSourceSeaMelee5_41Profile(data->kind)&&!FindSourceSniperLeaves41Profile(data->kind)&&!SourceDirectShooterTail8Kind41(data->kind)&&data->kind!=243&&!SourceShooterTail5Kind41(data->kind)&&data->kind!=312&&data->kind!=979&&!SourceTumble41Kind(data->kind)&&data->sourceAttack41.policy!=SourcePlantAttack41Policy::Thrower&&!SourceGatling41Kind(data->kind)&&!SourceGatlingLeaf41Kind(data->kind)&&!SourceSPThree41Kind(data->kind)&&!FindSourceShooterGraphLeaf41Profile(data->kind)&&data->kind!=1423&&data->kind!=1271&&data->kind!=1432&&data->kind!=1471&&data->kind!=1484&&!SourcePumpkinAttack41Kind(data->kind))
     {
         SourceAttackTimelinePose41 phase;
         if(!QueryNativeSourceAttackTimeline41(plant,phase))return false;
@@ -3857,6 +3859,18 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceUltimateMagnet944Pose41(plant,phase))return false;out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
         if(phase.outgoing)out.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};
         out.options.extraStates.push_back({"electric",data->idleSeconds,1,1});
+    }
+    if(IsNativeSourceIFVIronPuff942_41(plant)&&data->sourceIFVIronPuff942_41.ready){
+        out.baseState="idle";out.baseSeconds=data->animationSpeed>0?data->idleSeconds/data->animationSpeed:0;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+        for(unsigned layer=0;layer<3;++layer){SourceAttackTimelinePose41 phase;if(!GetNativeSourceIFVIronPuff942Pose41(plant,layer,phase))return false;
+            if(!phase.state&&!phase.outgoing)continue;FusionAnimationDrawOptions::ExtraState state{phase.state?phase.state:phase.outgoing,phase.state?phase.seconds:phase.outgoingSeconds,int(layer+1),1};
+            if(!phase.state)state.weight*=1-phase.incomingWeight;else if(!phase.outgoing)state.weight*=phase.incomingWeight;else state.baseBlend=FusionAnimationDrawOptions::BaseBlend{phase.outgoing,phase.outgoingSeconds,phase.incomingWeight};out.options.extraStates.push_back(std::move(state));}
+        out.options.extraStates.push_back({"electric",out.baseSeconds,4,1});
+        const auto&s=data->sourceIFVIronPuff942_41;out.options.nodeRotations.push_back({"Puff3/Pult",s.pultRadians,true});
+        out.options.nodeActivityOverrides.push_back({"heart",s.heartActive});
+        if(s.heartActive)out.options.spriteSortingOverrides.push_back({"heart",0,s.heartOrder});
+        if(s.heartActive){std::array<float,6>root;if(!visual.animation.TryGetNodeTransform("",root,out.baseState,out.baseSeconds,out.actionState,out.actionSeconds,data->animationSpeed,&out.options))return false;
+            out.options.nodeWorldPositions.push_back({"heart",root[0]*s.heartX+root[2]*s.heartY+root[4],root[1]*s.heartX+root[3]*s.heartY+root[5]});}
     }
     if(IsNativeSourceIFVBlover961_41(plant)&&data->sourceAttack41.timeline.ready){
         SourceAttackTimelinePose41 phase;if(!GetNativeSourceIFVBlover961Pose41(plant,phase))return false;out.baseState=phase.state;out.baseSeconds=phase.seconds;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
@@ -4832,6 +4846,7 @@ bool NativeVisuals::BeginWorldFrame(Sexy::Graphics* graphics,Board* board)
         entry.overlay=!visual.grabSpritePaths.empty()&&anchor!=mImpl->grabAnchors.end()&&anchor->second.hasOrder&&
             GetNativeWater268GrabVisualPose(plant,state,seconds);
         if(entry.overlay)entry.order=anchor->second.order+1;
+        if(IsNativeSourceIFVIronPuff942_41(plant)&&data->sourceIFVIronPuff942_41.heartActive){entry.overlay=entry.ifvHeart942=true;entry.order=data->sourceIFVIronPuff942_41.heartOrder;}
         if(data->kind==937)
         {
             const auto* laser=GetNativeWorld269PlantState(plant);int row=plant->mRow;float x=0,y=0;
@@ -4875,7 +4890,7 @@ bool NativeVisuals::DrawPlantOverlay(Sexy::Graphics* graphics,Plant* plant) cons
     const auto* data=GetNativePlantData(plant);if(!data)return true;
     const auto visual=mImpl->plants.find(data->kind);if(visual==mImpl->plants.end())return true;
     auto options=entry.pose.options;options.useWorldMaskScope=true;options.maskScope=mImpl->frameScope;
-    options.worldMasks=mImpl->frameMaskViews;options.spritePathPrefix="Grab";
+    options.worldMasks=mImpl->frameMaskViews;options.spritePathPrefix=entry.ifvHeart942?"heart":"Grab";
     visual->second->animation.DrawPose(graphics,entry.rootX-plant->mX,entry.rootY-plant->mY,kNativePixelsPerWorldUnit/100.f,
         entry.pose.baseState,entry.pose.baseSeconds,entry.pose.actionState,entry.pose.actionSeconds,data->animationSpeed,&options);
     return true;
@@ -4954,7 +4969,7 @@ bool NativeVisuals::DrawPlant(Sexy::Graphics* graphics, Plant* plant) const
     {
         pose=frame->second.pose;pose.options.useWorldMaskScope=true;pose.options.maskScope=mImpl->frameScope;
         pose.options.worldMasks=mImpl->frameMaskViews;
-        if(frame->second.overlayQueued&&!frame->second.laser)pose.options.hiddenNodePaths.push_back("Grab");
+        if(frame->second.overlayQueued&&!frame->second.laser)pose.options.hiddenNodePaths.push_back(frame->second.ifvHeart942?"heart":"Grab");
     }
     else if(!mImpl->BuildPlantPose(plant,visual,pose))return true;
     if(data->crushFlags366&2)pose.options.hiddenNodePaths.push_back("Shadow");

@@ -191,9 +191,18 @@ template<class IO>void HypnoCattailFields993_41(IO&io,SourceHypnoCattail993State
  uint16_t count=uint16_t(s.shots.size());io.U16(count);if(!io.valid)return;if constexpr(std::is_same_v<IO,Reader>)s.shots.resize(count);
  for(auto&t:s.shots){io.F32(t.remaining);io.U8(t.stage);}
 }
+template<class IO>void IFVIronPuff942Fields41(IO&io,SourceIFVIronPuff942State41&s)
+{
+ io.Bool(s.ready);io.Bool(s.heartActive);io.F32(s.sniperCountdown);io.F32(s.pultCountdown);io.F32(s.pultRadians);io.F32(s.heartX);io.F32(s.heartY);
+ io.U16(s.sniper.id);io.U32(s.sniper.token);io.U16(s.pult.id);io.U32(s.pult.token);io.U8(s.heartRow);io.I32(s.heartOrder);
+ for(unsigned i=0;i<2;++i){auto&t=s.side[i];uint8_t phase=uint8_t(t.phase),previous=uint8_t(t.outgoing);
+  io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.shootQueued);io.Bool(t.blending);io.U8(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.events[i]);
+  if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(previous);}}
+}
 template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
     io.U16(v.kind);
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==942)IFVIronPuff942Fields41(io,v.sourceIFVIronPuff942_41);else if(!SourceIFVIronPuff942Fresh41(v.sourceIFVIronPuff942_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1487)for(auto&s:v.sourceBigSpikes1487_41){io.U16(s.target.id);io.U32(s.target.token);io.F32(s.x);io.F32(s.y);io.F32(s.localX);io.F32(s.localY);io.F32(s.recover);io.F32(s.elapsed);io.U8(s.row);io.Bool(s.created);io.Bool(s.attacking);io.Bool(s.hit);}
     if(FusionUsesSource41Plant(v.kind)&&v.kind==926)io.I32(v.sourceCattailLourCount926_41);else if(v.sourceCattailLourCount926_41)io.valid=false;if(FusionUsesSource41Plant(v.kind))io.I32(v.sourceShootingLevel41);else if(v.sourceShootingLevel41)io.valid=false; io.U16(v.firstParent); io.U16(v.secondParent); io.U16(v.packetId);
     io.U8(v.owner); io.U8(v.randomOrigin); io.I32(v.productionTicks); io.I32(v.pendingProductionTicks);
@@ -1660,6 +1669,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceBloverFamily3Kind41(v.kind)){
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.shootSeconds!=-1||
                (v.batchMode!=0&&v.batchMode!=25)||!SourceBloverFamily3Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==942){if(!v.sourceIFVIronPuff942_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind)){if(!v.sourceHypnoCattail993_41.ready||!v.sourceHypnoCattailRig993_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1244){if(v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!SourceCherryBlover1244Attack41Valid(v.sourceAttack41))return false;continue;}
         if(const auto* star=FindFusionStar269Profile(v.kind))
