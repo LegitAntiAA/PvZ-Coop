@@ -1,3 +1,5 @@
+#include "FusionNativePoison.h"
+#include "FusionColdRules.h"
 #include "FusionSourcePortalCornHole41Rules.h"
 #include "FusionNativeZombies.h"
 #include "FusionNativeRoof350.h"
@@ -395,6 +397,12 @@ NativeJackbox300DeathResult BeginNativeJackbox309Death(Zombie* z,int reason)
 }
 bool NativeJackbox309AudioStatus(Zombie* z,bool pause)
 {auto* s=EditNativeJackbox309(z);return s&&NativeJackbox300AudioStatus(z,*s,pause,GetNativeJackbox309Hooks());}
+bool PauseNativeJackboxFreezeAllocated41(const NativePoisonRecipient41& key)
+{
+    auto* z=ResolveNativePoisonRecipient41(key);
+    return z&&FusionUsesSource41Zombie(key.kind)&&FusionColdOwnFreezeAudio41(key.kind)&&
+        NativeJackbox309AudioStatus(z,true);
+}
 bool NativeJackbox309LoseHead(Zombie* z)
 {auto* s=EditNativeJackbox309(z);return s&&NativeJackbox300LoseHead(z,*s,GetNativeJackbox309Hooks());}
 bool NativeJackbox309FirstArmorFall(Zombie* z)

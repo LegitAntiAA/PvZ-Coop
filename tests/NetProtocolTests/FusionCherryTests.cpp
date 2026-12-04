@@ -68,11 +68,11 @@ FusionCherryTestResult RunFusionCherryTests()
         GetNativeSeedForPlant(2) == SEED_CHERRYBOMB && GetNativeSeedForPlant(3) == SEED_WALLNUT && GetNativeSeedForPlant(4) == SEED_POTATOMINE && GetNativeSeedForPlant(1000) == SEED_PEASHOOTER);
     CHECK(GetNativeSeedForPlant(33) == SEED_PEASHOOTER && GetNativeSeedForPlant(1177) == SEED_PEASHOOTER);
     CHECK(GetNativeSeedForPlant(937)==SEED_UMBRELLA);
-    for (FusionPlantId invalid : {FusionPlantId(65534), FusionPlantId(938),
+    for (FusionPlantId invalid : {FusionPlantId(65534), FusionPlantId(65000),
         FusionPlantId(65532), FusionPlantId(65533), FusionPlantId(4096), kFusionNoPlant})
         CHECK(GetNativeSeedForPlant(invalid) == SEED_NONE);
     CHECK(GetNativeSeedForPlant(1003) == SEED_WALLNUT && GetNativeSeedForPlant(1010) == SEED_WALLNUT &&
-        GetNativeSeedForPlant(1162) == SEED_WALLNUT);
+        GetNativeSeedForPlant(1162) == SEED_POTATOMINE);
 
     // Current canonical col9,row4 cell center is724,530 (lawn top80).
     FusionCherryArea area;

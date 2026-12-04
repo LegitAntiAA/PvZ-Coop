@@ -44,6 +44,11 @@ LawnFusion::NativeSnapshotFrame Example()
     }
     NativePlantData plant;
     plant.kind=10; plant.instanceToken=0x10001; plant.owner=0; plant.packetId=1;
+    // Actual source IceShroom Awake/common Plant capture; this codec fixture
+    // now needs its1.5s attribute clock in addition to the native HP pair.
+    plant.sourceAttribute41={true,1.5f,-1.f,0.f,false,0};
+    plant.sourceDamage41.ready=plant.sourceTagsReady41=true;plant.sourceTags41=1u<<17;
+    CHECK(TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,0,0,0,plant.sourceAttack41));
     LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     NativeProjectileData projectile;
     projectile.kind=15; projectile.damage=20;
@@ -176,6 +181,24 @@ FusionColdTestResult RunFusionColdTests()
     frame=Example(); frame.coldZombies[0].data.chilledTicks=1501; CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
     frame=Example(); frame.coldZombies[0].data.frozenTicks=501; CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
     frame=Example(); frame.projectiles[0].data.specialType=255; CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
+    // Source classification belongs to the actual same-ID admitted actor,
+    // not to its freeze threshold (which starts100 in source).
+    frame=Example();NativeSourceZombieData owner;
+    owner.kind=0;owner.instanceToken=0x100c8;owner.originSpeed=.9f;owner.health=270;
+    frame.sourceZombies={{200,owner}};frame.zombieIdentities={{200,owner.instanceToken}};
+    frame.coldZombies[0].data={0,100,5125,4125};
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,ValidateNativeSnapshotFrame(frame,eligible),result);
+    LawnNet::NetBuffer sourceWire;sourceWire.WriteU8(0x71);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,sourceWire),result);
+    NativeSnapshotFrame resumed;LawnNet::NetBuffer sourceBody;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(sourceWire,eligible,106,resumed,sourceBody),result);
+    CHECK(resumed.coldZombies.size()==1&&resumed.coldZombies[0].data.threshold==100&&
+        resumed.coldZombies[0].data.chilledTicks==5125&&resumed.coldZombies[0].data.frozenTicks==4125);
+    frame.coldZombies[0].data.frozenTicks=4126;CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
+    frame.coldZombies[0].data={0,100,5126,4125};CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
+    frame.coldZombies[0].data={0,100,5125,4125};frame.sourceZombies[0].id=201;
+    CHECK(!ValidateNativeSnapshotFrame(frame,eligible)); // A different Source actor cannot relax this legacy record.
+    frame.sourceZombies.clear();CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
     // Explicit non-projectile IceAll does not impersonate a bullet ID.
     CHECK(!FusionColdDeliveryAppliesAfterShield(FusionColdDamageDelivery::Ice,false));
     CHECK(FusionColdDeliveryAppliesAfterShield(FusionColdDamageDelivery::Ice,true));

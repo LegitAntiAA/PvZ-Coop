@@ -1,3 +1,6 @@
+#include "FusionNativeAdventure273.h"
+#include "FusionNativeProjection313.h"
+#include "FusionNativeJackbox309Bridge.h"
 #include "FusionNativeThornsAloes1409_41.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionNativePoison.h"
@@ -43,9 +46,32 @@ FusionColdPolicy GetNativeColdPolicy(const Zombie* target)
 {
     const auto* data=GetNativeSourceZombieData(target);
     if(!data||!FusionUsesSource41Zombie(data->kind))return {};
-    auto policy=GetFusionColdPolicy41(data->kind);
+    auto policy=GetFusionColdPolicy41(data->kind,GetNativeFusionZombieStatus(target),data->beforeDying);
     if(!NativeGarg41ControlAllowed(target,FusionControlOperation41::SetCold))policy.coldNoop=true;
     if(!NativeGarg41ControlAllowed(target,FusionControlOperation41::SetFreeze))policy.freezeNoop=true;
+    // These are actual per-call base facts, not persisted policy/history.
+    // Ordinary source worlds exclude all TravelAdvanced writers (including1011).
+    const auto* action=GetNativeZombieActionData(target);
+    policy=BindFusionColdWorld41(policy,false,action&&action->sourceUltiEmbered41,
+        GetNativeSourceStarMissionResult41(target->mBoard,17,1));
+    const bool needCold=!policy.coldNoop;
+    const bool needFreeze=!policy.freezeNoop&&policy.freezeRoute==FusionColdFreezeRoute41::Freeze;
+    if(!needCold&&!needFreeze)return policy;
+    const auto unavailable=[&](){if(needCold)policy.coldImplemented=false;if(needFreeze)policy.freezeImplemented=false;return policy;};
+    if(!NativeSourceDamage41WorldSupported(target->mBoard))return unavailable();
+    float x=0,y=0;bool pointRead=false;
+    Zombie* aura=nullptr;
+    while(target->mBoard->IterateZombies(aura))
+    {
+        const auto* other=GetNativeSourceZombieData(aura);
+        if(!other||other->kind!=222||!FusionUsesSource41Zombie(222)||
+           int64_t(target->mRow)-aura->mRow>2||int64_t(aura->mRow)-target->mRow>2)continue;
+        // GetCertainZombies(222) has no health, team, status or collider filter.
+        if(!pointRead){if(!NativeSourcePoint313(target,"",x,y))return unavailable();pointRead=true;}
+        float ax=0,ay=0;if(!NativeSourcePoint313(aura,"",ax,ay))return unavailable();
+        if(FusionColdAura222Touches41(target->mRow,x,y,aura->mRow,ax,ay))
+            return BindFusionColdWorld41(policy,true,policy.freezeUltiEmbered,policy.freezeStar17First);
+    }
     return policy;
 }
 bool HasNativeSource41Controls(const Zombie* target)
@@ -56,8 +82,10 @@ bool HasNativeSource41Controls(const Zombie* target)
 bool NativeSource41ControlAllowed(const Zombie* target,FusionControlOperation41 operation,int level)
 {
     const auto* data=GetNativeSourceZombieData(target);
-    if(!data||!FusionUsesSource41Zombie(data->kind)||
-        !FusionZombieControlAllowed41(FusionZombieControlPolicy41(data->kind,operation),level))return false;
+    if(!data||!FusionUsesSource41Zombie(data->kind))return false;
+    if(operation==FusionControlOperation41::SetCold||operation==FusionControlOperation41::SetFreeze){
+        if(!FusionColdVirtualCallAllowed(GetNativeColdPolicy(target),operation==FusionControlOperation41::SetFreeze,level))return false;
+    }else if(!FusionZombieControlAllowed41(FusionZombieControlPolicy41(data->kind,operation),level))return false;
     const int status=GetNativeFusionZombieStatus(target);
     if(!NativeGarg41ControlAllowed(target,operation))return false;
     if(operation==FusionControlOperation41::Buttered&&data->kind==251&&data->health<=1)return false;
@@ -91,9 +119,10 @@ FusionColdState ReadState(Zombie* zombie, const NativeZombieColdData& data)
 {
     return {data.level,data.threshold,zombie->mChilledCounter,zombie->mIceTrapCounter};
 }
-void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& requested,int sourceOperation=0,int sourceTicks=0,int sourceControlLevel=0)
+Zombie* Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& requested,int sourceOperation=0,int sourceTicks=0,int sourceControlLevel=0,bool virtualFreeze=false)
 {
     auto state=requested;
+    auto* current=&data;
     if(const auto* source=GetNativeSourceZombieData(zombie))
     {
         const int status=GetNativeFusionZombieStatus(zombie);
@@ -101,14 +130,30 @@ void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& r
         if(!HasNativeSource41Controls(zombie)&&SpecialZombie269RejectEffect(source->kind,status,SpecialZombie269StatusEffect::Freeze))state.frozenTicks=zombie->mIceTrapCounter;
         // Source AddfreezeLevel commits level/threshold before virtual SetFreeze.
     }
-    data.level = state.level;
-    data.threshold = state.threshold;
+    current->level = state.level;
+    current->threshold = state.threshold;
+    const auto* source=GetNativeSourceZombieData(zombie);
+    if(source&&HasNativeSource41Controls(zombie)&&FusionColdOwnFreezeAudio41(source->kind)&&(sourceOperation==2||virtualFreeze))
+    {
+        // AddfreezeLevel's reset/threshold commit precedes its virtual call.
+        // Jackbox's own Pause precedes every base guard, even a no-op/refresh.
+        auto* board=zombie->mBoard;const auto* context=GetNativeContext(board);
+        if(!context)return nullptr;
+        const NativePoisonRecipient41 key{zombie->mApp,board,GetNativeContextLifetimeSerial41(board),context->epoch,
+            board->mZombies.DataArrayGetID(zombie),source->instanceToken,zombie->mNetId,source->kind};
+        if(!PauseNativeJackboxFreezeAllocated41(key)||(zombie=ResolveNativePoisonRecipient41(key))==nullptr)return nullptr;
+        current=GetOrCreateNativeZombieColdData(zombie,true);if(!current)return nullptr;
+        const auto before=ReadState(zombie,*current);
+        if(!TrySetFusionColdFreeze(before,sourceOperation==2?sourceTicks:kFusionColdFreezeTicks,state,
+            GetNativeColdPolicy(zombie),sourceControlLevel))return zombie;
+    }
     if (zombie->mDead || zombie->IsDeadOrDying() || zombie->mBodyHealth <= 0)
     {
         // A committed post-damage callback may still own the retiring DataArray
         // generation. Retain its counters without recreating removed effects.
         const bool deadFreeze=GetNativeColdPolicy(zombie).simulation==FusionColdSimulation::Source41&&
             GetNativeFusionZombieStatus(zombie)==1&&
+            GetNativeColdPolicy(zombie).freezeRoute==FusionColdFreezeRoute41::Freeze&&
             (sourceOperation==2||(sourceOperation==0&&state.frozenTicks>zombie->mIceTrapCounter));
         if(!deadFreeze)
         {
@@ -127,8 +172,9 @@ void Commit(Zombie* zombie, NativeZombieColdData& data, const FusionColdState& r
     }
     else zombie->SetColdCounters(state.chilledTicks,state.frozenTicks);
     // These are snapshot mirrors, never ticked here.
-    data.chilledTicks = zombie->mChilledCounter;
-    data.frozenTicks = zombie->mIceTrapCounter;
+    current->chilledTicks = zombie->mChilledCounter;
+    current->frozenTicks = zombie->mIceTrapCounter;
+    return zombie;
 }
 bool Piercing(const Projectile* projectile)
 {
@@ -245,7 +291,8 @@ bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,Fusi
     auto* data = GetOrCreateNativeZombieColdData(target);
     FusionColdState next;
     int resolved = 0;
-    if (!data || !TryPrepareFusionColdHit(payload->kind,ReadState(target,*data),damage,next,resolved,GetNativeColdPolicy(target),sourceForce)) return false;
+    if(!data)return false;const auto before=ReadState(target,*data);
+    if (!TryPrepareFusionColdHit(payload->kind,before,damage,next,resolved,GetNativeColdPolicy(target),sourceForce)) return false;
     const bool travelFreezeBoost=(payload->kind==18||payload->kind==24)&&HasNativeTravelAdvanced369(projectile->mBoard,18);
     if(travelFreezeBoost&&next.frozenTicks>0)
     {
@@ -254,7 +301,10 @@ bool PrepareNativeColdHit(Projectile* projectile,Zombie* target,int& damage,Fusi
         if(boosted>(std::numeric_limits<int>::max)())return false;
         resolved=int(boosted);
     }
-    Commit(target,*data,next,0,0,sourceForce);
+    const auto* profile=FindFusionColdProjectileProfile(payload->kind);
+    const bool virtualFreeze=before.frozenTicks==0&&int64_t(before.level)+profile->levelPerHit>=before.threshold;
+    target=Commit(target,*data,next,0,0,sourceForce,virtualFreeze);
+    if(!target)return false;data=GetNativeZombieColdData(target);if(!data)return false;
     // Effect/status dispatch can suppress a requested Freeze. Use the real
     // committed counter, not the speculative pre-virtual state, for damage.
     if(GetNativeColdPolicy(target).simulation==FusionColdSimulation::Source41&&
@@ -290,14 +340,14 @@ void ApplyNativeColdSlow(Zombie* target,int sourceControlLevel)
 bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bool allowControlled)
 {
     if(const auto*d=GetNativeSourceZombieData(target);d&&d->kind==261&&FusionUsesSource41Zombie(261))return NativeRemaining6Effect41(target,0);
-    if(ticks<0||ticks>FusionColdSlowLimit(GetNativeColdPolicy(target).simulation)||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
+    if(ticks<0||ticks>FusionColdSlowRequestLimit(GetNativeColdPolicy(target).simulation)||!HostTarget(target,allowControlled)||LegacyColdRejected(target))return false;
     auto* data=GetOrCreateNativeZombieColdData(target);FusionColdState next;
     if(!data||!TrySetFusionColdSlow(ReadState(target,*data),next,GetNativeColdPolicy(target),sourceControlLevel,ticks))return false;
     if(NativeSourceWaterSpray41Pending(target)){
         auto* app=target->mApp;auto* board=target->mBoard;const auto serial=GetNativeContextLifetimeSerial41(board);
         const auto uid=board->mZombies.DataArrayGetID(target),epoch=GetNativeContext(board)->epoch;
         const auto* sd=GetNativeSourceZombieData(target);const uint32_t token=sd?sd->instanceToken:0;
-        NativeSourceSpruce41ColdStarting(target,false,sourceControlLevel);
+        NativeSourceSpruce41ColdStarting(target,GetNativeColdPolicy(target).coldForwardsFromFreeze,sourceControlLevel);
         if(app->mBoard!=board||GetNativeContextLifetimeSerial41(board)!=serial||!GetNativeContext(board)||GetNativeContext(board)->epoch!=epoch)return true;
         target=board->mZombies.DataArrayTryToGet(uid);sd=GetNativeSourceZombieData(target);
         if(!target||target->mDead||!sd||sd->instanceToken!=token)return true;
@@ -309,7 +359,7 @@ bool ApplyNativeColdSlowFor41(Zombie* target,int ticks,int sourceControlLevel,bo
 bool ApplyNativeColdSlowAllocated41(const NativePoisonRecipient41&recipient,int ticks,int controlLevel)
 {
  auto*z=ResolveNativePoisonRecipient41(recipient);if(!z||!HasNativeSource41Controls(z)||!HostObject(z)||
-  ticks<0||ticks>FusionColdSlowLimit(GetNativeColdPolicy(z).simulation))return false;
+  ticks<0||ticks>FusionColdSlowRequestLimit(GetNativeColdPolicy(z).simulation))return false;
  if(!z->mDead&&!z->IsDeadOrDying()&&z->mBodyHealth>0)return ApplyNativeColdSlowFor41(z,ticks,controlLevel,true);
  // The admitted virtual call continues on the same retained source object.
  // Commit already implements Source status1 nested-freeze early return and
@@ -323,7 +373,6 @@ bool ApplyNativeColdFreezeAllocated41(const NativePoisonRecipient41&recipient,in
  auto*z=ResolveNativePoisonRecipient41(recipient);const auto*source=GetNativeSourceZombieData(z);
  if(!z||!source||!HasNativeSource41Controls(z)||!HostObject(z)||!NativeSourceDamage41WorldSupported(recipient.board)||ticks<0)return false;
  if(source->kind==233||source->kind==241||source->kind==253)controlLevel=0;
- if(FusionJackboxJump41Kind(source->kind)&&(GetNativeFusionZombieStatus(z)!=0||source->beforeDying))return ApplyNativeColdSlowAllocated41(recipient,1500,0);
  auto*d=GetOrCreateNativeZombieColdData(z,true);FusionColdState next;
  if(!d||!TrySetFusionColdFreeze(ReadState(z,*d),ticks,next,GetNativeColdPolicy(z),controlLevel))return false;
  Commit(z,*d,next,2,ticks,controlLevel);return true;
@@ -332,7 +381,6 @@ bool ApplyNativeColdFreeze(Zombie* target,int ticks,int sourceControlLevel)
 {
     if(const auto*d=GetNativeSourceZombieData(target);d&&FusionUsesSource41Zombie(d->kind)&&(d->kind==233||d->kind==241))sourceControlLevel=0; // Actual override forwards base with freezeLevel0.
     if(const auto*d=GetNativeSourceZombieData(target);d&&d->kind==253&&FusionUsesSource41Zombie(253))sourceControlLevel=0; // Jackbox override forwards base with level0.
-    if(const auto*d=GetNativeSourceZombieData(target);d&&FusionJackboxJump41Kind(d->kind)&&FusionUsesSource41Zombie(d->kind)&&(GetNativeFusionZombieStatus(target)!=0||d->beforeDying))return ApplyNativeColdSlowFor41(target,1500,0,false);
     if (!HostTarget(target) || LegacyColdRejected(target)) return false;
     if(const auto* source=GetNativeSourceZombieData(target);source&&!HasNativeSource41Controls(target)&&
        SpecialZombie269RejectEffect(source->kind,GetNativeFusionZombieStatus(target),SpecialZombie269StatusEffect::Freeze))return false;
@@ -379,8 +427,11 @@ bool AddNativeColdLevel(Zombie* target,int amount,int sourceForce,bool allowCont
         (!IsNativeFusionGroundZombie(target)&&target->mZombieType!=ZOMBIE_BALLOON) || (!allowControlled&&target->mMindControlled)) return false;
     auto* data = GetOrCreateNativeZombieColdData(target,true);
     FusionColdState next;
-    if (!data || !TryAddFusionColdLevels(ReadState(target,*data),amount,next,GetNativeColdPolicy(target),sourceForce)) return false;
-    Commit(target,*data,next,0,0,sourceForce);
+    if(!data)return false;const auto before=ReadState(target,*data);
+    if (!TryAddFusionColdLevels(before,amount,next,GetNativeColdPolicy(target),sourceForce)) return false;
+    const bool virtualFreeze=before.frozenTicks==0&&int64_t(before.level)+amount>=before.threshold;
+    target=Commit(target,*data,next,0,0,sourceForce,virtualFreeze);
+    if(!target)return true;data=GetNativeZombieColdData(target);if(!data)return true;
     LawnNet::NetTrace("Fusion native cold add target=%u amount=%d level=%d threshold=%d slow=%d freeze=%d tick=%d retiring=%d hp=%d",
         target->mNetId,amount,data->level,data->threshold,target->mChilledCounter,target->mIceTrapCounter,target->mBoard->mMainCounter,
         target->mDead || target->IsDeadOrDying() || target->mBodyHealth <= 0 ? 1 : 0,target->mBodyHealth);

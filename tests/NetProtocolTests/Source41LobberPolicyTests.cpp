@@ -38,7 +38,7 @@ int RunSource41LobberPolicyTests(int& total)
     const auto* portal=FindFusionSource41LobberProfile(1316);
     const auto* hypno=FindFusionSource41LobberProfile(1286);
     Check(portal&&portal->projectileKind==174&&portal->damage==80);
-    Check(hypno&&hypno->projectileKind==158);
+    Check(hypno&&hypno->projectileKind==158&&hypno->damage==120);
     Check(!FusionSource41LobberPlant(65534)&&!FusionSource41LobberProjectile(65534)&&!FindFusionSource41LobberProfile(65534));
     for(auto k:{1209,1211})
     {

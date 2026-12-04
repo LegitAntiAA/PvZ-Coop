@@ -5,6 +5,7 @@
 #include <cstring>
 #include <initializer_list>
 #include <limits>
+#include <iterator>
 
 namespace
 {
@@ -32,20 +33,30 @@ FusionDefenderTestResult RunFusionDefenderTests()
         {1112,300,100,750,FusionDefenderLayer::Under}, {1114,300,100,750,FusionDefenderLayer::Under},
         {1125,300,100,750,FusionDefenderLayer::Under}, {1130,300,50,750,FusionDefenderLayer::Under},
         {1133,300,100,750,FusionDefenderLayer::Under}, {24,4000,125,3000,FusionDefenderLayer::Pumpkin},
-        {1088,4000,225,3000,FusionDefenderLayer::Pumpkin}, {1089,4000,250,3000,FusionDefenderLayer::Pumpkin},
+        {1088,4000,250,3000,FusionDefenderLayer::Pumpkin}, {1089,4000,250,3000,FusionDefenderLayer::Pumpkin},
         {1164,4000,275,3000,FusionDefenderLayer::Pumpkin}, {1091,4000,225,3000,FusionDefenderLayer::Pumpkin},
         {1087,4000,150,3000,FusionDefenderLayer::Pumpkin}, {1190,4000,150,3000,FusionDefenderLayer::Pumpkin},
         {1136,300,0,750,FusionDefenderLayer::Under}, {1137,300,9999,9000,FusionDefenderLayer::Under},
         {1184,300,25,750,FusionDefenderLayer::Under},
         {1145,600,75,750,FusionDefenderLayer::Body}, {1146,900,125,1500,FusionDefenderLayer::Body},
-        {931,16000,450,5000,FusionDefenderLayer::Body}, {913,32000,350,9000,FusionDefenderLayer::Body},
-        {925,32000,350,9000,FusionDefenderLayer::Body}, {936,300,9999,5000,FusionDefenderLayer::Under},
-        {1129,4000,100,3000,FusionDefenderLayer::Body},
+        {931,16000,450,5000,FusionDefenderLayer::Body}, {913,32000,450,9000,FusionDefenderLayer::Body},
+        {925,32000,350,9000,FusionDefenderLayer::Body}, {936,300,500,5000,FusionDefenderLayer::Under},
+        {1129,4000,100,5000,FusionDefenderLayer::Body},
         {1092,4000,225,3000,FusionDefenderLayer::Pumpkin}, {1097,8000,275,3000,FusionDefenderLayer::Pumpkin},
         {1098,4000,275,3000,FusionDefenderLayer::Pumpkin}, {1099,4000,275,3000,FusionDefenderLayer::Pumpkin},
         {935,8000,325,5000,FusionDefenderLayer::Pumpkin}
     };
-    CHECK(FusionDefenderProfileCount() == 46);
+    // Reviewed legacy+source registry domain; individual stats above are independent source vectors.
+    const uint16_t registeredKinds[]={3,24,27,226,234,308,310,913,925,931,935,936,967,978,1003,1010,1027,1028,1029,1039,1048,1073,1087,1088,1089,1091,1092,1097,1098,1099,1112,1114,1125,1129,1130,1133,1136,1137,1145,1146,1164,1184,1189,1190,1195,1200,1202,1205,1235,1236,1243,1255,1257,1263,1266,1278,1283,1284,1285,1287,1288,1289,1299,1309,1310,1311,1313,1318,1323,1324,1327,1334,1349,1350,1352,1355,1357,1371,1372,1380,1404,1405,1413,1435,1436,1437,1442,1444,1454,1460,1464,1474,1493,5005};
+    CHECK(FusionDefenderProfileCount()==std::size(registeredKinds));
+    for(size_t i=0;i<FusionDefenderProfileCount();++i){
+        const auto* row=FusionDefenderProfileAt(i);CHECK(row&&FindFusionDefenderProfile(row->kind)==row);
+        if(!row)continue;
+        bool expected=false;for(uint16_t kind:registeredKinds)expected|=kind==row->kind;CHECK(expected);
+        for(size_t j=0;j<i;++j)CHECK(FusionDefenderProfileAt(j)->kind!=row->kind);
+    }
+    for(uint16_t kind:registeredKinds){size_t n=0;for(size_t i=0;i<FusionDefenderProfileCount();++i)n+=FusionDefenderProfileAt(i)->kind==kind;CHECK(n==1);}
+    CHECK(FindFusionDefenderProfile(1129)->rechargeTicks==5000);
     for (auto row : source)
     {
         if(FusionUsesSource41Plant(row.kind))switch(row.kind){case 24: row.health=4000;row.cost=125;row.recharge=3000;break;case 27: row.health=300;row.cost=25;row.recharge=750;break;case 1027: row.health=8000;row.cost=125;row.recharge=5000;break;case 1028: row.health=16000;row.cost=175;row.recharge=5000;break;case 1029: row.health=8000;row.cost=100;row.recharge=5000;break;case 1073: row.health=8000;row.cost=250;row.recharge=5000;break;case 1088: row.health=4000;row.cost=250;row.recharge=3000;break;case 1089: row.health=4000;row.cost=250;row.recharge=3000;break;case 1112: row.health=300;row.cost=100;row.recharge=750;break;case 1114: row.health=300;row.cost=100;row.recharge=750;break;case 1125: row.health=300;row.cost=100;row.recharge=750;break;case 1130: row.health=300;row.cost=50;row.recharge=750;break;case 1133: row.health=300;row.cost=100;row.recharge=750;break;case 1189: row.health=4000;row.cost=125;row.recharge=3000;break;}
@@ -165,7 +176,7 @@ FusionDefenderTestResult RunFusionDefenderTests()
     CHECK(FindFusionDefenderProfile(1088)->bite == FusionDefenderBite::ReflectFull &&
         FindFusionDefenderProfile(1088)->pendingDependencies == kDefenderPendingNone);
     CHECK(FusionUsesSource41Plant(1089)?FindFusionDefenderProfile(1089)->pendingDependencies==kDefenderPendingNone:bool(FindFusionDefenderProfile(1089)->pendingDependencies & kDefenderPendingStar));
-    CHECK(FindFusionDefenderProfile(1164)->pendingDependencies & kDefenderPendingZombieCherry);
+    CHECK(FindFusionDefenderProfile(1164)->pendingDependencies==kDefenderPendingNone);
     // Reviewed source4.1 profiles are dormant until the catalog admits them.
     CHECK(bool(FindFusionDefenderProfile(1263))==FusionUsesSource41Plant(1263));
     CHECK(bool(FindFusionDefenderProfile(1284))==FusionUsesSource41Plant(1284));

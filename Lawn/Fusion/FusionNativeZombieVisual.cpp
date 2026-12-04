@@ -174,6 +174,7 @@ const char* CohortPrefab316(uint16_t kind)
     case 17:return "Resources/zombies/_prefab/SnorkleZombie.prefab";
     case 19:return "Resources/zombies/_prefab/DolphinriderZombie.prefab";
     case 20:return "Resources/zombies/_prefab/DrownZombie.prefab";
+    case 51:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SnowDrownZombie.prefab":nullptr;
     case 25:return "Resources/zombies/_prefab/BalloonZombie.prefab";
     case 26:return "Resources/zombies/_prefab/AirshipZombie.prefab";
     case 27:return "Resources/zombies/_prefab/SnowDolphinriderZombie.prefab";
@@ -184,6 +185,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 72:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/SuperLadderZombie.prefab":nullptr;
     case 33:return "Resources/zombies/_prefab/LadderZombie.prefab";
     case 34:return "Resources/zombies/_prefab/SuperPogoZombie.prefab";
+    // Actual same Gargantuar controller/root parts; no fake humanoid arm/cone requirements.
+    case 121:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RandomGargantuar.prefab":nullptr;
     case 122:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/BlueGargantuar.prefab":nullptr;
     case 123:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/GreenGargantuar.prefab":nullptr;
     case 124:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/YellowGargantuar.prefab":nullptr;
@@ -193,6 +196,8 @@ const char* CohortPrefab316(uint16_t kind)
     case 38:return "Resources/zombies/_prefab/IronGargantuar.prefab";
     case 39:return "Resources/zombies/_prefab/RedIronGargantuar.prefab";
     case 40:return "Resources/zombies/_prefab/MachineNutZombie.prefab";
+    case 89:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/ZombieLoonNut.prefab":nullptr;
+    case 90:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/RedZombieLoonNut.prefab":nullptr;
     case 43:return "Resources/zombies/_prefab/SuperGargantuar.prefab";
     case 45:return "Resources/zombies/_prefab/BungiZombie.prefab";
     case 63:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/GoldBungiZombie.prefab":nullptr;
@@ -2815,7 +2820,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         const auto duration=model.durations.find(incoming);if(duration==model.durations.end())return false;
         pose.state=incoming;pose.seconds=phase*duration->second;pose.options.rootFlipX=state->facingRight;pose.collider=state->colliderEnabled;
         if(outgoing)pose.options.baseBlend=FusionAnimationDrawOptions::BaseBlend{outgoing,time,weight};
-        if(kind!=20)
+        if(!FusionDrown313Kind(kind))
         {
             const char* aux=nullptr;float seconds=0,w=0;int layer=-1;
             if(!GetNativeWaterZombie313Auxiliary(z,*state,aux,seconds,w,layer))return false;
@@ -2857,10 +2862,27 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
             if(arm)
             {
                 pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
-                const char* asset=kind==17?"Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset":kind==19?
-                    "Resources/zombies/zombie_dolphinrider/Zombie_dolphinrider_outerarm_upper2.asset":kind==20?
-                    "Resources/zombies/zombie_drown/losearm.asset":"Resources/zombies/zombie_dolphinrider/snowdolphinrider/arm.asset";
-                for(const auto& node:model.upperArmPaths)if(!Extra316(model,pose.options,node,asset,kind==20?1.5f:(kind==27||FusionWaterShooter343Kind(kind))?1.f:0.f))return false;
+                if(kind==51)
+                {
+                    // SnowDrown.ChangeArmSpirte6B94D0 disables this Renderer
+                    // and activates its actual child0; no external sprite.
+                    // Source recursive tag collection stops at a tagged parent.
+                    for(const auto& node:model.upperArmPaths)
+                    {
+                        if(std::any_of(model.upperArmPaths.begin(),model.upperArmPaths.end(),[&](const auto& parent)
+                            {return parent!=node&&node.starts_with(parent+"/");}))continue;
+                        const auto child=model.child316.find(node);if(child==model.child316.end())return false;
+                        pose.options.spriteEnabledOverrides.push_back({node,false});
+                        pose.options.nodeActivityOverrides.push_back({child->second,true});
+                    }
+                }
+                else
+                {
+                    const char* asset=kind==17?"Resources/zombies/zombie_snorkle/Zombie_snorkle_outerarm_upper2.asset":kind==19?
+                        "Resources/zombies/zombie_dolphinrider/Zombie_dolphinrider_outerarm_upper2.asset":kind==20?
+                        "Resources/zombies/zombie_drown/losearm.asset":"Resources/zombies/zombie_dolphinrider/snowdolphinrider/arm.asset";
+                    for(const auto& node:model.upperArmPaths)if(!Extra316(model,pose.options,node,asset,kind==20?1.5f:(kind==27||FusionWaterShooter343Kind(kind))?1.f:0.f))return false;
+                }
             }
         }
     }

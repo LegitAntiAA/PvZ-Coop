@@ -98,7 +98,7 @@ FusionPotatoTestResult RunFusionPotatoTests()
         if (data.kind==4 && data.isExtra) { minePacket=nativeId; CHECK(data.price==50 && data.rechargeSeconds==30); }
     }
     NativePlantData plant;plant.instanceToken=0x10001u; plant.kind=4; plant.packetId=minePacket; plant.owner=1;
-    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);source.plants.push_back({201,plant});
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,LawnFusion::Test::TryInitializeNativePlantFixture41(plant),result);source.plants.push_back({201,plant});
     CHECK(minePacket && ValidateNativeSnapshotFrame(source,eligible));
     NetBuffer encoded; encoded.WriteU32(0x39415450);
     FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(source,eligible,encoded),result);
@@ -109,8 +109,9 @@ FusionPotatoTestResult RunFusionPotatoTests()
     CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=source; invalid.plants[0].data.firstParent=0; invalid.plants[0].data.secondParent=4;
     CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
-    invalid=source; invalid.packets.back().data.price+=1;
-    CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
+    // Source CardUI cost is mutable after chooser commit (Coffee/discount effects).
+    invalid=source;invalid.packets.back().data.price+=1;CHECK(ValidateNativeSnapshotFrame(invalid,eligible));
+    invalid=source;invalid.packets.back().data.sourceCardCostFlags41=0x80;CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     for (size_t length=0;length<encoded.Size();++length)
     {
         NetBuffer truncated; truncated.mData.assign(encoded.mData.begin(),encoded.mData.begin()+length);

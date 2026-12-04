@@ -6664,7 +6664,9 @@ void LawnApp::NetOnStartGame(LawnNet::NetBuffer& thePayload)
 		const bool aFusionCampaign=getenv("PVZ_COOP_SMOKE_FUSION_CAMPAIGN270")!=nullptr;
 		const bool aMystery377=getenv("PVZ_COOP_SMOKE_MYSTERY377")&&strcmp(getenv("PVZ_COOP_SMOKE_MYSTERY377"),"1")==0;
 		const bool aDoom377=getenv("PVZ_COOP_SMOKE_FUSION_DOOM377")&&strcmp(getenv("PVZ_COOP_SMOKE_FUSION_DOOM377"),"1")==0;
-		const bool aFusionSource=(getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273")!=nullptr||aMystery377||aDoom377)&&aStart.mSourceAdventure.enabled;
+		const bool aPuffSpread41=getenv("PVZ_COOP_SMOKE_FUSION_PUFF_SPREAD41")&&strcmp(getenv("PVZ_COOP_SMOKE_FUSION_PUFF_SPREAD41"),"1")==0&&
+            aStart.mSourceAdventure.sourceMode41==0&&aStart.mSourceAdventure.run.level==10&&aStart.mSourceAdventure.run.cycle==2&&aStart.mSourceAdventure.run.replay;
+		const bool aFusionSource=(getenv("PVZ_COOP_SMOKE_FUSION_SOURCE273")!=nullptr||aMystery377||aDoom377||aPuffSpread41)&&aStart.mSourceAdventure.enabled;
 		const char* aFusionWavesFixture=getenv("PVZ_COOP_SMOKE_FUSION_WAVES271");
 		const char* aFusionVehiclesFixture=getenv("PVZ_COOP_SMOKE_FUSION_WAVES272");
 		const bool aNativeRoster = aStart.mContentMode == LawnFusion::ContentMode::Fusion &&

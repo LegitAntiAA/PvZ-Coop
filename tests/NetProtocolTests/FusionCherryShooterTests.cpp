@@ -60,7 +60,8 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
     for (uint16_t oldKind : {2,4})
     {
         CHECK(FusionNativeAnimationSpeedValid(oldKind,1.0f));
-        CHECK(!FusionNativeAnimationSpeedValid(oldKind,1.01f));
+        CHECK(FusionNativeAnimationSpeedValid(oldKind,1.01f));
+        CHECK(!FusionNativeAnimationSpeedValid(oldKind,.89f)&&!FusionNativeAnimationSpeedValid(oldKind,1.11f));
     }
     for (uint16_t source41Kind : {0,1,3,35,1000,1425})
     {
@@ -70,7 +71,7 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
         CHECK(!FusionNativeAnimationSpeedValid(source41Kind,.89f));
         CHECK(!FusionNativeAnimationSpeedValid(source41Kind,1.11f));
     }
-    CHECK(GetNativeSeedForPlant(1001) == SEED_PEASHOOTER && GetNativeSeedForPlant(1002) == SEED_CHERRYBOMB);
+    CHECK(GetNativeSeedForPlant(1001) == SEED_PEASHOOTER && GetNativeSeedForPlant(1002) == SEED_PEASHOOTER);
     CHECK(GetNativeSeedForPlant(3) == SEED_WALLNUT && GetNativeSeedForPlant(65534) == SEED_NONE);
     CHECK(FusionCherryProjectileCanHit(0,true,false,270));
     CHECK(FusionCherryProjectileCanHit(1,true,false,1)); // collision differs from acquisition

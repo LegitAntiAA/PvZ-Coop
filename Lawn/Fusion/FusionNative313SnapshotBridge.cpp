@@ -72,7 +72,7 @@ const ReanimatorDefinition* Definition(ReanimationType type)
     return d;
 }
 uint8_t AuxCount(uint16_t kind,const Native313Snapshot& v)
-{return v.graph?uint8_t(v.graph->layerCount-1):uint8_t(kind==20?0:FusionWaterShooter343Kind(kind)?2:1);}
+{return v.graph?uint8_t(v.graph->layerCount-1):uint8_t(FusionDrown313Kind(kind)?0:FusionWaterShooter343Kind(kind)?2:1);}
 const LawnNet::NetZombieAnimState& Aux(const Native313Snapshot& v,uint8_t n)
 {return v.graph?v.graph->auxiliary[n]:n?v.water->shootClock343:v.water->auxiliary;}
 bool Definitions(uint16_t kind,const Native313Snapshot& v,const LawnNet::NetZombieAnimState& body,std::string* error)
@@ -223,7 +223,7 @@ bool AdoptNative313(Zombie* z,const Native313Snapshot& v,std::string* error)
         if(!AdoptNativeWaterZombie313Actor(z,*v.water))return Reject("313 prepared water adoption failed",error);
         const auto* state=GetNativeWaterZombie313State(z);
         if(!state||!RegisterNativeSourceGraphClock313(body,true)||
-            (kind!=20&&!RegisterNativeSourceGraphClock313(LiveClock(b,state->auxiliaryID),true))||
+            (!FusionDrown313Kind(kind)&&!RegisterNativeSourceGraphClock313(LiveClock(b,state->auxiliaryID),true))||
             (FusionWaterShooter343Kind(kind)&&!RegisterNativeSourceGraphClock313(LiveClock(b,state->shootClockUID343),true)))
             return Reject("313 prepared water ghost clock lease unavailable",error);
         if(error)error->clear();return true;

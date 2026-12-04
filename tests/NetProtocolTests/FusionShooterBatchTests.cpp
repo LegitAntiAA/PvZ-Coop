@@ -199,7 +199,8 @@ FusionShooterBatchTestResult RunFusionShooterBatchTests()
     SourceSniper41State sourceState;CHECK(SourceSniper41StateValid(sourceState));sourceState.crosshair=true;CHECK(!SourceSniper41StateValid(sourceState));
     sourceState={};sourceState.ready=true;sourceState.countdown=3.15f;CHECK(SourceSniper41StateValid(sourceState));sourceState.countdown=-.01f;CHECK(!SourceSniper41StateValid(sourceState));
     for(uint16_t k:{1109,1424})CHECK(FindSourceSniper41Timing(k)&&FusionShooterTimingProfileValid(*FindSourceSniper41Timing(k)));
-    for(uint16_t k:{986,1167,1329,1429,1448})CHECK(!SourceSniper41Kind(k));
+    for(uint16_t k:{986,1167,1329,1429,1448})CHECK(SourceSniper41Kind(k));
+    for(uint16_t k:{0,1001,65535})CHECK(!SourceSniper41Kind(k));
 
     CHECK(!SourceSniper41RequestsExtraShot(false,false));CHECK(!SourceSniper41RequestsExtraShot(true,false));
     CHECK(!SourceSniper41RequestsExtraShot(false,true));CHECK(SourceSniper41RequestsExtraShot(true,true));

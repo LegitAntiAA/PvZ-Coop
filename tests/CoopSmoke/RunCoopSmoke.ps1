@@ -478,7 +478,8 @@ function Assert-NoLiveFailure {
     )
 
     $fatalPattern = '(?im)Access Violation|\bSMOKE_FAIL\b|\bfatal:|version mismatch|' +
-        'protocol violation|queue overflow|unhandled exception|assertion failed'
+        'protocol violation|queue overflow|unhandled exception|assertion failed|' +
+        'native Fusion snapshot (?:encode|preflight) rejected'
     foreach ($entry in @(
         @{ Role = "host"; Directory = $HostLogDirectory },
         @{ Role = "client"; Directory = $ClientLogDirectory }

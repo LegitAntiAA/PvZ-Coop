@@ -10,14 +10,15 @@ int RunFusionEquipmentRulesTests(int& checks)
     using namespace LawnFusion;int failures=0;checks=0;
     const auto check=[&](bool okay,int line){++checks;if(!okay){++failures;std::printf("FusionEquipmentRulesTests:%d failed\n",line);}};
 #define CHECK(x) check(bool(x),__LINE__)
-    CHECK(FusionEquipmentProfileCount()==15); // Original13 plus genuine CherryMagnet1166/BigPumpkin1169.
+    CHECK(FusionEquipmentProfileCount()==17); // Original13 plus source1166/1169/944/974; no catalog-only1103 profile.
     for(std::size_t i=0;i<FusionEquipmentProfileCount();++i)
     {const auto* p=FusionEquipmentProfileAt(i);CHECK(p&&FindFusionEquipmentProfile(p->kind)==p&&p->maximumHealth>0);}
-    CHECK(!FusionEquipmentProfileAt(15));CHECK(!FindFusionEquipmentProfile(1103));
+    CHECK(!FusionEquipmentProfileAt(FusionEquipmentProfileCount()));CHECK(!FindFusionEquipmentProfile(1103));
     CHECK(FindFusionEquipmentProfile(1166)&&FindFusionEquipmentProfile(1166)->family==FusionEquipmentFamily::Capture);
     CHECK(FindFusionEquipmentProfile(1169)&&FindFusionEquipmentProfile(1169)->family==FusionEquipmentFamily::Pumpkin&&FindFusionEquipmentProfile(1169)->maximumHealth==12000);
-    for(int type=0;type<=10;++type)CHECK(FusionEquipmentTypeValid(type));
-    CHECK(!FusionEquipmentTypeValid(-1));CHECK(!FusionEquipmentTypeValid(11));CHECK(!FusionEquipmentTypeValid(255));
+    for(int type=0;type<=11;++type)CHECK(FusionEquipmentTypeValid(type));
+    CHECK(!FusionEquipmentTypeValid(-1));CHECK(!FusionEquipmentTypeValid(12));CHECK(!FusionEquipmentTypeValid(255));
+    CHECK(FindFusionEquipmentProfile(944)&&FindFusionEquipmentProfile(974));
     FusionMagnetCaptureProfile capture;
     CHECK(TryGetFusionMagnetCaptureProfile(25,0,false,2,capture)&&capture.radius==4&&capture.cooldownSeconds==15&&capture.initialSeconds==0);
     CHECK(TryGetFusionMagnetCaptureProfile(1100,1,false,2,capture)&&capture.radius==5&&capture.cooldownSeconds==11&&capture.rowRange==3&&!capture.lightBurst);
@@ -74,7 +75,8 @@ int RunFusionEquipmentRulesTests(int& checks)
         CHECK(TryGetFusionBucketReceiverEffect(1092,expected[0],4000,4000,effect)&&effect.replacementKind==expected[1]);
     CHECK(!TryGetFusionBucketReceiverEffect(1092,1,4000,4000,effect));
     CHECK(TryGetFusionBucketReceiverEffect(1092,1,3999,4000,effect)&&effect.recoverHealth==500);
-    CHECK(!TryGetFusionBucketReceiverEffect(1092,11,3999,4000,effect));CHECK(!TryGetFusionBucketReceiverEffect(1092,1,0,4000,effect));
+    CHECK(TryGetFusionBucketReceiverEffect(1092,11,3999,4000,effect)&&effect.recoverHealth==500);
+    CHECK(!TryGetFusionBucketReceiverEffect(1092,12,3999,4000,effect));CHECK(!TryGetFusionBucketReceiverEffect(1092,1,0,4000,effect));
     uint16_t receiver=0;int recover=0;
     CHECK(TryGetFusionBucketDeathRecovery(0,3,4,receiver,recover)&&receiver==1151&&recover==2666);
     CHECK(TryGetFusionBucketDeathRecovery(5,0,3,receiver,recover)&&receiver==1129&&recover==333);

@@ -78,10 +78,13 @@ int RunWorldRemainder269StateTests(int& checks)
     invalid=frame;invalid.projectiles[0].data.kind=0;CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     NativePlantData parent;parent.kind=0;parent.owner=LawnNet::NET_SHARED_OWNER;parent.instanceToken=0x20001;LawnFusion::Test::CaptureNativePlantHealthFixture41(parent);
     invalid=frame;invalid.plants={{401,parent}};CHECK(!ValidateNativeSnapshotFrame(invalid,eligible)); // Live owner must be actual926.
-    parent.kind=926;auto live=frame;live.plants={{401,parent}};CHECK(ValidateNativeSnapshotFrame(live,eligible));
+    parent.kind=926;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,LawnFusion::Test::TryInitializeNativePlantFixture41(parent),failures);auto live=frame;live.plants={{401,parent}};CHECK(ValidateNativeSnapshotFrame(live,eligible));
     live.plants[0].data.instanceToken=0x20002;CHECK(!ValidateNativeSnapshotFrame(live,eligible));
-    auto summon=Example();parent.kind=1104;parent.pendingProductionTicks=253;summon.plants={{401,parent}};
-    CHECK(ValidateNativeSnapshotFrame(summon,eligible));summon.plants[0].data.pendingProductionTicks=254;CHECK(!ValidateNativeSnapshotFrame(summon,eligible));
+    auto summon=Example();parent={};parent.kind=1104;parent.owner=LawnNet::NET_SHARED_OWNER;parent.instanceToken=0x20001;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,LawnFusion::Test::TryInitializeNativePlantFixture41(parent),failures);parent.pendingProductionTicks=253;summon.plants={{401,parent}};
+    // Actual host NativeAbilities mirrors1104 mDoSpecialCountdown; client restores it for summon pose.
+    CHECK(ValidateNativeSnapshotFrame(summon,eligible));
+    summon.plants[0].data.pendingProductionTicks=254;CHECK(!ValidateNativeSnapshotFrame(summon,eligible));
     summon.plants[0].data.kind=1093;summon.plants[0].data.pendingProductionTicks=1;CHECK(!ValidateNativeSnapshotFrame(summon,eligible));
 
     LawnNet::NetBuffer body;body.WriteU8(0x42);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),failures);

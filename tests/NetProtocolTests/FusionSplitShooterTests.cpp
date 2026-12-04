@@ -65,18 +65,22 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
     {
         const auto specs=GetFusionSplitEmissionSpecs(row.plant);
         const auto* profile=FindFusionShooterTimingProfile(row.plant);
-        CHECK(specs.size()==3 && profile && profile->eventClipSeconds.size()==2);
-        if (specs.size()!=3 || !profile || profile->eventClipSeconds.size()!=2) continue;
+        const bool sourcePuff=FusionUsesSource41Plant(row.plant)&&row.plant==1153;
+        const size_t markerCount=sourcePuff?3:2;
+        CHECK(specs.size()==3 && profile && profile->eventClipSeconds.size()==markerCount);
+        if (specs.size()!=3 || !profile || profile->eventClipSeconds.size()!=markerCount) continue;
         CHECK(GetNativeSeedForPlant(row.plant)==SEED_PEASHOOTER && profile->projectileKind==row.payload);
-        CHECK(specs[0].eventIndex==0 && specs[1].eventIndex==0 && specs[2].eventIndex==1);
+        CHECK(specs[0].eventIndex==0 && specs[1].eventIndex==(sourcePuff?1:0) && specs[2].eventIndex==(sourcePuff?2:1));
         CHECK(specs[0].specialType==1 && specs[1].specialType==0 && specs[2].specialType==1);
-        if(FusionUsesSource41Plant(row.plant)&&(row.plant==1090||row.plant==1108))
+        if(FusionUsesSource41Plant(row.plant)&&(row.plant==1090||row.plant==1108||row.plant==1107))
         {
             CHECK(specs[0].muzzleX==0&&specs[0].muzzleY==0&&specs[1].muzzleX==0&&specs[1].muzzleY==0);
             CHECK(specs[0].sourceMuzzleNodePath&&specs[1].sourceMuzzleNodePath);
             CHECK(std::strcmp(specs[0].sourceMuzzleNodePath,"PeaShooter_Head/Shoot2")==0);
             CHECK(std::strcmp(specs[1].sourceMuzzleNodePath,"Shoot")==0);
         }
+        else if(sourcePuff){CHECK(specs[0].muzzleX==0&&specs[1].muzzleX==0&&specs[0].sourceMuzzleNodePath&&specs[1].sourceMuzzleNodePath);
+            CHECK(std::strcmp(specs[0].sourceMuzzleNodePath,"Shoot2")==0&&std::strcmp(specs[1].sourceMuzzleNodePath,"Shoot")==0);}
         else CHECK(specs[0].muzzleX==row.rearX && specs[0].muzzleY==row.rearY &&
             specs[1].muzzleX==row.frontX && specs[1].muzzleY==row.frontY);
         for (const auto& spec:specs) CHECK(spec.projectileKind==row.payload && FusionSplitEmissionValid(row.plant,spec));
@@ -98,11 +102,11 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
             {
                 int oldCount=-1, indexedCount=0;
                 CHECK(TryGetFusionShooterEventsAtCounter(*profile,speed,remaining,oldCount));
-                for (std::size_t event=0;event<2;++event)
+                for (std::size_t event=0;event<markerCount;++event)
                 {
                     bool due=false;
                     CHECK(TryGetFusionShooterEventAtCounter(*profile,speed,remaining,event,due));
-                    CHECK(due==(remaining==initial-deadlines[event]));
+                    CHECK(due==(remaining==initial-deadlines[sourcePuff?(event==2?1:0):event]));
                     if (!due) continue;
                     ++indexedCount;
                     for (const auto& spec:specs) if (spec.eventIndex==event) ++total;
@@ -113,7 +117,7 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
             CHECK(total==3);
         }
         bool unchanged=true;
-        CHECK(!TryGetFusionShooterEventAtCounter(*profile,1,1,2,unchanged) && unchanged);
+        CHECK(!TryGetFusionShooterEventAtCounter(*profile,1,1,markerCount,unchanged) && unchanged);
         CHECK(!TryGetFusionShooterEventAtCounter(*profile,1,-1,0,unchanged) && unchanged);
     }
     const double coincidentEvents[]={.001,.001};

@@ -168,7 +168,7 @@ static const FusionSourceGraph313Condition g35_conditions5[]={{FusionSourceGraph
 static const FusionSourceGraph313Condition g35_conditions6[]={{FusionSourceGraph313Param::Throw,1,0.f},{FusionSourceGraph313Param::Speed,3,0.f}};
 static const FusionSourceGraph313Edge g35_edges7[]={{1,0.25f,0.f,0.9117647f,true,true,true,g35_conditions5,2},{2,0.25f,0.f,0.9117647f,true,true,true,g35_conditions6,2}};
 static const FusionSourceGraph313Marker g35_markers4[]={{1.8333334f,FusionSourceGraph313Event::Crash,0}};
-static const FusionSourceGraph313State g35_states[]={{"idle","anim_walk",1.75f,1.f,true,0,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",3.5833333f,0.4f,true,1,false,g35_edges2,2,nullptr,0,-1},{"throw","anim_eat",2.8333333f,1.2f,false,1,false,g35_edges4,1,g35_markers2,1,-1},{"die","anim_death",5.f,1.2f,false,0,false,nullptr,0,g35_markers3,3,-1},{"attack","anim_eat",2.8333333f,0.9f,true,1,false,g35_edges7,2,g35_markers4,1,-1}};
+static const FusionSourceGraph313State g35_states[]={{"idle","anim_walk",1.75f,1.f,true,0,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",3.7166667f,0.4f,true,1,false,g35_edges2,2,nullptr,0,-1},{"throw","anim_eat",2.8333333f,1.2f,false,1,false,g35_edges4,1,g35_markers2,1,-1},{"die","anim_death",5.f,1.2f,false,0,false,nullptr,0,g35_markers3,3,-1},{"attack","anim_eat",2.8333333f,0.9f,true,1,false,g35_edges7,2,g35_markers4,1,-1}};
 static const uint8_t g35_layerStates0[]={0,1,2,3,4};
 static const FusionSourceGraph313Condition g35_conditions8[]={{FusionSourceGraph313Param::Die,1,0.f}};
 static const FusionSourceGraph313Edge g35_edges9[]={{3,0.25f,0.f,0.75f,false,true,true,g35_conditions8,1}};
@@ -185,7 +185,7 @@ static const FusionSourceGraph313Condition g36_conditions5[]={{FusionSourceGraph
 static const FusionSourceGraph313Condition g36_conditions6[]={{FusionSourceGraph313Param::Throw,1,0.f},{FusionSourceGraph313Param::Speed,3,0.f}};
 static const FusionSourceGraph313Edge g36_edges7[]={{1,0.25f,0.f,0.9117647f,true,true,true,g36_conditions5,2},{2,0.25f,0.f,0.9117647f,true,true,true,g36_conditions6,2}};
 static const FusionSourceGraph313Marker g36_markers4[]={{1.8333334f,FusionSourceGraph313Event::Crash,0}};
-static const FusionSourceGraph313State g36_states[]={{"idle","anim_walk",1.75f,1.f,true,0,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",3.5833333f,0.4f,true,1,false,g36_edges2,2,nullptr,0,-1},{"throw","anim_eat",2.8333333f,1.2f,false,1,false,g36_edges4,1,g36_markers2,1,-1},{"die","anim_death",5.f,1.2f,false,0,false,nullptr,0,g36_markers3,3,-1},{"attack","anim_eat",2.8333333f,0.9f,true,1,false,g36_edges7,2,g36_markers4,1,-1}};
+static const FusionSourceGraph313State g36_states[]={{"idle","anim_walk",1.75f,1.f,true,0,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",3.7166667f,0.4f,true,1,false,g36_edges2,2,nullptr,0,-1},{"throw","anim_eat",2.8333333f,1.2f,false,1,false,g36_edges4,1,g36_markers2,1,-1},{"die","anim_death",5.f,1.2f,false,0,false,nullptr,0,g36_markers3,3,-1},{"attack","anim_eat",2.8333333f,0.9f,true,1,false,g36_edges7,2,g36_markers4,1,-1}};
 static const uint8_t g36_layerStates0[]={0,1,2,3,4};
 static const FusionSourceGraph313Condition g36_conditions8[]={{FusionSourceGraph313Param::Die,1,0.f}};
 static const FusionSourceGraph313Edge g36_edges9[]={{3,0.25f,0.f,0.75f,false,true,true,g36_conditions8,1}};
@@ -223,7 +223,7 @@ static const FusionSourceGraph313Condition g39_conditions0[]={{FusionSourceGraph
 static const FusionSourceGraph313Edge g39_edges1[]={{2,0.f,0.030835709f,0.7237674f,false,true,true,g39_conditions0,1}};
 static const FusionSourceGraph313Layer g39_layers[]={{0,g39_layerStates0,3,g39_edges1,1,false}};
 static const FusionSourceGraph313 g39={39,g39_states,3,g39_layers,1};
-static const FusionSourceGraph313State g40_states[]={{"idle","anim_walk",2.f,1.f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.f,0.5f,true,1,false,nullptr,0,nullptr,0,-1}};
+static const FusionSourceGraph313State g40_states[]={{"idle","anim_walk",2.f,1.f,true,1,false,nullptr,0,nullptr,0,-1},{"walk","anim_walk",2.f,0.33333334f,true,1,false,nullptr,0,nullptr,0,-1}};
 static const uint8_t g40_layerStates0[]={0,1};
 static const FusionSourceGraph313Layer g40_layers[]={{0,g40_layerStates0,2,nullptr,0,false}};
 static const FusionSourceGraph313 g40={40,g40_states,2,g40_layers,1};
@@ -331,7 +331,7 @@ static const FusionSourceGraph313 g223={223,g223_states,10,g223_layers,3};
 }
 const FusionSourceGraph313* FindFusionSourceGraph208(uint16_t);
 const FusionSourceGraph313* FindFusionFlag41Graph(uint16_t);
-const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind!=35&&kind!=36&&FusionGargantuarOrdinary313Kind(kind)){
+const FusionSourceGraph313* FindFusionSourceGraph313(uint16_t kind){if(kind>=122&&kind<=124&&FusionGargantuarOrdinary313Kind(kind)){
  static const FusionSourceGraph313 inherited[]={{122,g35_states,5,g35_layers,1},{123,g35_states,5,g35_layers,1},{124,g35_states,5,g35_layers,1}};
  return &inherited[kind-122]; // Exact own cached controllers/clips equal35; distinct graph identity retained.
 }if(kind==1)return FindFusionFlag41Graph(kind);switch(kind){

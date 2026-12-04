@@ -21,7 +21,7 @@ FusionAction266TestResult RunFusionAction266Tests()
         const auto* clock=FindFusionBatchTimingProfile(kind);CHECK(clock&&FindFusionBatchActionProfile(kind));
         if(!clock)continue;
         CHECK(FusionShooterTimingProfileValid(*clock));
-        CHECK(clock->stateSpeed==static_cast<double>(IsFusionAction266Gloom(kind)?1.3f:1.2f));
+        CHECK(clock->stateSpeed==static_cast<double>(IsFusionAction266Gloom(kind)?(kind==1070?1.4f:1.3f):1.2f));
         CHECK(clock->clipDurationSeconds==static_cast<double>(IsFusionAction266Gloom(kind)?(kind==1071?2.f:2.0166667f):.9f));
         CHECK(clock->eventClipSeconds.size()==(IsFusionAction266Gloom(kind)?4:2));
         for(float speed:{.9f,1.f,1.1f})

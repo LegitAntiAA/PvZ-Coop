@@ -113,7 +113,8 @@ FusionGeneratedLobber41TestResult RunFusionGeneratedLobber41Tests()
  C(SourceTypedDamage315FirstConsumes(0)&&SourceTypedDamage315SecondConsumes(0),"legacy normal armor consumption preserved");
  C(SourceTypedDamage315Supported(5)&&SourceTypedDamage315ColdBeforeArmor(5),"source5 cold-before first/body only");
  C(!SourceTypedDamage315SecondDamages(5)&&SourceTypedDamage315FirstConsumes(5),"source5 bypasses second armor and consumes first");
- for(int t:{-1,2,255})C(!SourceTypedDamage315Supported(t),"unknown damage primitives remain held");
+ C(SourceTypedDamage315Supported(2)&&SourceTypedDamage315FirstConsumes(2)&&SourceTypedDamage315SecondConsumes(2),"source typed2 receiver is implemented and consumes both armor remainders");
+ for(int t:{-1,255})C(!SourceTypedDamage315Supported(t),"unknown damage primitives remain held");
  Ops retired;retired.retireOnDamage=true;C(RunGeneratedLobber41Hit(52,retired)&&retired.log==std::vector<std::string>({"D4:100","E0","M"}),"immutable cosmetic tail may outlive retired owner");
  Ops reset;reset.resetOnDamage=true;C(RunGeneratedLobber41Hit(52,reset)&&reset.log==std::vector<std::string>({"D4:100"}),"new Board lifetime never receives old operation tail");
  std::printf("LOB11 pure %d Passed / %d Failed; native NotExecuted\n",checks-failures,failures);return {checks,failures};

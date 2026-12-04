@@ -148,7 +148,8 @@ FusionFireActionBatchTestResult RunFusionFireActionBatchTests()
     SourceBlow41State sourceBlow{0,10,1};float blowX=123;bool removed=true;
     CHECK(TryStepSourceBlow41Ground(sourceBlow,0,.5f,blowX,removed)&&blowX==.4f&&!removed&&sourceBlow.elapsed==.5f);
     CHECK(TryStepSourceBlow41Ground(sourceBlow,10,.5f,blowX,removed)&&blowX==10&&removed&&sourceBlow.elapsed==1);
-    sourceBlow.force=1.2f;CHECK(!TryStepSourceBlow41Ground(sourceBlow,0,.01f,blowX,removed));
+    sourceBlow.force=1.2f;CHECK(TryStepSourceBlow41Ground(sourceBlow,0,.01f,blowX,removed)&&std::abs(blowX-.0096f)<1e-8f&&!removed);
+    sourceBlow.force=1.3f;CHECK(!TryStepSourceBlow41Ground(sourceBlow,0,.01f,blowX,removed));
     sourceBlow.force=1;CHECK(!TryStepSourceBlow41Ground(sourceBlow,0,-1,blowX,removed));
     CHECK(!TryStepSourceBlow41Ground(sourceBlow,(std::numeric_limits<float>::infinity)(),.01f,blowX,removed));
     for(uint16_t kind:{0,1,2,4,9,21,22,23,38,39,41,42,48,55,84,85,103,106,107})CHECK(SourceBlow41GroundKind(kind));

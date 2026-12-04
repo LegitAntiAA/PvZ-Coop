@@ -64,7 +64,7 @@ ChomperShulk268TestResult RunChomperShulk268Tests()
     for(double py:{kFusionBasePixelsY,85./1.45})
     {FusionRecipientRect rect;CHECK(TryMakeFusionChomper268ProjectileRect(89,100,200,0,py,rect));CHECK(std::abs(rect.width-2.2239718*.276256*kFusionBasePixelsX)<1e-9);CHECK(FusionChomper268ProjectileTouchesRect(89,100,200,0,py,rect));CHECK(!FusionChomper268ProjectileTouchesRect(94,100,200,0,py,{300,400,1,1}));}
 
-    CHECK(FusionShulkCore41Kind(33)&&FusionShulkCore41Kind(1177));CHECK(!FusionShulkCore41Kind(1218));
+    CHECK(FusionShulkCore41Kind(33)&&FusionShulkCore41Kind(1177));CHECK(FusionShulkCore41Kind(1218)&&!FusionShulkCore41Kind(65535));
     int sourceDamage=123;CHECK(TryFusionShulkMelee41(8,1,false,sourceDamage)&&sourceDamage==8);
     CHECK(TryFusionShulkMelee41(8,3,false,sourceDamage)&&sourceDamage==2);
     CHECK(TryFusionShulkMelee41(8,9,false,sourceDamage)&&sourceDamage==1);
@@ -111,7 +111,10 @@ ChomperShulk268TestResult RunChomperShulk268Tests()
         CHECK(NativePlantSourceAttribute41Valid(data));
         auto bad=data;bad.sourceAttribute41.remaining=.5001f;CHECK(!NativePlantSourceAttribute41Valid(bad));
         bad=data;bad.sourceAttribute41.maximum=.5f;CHECK(!NativePlantSourceAttribute41Valid(bad));
-        bad=data;bad.sourceAttributeCount41=1;CHECK(!NativePlantSourceAttribute41Valid(bad));
+        // SnowMap adds59 with unchecked signed I32 arithmetic to these real recipients.
+        for(int count:{1,(std::numeric_limits<int>::min)(),(std::numeric_limits<int>::max)()})
+        {bad=data;bad.sourceAttributeCount41=count;CHECK(NativePlantSourceAttribute41Valid(bad));}
+        bad=data;bad.sourceAttribute41.last=.5001f;CHECK(!NativePlantSourceAttribute41Valid(bad));
         bad=data;bad.sourceFurnace41.awardActive=true;CHECK(!NativePlantSourceAttribute41Valid(bad));
     }
     NativeProjectileData leaf;leaf.kind=94;leaf.damage=16;leaf.specialType=16;leaf.sourceRevision41=true;leaf.sourceFromType41=1177;leaf.sourceMovingWay41=12;

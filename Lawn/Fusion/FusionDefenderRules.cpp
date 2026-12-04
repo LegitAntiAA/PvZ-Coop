@@ -50,7 +50,6 @@ constexpr FusionDefenderProfile profiles[] = {
     {1146,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,900,125,1500,FusionDefenderBite::None,{"Garlic_body1","Garlic_body2","Garlic_body3"},kDefenderPendingNone},
     {1133,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingUmbrella},
     {24,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
-    {1091,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1087,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,150,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1190,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,150,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1088,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::ReflectFull,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
@@ -58,8 +57,11 @@ constexpr FusionDefenderProfile profiles[] = {
     {1164,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,275,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingZombieCherry}
 };
 // Only this reviewed source4.1 cohort uses these profiles; legacy IDs retain
-// their existing table, public iteration indices and damage behavior.
+// their existing table and damage behavior.
 constexpr FusionDefenderProfile source41Profiles[] = {
+    {1349,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
+    {1464,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
+    {1288,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,300,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1202,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1372,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,100,750,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {226,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,1500,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
@@ -122,21 +124,25 @@ constexpr FusionDefenderProfile source41Profiles[] = {
     {1311,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,75,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1323,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,175,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1334,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
-    {1352,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,425,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
-    {1444,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone},
     {1454,FusionDefenderFamily::Pot,FusionDefenderLayer::Under,300,150,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
     {1048,FusionDefenderFamily::WallNut,FusionDefenderLayer::Body,4000,150,3000,FusionDefenderBite::ReflectHalf,{"Wallnut_body","Wallnut_cracked1","Wallnut_cracked2"},kDefenderPendingNone},
 };
 
+template<std::size_t N> constexpr bool UniqueDefenderKinds(const FusionDefenderProfile (&rows)[N])
+{
+    for(std::size_t i=0;i<N;++i)for(std::size_t j=0;j<i;++j)if(rows[i].kind==rows[j].kind)return false;
+    return true;
+}
+static_assert(UniqueDefenderKinds(profiles)&&UniqueDefenderKinds(source41Profiles));
+bool LegacyDefenderKind(uint16_t kind)
+{
+    for(const auto& row:profiles)if(row.kind==kind)return true;
+    return FindFusionExtras268DefenderProfile(kind)!=nullptr;
+}
+
 }
 const FusionDefenderProfile* FindFusionDefenderProfile(uint16_t kind)
 {
-    static const FusionDefenderProfile sourcePumpkins[]={
-        {1349,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,125,3000,FusionDefenderBite::None,{nullptr,nullptr,nullptr},kDefenderPendingNone},
-        {1464,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,225,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone}};
-    if(FusionUsesSource41Plant(kind))for(const auto& row:sourcePumpkins)if(row.kind==kind)return &row;
-    static const FusionDefenderProfile torchPumpkin={1288,FusionDefenderFamily::Pumpkin,FusionDefenderLayer::Pumpkin,4000,300,3000,FusionDefenderBite::None,{"pumpkin_damage0","pumpkin_damage1","pumpkin_damage2"},kDefenderPendingNone};
-    if(kind==1288&&FusionUsesSource41Plant(1288))return &torchPumpkin;
     // Keep the native policy and source-root child names; refresh numeric
     // fields from the same authoritative source catalog used by seed packets.
     static const auto sourceProfiles=[] {
@@ -159,18 +165,17 @@ const FusionDefenderProfile* FusionDefenderProfileAt(std::size_t index)
 {
     constexpr auto count=sizeof(profiles)/sizeof(profiles[0]);
     if(index<count)return FindFusionDefenderProfile(profiles[index].kind);
-    if(index==count)return FindFusionExtras268DefenderProfile(1129);
+    if(index==count)return FindFusionDefenderProfile(1129);
     index-=count+1;
     for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))
-    {bool existing=false;for(const auto& legacy:profiles)if(legacy.kind==row.kind)existing=true;
-     if(!existing){if(!index)return &row;--index;}}
+    {if(!LegacyDefenderKind(row.kind)){if(!index)return FindFusionDefenderProfile(row.kind);--index;}}
     return nullptr;
 }
 std::size_t FusionDefenderProfileCount()
 {
     auto count=sizeof(profiles)/sizeof(profiles[0])+1;
     for(const auto& row:source41Profiles)if(FusionUsesSource41Plant(row.kind))
-    {bool existing=false;for(const auto& legacy:profiles)if(legacy.kind==row.kind)existing=true;if(!existing)++count;}
+    {if(!LegacyDefenderKind(row.kind))++count;}
     return count;
 }
 bool FusionDefenderHasDamageStages(uint16_t kind)

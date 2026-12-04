@@ -2188,9 +2188,16 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
     if (package.kind == 90)
         visual->options.spriteReplacements.push_back({"",source.at("extraSpriteGuids").at("Resources/bullet/bulletspirtes/IronPeaBullet.asset").get<std::string>(),1.0f,1.0f,1.0f,false});
     visual->state = package.state;
+    const bool source41Package=std::string(package.name).starts_with("projectile-source41-");
+    if(source41Package&&!visual->animation.IsStatic())
+    {
+        const char* initial=visual->animation.GetDefaultStateName();
+        if(!initial||!*initial)throw std::runtime_error("source41 projectile has no authored default state");
+        visual->state=initial;
+    }
     if(SourceUltimateMelon914Payload41(package.kind)||package.kind==135||package.kind==141||package.kind==222)visual->options.nodeWorldPositions.push_back({"",0,0}); // Real SetBullet overwrites prefab root position.
-    if(package.kind==111||package.kind==222){visual->state=package.kind==222?"springMelon_idle_obsidian":"springMelon_idle";visual->options.nodeWorldPositions.push_back({"",0,0});} // SetBullet overwrites the prefab root world position.
-    if(!visual->animation.IsStatic()&&visual->animation.GetStateSpeed(package.state)<=0)
+    if(package.kind==111||package.kind==222){if(!source41Package)visual->state=package.kind==222?"springMelon_idle_obsidian":"springMelon_idle";visual->options.nodeWorldPositions.push_back({"",0,0});} // SetBullet overwrites the prefab root world position.
+    if(!visual->animation.IsStatic()&&visual->animation.GetStateSpeed(visual->state)<=0)
         throw std::runtime_error("native Fusion projectile is missing its required source state");
     if(package.kind==11)
     {
@@ -2207,7 +2214,7 @@ std::unique_ptr<NativeVisuals::Impl::ProjectileVisual> NativeVisuals::Impl::Load
         if(!std::any_of(source.at("nodes").begin(),source.at("nodes").end(),[&](const Json& n){return n.at("path").get<std::string>()==required;}))
             throw std::runtime_error("native Fusion projectile is missing a required source child");
     visual->radiansPerSecond = package.radiansPerSecond;
-    if (package.radiansPerSecond != 0.0f && visual->animation.GetStateSpeed(package.state) <= 0.0f)
+    if (package.radiansPerSecond != 0.0f && visual->animation.GetStateSpeed(visual->state) <= 0.0f)
         throw std::runtime_error("native Fusion rolling projectile is missing its rotation state");
     if (source.at("anchors").contains("shadow"))
         visual->options.hiddenNodePaths.push_back(source.at("anchors").at("shadow").at("path").get<std::string>());

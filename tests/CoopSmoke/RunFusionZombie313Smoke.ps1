@@ -8,6 +8,8 @@ if(!$GameExe){$GameExe=Join-Path $repoPath 'build\ReleaseGOTY_Win32\bin\PlantsVs
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $repoPath ('work\fusion\stage325\'+$Biome)}
 . (Join-Path $PSScriptRoot 'RunCoopSmoke.ps1') -FunctionsOnly -Background -GameExe $GameExe -ArtifactsRoot $ArtifactsRoot -TimeoutSeconds $TimeoutSeconds -HostWindowWidth 1066 -ClientWindowWidth 800
 $GameExe=Get-NormalizedPath $GameExe;$gameDir=Split-Path -Parent $GameExe
+$fnsMatch=[regex]::Match((Get-Content -LiteralPath (Join-Path $repoPath 'Lawn/Fusion/FusionNativeWire.h') -Raw),'kNativeFusionSnapshotVersion\s*=\s*(\d+)')
+if(!$fnsMatch.Success){throw 'Cannot read the current native snapshot version.'};$expectedFNS=[int]$fnsMatch.Groups[1].Value
 $runId=[Guid]::NewGuid().ToString('N');$runDir=Join-Path (Get-NormalizedPath $ArtifactsRoot) ('run_'+$runId)
 $hostDir=Join-Path $runDir 'host';$clientDir=Join-Path $runDir 'client';$hostLogs=Join-Path $hostDir 'logs';$clientLogs=Join-Path $clientDir 'logs'
 $hostProcess=$null;$clientProcess=$null;$failure='';$results=@();$frames=@()
@@ -16,7 +18,7 @@ $level=@{day=1;night=11;pool=21;fog=31}[$Biome]
 # the real requested level before Board creation on both peers.
 $kinds=if($level -ge 21){@(16,17,19,20,27)}else{@(24,30,101,102,103,28,31,32,33,34,45,203,223,25,26,29,35,36,37,38,39,40,43,212,213)}
 if($NextBatch){$kinds=if($level -ge 21){@(200,113,214,17,27)}else{@(112,216,211,217,202,204,205,206,210,218,219,220,221,31,35,114,118,119,47,48)}}
-if($SelectedKinds.Count){if($SelectedKinds.Count -gt 25 -or $SelectedKinds.Count%5 -or @($SelectedKinds|Select-Object -Unique).Count -ne $SelectedKinds.Count -or @($SelectedKinds|Where-Object {$_ -lt 0 -or $_ -gt 65535}).Count){throw 'Kinds must contain unique U16 groups of five, at most25'};$kinds=@($SelectedKinds)}
+if($SelectedKinds.Count){if($SelectedKinds.Count -gt $(if($Behavior){25}else{256}) -or ($Behavior -and $SelectedKinds.Count%5) -or @($SelectedKinds|Select-Object -Unique).Count -ne $SelectedKinds.Count -or @($SelectedKinds|Where-Object {$_ -lt 0 -or $_ -gt 65535}).Count){throw 'Kinds must be unique U16 values: at most256 for resources, or groups of five up to25 for behavior'};$kinds=@($SelectedKinds)}
 function Test-GroupApi369([int]$group){return @($kinds[($group*5)..($group*5+4)]|Where-Object {$_ -in @(16,17,32,35)}).Count -gt 0}
 $environment=@{};foreach($item in @(Get-ChildItem Env: | Where-Object Name -like 'PVZ_COOP_SMOKE_FUSION_*')){$environment[$item.Name]=$item.Value}
 foreach($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_FUSION_ZOMBIE313','PVZ_COOP_SMOKE_FUSION_ZOMBIE313_BIOME','PVZ_COOP_SMOKE_FUSION_ZOMBIE313_BEHAVIOR','PVZ_COOP_SMOKE_FUSION_ZOMBIE313_NEXT','PVZ_COOP_SMOKE_FUSION_ZOMBIE313_KINDS','PVZ_COOP_SMOKE_HIDE_CONTROL_CHAT')){$environment[$name]=[Environment]::GetEnvironmentVariable($name,'Process')}
@@ -55,7 +57,7 @@ if(!$failure){try{
             $pattern='SMOKE_ZOMBIE313_RESOURCE role='+$role+' biome='+$Biome+' index=\d+ kind='+$kind+' profile=1 carrier=\d+ model=1 root=1 closure=1 actorAllocation=0 runtimeAI=NotExecuted'
             if([regex]::Matches($log,$pattern).Count -ne 1){throw ('Missing or duplicate genuine resource proof kind='+$kind+' role='+$role)}
         }
-        $complete='SMOKE_ZOMBIE313_RESOURCES_COMPLETE role='+$role+' biome='+$Biome+' sourceKinds='+$kinds.Count+'\b[^\r\n]*FNS=30\b[^\r\n]*resourceOnly=1 acceptedNPCs=0 runtimeAI=NotExecuted'
+        $complete='SMOKE_ZOMBIE313_RESOURCES_COMPLETE role='+$role+' biome='+$Biome+' sourceKinds='+$kinds.Count+'\b[^\r\n]*FNS='+$expectedFNS+'\b[^\r\n]*resourceOnly=1 acceptedNPCs=0 runtimeAI=NotExecuted'
         if($Behavior){
             $groups=[int]($kinds.Count/5)
             $complete='SMOKE_ZOMBIE329_COMPLETE role='+$role+' biome='+$Biome+' groups='+$groups+' rootsBorn='+$kinds.Count+' resourceKinds='+$kinds.Count+'\b[^\r\n]*fullAIParity=0 fullCampaign=0 naturalPlayerCombat=NotExecuted'

@@ -905,7 +905,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNutWeapon41Kind(d.kind))return SourceWallNutWeapon41AttackValid(d.kind,s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&d.kind==5008)return SourceMagnetNut5008Attack41Valid(s,d.batchShotCount);
     if(FusionUsesSource41Plant(d.kind)&&SourceWallNut41Kind(d.kind))return SourceWallNut41AttackValid(d.kind,s,d.batchShotCount);
-    if(d.kind==932&&FusionUsesSource41Plant(932))return s.policy==SourcePlantAttack41Policy::DamageOnly&&!s.timeline.ready&&SourceShooterParent41Fresh(s.parent);
+    if(d.kind==932&&FusionUsesSource41Plant(932))return d.batchShotCount==0&&s.policy==SourcePlantAttack41Policy::DamageOnly&&!s.timeline.ready&&SourceShooterParent41Fresh(s.parent);
     if(s.policy==SourcePlantAttack41Policy::DamageOnly)return d.kind!=930&&d.kind!=1425;
     // Only the real1425 timeline route is admitted here. Source930 remains held.
     return s.policy==SourcePlantAttack41Policy::PeaScaredy1425&&d.kind==1425&&d.batchShotCount==0;
@@ -1294,8 +1294,8 @@ inline NativeProjectileData NativeSourceProjectileClass41Shape(const NativeProje
 inline bool NativeProjectileSource41FieldsValid(const NativeProjectileData&d)
 {
  if(!FusionWorld269ReferenceValid(d.sourceBlackHole41)||(d.sourceBlackHole41.id&&(!d.sourceRevision41||!SourceActualBulletClass41(d.kind))))return false;
+ if(d.sourceRevision41&&((!d.lastTorchId)!=(!d.lastTorchToken)))return false;
  if(!NativeSourceProjectileNeedsClassSchema41(d))return NativeProjectileSource41FieldsValidRaw(d);
- if((!d.lastTorchId)!=(!d.lastTorchToken))return false;
  bool actualWay=false;for(uint8_t way:sourceBulletClass41WitnessWays)actualWay|=d.sourceMovingWay41==way;if(!actualWay)return false;
  if(d.sourceFromType41!=-1&&!FusionFindPlant(d.sourceFromType41))return false;
  if(NativeProjectileSource41FieldsValidRaw(d))return true;

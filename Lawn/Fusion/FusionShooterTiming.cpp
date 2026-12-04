@@ -43,6 +43,8 @@ namespace
 {
 #include "generated/FusionShooterProfiles.inc"
 #include "generated/FusionShooterProfiles41.inc"
+constexpr double nutShooter41Event1004[]={double(.75f)};
+constexpr FusionShooterTimingProfile nutShooter41Timing1004{1004,1.5f,nutShooter41Event1004,1,1,false,2,"shoot","Shoot",0};
 constexpr double puffShooter41Events929[]={double(0.5f),double(0.7f),double(0.9f),double(1.1f)};
 constexpr FusionShooterTimingProfile puffShooter41Profile929{929,1.5f,puffShooter41Events929,double(1.3f),double(1.25f),true,95,"shoot_g","Shoot",0.0f};
 constexpr FusionShooterTimingProfile puffShooter41Profile908{908,1.5f,puffShooter41Events929,double(1.3f),double(1.25f),true,18,"shoot_g","Shoot",0.0f};
@@ -94,6 +96,8 @@ bool TryGetFusionStandardShooter41Sound(uint16_t kind,unsigned draw,uint16_t& so
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind)
 {
     if(FusionUsesSource41Plant(kind)){
+        if(kind==1004)return &nutShooter41Timing1004;
+        if(kind==34)return FindFusionWorldActors269Timing(kind);
         if(kind==1208)return &portalPea41Timing;
         if(kind==908)return &puffShooter41Profile908;
         if(kind==929)return &puffShooter41Profile929;
@@ -114,6 +118,8 @@ const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_
 const FusionShooterTimingProfile* FindFusionSource41ShooterTimingProfile(uint16_t kind, const char* state)
 {
     if (!FusionUsesSource41Plant(kind) || !state) return nullptr;
+    if(kind==1004)return std::strcmp(state,"shoot")==0?&nutShooter41Timing1004:nullptr;
+    if(kind==34){const auto* p=FindFusionWorldActors269Timing(kind);return p&&std::strcmp(state,p->visualState)==0?p:nullptr;}
     if(kind==1208&&std::strcmp(state,"shoot")==0)return &portalPea41Timing;
     if(const auto* profile=FindSourceWindLobber41Timing(kind))return std::strcmp(state,profile->visualState)==0?profile:nullptr;
     if(const auto* profile=FindSourcePierceShooter41Timing(kind))return std::strcmp(state,profile->visualState)==0?profile:nullptr;
@@ -268,6 +274,8 @@ float FusionShooterMaximumDuration(uint16_t kind, float speed)
     if (FusionUsesSource41Plant(kind))
     {
         float maximum=0;
+        // Include canonical source overrides that are not in the generated table.
+        if(const auto* profile=FindFusionSource41ShooterTimingProfile(kind))maximum=FusionShooterDuration(*profile,speed);
         if(kind==1067||kind==1068||kind==1069)if(const auto* p=FindFusionWater268Timing(kind))maximum=FusionShooterDuration(*p,speed);
         if(kind==21||kind==1427){for(bool high:{false,true})if(const auto* p=FindFusionRecipientTimingProfile(kind,high))maximum=(std::max)(maximum,FusionShooterDuration(*p,speed));
             if(InRange(speed,.9f,1.1f))maximum=(std::max)(maximum,(kind==21?.68333334f:.6666667f)/speed);}

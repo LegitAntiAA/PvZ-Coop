@@ -89,7 +89,7 @@ FusionMoneyTestResult RunFusionMoneyTests()
         CHECK(!TryGetFusionProducerInitialTicks(*profile,7.01f,ticks) && ticks==77);
     }
     struct OldProducer { uint16_t kind; int maximum; };
-    for (const auto sample : {OldProducer{1,2625},OldProducer{1000,2701},OldProducer{1006,1701},OldProducer{1033,2201}})
+    for (const auto sample : {OldProducer{1,2625},OldProducer{1000,2701},OldProducer{1006,1575},OldProducer{1033,2101}})
     {
         const auto* profile=FindFusionProducerProfile(sample.kind); int ticks=77;
         CHECK(profile && profile->mode==FusionProducerMode::Sun && FusionProducerMaximumTicks(sample.kind)==sample.maximum);

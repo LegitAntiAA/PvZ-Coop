@@ -9,11 +9,16 @@ FusionSeaLantern267TestResult RunFusionSeaLantern267Tests()
     CHECK(kFusionSeaLantern267GrowthTicks==3001);
     CHECK(FusionSeaLantern267LightRadius(0)==1&&FusionSeaLantern267LightRadius(1)==2);
     CHECK(FusionSeaLantern267LightRadius(2)==0&&FusionSeaLantern267LightRadius(255)==0);
-    for(int remaining:{1,1500,3001})CHECK(FusionSeaLantern267StateValid(1078,0,0,0,0,remaining,0));
-    CHECK(FusionSeaLantern267StateValid(1078,0,0,0,1,0,0));
-    for(int invalid=0;invalid<11;++invalid)
-        CHECK(!FusionSeaLantern267StateValid(invalid==0?20:1078,invalid==1?1:0,invalid==2?1:0,invalid==3?1:0,
-            invalid==4?2:invalid==5?255:invalid==6?1:0,invalid==6?1:invalid==7?0:invalid==8?-1:invalid==9?3002:3001,invalid==10?1:0));
+    // Actual source light316 owns the f32 growth clock; native legacy production is neutral.
+    for(uint8_t mode:{0,1,2,3})CHECK(FusionSeaLantern267StateValid(1078,0,0,0,mode,0,0));
+    for(int remaining:{-1,1,1500,3001,3002})CHECK(!FusionSeaLantern267StateValid(1078,0,0,0,0,remaining,0));
+    CHECK(!FusionSeaLantern267StateValid(65535,0,0,0,0,0,0));
+    for(uint8_t mode:{4,255})CHECK(!FusionSeaLantern267StateValid(1078,0,0,0,mode,0,0));
+    CHECK(!FusionSeaLantern267StateValid(1078,1,0,0,0,0,0));
+    CHECK(!FusionSeaLantern267StateValid(1078,0,1,0,0,0,0));
+    CHECK(!FusionSeaLantern267StateValid(1078,0,0,1,0,0,0));
+    CHECK(!FusionSeaLantern267StateValid(1078,0,0,0,0,0,1));
+
 #undef CHECK
     return result;
 }

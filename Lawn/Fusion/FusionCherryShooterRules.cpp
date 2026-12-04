@@ -50,6 +50,7 @@ bool FusionNativeAnimationSpeedValid(uint16_t kind, float speed)
 {
     // Source CreatePlant.SetPlantAttributes captures thePlantSpeed+15C for
     // every source actor, including families with their own phase controller.
+    if(FusionUsesSource41Plant(kind)&&kind==251)return InRange(speed,1.f,2.f);
     if(FusionUsesSource41Plant(kind))return InRange(speed,.9f,kind==1375?1.1f*3.f:1.1f);
     return FindFusionChomperProfile(kind) || FindFusionBatchActionProfile(kind) ||
         FindFusionEquipmentProfile(kind) || IsFusionWater268Kind(kind) || FindFusionCannon268Profile(kind) ||

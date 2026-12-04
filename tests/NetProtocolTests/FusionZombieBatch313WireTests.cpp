@@ -1,3 +1,5 @@
+#include "NativeSnapshotFixture41.h"
+#include "../../Lawn/Fusion/FusionSourceRoot313.h"
 #include "../../Lawn/Fusion/FusionLateZombie363Rules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Net/NetCommon.h"
@@ -35,9 +37,10 @@ NativeSnapshotFrame Actor(uint16_t kind)
     f.sourceZombies.push_back({41,d});f.zombieIdentities.push_back({41,d.instanceToken});
     if(!FusionWaterZombie313Kind(kind)&&FindFusionSourceGraph313(kind)){NativeSourceGraph313Snapshot graph;MakeNative313GraphFixture(kind,graph);f.sourceGraphs313.push_back({41,graph});}
     if(FusionWaterZombie313Kind(kind))
-    {FusionWaterZombie313View water;InitializeFusionWaterZombie313View(kind,water);if(kind!=20){water.auxiliary.mPresent=true;water.auxiliary.mFrameCount=1;}if(FusionWaterShooter343Kind(kind)){water.shootClock343.mPresent=true;water.shootClock343.mFrameCount=1;}f.waterZombies313.push_back({41,water});f.background=BACKGROUND_3_POOL;}
-    if(NativeHeavyZombie313BKind(kind)){NativeHeavyZombie313Snapshot heavy;if(kind==32||FusionSuperPogo363Kind(kind)){heavy.actor.status=14;heavy.actor.jumpSpeed=1.2f;}if(kind==45)heavy.actor.status=heavy.actor.bungee.status;f.heavyZombies313.push_back({41,heavy});}
+    {FusionWaterZombie313View water;InitializeFusionWaterZombie313View(kind,water);if(!FusionDrown313Kind(kind)){water.auxiliary.mPresent=true;water.auxiliary.mFrameCount=1;}if(FusionWaterShooter343Kind(kind)){water.shootClock343.mPresent=true;water.shootClock343.mFrameCount=1;}f.waterZombies313.push_back({41,water});f.background=BACKGROUND_3_POOL;}
+    if(NativeHeavyZombie313BKind(kind)){NativeHeavyZombie313Snapshot heavy;if(kind==32||FusionSuperPogo363Kind(kind)){heavy.actor.status=14;heavy.actor.jumpSpeed=1.2f;}if(FusionBungeeShared41Kind(kind))heavy.actor.status=heavy.actor.bungee.status;f.heavyZombies313.push_back({41,heavy});}
     if(FindFusionExtendedZombie313Profile(kind)){FusionExtendedZombie313View v;if(kind==220)v.attackDamage=200;f.extendedZombies313.push_back({41,v});}
+    if(FindFusionZombieProfile(kind)->waterOnly)f.background=BACKGROUND_3_POOL;
     return f;
 }
 NetBuffer Encode(const NativeSnapshotFrame& f,bool& okay)
@@ -47,6 +50,37 @@ int RunFusionZombieBatch313WireTests(int& checks)
 {
     int failed=0;const auto check=[&](bool okay,int line){++checks;if(!okay){++failed;std::printf("Batch313Wire:%d failed\n",line);}};
 #define C313(x) check(bool(x),__LINE__)
+
+    // Only122..124 share the source35 graph array. Source121 belongs to the
+    // real36 controller;237/240 keep their own finite boat/garg descriptors.
+    for(uint16_t kind:{uint16_t(121),uint16_t(122),uint16_t(123),uint16_t(124),uint16_t(237),uint16_t(240)}){
+        const auto*g=FindFusionSourceGraph313(kind);C313(g!=nullptr);if(!g)continue;
+        C313(g->kind==kind&&g->layerCount>=1&&g->layerCount<=3&&g->stateCount>0);
+        if(g->kind!=kind||!g->layerCount||g->layerCount>3||!g->stateCount)continue;
+        NativeSourceGraph313Snapshot view;C313(MakeNative313GraphFixture(kind,view));C313(Native313GraphViewValid(kind,view));
+    }
+    const auto*parent36=FindFusionSourceGraph313(36);C313(parent36!=nullptr);
+    if(parent36)for(uint8_t state=0;state<parent36->stateCount;++state){
+        const auto&s=parent36->states[state];const FusionSourceGraph313Cursor a{0,0},b{0,(std::min)(.25f,s.duration)};
+        double child=123,parent=456;const bool childOkay=SourceRootDelta313(121,state,a,b,child),parentOkay=SourceRootDelta313(36,state,a,b,parent);
+        C313(childOkay==parentOkay);if(childOkay)C313(child==parent);
+    }
+    for(uint16_t kind:{uint16_t(20),uint16_t(51),uint16_t(17)}){
+        auto actual=Actor(kind);C313(ValidateNativeSnapshotFrame(actual,eligible));
+        auto opposite=actual;opposite.waterZombies313[0].data.auxiliary={};
+        if(FusionDrown313Kind(kind)){opposite.waterZombies313[0].data.auxiliary.mPresent=true;opposite.waterZombies313[0].data.auxiliary.mFrameCount=1;}
+        C313(!ValidateNativeSnapshotFrame(opposite,eligible));
+    }
+    const auto locate=[&](const NetBuffer& bytes,const NetBuffer& prefix){
+        const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(bytes);
+        C313(bytes.mData[6]==0&&end<=bytes.Size());if(bytes.mData[6]||end>bytes.Size())return bytes.Size();
+        const auto begin=bytes.mData.begin()+kNativeFusionSnapshotHeaderBytes,last=bytes.mData.begin()+end;
+        const auto found=std::search(begin,last,prefix.mData.begin(),prefix.mData.end());
+        C313(found!=last);if(found==last)return bytes.Size();
+        C313(std::search(found+1,last,prefix.mData.begin(),prefix.mData.end())==last);
+        return size_t(found-bytes.mData.begin());
+    };
+
     for(uint16_t kind=0;kind<256;++kind)
     {
         if(!FusionWaterZombie313Kind(kind)&&!NativeHeavyZombie313BKind(kind)&&!FindFusionExtendedZombie313Profile(kind))continue;
@@ -168,9 +202,15 @@ int RunFusionZombieBatch313WireTests(int& checks)
         bad=f;bad.bossZombies361[0].data.summonTime=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
         bad=f;bad.bossRoom366.trophyStartX=std::numeric_limits<float>::quiet_NaN();rejectFrame(bad);
         const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(bytes);
-        constexpr size_t bossRecordBytes=49,roomBytes=33,emptyTravelBytes=3,graphRecordBytes=80;
-        const size_t boss=end-emptyTravelBytes-roomBytes-bossRecordBytes,roomAt=boss+bossRecordBytes;
-        const size_t graphAt=boss-2-16-5*2-graphRecordBytes;
+        constexpr size_t bossRecordBytes=49,roomBytes=33,graphRecordBytes=80;
+        NetBuffer bossPrefix;bossPrefix.WriteU16(41);bossPrefix.WriteU16(kind);bossPrefix.WriteU8(uint8_t(view.phase));
+        bossPrefix.WriteU8(view.sourceStatus);bossPrefix.WriteU8(3);bossPrefix.WriteU8(2);bossPrefix.WriteU8(1);
+        const size_t boss=locate(bytes,bossPrefix),roomAt=boss+bossRecordBytes;
+        NetBuffer graphPrefix;graphPrefix.WriteU16(41);graphPrefix.WriteU8(3);
+        const auto&layer=f.sourceGraphs313[0].data.layers[0];graphPrefix.WriteU8(layer.state);graphPrefix.WriteU8(layer.outgoing);
+        graphPrefix.WriteF32(layer.outgoingSeconds);graphPrefix.WriteF32(layer.fadeElapsed);graphPrefix.WriteF32(layer.fadeDuration);graphPrefix.WriteU8(layer.fadeNormalized);
+        const size_t graphAt=locate(bytes,graphPrefix);
+        FUSION_REQUIRE_NATIVE_FIXTURE(C313,boss>=2&&roomAt+roomBytes<=end&&graphAt+graphRecordBytes<=end,failed);
         C313(bytes.mData[boss]==41&&bytes.mData[boss+2]==kind&&bytes.mData[graphAt]==41&&bytes.mData[graphAt+2]==3);
         auto forged=bytes;forged.mData[boss+2]=uint8_t(kind==44?46:44);rejectWire(forged);
         forged=bytes;forged.mData[boss+4]=255;rejectWire(forged);

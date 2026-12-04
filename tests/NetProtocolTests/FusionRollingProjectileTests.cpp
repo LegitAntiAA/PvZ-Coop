@@ -109,7 +109,7 @@ FusionRollingProjectileTestResult RunFusionRollingProjectileTests()
         frame.packets.push_back({selected.id,p});
     }
     NativePlantData plant;plant.instanceToken=0x10001u;plant.kind=1004;plant.firstParent=0;plant.secondParent=3;plant.packetId=2;plant.owner=0;
-    plant.animationSpeed=1.03f;plant.shootSeconds=.1f;LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
+    plant.animationSpeed=1.03f;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,LawnFusion::Test::TryInitializeNativePlantFixture41(plant),result);frame.plants.push_back({100,plant});
     NativeProjectileData bullet;bullet.kind=2;frame.projectiles.push_back({101,bullet});
     CHECK(ValidateNativeSnapshotFrame(frame,eligible));
     auto reverse=frame;reverse.plants[0].data.firstParent=3;reverse.plants[0].data.secondParent=0;reverse.plants[0].data.packetId=1;

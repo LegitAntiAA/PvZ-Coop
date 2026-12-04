@@ -2,6 +2,7 @@
 #include "FusionNativeJackbox300.h"
 #include <string>
 class Board;class Zombie;
+namespace LawnFusion { struct NativePoisonRecipient41; }
 namespace LawnFusion
 {
 // Shared Lawnf.ZombieExplode4017D0. A standalone validated source object may
@@ -22,6 +23,8 @@ bool NativeJackbox309RowMoving(const Zombie*);
 // continuation; OwnerRetired means the captured full generation is gone.
 NativeJackbox300DeathResult BeginNativeJackbox309Death(Zombie*,int sourceReason);
 bool NativeJackbox309AudioStatus(Zombie*,bool pause);
+// Actual Jackbox.SetFreeze prefix on the same retained allocation, before base guards.
+bool PauseNativeJackboxFreezeAllocated41(const NativePoisonRecipient41&);
 bool NativeJackbox309LoseHead(Zombie*);
 bool NativeJackbox309FirstArmorFall(Zombie*);
 bool ApplyNativeJackbox309Armor(Zombie*,int damage,int& remaining);

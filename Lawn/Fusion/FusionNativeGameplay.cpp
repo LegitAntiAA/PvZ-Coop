@@ -365,7 +365,9 @@ bool MakePlacementPlan(Board* board, int column, int row, uint16_t incoming, Pla
            recipient&&recipient->kind==1334&&FusionUsesSource41Plant(recipient->kind))
         {plan={cell.mPumpkinPlant,1334,1334};plan.sourceFeed41=true;return true;}
 
-    if(cell.mNormalPlant&&(incoming==7||incoming==9))
+    // Source4.1 creates the real spread helper1396/1397 through the recipe below.
+    // Its Start owns source-ordered Puff retirement and the final Fume/Scaredy birth.
+    if(!FusionUsesSource41Plant(6)&&cell.mNormalPlant&&(incoming==7||incoming==9))
         if(const auto* data=GetNativePlantData(cell.mNormalPlant);data&&data->kind==6)
         {
             if(!TerrainAllows(board,column,row,incoming,cell,cell.mNormalPlant))return false;

@@ -63,7 +63,15 @@ FusionSimulationTestResult RunFusionSimulationTests()
         LawnCoinMotion::CollectionScale(15.0f, 0.5f) == 0.375f &&
         LawnCoinMotion::CollectionScale(100.0f, 2.0f) == 2.0f,
         "native distance envelope preserves normal small and large sun base scales");
-    Check(GetFusionRecipeCount() == 478, "reviewed recipe table includes source4.1 additions");
+    // Source CreatePlant.InitPlants final directional dictionary, after repeated writes.
+    Check(GetFusionRecipeCount()==1076,"complete source4.1 directional recipe table");
+    uint64_t recipeHash=14695981039346656037ull;
+    for(size_t i=0;i<GetFusionRecipeCount();++i){const auto&row=GetFusionRecipes()[i];
+        for(uint16_t value:{row.existing,row.used,row.result})for(unsigned shift:{0u,8u})
+            recipeHash=(recipeHash^uint8_t(value>>shift))*1099511628211ull;}
+    Check(recipeHash==17714682826976041227ull,"source4.1 exact ordered final recipe triples");
+    Check(FindFusionRecipe(6,7)&&FindFusionRecipe(6,7)->result==1396&&FindFusionRecipe(6,9)&&FindFusionRecipe(6,9)->result==1397,
+        "source spread recipes create actual helpers before their Start callbacks");
     const FusionRecipe* recipe = FindFusionRecipe(0, 1);
     Check(recipe && recipe->result == 1000, "native Peashooter plusSunFlower gives1000");
     Check(FindFusionRecipe(6, 0) && FindFusionRecipe(6, 0)->result == 1018 && !FindFusionRecipe(0, 6),

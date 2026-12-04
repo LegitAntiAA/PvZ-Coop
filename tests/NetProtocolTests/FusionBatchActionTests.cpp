@@ -147,7 +147,8 @@ FusionBatchActionTestResult RunFusionBatchActionTests()
     CHECK(close && far && close->eventClipSeconds.size()==1 && far->eventClipSeconds.size()==2);
     CHECK(close->projectileKind==65535 && far->projectileKind==9 && close->stateSpeed==1 && far->stateSpeed==2);
     CHECK(!FindFusionBatchTimingProfile(1057));
-    for (uint16_t kind:{1036,1038,1040,1042,1043,1044,1045,1046,1171,1054,1062,1063,1064}) CHECK(FindFusionBatchActionProfile(kind));
+    for (uint16_t kind:{1036,1038,1040,1042,1044,1045,1046,1171,1054,1062,1063,1064}) CHECK(FindFusionBatchActionProfile(kind));
+    CHECK(!FindFusionBatchActionProfile(1043)); // Source DoomFume uses its own reactive graph, not the legacy manual-fume adapter.
     CHECK(!FindFusionBatchActionProfile(1041) && !FindFusionBatchActionProfile(1172)); // Explicit NPC/poison blockers, not aliases.
     CHECK(FusionBatchPlantStateValid(1042,14,0,0,0));
     CHECK(!FusionBatchPlantStateValid(1042,15,0,0,0));

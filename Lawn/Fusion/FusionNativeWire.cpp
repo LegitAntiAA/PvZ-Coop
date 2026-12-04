@@ -1691,7 +1691,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
                 (v.shootSeconds>=0&&v.shootSeconds>=FusionShooterMaximumDuration(v.kind,v.animationSpeed)))return false;
             continue;
         }
-        if(FusionUsesSource41Plant(v.kind)&&FindSourceStar41(v.kind)){if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.batchMode||(v.shootSeconds>=0&&v.shootSeconds>FusionShooterMaximumDuration(v.kind,v.animationSpeed)))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&FindSourceStar41(v.kind)){if(v.productionTicks||v.pendingProductionTicks>(v.kind==1104?253:0)||v.batchRageTicks||v.batchBagCount||v.batchMode||(v.shootSeconds>=0&&v.shootSeconds>FusionShooterMaximumDuration(v.kind,v.animationSpeed)))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceBloverFamily3Kind41(v.kind)){
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.shootSeconds!=-1||
                (v.batchMode!=0&&v.batchMode!=25)||!SourceBloverFamily3Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount))return false;continue;}
@@ -1780,7 +1780,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(const auto* profile=FindFusionStar269Profile(record.data.kind);profile&&profile->storageSlots)
         {
             const auto state=std::find_if(frame.star269Plants.begin(),frame.star269Plants.end(),[&](const auto& p){return p.id==record.id;});
-            if(state==frame.star269Plants.end()||state->data.attracting!=(record.data.batchMode==1))return false;
+            if(state==frame.star269Plants.end()||
+               (!(FusionUsesSource41Plant(record.data.kind)&&SourceStarBloverStorage41(record.data.kind))&&
+                state->data.attracting!=(record.data.batchMode==1)))return false;
         }
         if(((record.data.kind==910&&!FusionUsesSource41Plant(910))||record.data.kind==930)&&
             std::none_of(frame.doom269Plants.begin(),frame.doom269Plants.end(),[&](const auto& p){return p.id==record.id;}))return false;
@@ -1890,7 +1892,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
     {
         const auto& v = record.data;
         auto simulation=FusionColdSimulation::Reference231;
-        if(v.threshold>400)for(const auto& source:frame.sourceZombies)
+        for(const auto& source:frame.sourceZombies)
             if(source.id==record.id&&FusionUsesSource41Zombie(source.data.kind))
             {simulation=FusionColdSimulation::Source41;break;}
         if(!FusionColdStateValid(v.level,v.threshold,v.chilledTicks,v.frozenTicks,simulation))return false;

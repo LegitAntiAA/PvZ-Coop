@@ -9751,7 +9751,9 @@ void Zombie::SetColdCounters(int theChilledTicks, int theFrozenTicks)
             mShieldJustGotShotCounter = 25;
         }
     }
-    if(!wasFrozen&&theFrozenTicks>0)LawnFusion::NativeJackbox309AudioStatus(this,true);
+    if(!wasFrozen&&theFrozenTicks>0&&!(LawnFusion::HasNativeSource41Controls(this)&&
+        LawnFusion::FusionColdOwnFreezeAudio41(LawnFusion::GetNativeSourceZombieData(this)->kind)))
+        LawnFusion::NativeJackbox309AudioStatus(this,true);
     mChilledCounter = theChilledTicks;
     mIceTrapCounter = theFrozenTicks;
     if (!wasFrozen && theFrozenTicks > 0) StartIceTrapEffects();

@@ -75,7 +75,8 @@ const SelectedKinds369& Selected369()
             v.kinds.push_back(uint16_t(kind));csv=comma==end?end:comma+1;
             if(comma!=end&&csv==end)v.valid=false;
         }
-        v.valid=v.valid&&!v.kinds.empty()&&v.kinds.size()<=25&&v.kinds.size()%5==0;return v;
+        const bool behavior=Enabled("PVZ_COOP_SMOKE_FUSION_ZOMBIE313_BEHAVIOR");
+        v.valid=v.valid&&!v.kinds.empty()&&v.kinds.size()<=(behavior?25u:256u)&&(!behavior||v.kinds.size()%5==0);return v;
     }();return value;
 }
 std::span<const uint16_t> Kinds(int level){if(Selected369().requested)return Selected369().kinds;if(NextBatch352())return level>=21?std::span<const uint16_t>(nextWater352):std::span<const uint16_t>(nextGround352);return level>=21?std::span<const uint16_t>(water):std::span<const uint16_t>(ground);}
@@ -256,6 +257,16 @@ bool Setup329(LawnApp* a,int level)
     for(size_t i=0;i<kinds.size();++i)
     {
         NativeSourceZombieSpawnRequest request;request.kind=kinds[i];request.row=level>=21?(NextBatch352()?std::array<int,5>{2,2,3,2,3}[i]:std::array<int,5>{0,2,2,4,3}[i]):int(i);request.fromWave=0;
+        if(FusionWaterZombie313Kind(request.kind)&&!NativeWaterZombie313WorldValid(b,request.kind,request.row))
+        {
+            const int preferred=request.row;request.row=-1;
+            for(int offset=1;offset<GetNativeFusionRowCount(b);++offset)
+            {
+                const int row=(preferred+offset)%GetNativeFusionRowCount(b);
+                if(NativeWaterZombie313WorldValid(b,request.kind,row)){request.row=row;break;}
+            }
+            if(!Require(a,request.row>=0,"Zombie329 no actual terrain row admits this source kind"))return false;
+        }
         request.positioned=true;request.shadowX=kinds[i]==35?740.f:kinds[i]==26?500.f:level>=21&&i==2?720.f:640.f;
         auto* z=SpawnNativeSourceZombie(b,request);const auto* d=GetNativeSourceZombieData(z);
         if(!Require(a,z&&!z->mDead&&d&&d->kind==kinds[i]&&z->mNetId&&d->instanceToken,"Zombie329 actual typed root factory refused"))return false;

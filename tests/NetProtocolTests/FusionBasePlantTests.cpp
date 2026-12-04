@@ -28,6 +28,8 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
     CHECK(GetNativeSeedForPlant(5) == SEED_CHOMPER && GetNativeSeedForPlant(6) == SEED_PUFFSHROOM && GetNativeSeedForPlant(7) == SEED_FUMESHROOM);
     CHECK(GetNativeSeedForPlant(8) == SEED_HYPNOSHROOM);
     CHECK(GetNativeSeedForPlant(65000) == SEED_NONE);
+    NativePlantData foreign;foreign.kind=65535;foreign.sourceSnapshotHealth41=73;
+    CHECK(!LawnFusion::Test::TryInitializeNativePlantFixture41(foreign)&&foreign.sourceSnapshotHealth41==73&&foreign.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound);
     const float nan = (std::numeric_limits<float>::quiet_NaN)();
     FusionChomperTiming timing;
     CHECK(TryGetFusionChomperTiming(1, timing) && timing.bite == 65 && timing.chew == 85 && timing.biteEnd == 100 && timing.swallow == 261);
@@ -56,7 +58,8 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         CHECK(!FusionNativeAnimationSpeedValid(5, speed));
     }
     for (uint16_t kind : {uint16_t(2), uint16_t(4)})
-        CHECK(FusionNativeAnimationSpeedValid(kind, 1) && !FusionNativeAnimationSpeedValid(kind, 1.01f));
+        CHECK(FusionNativeAnimationSpeedValid(kind, 1) && FusionNativeAnimationSpeedValid(kind, 1.01f) &&
+            !FusionNativeAnimationSpeedValid(kind,.89f)&&!FusionNativeAnimationSpeedValid(kind,1.11f));
     for (uint16_t kind : {uint16_t(0), uint16_t(1), uint16_t(3), uint16_t(1000)})
         CHECK(FusionNativeAnimationSpeedValid(kind, 1) && FusionNativeAnimationSpeedValid(kind, 1.01f));
     CHECK(!FusionBaseCanAcquire(6, 0, true, false, false, 0));
@@ -139,7 +142,7 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         packet.price=selected.price; packet.rechargeSeconds=selected.rechargeSeconds;
         frame.packets.push_back({selected.id,packet});
         NativePlantData plant;plant.instanceToken=0x10000u+selected.id; plant.kind=selected.kind; plant.owner=selected.owner; plant.packetId=selected.id; plant.animationSpeed=1.03f;
-        LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({static_cast<uint16_t>(selected.id + 20),plant});
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,LawnFusion::Test::TryInitializeNativePlantFixture41(plant),result);frame.plants.push_back({static_cast<uint16_t>(selected.id + 20),plant});
     }
     NativeProjectileData puff; puff.kind=9;
     frame.projectiles.push_back({100,puff});
@@ -148,7 +151,9 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
     invalid.projectiles[0].data.damage=60; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.projectiles[0].data.sunOnHit=5; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.projectiles[0].data.kind=11; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
-    invalid=frame; invalid.plants[0].data.shootSeconds=0; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
+    // Actual source Chomper bite clock starts at zero; legacy5 rejected all phases.
+    invalid=frame;invalid.plants[0].data.shootSeconds=0;CHECK(ValidateNativeSnapshotFrame(invalid,eligible));
+    invalid=frame;invalid.plants[0].data.shootSeconds=3.01f;CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.plants[1].data.shootSeconds=FusionBaseShootDuration(6,1.03f); CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.plants[1].data.firstParent=0; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     LawnNet::NetBuffer body; body.WriteU32(49);

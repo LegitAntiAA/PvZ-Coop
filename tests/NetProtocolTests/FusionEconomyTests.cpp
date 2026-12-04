@@ -104,9 +104,17 @@ FusionEconomyTestResult RunFusionEconomyTests()
         CHECK(profile->mode==(kind==1031?FusionProducerMode::Sun:FusionProducerMode::MoneyPot));
         int ticks=-1;CHECK(TryGetFusionProducerInitialTicks(*profile,4,ticks)&&ticks==(kind==1031?401:400));
         CHECK(TryGetFusionProducerInitialTicks(*profile,7,ticks)&&ticks==(kind==1031?701:700));
-        CHECK(FusionProducerMaximumTicks(kind)==(kind==1031?2701:2750));
+        CHECK(FusionProducerMaximumTicks(kind)==(kind==1031?2625:2750));
         if(kind==1031)
-        {CHECK(TryGetFusionProducerCycleTicks(*profile,-2,ticks)&&ticks==2301);CHECK(TryGetFusionProducerCycleTicks(*profile,2,ticks)&&ticks==2701);}
+        {
+            // SunShroom.ProduceUpdate uses f32 interval*Rand(.95,1.05), with strict <0 expiry.
+            CHECK(TryGetFusionProducerCycleTicks(*profile,.95f,ticks)&&ticks==2376);
+            CHECK(TryGetFusionProducerCycleTicks(*profile,1.05f,ticks)&&ticks==2625);
+            ticks=123;CHECK(!TryGetFusionProducerCycleTicks(*profile,-2,ticks)&&ticks==123);
+            CHECK(!TryGetFusionProducerCycleTicks(*profile,2,ticks)&&ticks==123);
+            for(float invalid:{.949f,1.051f,(std::numeric_limits<float>::quiet_NaN)()})
+                CHECK(!TryGetFusionProducerCycleTicks(*profile,invalid,ticks)&&ticks==123);
+        }
         else
         {
             CHECK(TryGetFusionProducerCycleTicks(*profile,.9f,ticks)&&ticks==2250);

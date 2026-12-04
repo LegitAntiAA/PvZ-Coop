@@ -280,8 +280,8 @@ FusionCatalogTestResult RunFusionCatalogTests()
                 (recipes[i - 1].existing == recipe.existing && recipes[i - 1].used < recipe.used));
     }
     CHECK(sourceRecipeDigest==0xf5d7322cba9e990bULL);
-    CHECK(FindFusionRecipe(6,7)&&FindFusionRecipe(6,7)->result==6);
-    CHECK(FindFusionRecipe(6,9)&&FindFusionRecipe(6,9)->result==6);
+    CHECK(FindFusionRecipe(6,7)&&FindFusionRecipe(6,7)->result==(FusionUsesSource41Plant(1396)?1396:6));
+    CHECK(FindFusionRecipe(6,9)&&FindFusionRecipe(6,9)->result==(FusionUsesSource41Plant(1397)?1397:6));
     CHECK(FindFusionRecipe(5006,31)&&FindFusionRecipe(5006,31)->result==5007);
     CHECK(FusionReferencePlantAlmanacCount231()==281);
     const int appended[]={1319,1322,1412};
