@@ -7616,9 +7616,206 @@
         "y": 0.0
       },
       "pixelsPerUnit": 100.0
+    },
+    "12ec7875ff39a4e4d9c1ac3fda4f75ee": {
+      "texture": "textures/2eea37c9574a.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_outerarm_upper2\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0.076120496\n    width: 70.92388\n    height: 144.80554\n  m_Offset: {x: 0.038059216, y: 0.52111024}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5005366, y: 0.5035987}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    ef7e20177b7278046b9c4f4ad6e257dc: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 18a875e04faa6c149865f16bb29f620a, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 48\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 16\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0f000e000c0007000c000e0002000c00070000000c00020003000c0000000b000c0003000d000c000b000a0009000700080007000900050007000800060007000500010006000500040001000500030004000500000004000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 16\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 320\n      _typelessdata: 5c8f82bec3f5a8be000000003d0a97be3333b3be0000000085eb91be5c8fc2be000000007b14ae3dec51383f000000003d0a97bec3f5a8be00000000ae47a1beec51383f00000000ae47a1bea470bdbe000000001f85abbea470bdbe00000000d7a3b0be8fc2353f000000008fc2b5bed7a3303f000000008fc2b5bea470bdbe000000008fc2b53eae47e13e00000000cdcc8c3e48e13abf000000008fc2b53e14ae07bf000000008fc2b5becdccccbe000000008fc2b5be48e13abf000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0.076120496\n      width: 70.92388\n      height: 144.80554\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 35.5, z: 100, w: 73}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.225, y: -0.51}\n    - {x: 0.275, y: -0.42}\n    - {x: 0.355, y: -0.07}\n    - {x: 0.355, y: 0.17}\n    - {x: 0.175, y: 0.48}\n    - {x: -0.024999999, y: 0.7}\n    - {x: -0.185, y: 0.7}\n    - {x: -0.24499999, y: 0.69}\n    - {x: -0.315, y: 0.62}\n    - {x: -0.355, y: 0.52}\n    - {x: -0.355, y: -0.13}\n    - {x: -0.315, y: -0.22}\n    - {x: -0.275, y: -0.28}\n    - {x: -0.33499998, y: -0.51}\n    - {x: -0.345, y: -0.59}\n    - {x: -0.24499999, y: -0.71999997}\n    - {x: 0.035, y: -0.71999997}\n    - {x: 0.145, y: -0.65}\n    - {x: 0.125, y: -0.48999998}\n    - {x: 0.085, y: -0.44}\n  - - {x: 0.055, y: -0.16}\n    - {x: 0.095, y: -0.14}\n    - {x: 0.095, y: -0.17}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.2549999952316284,
+            "y": -0.33000001311302185,
+            "z": 0.0,
+            "u": 0.14084507713855152,
+            "v": 0.7260274062417957
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": -0.3499999940395355,
+            "z": 0.0,
+            "u": 0.08450706072256599,
+            "v": 0.7397260233147503
+          },
+          {
+            "x": -0.2849999964237213,
+            "y": -0.3799999952316284,
+            "z": 0.0,
+            "u": 0.09859155433278688,
+            "v": 0.7602739693367317
+          },
+          {
+            "x": 0.08500000089406967,
+            "y": 0.7200000286102295,
+            "z": 0.0,
+            "u": 0.619718311118408,
+            "v": 0.006849295472445505
+          },
+          {
+            "x": -0.29499998688697815,
+            "y": -0.33000001311302185,
+            "z": 0.0,
+            "u": 0.08450706072256599,
+            "v": 0.7260274062417957
+          },
+          {
+            "x": -0.3149999976158142,
+            "y": 0.7200000286102295,
+            "z": 0.0,
+            "u": 0.05633803152702224,
+            "v": 0.006849295472445505
+          },
+          {
+            "x": -0.3149999976158142,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 0.05633803152702224,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": -0.33500000834465027,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 0.028169002331478496,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": -0.3449999988079071,
+            "y": 0.7099999785423279,
+            "z": 0.0,
+            "u": 0.0140845087212576,
+            "v": 0.013698644834021945
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": 0.6899999976158142,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.027397261906976556
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.3700000047683716,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.7534246608002545
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": 0.4399999976158142,
+            "z": 0.0,
+            "u": 0.9999999848889632,
+            "v": 0.19863013861930534
+          },
+          {
+            "x": 0.2750000059604645,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 0.8873239520569922,
+            "v": 1.0000000130640316
+          },
+          {
+            "x": 0.35499998927116394,
+            "y": -0.5299999713897705,
+            "z": 0.0,
+            "u": 0.9999999848889632,
+            "v": 0.8630136790340894
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.4000000059604645,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 0.7739726068222359
+          },
+          {
+            "x": -0.35499998927116394,
+            "y": -0.7300000190734863,
+            "z": 0.0,
+            "u": 1.5111036703620158e-08,
+            "v": 1.0000000130640316
+          }
+        ],
+        "indices": [
+          15,
+          14,
+          12,
+          7,
+          12,
+          14,
+          2,
+          12,
+          7,
+          0,
+          12,
+          2,
+          3,
+          12,
+          0,
+          11,
+          12,
+          3,
+          13,
+          12,
+          11,
+          10,
+          9,
+          7,
+          8,
+          7,
+          9,
+          5,
+          7,
+          8,
+          6,
+          7,
+          5,
+          1,
+          6,
+          5,
+          4,
+          1,
+          5,
+          3,
+          4,
+          5,
+          0,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.076120496,
+        "width": 70.92388,
+        "height": 144.80554,
+        "yTop": 1.118339504000005
+      },
+      "logicalSize": {
+        "width": 70.92388,
+        "height": 144.80554
+      },
+      "pivot": {
+        "x": 0.5005366,
+        "y": 0.5035987
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset": "12ec7875ff39a4e4d9c1ac3fda4f75ee",
+    "Resources/zombies/image/reanim/Zombie_cone2.asset": "3ed909d62a3362146ae2749d60cb3508",
+    "Resources/zombies/image/reanim/Zombie_cone3.asset": "79577f71558ee254db2235f24c46c02d"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",
@@ -75635,6 +75832,22 @@
     {
       "path": "Resources/zombies/image/reanim/Zombie_cone3.png.meta",
       "sha256": "9edce5727fd1637d97f28e116f94350bc2aca2c51268e2b4b3f8a626f6bf64fd"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset",
+      "sha256": "db5b0421afcdda177452bc6199efa918f5722c3e49a0a051d46e5ddc197dd8c9"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset.meta",
+      "sha256": "0d020c3f6f8bd10153a5553d1a38bad2debb6a06e8dc75a75c7f85c8393a35e3"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.png",
+      "sha256": "2eea37c9574af09c82770eae632e25f13d9988a7a33d8414e57fb9c7b2dec5d6"
+    },
+    {
+      "path": "Resources/zombies/image/reanim/Zombie_outerarm_upper2.png.meta",
+      "sha256": "e8a881c713661e83fb84d266cfbd7b7a4351d048e4ef5c3cc789c0b735e151f1"
     },
     {
       "path": "Resources/zombies/zombie/anim/attack.anim",

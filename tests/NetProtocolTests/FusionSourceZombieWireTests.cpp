@@ -31,14 +31,12 @@ void Check(bool condition,int line)
 }
 #define CHECK(condition) Check(!!(condition),__LINE__)
 constexpr uint32_t kEpoch = 19;
-constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes, kSourceRecordBytes = 73;
-// FNS30 empty tail AFTER sourceZombies, independently counted from the wire
-// contract:26 family-vector U16 counts (including Boss361), remainder Board
-// Bool+3I32+pending U16, GoldHypno Bool, source/extended ledger4x32 bits,
-// BossRoom9Bool+2U16+3x32+2F32, and the absent Travel369 Bool.
-constexpr size_t kEmptyEquipmentTailBytes = 26*2+(1+3*4+2)+1+4*4+(9+2*2+3*4+2*4)+1+2;
-static_assert(kEmptyEquipmentTailBytes==120);
-constexpr size_t kDisabledAdventureSessionBytes=1; // FNS26, between temporaryLightLevel and Garlic count.
+constexpr size_t kHeaderBytes = kNativeFusionSnapshotHeaderBytes;
+// FNS42 Source0/2 records: current fixed fields with absent time-bomb/empty
+// Ballista/Blow tails. Keep independent byte assertions below for each field.
+constexpr size_t kSourceRecordBytes=217,kActionRecordBytes=81;
+enum SourceOffset : size_t {Origin=13,Health=33,Entity=83,Target=84,Generation=86,BeforeDying=159};
+enum ActionOffset : size_t {Doom=25,Jalaed=27,PoisonLevel=28,PoisonTicks=32,PoisonPulse=36,WaterTicks=40,WaterCount=44};
 const std::vector<FusionBankEligibleCard> eligible = {{0,false,100,7.5f},{1,false,50,7.5f}};
 
 NativeSnapshotFrame Example()
@@ -96,14 +94,25 @@ void PutU32(NetBuffer& buffer,size_t offset,uint32_t value)
 { for (unsigned byte=0;byte<4;++byte) buffer.mData[offset+byte]=static_cast<uint8_t>(value>>(8*byte)); }
 void PutF32(NetBuffer& buffer,size_t offset,float value)
 { std::memcpy(buffer.mData.data()+offset,&value,sizeof(value)); }
-size_t SourceCountOffset(const NetBuffer& wire)
+size_t UniqueRecord(const NetBuffer& wire,const NetBuffer& prefix)
 {
-    // Example has no equipment Coins, equipment Plants or zombie identities.
-    // This fixture keeps all26 families, pending items and Travel ledger empty.
-    // Source record55 includes the actual16-byte Paper head, vehicleStopped,
-    // beforeDying and sourceStatusLevel. Plant/Projectile variable tails cannot
-    // move this backward-derived position in our plant/projectile-free cases.
-    return kHeaderBytes+SnapshotMeta32(wire)-kEmptyEquipmentTailBytes-2-2*kSourceRecordBytes;
+    const size_t end=kHeaderBytes+SnapshotMeta32(wire);
+    CHECK(wire.mData[6]==0&&end<=wire.Size()&&prefix.Size()>0);
+    if(wire.mData[6]||end>wire.Size()||prefix.Size()==0)return wire.Size();
+    const auto begin=wire.mData.begin()+kHeaderBytes,last=wire.mData.begin()+end;
+    const auto first=std::search(begin,last,prefix.mData.begin(),prefix.mData.end());
+    CHECK(first!=last);if(first==last)return wire.Size();
+    CHECK(std::search(first+1,last,prefix.mData.begin(),prefix.mData.end())==last);
+    return size_t(first-wire.mData.begin());
+}
+size_t SourceRecord(const NetBuffer& wire,uint16_t id,uint16_t kind,uint32_t token)
+{NetBuffer prefix;prefix.WriteU16(id);prefix.WriteU16(kind);prefix.WriteU32(token);return UniqueRecord(wire,prefix);}
+size_t ActionRecord(const NetBuffer& wire,uint16_t id,uint8_t mask,float scale)
+{
+    // Prefix of the actual Action FNS42 fields, before color/scale/Doom.
+    NetBuffer prefix;prefix.WriteU16(id);prefix.WriteU8(0);prefix.WriteU8(0);
+    prefix.WriteF32(0);prefix.WriteI32(0);prefix.WriteI32(-1);prefix.WriteF32(0);
+    prefix.WriteU8(mask);prefix.WriteF32(scale);return UniqueRecord(wire,prefix);
 }
 
 void RejectWireAtomically(NetBuffer forged)
@@ -167,19 +176,24 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     }
     for (uint8_t invalidBoolean : {uint8_t(2),uint8_t(255)})
     {auto bad=wire;bad.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]=invalidBoolean;RejectWireAtomically(bad);}
-    const size_t sourceCount=SourceCountOffset(wire), first=sourceCount+2, second=first+kSourceRecordBytes;
+    const size_t first=SourceRecord(wire,41,0,0x10029),second=SourceRecord(wire,42,2,0x1002a);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,first>=kHeaderBytes+2&&second+kSourceRecordBytes<=wire.Size(),result);
+    const size_t sourceCount=first-2;CHECK(second-first==kSourceRecordBytes);
     CHECK(U16(wire,sourceCount)==2 && U16(wire,first)==41 && U16(wire,first+2)==0);
     CHECK(U16(wire,second)==42 && U16(wire,second+2)==2);
-    CHECK(wire.mData[first+50]==0&&wire.mData[second+50]==0);
+    CHECK(wire.mData[first+BeforeDying]==0&&wire.mData[second+BeforeDying]==0);
     for(uint8_t invalid:{uint8_t(2),uint8_t(255)})
-    {auto bad=wire;bad.mData[first+50]=invalid;RejectWireAtomically(bad);}
+    {auto bad=wire;bad.mData[first+BeforeDying]=invalid;RejectWireAtomically(bad);}
     {
         auto dying=frame;dying.sourceZombies[0].data.beforeDying=true;dying.sourceZombies[0].data.sourceStatusLevel=3;
         auto encoded=Encode(dying);NativeSnapshotFrame restored;NetBuffer body;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,kEpoch,restored,body)&&restored.sourceZombies.size()==2&&restored.sourceZombies[0].data.beforeDying&&restored.sourceZombies[0].data.sourceStatusLevel==3,result);
     }
     const size_t equipmentTail=second+kSourceRecordBytes;
-    CHECK(equipmentTail+kEmptyEquipmentTailBytes==kHeaderBytes+SnapshotMeta32(wire));
+    auto noSources=frame;noSources.sourceZombies.clear();const auto withoutSources=Encode(noSources);
+    // Independent source-record width check without assuming the size of all
+    // later FNS42 families/defaults (the old FNS30 120-byte tail is obsolete).
+    CHECK(SnapshotMeta32(wire)==SnapshotMeta32(withoutSources)+2*kSourceRecordBytes);
     CHECK(U16(wire,equipmentTail)==0 && U16(wire,equipmentTail+2)==0 && U16(wire,equipmentTail+4)==0);
     NetBuffer input; input.WriteU32(0x12345678); input.WriteBytes(wire.Data(),wire.Size()); input.mReadPos=4;
     NativeSnapshotFrame decoded; NetBuffer native;
@@ -225,62 +239,67 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     { auto truncated=wire; truncated.mData.resize(length); RejectWireAtomically(truncated); }
     for (uint16_t version : {uint16_t(13),uint16_t(14),uint16_t(15),uint16_t(16),uint16_t(17),uint16_t(18),uint16_t(19),uint16_t(20),uint16_t(21),uint16_t(22),uint16_t(23),uint16_t(24),uint16_t(25),uint16_t(26),uint16_t(27),uint16_t(28),uint16_t(29),uint16_t(30),uint16_t(31),uint16_t(32),uint16_t(kNativeFusionSnapshotVersion+1)})
     { auto wrongVersion=wire; PutU16(wrongVersion,4,version); RejectWireAtomically(wrongVersion); }
-    // FNS18 action record id2+mask1+scale4+Doom/JalaedBool2+poisonI32*3+waterGrapI32*2 precedes the unchanged
-    // coin/glove/money/light/Garlic/source tail. Noncanonical Bool must reject
-    // without exposing an otherwise valid sourceZombie/body update.
-    constexpr size_t actionRecordBytes=45;
-    const size_t firstAction=sourceCount-2-kDisabledAdventureSessionBytes-2-4-(kFusionBankPlayers*6+4)-2-frame.zombieActions.size()*actionRecordBytes;
-    const size_t secondAction=firstAction+actionRecordBytes;
-    CHECK(wire.mData[sourceCount-2-kDisabledAdventureSessionBytes]==0&&U16(wire,sourceCount-2)==0);
-    CHECK(U16(wire,firstAction)==41 && wire.mData[firstAction+7]==1 && wire.mData[firstAction+8]==1 &&
-        U16(wire,secondAction)==42 && wire.mData[secondAction+7]==0 && wire.mData[secondAction+8]==0);
-    CHECK(wire.mData[firstAction+9]==6 && wire.mData[firstAction+10]==0 &&
-        wire.mData[firstAction+13]==0xd2 && wire.mData[firstAction+14]==4 && wire.mData[firstAction+17]==37 &&
-        wire.mData[secondAction+9]==0 && wire.mData[secondAction+13]==0xf4 &&
-        wire.mData[secondAction+14]==1 && wire.mData[secondAction+17]==100);
-    CHECK(U16(wire,firstAction+21)==0 && U16(wire,firstAction+25)==0 &&
-        U16(wire,secondAction+21)==0 && U16(wire,secondAction+25)==0);
+    const size_t firstAction=ActionRecord(wire,41,0,1.f),secondAction=ActionRecord(wire,42,127,.5f);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,firstAction+kActionRecordBytes<=wire.Size()&&secondAction+kActionRecordBytes<=wire.Size(),result);
+    CHECK(secondAction-firstAction==kActionRecordBytes);
+    CHECK(U16(wire,firstAction)==41 && wire.mData[firstAction+Doom]==1 && wire.mData[firstAction+Jalaed]==1 &&
+        U16(wire,secondAction)==42 && wire.mData[secondAction+Doom]==0 && wire.mData[secondAction+Jalaed]==0);
+    CHECK(wire.mData[firstAction+PoisonLevel]==6 && wire.mData[firstAction+PoisonLevel+1]==0 &&
+        wire.mData[firstAction+PoisonTicks]==0xd2 && wire.mData[firstAction+PoisonTicks+1]==4 && wire.mData[firstAction+PoisonPulse]==37 &&
+        wire.mData[secondAction+PoisonLevel]==0 && wire.mData[secondAction+PoisonTicks]==0xf4 &&
+        wire.mData[secondAction+PoisonTicks+1]==1 && wire.mData[secondAction+PoisonPulse]==100);
+    CHECK(U16(wire,firstAction+WaterTicks)==0 && U16(wire,firstAction+WaterCount)==0 &&
+        U16(wire,secondAction+WaterTicks)==0 && U16(wire,secondAction+WaterCount)==0);
     for(uint8_t invalid : {uint8_t(2),uint8_t(255)})
-        for(size_t offset : {firstAction+7,firstAction+8,secondAction+7,secondAction+8})
+        for(size_t offset : {firstAction+Doom,firstAction+Jalaed,secondAction+Doom,secondAction+Jalaed})
         { auto bad=wire;bad.mData[offset]=invalid;RejectWireAtomically(bad); }
     for(int variant=0;variant<9;++variant)
     {
         auto bad=wire;
-        if(variant==0)PutU32(bad,firstAction+9,0xffffffffu);
-        if(variant==1)PutU32(bad,firstAction+9,static_cast<uint32_t>(kFusionPoisonMaximumLevel)+1);
-        if(variant==2)PutU32(bad,firstAction+13,0xffffffffu);
-        if(variant==3)PutU32(bad,firstAction+13,0); // Timed level6 cannot become untimed.
-        if(variant==4)PutU32(bad,firstAction+17,0);
-        if(variant==5)PutU32(bad,firstAction+17,101);
-        if(variant==6)PutU32(bad,firstAction+17,0xffffffffu);
-        if(variant==7){PutU32(bad,secondAction+9,6);PutU32(bad,secondAction+13,0);}
-        if(variant==8)PutU32(bad,secondAction+17,0x7fffffffu);
+        if(variant==0)PutU32(bad,firstAction+PoisonLevel,0xffffffffu);
+        if(variant==1)PutU32(bad,firstAction+PoisonLevel,static_cast<uint32_t>(kFusionPoisonMaximumLevel)+1);
+        if(variant==2)PutU32(bad,firstAction+PoisonTicks,0xffffffffu);
+        if(variant==3)PutU32(bad,firstAction+PoisonTicks,0); // Timed level6 cannot become untimed.
+        if(variant==4)PutU32(bad,firstAction+PoisonPulse,0);
+        if(variant==5)PutU32(bad,firstAction+PoisonPulse,101);
+        if(variant==6)PutU32(bad,firstAction+PoisonPulse,0xffffffffu);
+        if(variant==7){PutU32(bad,secondAction+PoisonLevel,6);PutU32(bad,secondAction+PoisonTicks,0);}
+        if(variant==8)PutU32(bad,secondAction+PoisonPulse,0x7fffffffu);
         RejectWireAtomically(bad);
     }
 
-    // Record layout: id2, kind2, token4, origin4, health4, entity1, target2, generation4.
+    // Current Source originSpeed is finite/nonnegative mutable state, not the
+    // Reference birth-only .9..1.8 range. Real stopped/growing/multiplied
+    // movement writers retain these values; malformed negative/NaN/Inf stay bad.
+    for(float speed:{0.f,std::nextafter(.9f,0.f),std::nextafter(1.8f,2.f)}){
+        auto current=frame;current.sourceZombies[0].data.originSpeed=speed;CHECK(ValidateNativeSnapshotFrame(current,eligible));
+        auto bytes=Encode(current);NativeSnapshotFrame restored;NetBuffer body;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(bytes,eligible,kEpoch,restored,body)&&restored.sourceZombies.size()==2,result);
+        CHECK(restored.sourceZombies[0].data.originSpeed==speed);
+    }
+    // Keep malformed canonical fields at their actual FNS42 named offsets.
     for (uint16_t kind : {uint16_t(1),uint16_t(65000)})
     { auto bad=wire; PutU16(bad,first+2,kind); RejectWireAtomically(bad); }
-    for (float speed : {0.0f,std::nextafter(.9f,0.0f),std::nextafter(1.8f,2.0f),
+    for (float speed : {std::nextafter(0.f,-1.f),
         (std::numeric_limits<float>::infinity)(),-(std::numeric_limits<float>::infinity)(),
         (std::numeric_limits<float>::quiet_NaN)()})
-    { auto bad=wire; PutF32(bad,first+8,speed); RejectWireAtomically(bad); }
+    { auto bad=wire; PutF32(bad,first+Origin,speed); RejectWireAtomically(bad); }
     for (float health : {static_cast<float>((std::numeric_limits<int>::max)()),
         std::nextafter(static_cast<float>((std::numeric_limits<int>::min)()),-(std::numeric_limits<float>::infinity)()),
         (std::numeric_limits<float>::infinity)(),-(std::numeric_limits<float>::infinity)(),
         (std::numeric_limits<float>::quiet_NaN)()})
-    { auto bad=wire; PutF32(bad,first+12,health); RejectWireAtomically(bad); }
+    { auto bad=wire; PutF32(bad,first+Health,health); RejectWireAtomically(bad); }
     { auto bad=wire; PutU16(bad,first,0); RejectWireAtomically(bad); }
     { auto bad=wire; PutU32(bad,first+4,0); RejectWireAtomically(bad); }
     { auto bad=wire; PutU16(bad,second,41); RejectWireAtomically(bad); }
     { auto bad=wire; PutU32(bad,second+4,0x10029); RejectWireAtomically(bad); }
-    { auto bad=wire; bad.mData[first+16]=3; RejectWireAtomically(bad); }
-    { auto bad=wire; bad.mData[first+16]=255; RejectWireAtomically(bad); }
-    { auto bad=wire; PutU16(bad,first+17,11); RejectWireAtomically(bad); } // None with dangling identity.
-    { auto bad=wire; PutU32(bad,first+19,1); RejectWireAtomically(bad); }
-    { auto bad=wire; PutU16(bad,second+17,0); RejectWireAtomically(bad); } // Plant with missing identity.
-    { auto bad=wire; PutU32(bad,second+19,0); RejectWireAtomically(bad); }
-    { auto bad=wire; bad.mData[second+16]=2; PutU16(bad,second+17,42); RejectWireAtomically(bad); } // Self Zombie.
+    { auto bad=wire; bad.mData[first+Entity]=3; RejectWireAtomically(bad); }
+    { auto bad=wire; bad.mData[first+Entity]=255; RejectWireAtomically(bad); }
+    { auto bad=wire; PutU16(bad,first+Target,11); RejectWireAtomically(bad); } // None with dangling identity.
+    { auto bad=wire; PutU32(bad,first+Generation,1); RejectWireAtomically(bad); }
+    { auto bad=wire; PutU16(bad,second+Target,0); RejectWireAtomically(bad); } // Plant with missing identity.
+    { auto bad=wire; PutU32(bad,second+Generation,0); RejectWireAtomically(bad); }
+    { auto bad=wire; bad.mData[second+Entity]=2; PutU16(bad,second+Target,42); RejectWireAtomically(bad); } // Self Zombie.
     for (uint16_t count : {uint16_t(1),uint16_t(3),uint16_t(1025),uint16_t(65535)})
     { auto bad=wire; PutU16(bad,sourceCount,count); RejectWireAtomically(bad); }
 
@@ -303,12 +322,15 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
 
     // FNS19: real parent and stored projectile generations survive one transaction.
     auto linked=frame;
-    NativePlantData parent;parent.kind=1084;parent.instanceToken=0x20001;parent.batchMode=1;
+    NativePlantData parent;parent.kind=1084;parent.instanceToken=0x20001;parent.batchMode=0;
+    CHECK(TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,0,0,0,parent.sourceAttack41));
+    parent.sourceAttack41.timeline.ready=true;parent.sourceAttack41.timeline.phase=SourceAttackPhase41::GatlingShooting;
+    parent.sourceTagsReady41=true;parent.sourceDamage41.ready=true;
     LawnFusion::Test::CaptureNativePlantHealthFixture41(parent);linked.plants.push_back({60,parent});
     linked.sourceZombies[0].data.sourceParentId=60;
     linked.sourceZombies[0].data.sourceParentToken=parent.instanceToken;
     linked.sourceZombies[0].data.dieWithParent=true;
-    NativeStar269PlantState storage;storage.attracting=true;storage.slots[79]={61,0x30001};
+    NativeStar269PlantState storage;storage.sourceMaxBullets41=80;storage.attracting=true;storage.slots[79]={61,0x30001};
     linked.star269Plants.push_back({60,storage});
     NativeProjectileData star;star.kind=43;star.damage=80;star.specialType=10;
     linked.projectiles.push_back({61,star});
@@ -319,6 +341,22 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     LawnFusion::Test::CaptureNativePlantHealthFixture41(doom);linked.plants.push_back({62,doom});
     NativeDoom269PlantState doomState;doomState.interval=.2f;doomState.ordinal=3;doomState.queuedTrigger=true;doomState.lastUpdateTick=999;
     linked.doom269Plants.push_back({62,doomState});
+    // Source1084/920 keep actual mode0/25 independently of the managed
+    // storage-active bool; Reference batchMode1 must not gate their snapshots.
+    for(uint16_t kind:{uint16_t(1084),uint16_t(920)})for(uint8_t mode:{uint8_t(0),uint8_t(25)})for(bool attracting:{false,true}){
+        auto current=frame;auto own=parent;own.kind=kind;own.batchMode=mode;
+        own.sourceAttack41.timeline.phase=attracting?SourceAttackPhase41::GatlingShooting:SourceAttackPhase41::ShooterEmpty;
+        current.plants={{60,own}};NativeStar269PlantState state;state.sourceMaxBullets41=20;state.attracting=attracting;
+        current.star269Plants={{60,state}};CHECK(ValidateNativeSnapshotFrame(current,eligible));
+        auto bytes=Encode(current);NativeSnapshotFrame restored;NetBuffer raw;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(bytes,eligible,kEpoch,restored,raw)&&restored.star269Plants.size()==1&&restored.plants.size()==1,result);
+        CHECK(restored.plants[0].data.kind==kind&&restored.plants[0].data.batchMode==mode&&restored.star269Plants[0].data.attracting==attracting);
+        auto missing=current;missing.star269Plants.clear();RejectFrame(missing);
+        for(uint8_t invalid:{uint8_t(1),uint8_t(2)}){auto oldMode=current;oldMode.plants[0].data.batchMode=invalid;RejectFrame(oldMode);}
+        // The Reference API still rejects Source-only storage metadata.
+        auto reference=state;reference.sourceMaxBullets41=0;CHECK(NativeStar269PlantStateValid(kind,reference,false));
+        reference.sourceMaxBullets41=20;CHECK(!NativeStar269PlantStateValid(kind,reference,false));
+    }
     auto linkedWire=Encode(linked);
     FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(linkedWire,eligible,kEpoch,decoded,native),result);
     CHECK(decoded.star269Plants.size()==1&&decoded.star269Plants[0].data.slots[79].token==0x30001);
@@ -363,11 +401,11 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
         auto encoded=Encode(armor);NativeSnapshotFrame copy;NetBuffer opaque;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,kEpoch,copy,opaque),result);
         CHECK(copy.sourceZombies.size()==2&&copy.sourceZombies[0].data.kind==111&&copy.sourceZombies[0].data.firstArmorStage==stage&&opaque.mData==Body().mData);
-        const size_t firstArmor=SourceCountOffset(encoded)+2;
-        CHECK(encoded.mData[firstArmor+30]==stage);
+        const size_t firstArmor=SourceRecord(encoded,41,111,0x10029);
+        CHECK(encoded.mData[firstArmor+97]==stage);
         for(uint8_t invalid:{uint8_t(3),uint8_t(255)})
-        {auto bad=encoded;bad.mData[firstArmor+30]=invalid;RejectWireAtomically(bad);}
-        auto badBool=encoded;badBool.mData[firstArmor+29]=2;RejectWireAtomically(badBool); // Adjacent dieWithParent remains canonical Bool.
+        {auto bad=encoded;bad.mData[firstArmor+97]=invalid;RejectWireAtomically(bad);}
+        auto badBool=encoded;badBool.mData[firstArmor+96]=2;RejectWireAtomically(badBool); // Adjacent dieWithParent remains canonical Bool.
     }
     for(uint8_t stage:{uint8_t(1),uint8_t(2),uint8_t(255)})
     {auto bad=frame;bad.sourceZombies[0].data.firstArmorStage=stage;CHECK(!NativeSourceZombieDataValid(bad.sourceZombies[0].data,270));RejectFrame(bad);}
@@ -382,20 +420,20 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     CHECK(paperCopy.sourceZombies[0].data.paperShootTicks==75&&paperCopy.sourceZombies[0].data.paperShootEvent==1&&
         paperCopy.sourceZombies[0].data.paperHead.mPresent&&paperCopy.sourceZombies[0].data.paperHead.mAnimTime==.625f&&
         paperCopy.sourceZombies[0].data.paperHead.mFrameStart==5&&Encode(paperCopy).mData==paperWire.mData);
-    const size_t paperRecord=SourceCountOffset(paperWire)+2;
+    const size_t paperRecord=SourceRecord(paperWire,41,104,0x10029);
     for(int fault=0;fault<11;++fault)
     {
         auto bad=paperWire;
-        if(fault==0)bad.mData[paperRecord+31]=76;
-        if(fault==1)bad.mData[paperRecord+32]=3;
-        if(fault==2)bad.mData[paperRecord+33]=2;
-        if(fault==3)bad.mData[paperRecord+34]=2;
-        if(fault==4)PutU16(bad,paperRecord+37,0);
-        if(fault==5)PutF32(bad,paperRecord+39,(std::numeric_limits<float>::quiet_NaN)());
-        if(fault==6)PutF32(bad,paperRecord+39,1.01f);
-        if(fault==7)PutF32(bad,paperRecord+43,(std::numeric_limits<float>::infinity)());
-        if(fault==8)bad.mData[paperRecord+47]=6;
-        if(fault==9)bad.mData[paperRecord+33]=0; // Noncanonical absent head.
+        if(fault==0)bad.mData[paperRecord+100]=76;
+        if(fault==1)bad.mData[paperRecord+101]=3;
+        if(fault==2)bad.mData[paperRecord+102]=2;
+        if(fault==3)bad.mData[paperRecord+103]=2;
+        if(fault==4)PutU16(bad,paperRecord+106,0);
+        if(fault==5)PutF32(bad,paperRecord+108,(std::numeric_limits<float>::quiet_NaN)());
+        if(fault==6)PutF32(bad,paperRecord+108,1.01f);
+        if(fault==7)PutF32(bad,paperRecord+112,(std::numeric_limits<float>::infinity)());
+        if(fault==8)bad.mData[paperRecord+116]=6;
+        if(fault==9)bad.mData[paperRecord+102]=0; // Noncanonical absent head.
         if(fault==10)PutU16(bad,paperRecord+2,0); // Other kind cannot borrow104's head.
         RejectWireAtomically(bad);
     }
@@ -403,8 +441,8 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     stoppedVehicle.sourceZombies[0].data.vehicleStopped=true;
     auto stoppedWire=Encode(stoppedVehicle);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(stoppedWire,eligible,kEpoch,paperCopy,paperBody),result);
     CHECK(paperCopy.sourceZombies[0].data.vehicleStopped);
-    auto corruptStopped=stoppedWire;corruptStopped.mData[SourceCountOffset(stoppedWire)+2+49]=2;RejectWireAtomically(corruptStopped);
-    corruptStopped=stoppedWire;PutU16(corruptStopped,SourceCountOffset(stoppedWire)+2+2,0);RejectWireAtomically(corruptStopped);
+    auto corruptStopped=stoppedWire;corruptStopped.mData[SourceRecord(stoppedWire,41,18,0x10029)+149]=2;RejectWireAtomically(corruptStopped);
+    corruptStopped=stoppedWire;PutU16(corruptStopped,SourceRecord(stoppedWire,41,18,0x10029)+2,0);RejectWireAtomically(corruptStopped);
     std::printf("[ %s ] Fusion.SourceZombieWireTransactional checks=%d failures=%d\n",
         result.mFailures?"  FAILED  ":"       OK ",result.mChecks,result.mFailures);
     return result;

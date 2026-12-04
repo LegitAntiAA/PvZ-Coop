@@ -55,6 +55,7 @@
 #include "../Fusion/FusionNativeZombie313Dispatch.h"
 #include "../Fusion/FusionNativeObstacle313.h"
 #include "../Fusion/FusionNativeSourceObstacleFactory313.h"
+#include "../Fusion/FusionNativeSourceDirect362.h"
 #include "../Fusion/FusionNativeHeavyZombie313BBridge.h"
 #include "NetZombatar.h"
 #include "../Fusion/FusionNative.h"
@@ -883,7 +884,8 @@ bool NetPreflight313Resources(Board* board,const NetBuffer& body,const LawnFusio
         if(FusionWaterZombie313Kind(kind))
         {
             const int rows=NativeFusionRowsForBackground(frame.background);uint8_t water[6]{};if(rows==6)water[2]=water[3]=1;
-            if(!FusionWaterZombie313WorldValid(kind,rows,rows==6,std::span<const uint8_t>(water,rows),row,bool(scan.mData[start+50]&128)))return false;
+            if(!FusionWaterZombie313WorldValid(kind,rows,rows==6,std::span<const uint8_t>(water,rows),row,bool(scan.mData[start+50]&128),UseNativeSourceDirect362(board)))
+            {NetTrace("native Fusion snapshot preflight rejected: Source313 terrain kind=%u row=%u",kind,row);return false;}
         }
         if(kind==1||FusionWaterZombie313Kind(kind)||NativeHeavyZombie313BKind(kind)||FindFusionExtendedZombie313Profile(kind)||FusionBoss361Kind(kind))
         {

@@ -4660,7 +4660,9 @@
       "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset": "89586a77435643345af9d3f4d5b86f33"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",

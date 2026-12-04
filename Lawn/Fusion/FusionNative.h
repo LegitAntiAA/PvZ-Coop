@@ -948,6 +948,9 @@ inline bool NativePlantSourceAttribute41Valid(const NativePlantData& d)
     if(!SourceAttributeClock41Valid(d.sourceAttribute41))return false;
     const auto& f=d.sourceFurnace41;
     const bool neutral=f.consumedIngredient==-1&&!f.awardActive&&f.awardElapsed==0.f&&!f.awardInitialNativeTick;
+    if(FusionUsesSource41Plant(d.kind)&&SourceUltimateMelon914Kind41(d.kind)){const auto&c=d.sourceAttribute41;
+        return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&
+            (d.sourceAttack41.timeline.ready?d.sourceAttributeCount41==42:d.sourceAttributeCount41==0);}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==958){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=.15f&&c.maximum==-1&&c.last>=0&&c.last<=.15f&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=240;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==986){const auto&c=d.sourceAttribute41;return neutral&&!c.ready&&!c.remaining&&c.maximum==-1&&!c.last&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<8;}
     if(FusionUsesSource41Plant(d.kind)&&d.kind==223){const auto&c=d.sourceAttribute41;return neutral&&c.ready&&c.remaining>=0&&c.remaining<=5&&c.maximum==-1&&c.last>=0&&c.last<=5&&!c.completionPending&&!c.revision&&d.sourceAttributeCount41>=0&&d.sourceAttributeCount41<=4000;}

@@ -283,6 +283,7 @@ bool InitializeNativeExtendedZombie313(Zombie* z,NativeExtendedZombie313State& s
     if(r.kind!=250&&FusionBalloon343Kind(r.kind)&&input.playMachineSound)h.sound(z,86,.5f);
     if(r.kind==212&&!h.sourceBoard212(z,true))return Fail(r,"Source212 Board lifetime initialization failed after preflight.");
     if(!InitializeNativeSourceGraph313(z,*h.graph.stateFor(z),h.graph))return Fail(r,"Source313 native graph initialization failed.");if(!Refresh(r))return true;
+    if(r.kind==96)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::LostSnowGreen96_41); // Actual Awake SetTrigger("green").
     if(r.kind==328||r.kind==329)h.graph.stateFor(r.z)->parameters.triggers|=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Shoot);
     if(r.kind==73)return true; // Actual controller has no walk state; Base Animator.Play is a source no-op.
     return PlayNativeSourceGraph313(r.z,*h.graph.stateFor(r.z),0,r.kind==251?"run":r.kind==95?"skating":r.kind==259?"buded":FusionDriver363Kind(r.kind)?"idle":"walk",0,h.graph);

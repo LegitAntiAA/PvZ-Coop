@@ -25,6 +25,7 @@
 #include <limits>
 #include <utility>
 #include <source_location>
+#include <cmath>
 
 namespace
 {
@@ -45,7 +46,8 @@ FusionNativeWireTestResult result;
 // vectors. FNS23 adds a16-byte Board singleton and two U16 counts to FNS22.
 // FNS30 suffix: six empty313 vectors, four source/board scalars, then
 // empty Boss vector,33 canonical room bytes and absent Travel ledger Bool.
-constexpr size_t empty313TailBytes=6*2+4*4+2+33+1+2;
+// FNS42 adds actual GoldDrop F32 and five signed due-wave I32 defaults.
+constexpr size_t empty313TailBytes=6*2+6*4+4*4+2+33+1+2;
 constexpr size_t empty269FamilyCountBytes=10*2+20+2+2+2+2+empty313TailBytes;
 constexpr size_t emptyNight291CountBytes=4+empty313TailBytes; // Jackson/Jackbox counts +313 suffix after Day.
 constexpr size_t emptyJackbox306CountBytes=2+empty313TailBytes;
@@ -89,7 +91,178 @@ LawnFusion::NativeSnapshotFrame Example()
     return frame;
 }
 
-void RejectAtomically(LawnNet::NetBuffer forged,std::source_location caller=std::source_location::current())
+// Finite Source OnCreate/PotEffects fixture group. This captures the real
+// canonical damage/tag state; native Lobber phase time remains shootSeconds.
+bool InitializeWireLobberFixture41(LawnFusion::NativePlantData& data)
+{
+    using namespace LawnFusion;
+    switch(data.kind){case 26:case 32:case 1116:case 28:case 1111:case 1113:
+        case 1121:case 1124:case 1134:case 1138:case 1141:break;default:return false;}
+    const auto*definition=FusionFindPlant(data.kind);if(!definition||!definition->hasStats)return false;
+    auto next=data;
+    if(!TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,definition->damage,0,0,next.sourceAttack41)||
+       !Source41Generated::TryGetPlantTags41(data.kind,next.sourceTags41))return false;
+    next.sourceTagsReady41=true;next.sourceDamage41.ready=true;
+    float ordinary=0,enhanced=0;
+    if(SourceCabbagePot41Values(data.kind,ordinary,enhanced)){
+        next.sourceAttack41.policy=SourcePlantAttack41Policy::PlainPlant;next.sourceAttack41.interval=ordinary;
+    }
+    // The fixture cell contains no Pot. Actual Corn/Melon effects restore
+    // their default probability4 and no sputter in this case.
+    if(SourceCornPot41Kind(data.kind))next.sourceButterP41=4;
+    if(SourceMelonPot41Kind(data.kind))next.sourceMelonSputter41=false;
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(next,definition->maxHealth,definition->maxHealth);
+    if(!NativePlantSourceAttack41Valid(next)||!NativePlantSourceAttribute41Valid(next))return false;
+    data=std::move(next);return true;
+}
+
+// Captured DTO facts of the real Source Lobber emitter, after the common
+// PrepareNativeProjectileSource41 scalar preparation and captured-attack mark.
+// That actor-facing entry lives in Native.cpp (not this pure unit target).
+// This helper constructs test data only; the real metadata validator decides
+// admission. No fake native factory, entity callback or successful stub exists.
+bool CaptureWireLobberPayloadFixture41(LawnFusion::NativeProjectileData& data,uint16_t from,int raw)
+{
+    using namespace LawnFusion;auto next=data;
+    next.sourceRevision41=true;next.sourceBlackHole41={};next.sourceFromType41=from;next.sourceMovingWay41=8;
+    next.sourceBulletStatus41=0;next.sourceNativeAge41=next.sourceExistAnchorAge41=0;next.sourceExistBaseSeconds41=0;
+    next.sourceCapturedAttack41=true;next.damage=raw;next.sunOnHit=0;
+    if(!NativeProjectileSource41FieldsValid(next))return false;data=std::move(next);return true;
+}
+
+bool InitializeWireDamageFixture41(LawnFusion::NativePlantData& data)
+{
+    using namespace LawnFusion;
+    switch(data.kind){case 10:case 251:case 255:case 915:case 1139:case 1129:break;default:return false;}
+    const auto* d=FusionFindPlant(data.kind);
+    if(!d||!d->hasStats||!FusionUsesSource41Plant(data.kind))return false;
+    if(!TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,d->damage,0,0,data.sourceAttack41)||
+        !Source41Generated::TryGetPlantTags41(data.kind,data.sourceTags41))return false;
+    data.sourceDamage41.ready=data.sourceTagsReady41=true;
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(data,d->maxHealth,d->maxHealth);return true;
+}
+
+// Test-only locators inspect the real, uncompressed codec result. Source
+// records have conditional fields; no fixed record stride is assumed.
+bool FindWirePrefix41(const LawnNet::NetBuffer& wire,const LawnNet::NetBuffer& prefix,size_t& offset)
+{
+    if(wire.Size()<kNativeFusionSnapshotHeaderBytes||wire.mData[6]||!prefix.Size())return false;
+    const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(wire);
+    if(end>wire.Size()||prefix.Size()>end-kNativeFusionSnapshotHeaderBytes)return false;
+    size_t found=0,count=0;
+    for(size_t at=kNativeFusionSnapshotHeaderBytes;at+prefix.Size()<=end;++at)
+        if(std::equal(prefix.mData.begin(),prefix.mData.end(),wire.mData.begin()+at)){found=at;++count;}
+    if(count!=1)return false;offset=found;return true;
+}
+
+template<class Mutate> bool FindWireScalar41(const LawnNet::NetBuffer& wire,size_t width,Mutate mutate,size_t& offset)
+{
+    using namespace LawnFusion;
+    if(wire.Size()<kNativeFusionSnapshotHeaderBytes||wire.mData[6])return false;
+    auto input=wire;input.mReadPos=0;NativeSnapshotFrame frame;LawnNet::NetBuffer body;
+    if(!DecodeNativeSnapshot(input,eligible,19,frame,body)||!mutate(frame))return false;
+    auto probe=body;
+    if(!EncodeNativeSnapshot(frame,eligible,probe)||probe.Size()!=wire.Size()||probe.mData[6]||SnapshotMeta32(probe)!=SnapshotMeta32(wire))return false;
+    const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(wire);size_t first=end,last=0;
+    for(size_t at=kNativeFusionSnapshotHeaderBytes;at<end;++at)
+        if(wire.mData[at]!=probe.mData[at]){first=(std::min)(first,at);last=at;}
+    if(first==end||last-first>=width)return false;offset=first;return true;
+}
+
+struct WirePlantFields41
+{
+    size_t record=0,production=0,pending=0,producer=0,death=0;
+    size_t idle=0,shoot=0,animation=0,token=0,shot=0,rage=0,bag=0,mode=0;
+};
+bool FindWirePlant41(const LawnNet::NetBuffer& wire,uint16_t id,WirePlantFields41& fields)
+{
+    using namespace LawnFusion;
+    auto input=wire;input.mReadPos=0;NativeSnapshotFrame frame;LawnNet::NetBuffer body;
+    if(!DecodeNativeSnapshot(input,eligible,19,frame,body))return false;
+    const auto actor=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==id;});
+    if(actor==frame.plants.end())return false;const auto& d=actor->data;
+    // These fixtures do not use the three variable components preceding the
+    // ordinary prefix. Refuse them explicitly rather than guessing an offset.
+    if(FusionUsesSource41Plant(d.kind)&&(d.kind==937||d.kind==942||d.kind==1487))return false;
+    LawnNet::NetBuffer prefix;prefix.WriteU16(id);prefix.WriteU16(d.kind);
+    if(FusionUsesSource41Plant(d.kind)){
+        if(d.kind==926)prefix.WriteI32(d.sourceCattailLourCount926_41);
+        prefix.WriteI32(d.sourceShootingLevel41);
+    }
+    prefix.WriteU16(d.firstParent);prefix.WriteU16(d.secondParent);prefix.WriteU16(d.packetId);
+    prefix.WriteU8(d.owner);prefix.WriteU8(d.randomOrigin);
+    const auto production=prefix.Size();prefix.WriteI32(d.productionTicks);prefix.WriteI32(d.pendingProductionTicks);
+    prefix.WriteU8(d.producerRewardFlags);prefix.WriteU8(d.deathEventFlags);
+    WirePlantFields41 next;
+    if(!FindWirePrefix41(wire,prefix,next.record))return false;
+    next.production=next.record+production;next.pending=next.production+4;next.producer=next.production+8;next.death=next.production+9;
+    if(!FindWireScalar41(wire,4,[&](NativeSnapshotFrame& f){
+        auto p=std::find_if(f.plants.begin(),f.plants.end(),[&](const auto& p){return p.id==id;});
+        if(p==f.plants.end())return false;
+        p->data.animationSpeed=std::nextafter(p->data.animationSpeed,p->data.animationSpeed>=1.1f?0.f:std::numeric_limits<float>::infinity());
+        return true;
+    },next.animation))return false;
+    next.idle=next.animation-8;next.shoot=next.animation-4;next.token=next.animation+8;
+    next.shot=next.animation+12;next.rage=next.animation+16;next.bag=next.animation+18;next.mode=next.animation+20;
+    if(next.mode>=wire.Size())return false;fields=next;return true;
+}
+
+bool FindWireProjectile41(const LawnNet::NetBuffer& wire,uint16_t id,size_t& offset)
+{
+    using namespace LawnFusion;auto input=wire;input.mReadPos=0;NativeSnapshotFrame frame;LawnNet::NetBuffer body;
+    if(!DecodeNativeSnapshot(input,eligible,19,frame,body))return false;
+    const auto p=std::find_if(frame.projectiles.begin(),frame.projectiles.end(),[&](const auto& p){return p.id==id;});
+    if(p==frame.projectiles.end())return false;
+    LawnNet::NetBuffer prefix;prefix.WriteU16(id);prefix.WriteU16(p->data.kind);prefix.WriteI32(p->data.damage);
+    prefix.WriteI32(p->data.sunOnHit);prefix.WriteU8(p->data.specialType);prefix.WriteU8(p->data.fireState);
+    prefix.WriteU16(p->data.lastTorchId);prefix.WriteU32(p->data.lastTorchToken);
+    return FindWirePrefix41(wire,prefix,offset);
+}
+
+bool FindWireCold41(const LawnNet::NetBuffer& wire,uint16_t id,const LawnFusion::NativeZombieColdData& d,size_t& offset)
+{
+    LawnNet::NetBuffer prefix;prefix.WriteU16(id);prefix.WriteI32(d.level);prefix.WriteI32(d.threshold);
+    prefix.WriteI32(d.chilledTicks);prefix.WriteI32(d.frozenTicks);return FindWirePrefix41(wire,prefix,offset);
+}
+bool FindWireAction41(const LawnNet::NetBuffer& wire,uint16_t id,size_t& offset)
+{
+    using namespace LawnFusion;auto input=wire;input.mReadPos=0;NativeSnapshotFrame frame;LawnNet::NetBuffer body;
+    if(!DecodeNativeSnapshot(input,eligible,19,frame,body))return false;
+    const auto actor=std::find_if(frame.zombieActions.begin(),frame.zombieActions.end(),[&](const auto& p){return p.id==id;});
+    if(actor==frame.zombieActions.end())return false;const auto& d=actor->data;
+    LawnNet::NetBuffer prefix;prefix.WriteU16(id);prefix.WriteU8(d.sourceGold41);prefix.WriteU8(d.sourceGoldDropCommitted41);
+    prefix.WriteF32(d.sourceGoldCurseRemaining41);prefix.WriteI32(d.sourceGoldCurseReward41);
+    prefix.WriteI32(d.sourceSuperHypnoTransformAnchorAge41);prefix.WriteF32(d.sourceSeaMarkRemaining41);
+    prefix.WriteU8(d.colorMask);prefix.WriteF32(d.scale);prefix.WriteU8(d.doomOnDeath);prefix.WriteU8(d.garlicDoom41);prefix.WriteU8(d.jalaedOnDeath);
+    return FindWirePrefix41(wire,prefix,offset);
+}
+
+bool FindWireWaterTarget41(const LawnNet::NetBuffer& wire,uint16_t id,size_t& offset)
+{
+    using namespace LawnFusion;auto input=wire;input.mReadPos=0;NativeSnapshotFrame frame;LawnNet::NetBuffer body;
+    if(!DecodeNativeSnapshot(input,eligible,19,frame,body))return false;
+    const auto actor=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==id;});
+    if(actor==frame.plants.end()||actor->data.kind==1151)return false;const auto& d=actor->data;
+    LawnNet::NetBuffer prefix;prefix.WriteU16(d.waterTargetId);prefix.WriteU32(d.waterTargetToken);
+    for(auto ref:{d.sourceFollowPlant41,d.sourceTargetPlant41,d.sourceJalapuff41}){prefix.WriteU16(ref.id);prefix.WriteU32(ref.token);}
+    prefix.WriteF32(d.sourceJalaPuffShield41.x);prefix.WriteF32(d.sourceJalaPuffShield41.y);
+    prefix.WriteU8(d.sourceJalaPuffShield41.row);prefix.WriteU8(d.sourceJalaPuffShield41.bound);
+    prefix.WriteI32(d.sourceManualDisableCount41);prefix.WriteU16(uint16_t(d.disable363.size()));
+    for(auto ttl:d.disable363)prefix.WriteU16(ttl);
+    // The genuine common manual-disable counter follows these refs. A valid
+    // single-scalar probe works even for actors immune to timed Blink leases.
+    size_t manual=0;
+    if(!FindWireScalar41(wire,4,[&](NativeSnapshotFrame& f){
+        auto p=std::find_if(f.plants.begin(),f.plants.end(),[&](const auto& p){return p.id==id;});
+        if(p==f.plants.end()||p->data.sourceManualDisableCount41==(std::numeric_limits<int32_t>::max)())return false;
+        ++p->data.sourceManualDisableCount41;return true;
+    },manual)||manual<kNativeFusionSnapshotHeaderBytes+34)return false;
+    const size_t begin=manual-34;
+    if(begin+prefix.Size()>wire.Size()||!std::equal(prefix.mData.begin(),prefix.mData.end(),wire.mData.begin()+begin))return false;
+    offset=begin;return true;
+}
+
+void RejectAtomically(LawnNet::NetBuffer forged,std::source_location caller=std::source_location::current(),const char* group="unlabelled",int member=-1)
 {
     // Semantic rejection must still hold with a modified opaque native body
     // and its correct checksum, and at a nonzero input cursor.
@@ -119,7 +292,7 @@ void RejectAtomically(LawnNet::NetBuffer forged,std::source_location caller=std:
     const bool accepted=LawnFusion::DecodeNativeSnapshot(prefixed,eligible,19,previous,native);
     if(accepted)
     {
-        std::printf("    Unexpected accepted malformed vector caller=%u\n",caller.line());
+        std::printf("    Unexpected accepted malformed vector caller=%u group=%s member=%d\n",caller.line(),group,member);
         for(const auto& p:previous.projectiles)std::printf("    Projectile kind=%u damage=%d fire=%u special=%u variant=%u\n",
             p.data.kind,p.data.damage,p.data.fireState,p.data.specialType,p.data.effectVariant);
     }
@@ -198,7 +371,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             data.secondParent=kind==902?1054:1150;
             data.packetId=0;data.productionTicks=data.pendingProductionTicks=0;
             data.shootSeconds=-1;data.animationSpeed=speed;
+            // Actual Source902/932 passive parents are DamageOnly. UltimateTorch
+            // also owns its three-second Attribute clock and threshold60.
+            CHECK(TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::DamageOnly,0,0,0,data.sourceAttack41));
+            if(kind==902){data.sourceAttribute41.ready=true;CHECK(TryAssignSourceAttributeCountdown41(data.sourceAttribute41,3,data.sourceAttribute41));data.sourceAttributeCount41=60;}
+            data.sourceTagsReady41=true;data.sourceDamage41.ready=true;
             data.batchShotCount=kind==902?21:0;
+            if(!ValidateNativeSnapshotFrame(torch,eligible))std::printf("DIAG torch kind=%u attack=%d attr=%d damage=%d tags=%d hp=%d/%d\n",kind,NativePlantSourceAttack41Valid(data),NativePlantSourceAttribute41Valid(data),NativePlantSourceDamage41Valid(data),NativePlantSourceTags41Valid(data),data.sourceSnapshotHealth41,data.sourceSnapshotMaximum41);
             CHECK(ValidateNativeSnapshotFrame(torch,eligible));
             NetBuffer wire;wire.WriteU32(0x267);
             FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(torch,eligible,wire),result);
@@ -244,9 +423,10 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(body.Size() > original.size());
     constexpr auto empty313Golden=[]
     {
-        std::array<uint8_t,66> bytes{};
-        bytes[14]=250;bytes[15]=67; // sourcePoints500.f after six U16 counts.
-        bytes[39]=0x70;bytes[40]=0x17; // disabled room's source Hammer CD6000.
+        std::array<uint8_t,90> bytes{};
+        for(size_t i:{size_t(20),size_t(24),size_t(32)})for(size_t b=0;b<4;++b)bytes[i+b]=0xff; // leader/reward/SP-reward -1; due waves start0.
+        bytes[38]=250;bytes[39]=67; // sourcePoints500.f after six counts +Gold ledger.
+        bytes[63]=0x70;bytes[64]=0x17; // disabled room's source Hammer CD6000.
         return bytes;
     }();
     const size_t defaultMetadataEnd=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(body);
@@ -452,6 +632,16 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         actor.kind = kind; actor.firstParent = actor.secondParent = kFusionNoPlant;
         actor.productionTicks = actor.pendingProductionTicks = 0;
         actor.shootSeconds = kind == 29 ? -1.0f : .2f;
+        if(kind==21){
+            // Actual Cactus21 uses the shared Source Shooter controller;
+            // its legacy native shooting-counter mirror is deliberately -1.
+            const auto*definition=FusionFindPlant(21);CHECK(definition&&definition->hasStats);
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,definition&&definition->hasStats,result);
+            CHECK(TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::Shooter,definition->damage,
+                definition->attackIntervalSeconds,definition->attackIntervalSeconds*.2f,actor.sourceAttack41));
+            actor.sourceAttack41.timeline.ready=true;actor.sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+            actor.sourceDamage41.ready=true;actor.sourceTagsReady41=true;actor.idleSeconds=0;actor.shootSeconds=-1;
+        }
         recipient.projectiles.clear();
         if (kind != 29)
         {
@@ -466,7 +656,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         NetBuffer encoded; encoded.WriteU8(0x44);
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(recipient,eligible,encoded),result);
         NativeSnapshotFrame copy; NetBuffer restored,input = encoded;
-        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,restored.Size()>=1&&(DecodeNativeSnapshot(input,eligible,19,copy,restored) && copy.plants[0].data.kind == kind &&
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,(DecodeNativeSnapshot(input,eligible,19,copy,restored) && copy.plants.size()==1 && restored.Size()>=1 && copy.plants[0].data.kind == kind &&
             copy.plants[0].data.firstParent == kFusionNoPlant && copy.plants[0].data.secondParent == kFusionNoPlant &&
             restored.Size() == 1 && restored.mData[0] == 0x44),result);
         if (kind != 29)
@@ -499,8 +689,12 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         auto& actor = family.plants[0].data;
         actor.kind = kind; actor.firstParent = kind == 1012 ? 3 : kind == 1014 ? 1 : 2;
         actor.secondParent = 5; actor.productionTicks = actor.pendingProductionTicks = 0;
+        // Actual Source BasePlants init owns a ready Attribute clock and the
+        // forty-second digestInterval. Source countdown assignment preserves
+        // last0; native shootSeconds is only the short phase presentation cache.
+        actor.sourceAttribute41.ready=true;actor.sourceChomperDerived41.digestInterval=40;
         family.gloveHolds[1] = {family.plants[0].id,actor.instanceToken};
-        for (float elapsed : {-1.0f,0.0f,.65f,1.92f,39.99f,40.0f})
+        for (float elapsed : {-1.0f,0.0f,.65f,1.92f})
             for (float speed : {.9f,1.0f,1.1f})
             {
                 actor.shootSeconds = elapsed; actor.animationSpeed = speed;
@@ -514,6 +708,21 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
                     copy.plants[0].data.damageStage == actor.damageStage);
                 CHECK(copy.gloveHolds[1].instanceToken == actor.instanceToken && restored.mData == native.mData);
             }
+        for(float remaining:{39.99f,40.f})for(float speed:{.9f,1.f,1.1f}){
+            actor.animationSpeed=speed;actor.shootSeconds=-1;
+            CHECK(TryAssignSourceAttributeCountdown41(actor.sourceAttribute41,remaining,actor.sourceAttribute41));
+            NetBuffer encoded=native;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(family,eligible,encoded),result);
+            NativeSnapshotFrame copy;NetBuffer restored;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,copy,restored)&&copy.plants.size()==1,result);
+            const auto&got=copy.plants[0].data;
+            CHECK(got.kind==kind&&got.sourceAttribute41.ready&&got.sourceAttribute41.remaining==remaining&&got.sourceAttribute41.last==0&&
+                got.sourceAttribute41.maximum==-1&&!got.sourceAttribute41.revision&&got.sourceChomperDerived41.digestInterval==40&&got.shootSeconds==-1);
+            CHECK(copy.gloveHolds[1].instanceToken==actor.instanceToken&&restored.mData==native.mData);
+            auto wrongCache=family;wrongCache.plants[0].data.shootSeconds=remaining;
+            NetBuffer unchanged;unchanged.WriteU8(0x55);const auto before=unchanged.mData;
+            CHECK(!ValidateNativeSnapshotFrame(wrongCache,eligible));
+            CHECK(!EncodeNativeSnapshot(wrongCache,eligible,unchanged)&&unchanged.mData==before);
+        }
         for (float invalid : {-.5f,40.01f})
         {
             actor.shootSeconds = invalid;
@@ -542,7 +751,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     {
         auto lobbers = source;
         const uint16_t kind = binding.kind;
-        const auto* profile = FindFusionLobberProfile(kind,alternate);
+        const auto* profile = FusionSource41LobberPlant(kind)?FindFusionSource41LobberProfile(kind,alternate):FindFusionLobberProfile(kind,alternate);
         if (alternate && !profile) continue;
         CHECK(profile != nullptr);
         if (!profile) continue;
@@ -551,9 +760,12 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         plant.firstParent = binding.firstParent;
         plant.secondParent = binding.secondParent;
         plant.animationSpeed = .9f; plant.shootSeconds = .3f;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,InitializeWireLobberFixture41(plant),result);
         auto& payload = lobbers.projectiles[0].data;
         payload = {}; payload.kind = profile->projectileKind; payload.damage = profile->damage;
-        payload.sunOnHit = payload.kind == 53 ? 5 : 0;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(payload,kind,plant.sourceAttack41.damage),result);
+        if(!ValidateNativeSnapshotFrame(lobbers,eligible))std::printf("DIAG Lobber kind=%u alternate=%d projectile=%u metadata=%d attack=%d attr=%d damage=%d\n",kind,alternate,payload.kind,
+            NativeProjectileMetadataValid(payload,profile->nativeType,MOTION_LOBBED),NativeSnapshotPlantSourceAttack41Valid(plant),NativePlantSourceAttribute41Valid(plant),NativePlantSourceDamage41Valid(plant));
         NetBuffer encoded = native;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(lobbers,eligible,encoded),result);
         NativeSnapshotFrame copy; NetBuffer restored;
@@ -563,17 +775,34 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             copy.projectiles[0].data.sunOnHit == payload.sunOnHit);
         CHECK(restored.mData == native.mData && copy.plants.size() == 1 && copy.plants[0].data.instanceToken == plant.instanceToken);
         CHECK(!FusionFireProjectileMetadataValid(payload.kind,payload.damage,payload.sunOnHit,0,0,0,PROJECTILE_PEA));
+        CHECK(copy.projectiles[0].data.sourceRevision41&&copy.projectiles[0].data.sourceCapturedAttack41&&
+            copy.projectiles[0].data.sourceFromType41==kind&&copy.projectiles[0].data.sourceMovingWay41==8);
+        // Captured Source damage is mutable (dictionary/effect writes), not a
+        // constructor literal. Preserve strict signed-domain rejection below.
+        for(int raw:{0,payload.damage+1}){auto changed=lobbers;changed.projectiles[0].data.damage=raw;
+            NetBuffer wire=native;CHECK(EncodeNativeSnapshot(changed,eligible,wire));NativeSnapshotFrame got;NetBuffer rawBody;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(wire,eligible,19,got,rawBody)&&got.projectiles.size()==1,result);
+            CHECK(got.projectiles[0].data.damage==raw&&rawBody.mData==native.mData);}
         for (int field = 0; field < 5; ++field)
         {
             auto invalid = lobbers;
             auto& data = invalid.projectiles[0].data;
-            if (field == 0) ++data.damage;
+            if (field == 0) data.damage=-1;
             if (field == 1) data.sunOnHit = payload.sunOnHit == 5 ? 0 : 5;
             if (field == 2) data.specialType = 1;
             if (field == 3) data.fireState = 1;
-            if (field == 4) { data.lastTorchId = 21; data.lastTorchToken = plant.instanceToken; }
+            if (field == 4) {
+                auto paired=lobbers;paired.projectiles[0].data.lastTorchId=21;
+                paired.projectiles[0].data.lastTorchToken=plant.instanceToken;
+                NetBuffer complete=native;CHECK(EncodeNativeSnapshot(paired,eligible,complete));
+                NativeSnapshotFrame got;NetBuffer raw;
+                FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(complete,eligible,19,got,raw)&&got.projectiles.size()==1,result);
+                CHECK(got.projectiles[0].data.lastTorchId==21&&got.projectiles[0].data.lastTorchToken==plant.instanceToken);
+                data.lastTorchId=21;data.lastTorchToken=0;
+            }
             NetBuffer untouched = native;
-            CHECK(!EncodeNativeSnapshot(invalid,eligible,untouched));
+            const bool accepted=EncodeNativeSnapshot(invalid,eligible,untouched);
+            CHECK(!accepted);
             CHECK(untouched.mData == native.mData && untouched.mReadPos == native.mReadPos);
         }
     }
@@ -603,6 +832,78 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
 
     // Source producers share the native frame; pure producers carry a copy of
     // their native counter, and only SunNut owns persistent threshold bits.
+    // Finite positive births for the Source controllers introduced after the
+    // original batch codec cases. This is not a repair of received snapshots.
+    const auto sourceBatchKind=[](uint16_t kind) {
+        switch(kind) {
+        case 22:case 907:case 933:case 1009:case 1011:case 1015:case 1042:case 1043:
+        case 1064:case 1079:case 1080:case 1091:case 1107:case 1109:case 1167:
+        case 1170:case 1171:case 1173:case 1179:case 1188:case 1191:case 1192:
+        case 1396:case 1397:return true;
+        default:return false;
+        }
+    };
+    const auto sourceUnboundedShot=[](uint16_t kind) {
+        return kind==1096||kind==1183||kind==1081||kind==1059||kind==1061;
+    };
+    const auto initializeSourceBatch=[&](NativePlantData& data) {
+        if(!sourceBatchKind(data.kind)||!FusionUsesSource41Plant(data.kind)||
+           data.sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound||
+           data.sourceTagsReady41||data.sourceDamage41.ready||data.sourceAttribute41.ready)return false;
+        const auto* definition=FusionFindPlant(data.kind);if(!definition||!definition->hasStats)return false;
+        auto next=data;
+        const bool shooter=data.kind==1079||data.kind==933||data.kind==1191||data.kind==1170;
+        if(!TryInitializeSourcePlantAttack41(shooter?SourcePlantAttack41Policy::Shooter:SourcePlantAttack41Policy::DamageOnly,
+            definition->damage,shooter?definition->attackIntervalSeconds:0,
+            shooter?definition->attackIntervalSeconds*.5f:0,next.sourceAttack41)||
+           !Source41Generated::TryGetPlantTags41(data.kind,next.sourceTags41))return false;
+        next.sourceTagsReady41=true;next.sourceDamage41.ready=true;next.idleSeconds=0;next.shootSeconds=-1;
+        Test::CaptureNativePlantHealthFixture41(next,definition->maxHealth,definition->maxHealth);
+        if(shooter||data.kind==1043||data.kind==1064) {
+            next.sourceAttack41.timeline.ready=true;
+            next.sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+        }
+        if(data.kind==1042||data.kind==1171) {
+            auto& state=next.sourceScaredy41;state.ready=true;
+            state.countdown=data.kind==1171?0:definition->attackIntervalSeconds*.5f;
+            if(data.kind==1042)state.interval=definition->attackIntervalSeconds;
+            if(!TryInitializeSourceShooterParent41(state.parent))return false;
+        }
+        if(data.kind==1109||data.kind==1167) {
+            auto& state=next.sourceSniper41;state.ready=true;state.countdown=definition->attackIntervalSeconds*.5f;
+            if(!TryInitializeSourceShooterParent41(state.parent))return false;
+        }
+        if(data.kind==907) {
+            auto& state=next.sourceDoomShooter41;state.ready=true;state.interval=definition->attackIntervalSeconds;
+            state.countdown=definition->attackIntervalSeconds*.5f;
+            if(!TryInitializeSourceShooterParent41(state.parent))return false;
+        }
+        if(data.kind==933){next.sourceShootingLevel41=200;next.sourceCactus4_41.superQueued=true;}
+        if(data.kind==1191)next.sourceShootingLevel41=200;
+        if(data.kind==1011||data.kind==1015||data.kind==1192) {
+            next.sourceAttribute41.ready=true;
+            next.sourceChomperDerived41.digestInterval=data.kind==1011?30.f:data.kind==1015?20.f:60.f;
+        }
+        if(data.kind==1107) {
+            SourceAttributeClock41 initialized;
+            if(!TryInitSourceFreePeaTap41Clock(next.sourceAttribute41,initialized))return false;
+            next.sourceAttribute41=initialized;
+        }
+        if(data.kind==1171)next.sourceAttribute41={true,20,-1,0,false,0};
+        if(data.kind==1170)next.sourceAttribute41={true,20,-1,0,false,0};
+        if(data.kind==1043)next.sourceAttribute41={true,0,-1,0,false,0};
+        if(data.kind==1091)next.sourceAttribute41={true,30,-1,0,false,0};
+        if(data.kind==1173||data.kind==1179)next.sourceAttribute41={true,1,-1,0,false,0};
+        if(data.kind==1009)next.sourceAttribute41={true,15,-1,0,false,0};
+        if(data.kind==1188)next.sourceAttribute41={true,5,-1,0,false,0};
+        if(data.kind==22||data.kind==1080)next.shootSeconds=0; // Blover.Start owns this real finite clip.
+        if(data.kind==1396||data.kind==1397)next.batchMode=1; // Start is synchronous, before its own Die.
+        if(!NativePlantSourceAttack41Valid(next)||!NativePlantSourceAttribute41Valid(next))return false;
+        data=std::move(next);return true;
+    };
+    {NativePlantData unknown;unknown.kind=65534;unknown.batchShotCount=17;
+     CHECK(!initializeSourceBatch(unknown)&&unknown.kind==65534&&unknown.batchShotCount==17&&
+         unknown.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!unknown.sourceTagsReady41&&!unknown.sourceDamage41.ready);}
     auto producers = source;
     for (uint16_t kind : {uint16_t(1), uint16_t(1033), uint16_t(1006)})
     {
@@ -614,7 +915,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(profile&&(FusionProducerUsesSource41Cycle(*profile) ?
             TryGetFusionProducerCycleTicks(*profile,1.05f,data.productionTicks) :
             TryGetFusionProducerCycleTicks(*profile,2,data.productionTicks)));
-        CHECK(data.productionTicks == (kind == 1 ? 2625 : kind == 1033 ? 2201 : 1701));
+        CHECK(data.productionTicks == (kind == 1 ? 2625 : kind == 1033 ? 2101 : 1575));
         data.pendingProductionTicks = 50;
         data.producerRewardFlags = kind == 1006 ? 3 : 0;
         LawnFusion::Test::CaptureNativePlantHealthFixture41(data);producers.plants.push_back({static_cast<uint16_t>(21 + producers.plants.size()), data});
@@ -624,10 +925,10 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     NativeSnapshotFrame producerDecoded; NetBuffer producerBody;
     FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(producerWire, eligible, 19, producerDecoded, producerBody),result);
     CHECK(producerDecoded.plants.size() == 4 && producerBody.mData == original);
-    CHECK(producerDecoded.plants[2].data.kind == 1033 && producerDecoded.plants[2].data.productionTicks == 2201 &&
+    CHECK(producerDecoded.plants[2].data.kind == 1033 && producerDecoded.plants[2].data.productionTicks == 2101 &&
         producerDecoded.plants[2].data.pendingProductionTicks == 50 && producerDecoded.plants[2].data.producerRewardFlags == 0);
     CHECK(producerDecoded.plants[3].data.kind == 1006 && producerDecoded.plants[3].data.firstParent == 1 &&
-        producerDecoded.plants[3].data.secondParent == 3 && producerDecoded.plants[3].data.productionTicks == 1701 &&
+        producerDecoded.plants[3].data.secondParent == 3 && producerDecoded.plants[3].data.productionTicks == 1575 &&
         producerDecoded.plants[3].data.producerRewardFlags == 3);
     for (uint8_t flags = 0; flags <= 3; ++flags)
     {
@@ -679,28 +980,27 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     // Producer field order is unchanged: flags follow the twoI32 deadlines. Altered
     // metadata must reject even with a changed opaque body and valid checksum.
     constexpr size_t headerBytes = kNativeFusionSnapshotHeaderBytes, bankStateBytes = 22, selectedPacketBytes = 21, nativePacketBytes = 17;
-    const size_t firstPlant = headerBytes + 6 + bankStateBytes + 2 + source.selection.packets.size()*selectedPacketBytes +
-        2 + source.packets.size()*nativePacketBytes + 2;
-    constexpr size_t plantBytes = 121+92+35, flagsAfterRecordId = 20, deathFlagsAfterRecordId = 21; // FNS35, empty lease vector.
-    // These live recipes preserve the Puff kind but replace its generation.
-    // Refusing the resulting ancestry drops every snapshot until the plant dies.
+    WirePlantFields41 basePlantFields;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(body,source.plants[0].id,basePlantFields),result);
+    // Source CheckMix creates the real SpreadFume/SpreadScaredy intermediate.
+    // Its source Start spawns the ordered final children, then retires itself.
     for (const uint16_t incoming : {7, 9})
     {
         auto puff = source;
         puff.plants.front().data = NativePlantData{};
         auto& actor = puff.plants.front().data;
-        actor.kind = actor.firstParent = 6;
+        actor.kind = incoming==7?1396:1397;actor.firstParent=6;
         actor.secondParent = incoming;
         actor.instanceToken = 0x20001;
         actor.owner = 1;
-        actor.packetId = 13;LawnFusion::Test::CaptureNativePlantHealthFixture41(actor);
+        actor.packetId = 13;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeSourceBatch(actor),result);
         NetBuffer encoded; encoded.mData = original;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(puff, eligible, encoded),result);
         NativeSnapshotFrame copy; NetBuffer restored;
         const bool decodedOk = DecodeNativeSnapshot(encoded, eligible, puff.epoch, copy, restored);
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
         if (decodedOk)
-            CHECK(copy.plants.size() == 1 && copy.plants.front().data.kind == 6 &&
+            CHECK(copy.plants.size() == 1 && copy.plants.front().data.kind == (incoming==7?1396:1397) &&
                 copy.plants.front().data.firstParent == 6 && copy.plants.front().data.secondParent == incoming &&
                 copy.plants.front().data.instanceToken == actor.instanceToken && restored.mData == original);
         std::swap(actor.firstParent, actor.secondParent);
@@ -727,24 +1027,25 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         auto batch=source;auto& actor=batch.plants[0].data;
         actor.kind=ancestry[0];actor.firstParent=ancestry[1];actor.secondParent=ancestry[2];
         actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;
-        const float fireDuration=FusionFireActionMaximumDuration(actor.kind,actor.animationSpeed);
+        if(sourceBatchKind(actor.kind))FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeSourceBatch(actor),result);
+        const float fireDuration=sourceBatchKind(actor.kind)?0:FusionFireActionMaximumDuration(actor.kind,actor.animationSpeed);
         if(fireDuration>0)
         {
             actor.shootSeconds=fireDuration-.01f;CHECK(ValidateNativeSnapshotFrame(batch,eligible));
             actor.shootSeconds=fireDuration;CHECK(!ValidateNativeSnapshotFrame(batch,eligible));
             actor.shootSeconds=-1;
         }
-        if(actor.kind==1042)actor.batchShotCount=14;
-        if(actor.kind==1109||actor.kind==1167)actor.batchShotCount=5;
+        if(actor.kind==1109||actor.kind==1167)actor.sourceSniper41.shots=5;
         if(actor.kind==1161){actor.batchShotCount=0x7fffffffu;actor.batchMode=6;}
         if(actor.kind==1165||actor.kind==1168){actor.batchRageTicks=500;actor.batchMode=1;}
-        if(actor.kind==1191){actor.batchBagCount=20;actor.batchMode=1;}
         NetBuffer encoded;encoded.mData=original;
         const bool encodedOk=EncodeNativeSnapshot(batch,eligible,encoded);CHECK(encodedOk);
         if(!encodedOk)continue;
-        CHECK(encoded.mData[firstPlant+48]==static_cast<uint8_t>(actor.batchShotCount) &&
-            encoded.mData[firstPlant+52]==static_cast<uint8_t>(actor.batchRageTicks) &&
-            encoded.mData[firstPlant+54]==actor.batchBagCount && encoded.mData[firstPlant+56]==actor.batchMode);
+        WirePlantFields41 actorFields;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(encoded,batch.plants[0].id,actorFields),result);
+        CHECK(encoded.mData[actorFields.shot]==static_cast<uint8_t>(actor.batchShotCount) &&
+            encoded.mData[actorFields.rage]==static_cast<uint8_t>(actor.batchRageTicks) &&
+            encoded.mData[actorFields.bag]==actor.batchBagCount && encoded.mData[actorFields.mode]==actor.batchMode);
         NativeSnapshotFrame copy;NetBuffer restored;
         const bool decodedOk=DecodeNativeSnapshot(encoded,eligible,19,copy,restored);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
         if(decodedOk)
@@ -755,30 +1056,60 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
                 copy.plants[0].data.batchShotCount==actor.batchShotCount && copy.plants[0].data.batchRageTicks==actor.batchRageTicks &&
                 copy.plants[0].data.batchBagCount==actor.batchBagCount && copy.plants[0].data.batchMode==actor.batchMode && restored.mData==original);
             FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(copy,eligible,restored) && restored.mData==encoded.mData,result);
+            if(sourceBatchKind(actor.kind)) {
+                const auto& actual=copy.plants[0].data;
+                CHECK(actual.sourceAttack41.policy==actor.sourceAttack41.policy&&
+                    actual.sourceAttack41.timeline.ready==actor.sourceAttack41.timeline.ready&&
+                    actual.sourceAttribute41.ready==actor.sourceAttribute41.ready&&
+                    actual.sourceAttribute41.remaining==actor.sourceAttribute41.remaining&&
+                    actual.sourceSniper41.shots==actor.sourceSniper41.shots&&actual.sourceTags41==actor.sourceTags41&&
+                    actual.sourceSnapshotHealth41==actor.sourceSnapshotHealth41&&actual.sourceSnapshotMaximum41==actor.sourceSnapshotMaximum41);
+            }
         }
         for(int field=0;field<4;++field)
         {
+            if(field==0&&sourceUnboundedShot(actor.kind)) {
+                for(uint32_t count:{1u,0x7fffffffu,0x80000000u,0xffffffffu}) {
+                    auto positive=batch;positive.plants[0].data.batchShotCount=count;
+                    NetBuffer value;value.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(positive,eligible,value),result);
+                    NativeSnapshotFrame retained;NetBuffer raw;
+                    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(value,eligible,19,retained,raw),result);
+                    CHECK(retained.plants[0].data.batchShotCount==count&&raw.mData==original);
+                }
+                continue;
+            }
             NetBuffer forged=encoded;
-            const size_t offset=firstPlant+(field==0?48:field==1?52:field==2?54:56);
+            const size_t offset=field==0?actorFields.shot:field==1?actorFields.rage:field==2?actorFields.bag:actorFields.mode;
             uint32_t value=1;
-            if(field==0)value=actor.kind==1042?15:actor.kind==1109||actor.kind==1167?6:actor.kind==1161?0x80000000u:actor.kind==1000||actor.kind==1055?3:1;
+            if(field==0)value=actor.kind==1161||actor.kind==1165||actor.kind==1168?0x80000000u:actor.kind==1000||actor.kind==1055?3:1;
             if(field==1&&(actor.kind==1165||actor.kind==1168))value=501;
-            if(field==2&&actor.kind==1191)value=21;
-            if(field==3)value=actor.kind==1161?7:actor.kind==1165||actor.kind==1168||actor.kind==1191||actor.kind==1171?2:1;
+            if(field==2&&(actor.kind==1165||actor.kind==1168))value=2;
+            if(field==3)value=actor.kind==1161?7:actor.kind==1165||actor.kind==1168?2:1;
+            auto invalid=batch;auto& state=invalid.plants[0].data;
+            if(field==0)state.batchShotCount=value;if(field==1)state.batchRageTicks=uint16_t(value);
+            if(field==2)state.batchBagCount=uint16_t(value);if(field==3)state.batchMode=uint8_t(value);
+            NetBuffer preserved;preserved.mData=original;
+            CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
+            CHECK(!EncodeNativeSnapshot(invalid,eligible,preserved)&&preserved.mData==original&&!preserved.mReadPos);
             const int width=field==0?4:field==3?1:2;
             for(int byte=0;byte<width;++byte)forged.mData[offset+byte]=static_cast<uint8_t>(value>>(byte*8));
             RejectAtomically(forged);
         }
     }
-    // Source1171 visual readiness is a host-counter mirror, not a ghost clock.
-    for(uint8_t mode : {uint8_t(0),uint8_t(1)})
+    // Actual ScaredyPotato readiness is the Attribute countdown; Source no
+    // longer publishes the old native batchMode1 mirror.
+    for(float remaining : {0.f,20.f})
     {
         auto potato=source;auto& actor=potato.plants[0].data;
         actor.kind=1171;actor.firstParent=4;actor.secondParent=9;
-        actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;actor.batchMode=mode;
+        actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeSourceBatch(actor),result);
+        actor.sourceAttribute41.remaining=remaining;
         NetBuffer encoded;encoded.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(potato,eligible,encoded),result);
         NativeSnapshotFrame copy;NetBuffer restored;
-        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,copy,restored) && copy.plants[0].data.batchMode==mode && restored.mData==original,result);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,copy,restored),result);
+        CHECK(copy.plants[0].data.sourceAttribute41.remaining==remaining&&!copy.plants[0].data.batchMode&&restored.mData==original);
+        actor.batchMode=1;CHECK(!ValidateNativeSnapshotFrame(potato,eligible));
     }
     // Batch266 retains source directional recipes, typed Money upgrades and
     // shared source actors separately. These are codec cases, not acquisition
@@ -801,17 +1132,19 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         actor.kind=ancestry[0];actor.firstParent=ancestry[1];actor.secondParent=ancestry[2];
         actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;
         if(actor.firstParent==kFusionNoPlant){actor.owner=LawnNet::NET_SHARED_OWNER;actor.packetId=0;}
-        if(actor.kind==1015)actor.batchMode=2;
+        if(sourceBatchKind(actor.kind))FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeSourceBatch(actor),result);
+        if(actor.kind==1015){actor.batchMode=2;actor.shootSeconds=0;}
         if(actor.kind==907)actor.batchShotCount=15;
-        if(actor.kind==933||actor.kind==1170||actor.kind==1031)actor.batchMode=1;
+        if(actor.kind==1031)actor.batchMode=1;
         if(actor.kind==1188)
         {
-            actor.batchShotCount=kFusionGoldSunflowerMaximumCharges;actor.batchBagCount=0;actor.batchMode=1;
-            actor.productionTicks=kFusionGoldSunflowerCycleTicks;actor.pendingProductionTicks=10;
+            actor.sourceAttributeCount41=200;actor.sourceGoldSunflowerWait41=.1f;actor.sourceSkillRemaining41=20;
         }
         NetBuffer encoded;encoded.mData=original;
         const bool encodedOk=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(encodedOk);
         if(!encodedOk)continue;
+        WirePlantFields41 actorFields;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(encoded,frame.plants[0].id,actorFields),result);
         NativeSnapshotFrame copy;NetBuffer restored;
         const bool decodedOk=DecodeNativeSnapshot(encoded,eligible,19,copy,restored);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
         if(decodedOk)
@@ -826,37 +1159,59 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         }
         if(actor.kind==1188)
         {
-            CHECK(actor.batchMode==1&&actor.pendingProductionTicks==10);
-            for(int pending:{0,1,10})
+            // Source GoldSunflower stores actual Attribute charges and the
+            // ContinueProduce WaitForSeconds; its old integer mirrors are zero.
+            CHECK(actor.sourceAttributeCount41==200&&actor.sourceGoldSunflowerWait41==.1f&&
+                !actor.productionTicks&&!actor.pendingProductionTicks&&!actor.batchShotCount&&!actor.batchMode);
+            for(int count:{0,1,200})for(float wait:{-1.f,0.f,.1f})
             {
-                auto gold=frame;gold.plants[0].data.batchMode=pending?1:0;
-                gold.plants[0].data.pendingProductionTicks=pending;
-                NetBuffer positive;positive.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(gold,eligible,positive),result);
+                auto gold=frame;auto& state=gold.plants[0].data;
+                state.sourceAttributeCount41=count;state.sourceGoldSunflowerWait41=wait;
+                NetBuffer positive;positive.mData=original;
+                FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(gold,eligible,positive),result);
                 NativeSnapshotFrame retained;NetBuffer nativeBody;
-                FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(positive,eligible,19,retained,nativeBody)&&
-                    retained.plants[0].data.batchMode==(pending?1:0)&&
-                    retained.plants[0].data.pendingProductionTicks==pending&&nativeBody.mData==original,result);
+                FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(positive,eligible,19,retained,nativeBody),result);
+                CHECK(retained.plants[0].data.sourceAttributeCount41==count&&
+                    retained.plants[0].data.sourceGoldSunflowerWait41==wait&&nativeBody.mData==original);
             }
-            for(int mismatch=0;mismatch<2;++mismatch)
+            for(int field=0;field<5;++field)
             {
-                auto invalid=frame;
-                if(mismatch==0)invalid.plants[0].data.batchMode=0;
-                else invalid.plants[0].data.pendingProductionTicks=0;
-                CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
+                auto invalid=frame;auto& state=invalid.plants[0].data;
+                if(field==0)state.sourceAttributeCount41=201;
+                if(field==1)state.sourceGoldSunflowerWait41=.1001f;
+                if(field==2)state.sourceGoldSunflowerWait41=-1.0001f;
+                if(field==3)state.sourceAttribute41.ready=false;
+                if(field==4)state.pendingProductionTicks=1;
                 NetBuffer preserved;preserved.mData=original;
+                // WaitForSeconds bounds are checked by PlantRecord's F32 codec;
+                // the other mutations additionally fail frame-level semantics.
+                if(field!=1&&field!=2)CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
                 CHECK(!EncodeNativeSnapshot(invalid,eligible,preserved)&&preserved.mData==original&&!preserved.mReadPos);
-                auto forged=encoded;
-                if(mismatch==0)forged.mData[firstPlant+56]=0;
-                else for(int byte=0;byte<4;++byte)forged.mData[firstPlant+16+byte]=0;
-                RejectAtomically(forged);
             }
         }
         for(int field=0;field<5;++field)
         {
+            if(field==0&&sourceUnboundedShot(actor.kind)) {
+                for(uint32_t count:{1u,0x7fffffffu,0x80000000u,0xffffffffu}) {
+                    auto positive=frame;positive.plants[0].data.batchShotCount=count;
+                    NetBuffer value;value.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(positive,eligible,value),result);
+                    NativeSnapshotFrame retained;NetBuffer raw;
+                    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(value,eligible,19,retained,raw),result);
+                    CHECK(retained.plants[0].data.batchShotCount==count&&raw.mData==original);
+                }
+                continue;
+            }
             auto forged=encoded;
-            const size_t offset=firstPlant+(field==0?48:field==1?52:field==2?54:field==3?56:4);
-            const uint32_t value=field==0?(actor.kind==1188?201:actor.kind==907?16:1):field==1?1:
-                field==2?1:field==3?(actor.kind==1015?3:actor.kind==933||actor.kind==1170||actor.kind==1031||actor.kind==1188||actor.kind==1135?2:1):65534;
+            const size_t offset=field==0?actorFields.shot:field==1?actorFields.rage:field==2?actorFields.bag:field==3?actorFields.mode:actorFields.record+(FusionUsesSource41Plant(actor.kind)?8:4);
+            const uint32_t value=field==0?(actor.kind==907?16:1):field==1?1:
+                field==2?1:field==3?(actor.kind==1015?3:actor.kind==1031||actor.kind==1135||actor.kind==1170?2:1):65534;
+            auto invalid=frame;auto& state=invalid.plants[0].data;
+            if(field==0)state.batchShotCount=value;if(field==1)state.batchRageTicks=uint16_t(value);
+            if(field==2)state.batchBagCount=uint16_t(value);if(field==3)state.batchMode=uint8_t(value);
+            if(field==4)state.kind=uint16_t(value);
+            NetBuffer preserved;preserved.mData=original;
+            CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
+            CHECK(!EncodeNativeSnapshot(invalid,eligible,preserved)&&preserved.mData==original&&!preserved.mReadPos);
             const int width=field==0?4:field==3?1:2;
             for(int byte=0;byte<width;++byte)forged.mData[offset+byte]=static_cast<uint8_t>(value>>(byte*8));
             RejectAtomically(forged);
@@ -880,7 +1235,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     {
         auto batch=source;auto& actor=batch.plants[0].data;
         actor.kind=1161;actor.firstParent=actor.secondParent=kFusionNoPlant;
-        actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;actor.batchMode=mode;
+        actor.productionTicks=actor.pendingProductionTicks=0;actor.shootSeconds=-1;
+        actor.batchMode=mode;
         NetBuffer encoded;encoded.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(batch,eligible,encoded),result);
         NativeSnapshotFrame copy;NetBuffer restored;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,copy,restored) && copy.plants[0].data.batchMode==mode && restored.mData==original,result);
@@ -895,7 +1251,11 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         actor.batchMode=1;CHECK(ValidateNativeSnapshotFrame(batch,eligible));
         actor.batchRageTicks=0;CHECK(!ValidateNativeSnapshotFrame(batch,eligible));
     }
-    const size_t sunNutFlags = firstPlant + 3*plantBytes + flagsAfterRecordId;
+    WirePlantFields41 sourceProducerFields,sunflowerFields,sunNutFields;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(producerWire,producers.plants[0].id,sourceProducerFields)&&
+        FindWirePlant41(producerWire,producers.plants[1].id,sunflowerFields)&&
+        FindWirePlant41(producerWire,producers.plants[3].id,sunNutFields),result);
+    const size_t sunNutFlags=sunNutFields.producer;
     CHECK(sunNutFlags < producerWire.Size() && producerWire.mData[sunNutFlags] == 3);
     NativeSnapshotFrame preservedFrame; preservedFrame.epoch = 777;
     NetBuffer preservedBody; preservedBody.WriteU8(0x99);
@@ -903,10 +1263,10 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     {
         NetBuffer forgedProducer = producerWire; forgedProducer.mReadPos = 0;
         if (field == 0) forgedProducer.mData[sunNutFlags] = 4;
-        else if (field == 1) forgedProducer.mData[firstPlant+flagsAfterRecordId] = 1;
+        else if (field == 1) forgedProducer.mData[sourceProducerFields.producer] = 1;
         else
         {
-            const size_t offset = firstPlant + plantBytes + (field == 2 ? 12 : 16);
+            const size_t offset=field==2?sunflowerFields.production:sunflowerFields.pending;
             const uint32_t value = field == 2 ? 2702 : 51;
             for (int byte = 0; byte < 4; ++byte) forgedProducer.mData[offset+byte] = static_cast<uint8_t>(value >> (byte*8));
         }
@@ -953,7 +1313,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         deathBody.WriteI32(724); deathBody.WriteI32(330 + flags);
         const auto expectedBody = deathBody.mData;
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(deaths, eligible, deathBody),result);
-        const size_t potatoFlags = firstPlant + potatoNutIndex*plantBytes + deathFlagsAfterRecordId;
+        WirePlantFields41 potatoFields;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(deathBody,potatoNutId,potatoFields),result);
+        const size_t potatoFlags=potatoFields.death;
         CHECK(deathBody.mData[potatoFlags] == flags && deathBody.mData[potatoFlags-1] == 0);
         deathWire = deathBody;
         NativeSnapshotFrame deathDecoded; NetBuffer decodedDeathBody;
@@ -984,7 +1346,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(untouched.mData == original && untouched.mReadPos == 0);
 
         NetBuffer forgedDeath = deathWire;
-        forgedDeath.mData[firstPlant + bad.plant*plantBytes + deathFlagsAfterRecordId] = bad.flags;
+        WirePlantFields41 badDeathFields;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(forgedDeath,deaths.plants[bad.plant].id,badDeathFields),result);
+        forgedDeath.mData[badDeathFields.death]=bad.flags;
         const size_t metadataBytes = SnapshotMeta32(forgedDeath);
         const size_t opaqueBody = headerBytes + metadataBytes;
         forgedDeath.mData[opaqueBody] ^= 0x80;
@@ -1077,7 +1441,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             auto bad=snow;
             if(fault==0)bad.sourceZombies.clear();
-            if(fault==1)bad.sourceZombies[0].data.kind=5;
+            if(fault==1)bad.sourceZombies[0].data.kind=65000;
             if(fault==2)bad.coldZombies[0].id=52;
             if(fault==3)bad.coldZombies[0].data.threshold=1100;
             NetBuffer untouched;untouched.mData=original;
@@ -1098,15 +1462,17 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     NetBuffer rejectedCount; rejectedCount.mData = original;
     CHECK(!EncodeNativeSnapshot(maximumCold, eligible, rejectedCount) && rejectedCount.mData == original);
 
-    constexpr size_t projectileMetadataBytes = 58, coldRecordBytes = 18; // FNS36 adds the independent source shootByZombie byte.
-    const size_t coldCount = firstPlant + source.plants.size()*plantBytes + 2 + source.projectiles.size()*projectileMetadataBytes;
-    const size_t firstCold = coldCount + 2;
+    constexpr size_t coldRecordBytes=18;
+    size_t firstCold=0;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireCold41(coldWire,cold.coldZombies[0].id,cold.coldZombies[0].data,firstCold),result);
+    const size_t coldCount=firstCold-2;
     // FNS12 appends source projectile traits, action masks, typed cash and the
     // separate money ledger. These are metadata for existing native actors.
     auto moneyFrame=source;
     moneyFrame.projectiles[0].data={};
     moneyFrame.projectiles[0].data.kind=59; moneyFrame.projectiles[0].data.damage=80;
     moneyFrame.projectiles[0].data.melonEnhanced=true;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(moneyFrame.projectiles[0].data,32,80),result);
     moneyFrame.coldZombies={{51,{0,100,1400,400}}};
     moneyFrame.butterZombies={{52,{400,true}}};
     NativeZombieActionData basicAction;
@@ -1143,24 +1509,26 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         CHECK(moneyDecoded.coins[i].id==moneyFrame.coins[i].id && moneyDecoded.coins[i].data.value==moneyFrame.coins[i].data.value &&
             moneyDecoded.coins[i].data.money==moneyFrame.coins[i].data.money);
     FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(moneyDecoded,eligible,moneyBody) && moneyBody.mData==moneyWire.mData,result);
-    const size_t moneyButterCount=coldCount+2+moneyFrame.coldZombies.size()*coldRecordBytes;
-    const size_t actionCount=moneyButterCount+2+moneyFrame.butterZombies.size()*7;
-    const size_t firstAction=actionCount+2;
-    constexpr size_t actionRecordBytes=45; // ID2 + mask1 + scaleF32 + Doom/Jalaed Bool + three poisonI32 + independent Grap2I32.
+    size_t firstMoneyCold=0,firstAction=0,firstCoin=0,moneyOffset=0,lightOffset=0;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireCold41(moneyWire,moneyFrame.coldZombies[0].id,moneyFrame.coldZombies[0].data,firstMoneyCold)&&
+        FindWireAction41(moneyWire,moneyFrame.zombieActions[0].id,firstAction),result);
+    constexpr size_t actionRecordBytes=81,coinRecordBytes=20;
+    const size_t actionCount=firstAction-2;
     const size_t coinCount=firstAction+moneyFrame.zombieActions.size()*actionRecordBytes;
-    const size_t firstCoin=coinCount+2;
-    const size_t moneyOffset=firstCoin+moneyFrame.coins.size()*7+moneyFrame.gloveHolds.size()*6+4;
+    firstCoin=coinCount+2;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireScalar41(moneyWire,4,[](NativeSnapshotFrame& f){--f.money;return true;},moneyOffset)&&
+        FindWireScalar41(moneyWire,2,[](NativeSnapshotFrame& f){--f.temporaryLightLevel;return true;},lightOffset),result);
     const size_t moneyMetadata=SnapshotMeta32(moneyWire);
-    CHECK(moneyOffset+16+disabledAdventureSessionBytes+empty269FamilyCountBytes==headerBytes+moneyMetadata && moneyWire.mData[actionCount]==2 && moneyWire.mData[coinCount]==6);
-    CHECK(moneyWire.mData[moneyOffset+6]==0); // Canonical disabled source Adventure Session marker.
-    CHECK(moneyWire.mData[firstAction+7]==1 && moneyWire.mData[firstAction+actionRecordBytes+7]==0 &&
-        moneyWire.mData[moneyOffset+4]==255 && moneyWire.mData[moneyOffset+5]==255);
-    CHECK(moneyWire.mData[firstAction+8]==1 && moneyWire.mData[firstAction+actionRecordBytes+8]==0 &&
-        moneyWire.mData[firstAction+9]==6 && moneyWire.mData[firstAction+10]==0 &&
-        moneyWire.mData[firstAction+13]==0xd2 && moneyWire.mData[firstAction+14]==4 &&
-        moneyWire.mData[firstAction+17]==37 && moneyWire.mData[firstAction+18]==0 &&
-        moneyWire.mData[firstAction+actionRecordBytes+9]==5 && moneyWire.mData[firstAction+actionRecordBytes+17]==100);
-    const size_t firstProjectile=firstPlant+source.plants.size()*plantBytes+2;
+    CHECK(moneyWire.mData[actionCount]==2&&moneyWire.mData[coinCount]==6);
+    CHECK(moneyWire.mData[firstAction+25]==1&&moneyWire.mData[firstAction+actionRecordBytes+25]==0&&
+        moneyWire.mData[lightOffset]==255&&moneyWire.mData[lightOffset+1]==255);
+    CHECK(moneyWire.mData[firstAction+27]==1&&moneyWire.mData[firstAction+actionRecordBytes+27]==0&&
+        moneyWire.mData[firstAction+28]==6&&moneyWire.mData[firstAction+29]==0&&
+        moneyWire.mData[firstAction+32]==0xd2&&moneyWire.mData[firstAction+33]==4&&
+        moneyWire.mData[firstAction+36]==37&&moneyWire.mData[firstAction+37]==0&&
+        moneyWire.mData[firstAction+actionRecordBytes+28]==5&&moneyWire.mData[firstAction+actionRecordBytes+36]==100);
+    size_t firstProjectile=0;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(body,source.projectiles[0].id,firstProjectile),result);
     CHECK(body.mData[firstProjectile+22]==0 && body.mData[firstProjectile+23]==0 && body.mData[firstProjectile+24]==0 && body.mData[firstProjectile+25]==0);
     for (size_t flag : {size_t(22),size_t(23),size_t(24),size_t(25)})
         for (uint8_t invalidBoolean : {uint8_t(2),uint8_t(255)})
@@ -1192,6 +1560,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         NetBuffer encoded;encoded.mData=original;
         const bool encodedOk=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(encodedOk);
         if(!encodedOk)continue;
+        size_t firstProjectile=0;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(encoded,frame.projectiles[0].id,firstProjectile),result);
         CHECK(encoded.mData[firstProjectile+22]==spec.hostile&&encoded.mData[firstProjectile+23]==latched&&
             encoded.mData[firstProjectile+24]==spec.umbrellaed);
         NativeSnapshotFrame copy;NetBuffer restored;
@@ -1231,6 +1601,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     const bool umbrellaEncoded=EncodeNativeSnapshot(umbrellaCabbage,eligible,umbrellaWire);CHECK(umbrellaEncoded);
     if(umbrellaEncoded)
     {
+        size_t firstProjectile=0;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(umbrellaWire,umbrellaCabbage.projectiles[0].id,firstProjectile),result);
         NativeSnapshotFrame copy;NetBuffer restored;
         const bool decodedOk=DecodeNativeSnapshot(umbrellaWire,eligible,19,copy,restored);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
         if(decodedOk)CHECK(copy.projectiles[0].data.kind==52&&copy.projectiles[0].data.damage==70&&
@@ -1246,23 +1618,26 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         }
     }
     auto fractionalUpgrade=source;auto& sunCabbage=fractionalUpgrade.projectiles[0].data;sunCabbage={};
-    sunCabbage.kind=53;sunCabbage.damage=87;sunCabbage.sunOnHit=5;sunCabbage.umbrellaed=true; // floor(50*1.75), not88.
+    sunCabbage.kind=53;sunCabbage.umbrellaed=true;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(sunCabbage,1111,87),result); // Actual Sun0, floor(50*1.75), not88.
     CHECK(NativeProjectileMetadataValid(sunCabbage,PROJECTILE_CABBAGE,MOTION_LOBBED));
     NetBuffer fractionalWire;fractionalWire.mData=original;
     const bool fractionalEncoded=EncodeNativeSnapshot(fractionalUpgrade,eligible,fractionalWire);CHECK(fractionalEncoded);
     if(fractionalEncoded)
     {
+        size_t firstProjectile=0;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(fractionalWire,fractionalUpgrade.projectiles[0].id,firstProjectile),result);
         NativeSnapshotFrame copy;NetBuffer restored;
         const bool decodedOk=DecodeNativeSnapshot(fractionalWire,eligible,19,copy,restored);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
-        if(decodedOk)CHECK(copy.projectiles[0].data.damage==87&&copy.projectiles[0].data.sunOnHit==5&&
+        if(decodedOk)CHECK(copy.projectiles[0].data.damage==87&&copy.projectiles[0].data.sunOnHit==0&&
             copy.projectiles[0].data.umbrellaed&&EncodeNativeSnapshot(copy,eligible,restored)&&restored.mData==fractionalWire.mData);
         auto bad=fractionalWire;bad.mData[firstProjectile+4]=88;RejectAtomically(bad);
-        bad=fractionalWire;bad.mData[firstProjectile+8]=0;RejectAtomically(bad);
+        bad=fractionalWire;bad.mData[firstProjectile+8]=5;RejectAtomically(bad);
     }
     for(size_t flag:{size_t(22),size_t(23),size_t(24),size_t(25)})
     {auto foreign=body;foreign.mData[firstProjectile+flag]=1;RejectAtomically(foreign);}
     CHECK(moneyWire.mData[firstProjectile+20]==1 && moneyWire.mData[firstProjectile+21]==0 &&
-        moneyWire.mData[firstAction+actionRecordBytes+2]==127 && moneyWire.mData[firstCoin+6]==0 && moneyWire.mData[firstCoin+2*7+6]==1);
+        moneyWire.mData[firstAction+actionRecordBytes+20]==127 && moneyWire.mData[firstCoin+6]==0 && moneyWire.mData[firstCoin+2*coinRecordBytes+6]==1);
     CHECK(NativeProjectileMetadataValid(moneyFrame.projectiles[0].data,PROJECTILE_MELON,MOTION_LOBBED));
     CHECK(!NativeProjectileMetadataValid(moneyFrame.projectiles[0].data,PROJECTILE_PEA,MOTION_LOBBED));
     CHECK(!NativeProjectileMetadataValid(moneyFrame.projectiles[0].data,PROJECTILE_MELON,MOTION_STRAIGHT));
@@ -1276,23 +1651,31 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {38,20,0,0,PROJECTILE_SPIKE,MOTION_STRAIGHT},{39,40,2,0,PROJECTILE_STAR,MOTION_STAR},
         {39,40,9,0,PROJECTILE_STAR,MOTION_STAR},{40,40,2,0,PROJECTILE_STAR,MOTION_STAR},
         {40,40,9,1,PROJECTILE_STAR,MOTION_STAR},{40,40,6,1,PROJECTILE_STAR,MOTION_STAR},
-        {61,20,0,0,PROJECTILE_KERNEL,MOTION_LOBBED},{62,40,0,0,PROJECTILE_BUTTER,MOTION_LOBBED},
-        {63,40,0,0,PROJECTILE_CABBAGE,MOTION_LOBBED},{64,80,0,0,PROJECTILE_MELON,MOTION_LOBBED},
-        {86,160,0,0,PROJECTILE_MELON,MOTION_LOBBED},{71,140,0,0,PROJECTILE_MELON,MOTION_LOBBED},
-        {75,80,0,0,PROJECTILE_CABBAGE,MOTION_LOBBED},{75,160,0,1,PROJECTILE_CABBAGE,MOTION_LOBBED},
+        {61,40,0,0,PROJECTILE_KERNEL,MOTION_LOBBED},{62,60,0,0,PROJECTILE_BUTTER,MOTION_LOBBED},
+        {63,40,0,0,PROJECTILE_CABBAGE,MOTION_LOBBED},{64,100,0,0,PROJECTILE_MELON,MOTION_LOBBED},
+        {86,120,0,0,PROJECTILE_MELON,MOTION_LOBBED},{71,140,0,0,PROJECTILE_MELON,MOTION_LOBBED},
+        {75,80,0,0,PROJECTILE_CABBAGE,MOTION_LOBBED},{75,160,0,0,PROJECTILE_CABBAGE,MOTION_LOBBED},
         {100,300,0,0,PROJECTILE_SPIKE,MOTION_STRAIGHT},{100,300,18,0,PROJECTILE_SPIKE,MOTION_STAR}
     };
     for(const auto& spec:batch266Payloads)
     {
         auto frame=source;auto& shot=frame.projectiles[0].data;shot={};
         shot.kind=spec.kind;shot.damage=spec.damage;shot.specialType=spec.way;shot.effectVariant=spec.variant;
+        // These admitted Source Lobber classes carry actual captured attack,
+        // not the old reference constructor literals (61/62/64/86 differ).
+        if(const auto* profile=FindFusionSource41LobberProjectileProfile(spec.kind))
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(shot,profile->kind,spec.damage),result);
         CHECK(NativeProjectileMetadataType(shot)==spec.type&&NativeProjectileMetadataMotion(shot)==spec.motion);
-        CHECK(NativeProjectileMetadataValid(shot,spec.type,spec.motion));
+        const bool metadataValid=NativeProjectileMetadataValid(shot,spec.type,spec.motion);
+        if(!metadataValid)std::printf("B266_INVALID kind=%u raw=%d way=%u variant=%u profile=%d traitsSun=%d lobValid=%d rawValid=%d\n",spec.kind,spec.damage,spec.way,spec.variant,FindFusionLobberProjectileProfile(spec.kind)?FindFusionLobberProjectileProfile(spec.kind)->damage:-1,FindFusionLobberProjectileTraits(spec.kind)?FindFusionLobberProjectileTraits(spec.kind)->sunReward:-1,FusionLobberProjectileMetadataValid(shot.kind,shot.damage,shot.sunOnHit,spec.type),NativeProjectileMetadataValidClassRaw41(shot,spec.type,spec.motion));
+        CHECK(metadataValid);
         CHECK(!NativeProjectileMetadataValid(shot,spec.type==PROJECTILE_PEA?PROJECTILE_SPIKE:PROJECTILE_PEA,spec.motion));
         CHECK(!NativeProjectileMetadataValid(shot,spec.type,spec.motion==MOTION_STRAIGHT?MOTION_LOBBED:MOTION_STRAIGHT));
         NetBuffer encoded;encoded.mData=original;
         const bool encodedOk=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(encodedOk);
         if(!encodedOk)continue;
+        WirePlantFields41 actorFields;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(encoded,frame.plants[0].id,actorFields),result);
         NativeSnapshotFrame copy;NetBuffer restored;
         const bool decodedOk=DecodeNativeSnapshot(encoded,eligible,19,copy,restored);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decodedOk,result);
         if(decodedOk)
@@ -1303,15 +1686,26 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
                 !actual.lastTorchToken&&!actual.melonEnhanced&&restored.mData==original);
             FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(copy,eligible,restored)&&restored.mData==encoded.mData,result);
         }
+        size_t firstProjectile=0;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(encoded,frame.projectiles[0].id,firstProjectile),result);
         for(int field=0;field<5;++field)
         {
             auto forged=encoded;
-            if(field==0)forged.mData[firstPlant+plantBytes+2+4]=static_cast<uint8_t>(spec.damage+1);
-            if(field==1)forged.mData[firstPlant+plantBytes+2+8]=1;
-            if(field==2)forged.mData[firstPlant+plantBytes+2+12]=255;
-            if(field==3)forged.mData[firstPlant+plantBytes+2+21]=255;
-            if(field==4)forged.mData[firstPlant+plantBytes+2+14]=1; // Incomplete generation stamp.
-            RejectAtomically(forged);
+            if(field==0){const uint32_t raw=shot.sourceCapturedAttack41?0xffffffffu:uint32_t(spec.damage+1);
+                for(unsigned byte=0;byte<4;++byte)forged.mData[firstProjectile+4+byte]=uint8_t(raw>>(8*byte));}
+            if(field==1)forged.mData[firstProjectile+8]=1;
+            if(field==2)forged.mData[firstProjectile+12]=255;
+            if(field==3)forged.mData[firstProjectile+21]=255;
+            if(field==4)forged.mData[firstProjectile+14]=1; // Incomplete generation stamp.
+            RejectAtomically(forged,std::source_location::current(),"batch266",field);
+        }
+        if(shot.sourceCapturedAttack41){
+            for(int raw:{0,spec.damage+1}){auto changed=frame;changed.projectiles[0].data.damage=raw;
+                NetBuffer wire;wire.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(changed,eligible,wire),result);
+                NativeSnapshotFrame got;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(wire,eligible,19,got,opaque),result);
+                CHECK(got.projectiles[0].data.damage==raw&&opaque.mData==original);}
+            if(spec.kind==75){auto invalid=frame;invalid.projectiles[0].data.effectVariant=1;
+                NetBuffer untouched;untouched.mData=original;CHECK(!EncodeNativeSnapshot(invalid,eligible,untouched)&&untouched.mData==original);}
         }
     }
     for (int variant=0;variant<31;++variant)
@@ -1321,12 +1715,12 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         { for (int byte=0;byte<4;++byte) forged.mData[offset+byte]=static_cast<uint8_t>(value>>(byte*8)); };
         if (variant==0) forged.mData[firstProjectile+20]=2; // Noncanonical Bool.
         if (variant==1) forged.mData[firstProjectile+21]=1; // Color variant belongs to payload13 only.
-        if (variant==2) forged.mData[firstAction+2]=128;
+        if (variant==2) forged.mData[firstAction+20]=128;
         if (variant==3) { forged.mData[firstAction+actionRecordBytes]=51; forged.mData[firstAction+actionRecordBytes+1]=0; } // Duplicate action generation ID.
         if (variant==4) { forged.mData[firstAction]=0; forged.mData[firstAction+1]=0; }
         if (variant==5) forged.mData[firstCoin+6]=2; // Noncanonical typed-coin Bool.
         if (variant==6) forged.mData[firstCoin+6]=1; // Sun5 is never a Money value.
-        if (variant==7) write32(firstCoin+2*7+2,0); // Claimed tombstones are not live snapshot coins.
+        if (variant==7) write32(firstCoin+2*coinRecordBytes+2,0); // Claimed tombstones are not live snapshot coins.
         if (variant==8) { forged.mData[firstCoin+7]=60; forged.mData[firstCoin+8]=0; }
         if (variant==9) write32(moneyOffset,100000);
         if (variant==10) write32(moneyOffset,0xffffffffu);
@@ -1335,25 +1729,25 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             forged.mData[firstProjectile+2]=8; write32(firstProjectile+4,100); write32(firstProjectile+8,5);
         } // Otherwise valid kind8 cannot carry a Melon enhancement.
         if (variant==12) { forged.mData[actionCount]=1; forged.mData[actionCount+1]=4; } // Bounded vector rejects1025 before allocation.
-        if (variant==13) write32(firstAction+3,0); // Zero scale.
-        if (variant==14) write32(firstAction+3,0xbf800000u); // Negative scaleР Р†РІвЂљВ¬РІР‚в„ў1.
-        if (variant==15) write32(firstAction+3,0x7fc00000u); // NaN.
-        if (variant==16) write32(firstAction+3,0x41100000u); // Scale9 exceeds8.
-        if (variant==17) write32(firstAction+3,0x7f800000u); // Infinity.
-        if (variant==18) forged.mData[firstAction+7]=2; // Noncanonical Doom-on-death Bool.
-        if (variant==19) forged.mData[firstAction+actionRecordBytes+7]=255;
-        if (variant==20) forged.mData[firstAction+8]=2;
-        if (variant==21) forged.mData[firstAction+actionRecordBytes+8]=255;
-        if (variant==22) write32(firstAction+9,0xffffffffu); // Negative poison level.
-        if (variant==23) write32(firstAction+9,static_cast<uint32_t>(kFusionPoisonMaximumLevel)+1);
-        if (variant==24) write32(firstAction+13,0xffffffffu); // Negative duration.
-        if (variant==25) write32(firstAction+17,0); // Pulse interval is1..100 even while inactive.
-        if (variant==26) write32(firstAction+17,101);
-        if (variant==27) write32(firstAction+17,0xffffffffu);
-        if (variant==28) write32(firstAction+13,0); // Level6 cannot remain untimed.
-        if (variant==29) write32(firstAction+actionRecordBytes+9,6);
-        if (variant==30) write32(firstAction+actionRecordBytes+17,0x7fffffffu);
-        RejectAtomically(forged);
+        if (variant==13) write32(firstAction+21,0); // Zero scale.
+        if (variant==14) write32(firstAction+21,0xbf800000u); // Negative scale -1.
+        if (variant==15) write32(firstAction+21,0x7fc00000u); // NaN.
+        if (variant==16) write32(firstAction+21,0x41100000u); // Scale9 exceeds8.
+        if (variant==17) write32(firstAction+21,0x7f800000u); // Infinity.
+        if (variant==18) forged.mData[firstAction+25]=2; // Noncanonical Doom-on-death Bool.
+        if (variant==19) forged.mData[firstAction+actionRecordBytes+25]=255;
+        if (variant==20) forged.mData[firstAction+27]=2;
+        if (variant==21) forged.mData[firstAction+actionRecordBytes+27]=255;
+        if (variant==22) write32(firstAction+28,0xffffffffu); // Negative poison level.
+        if (variant==23) write32(firstAction+28,static_cast<uint32_t>(kFusionPoisonMaximumLevel)+1);
+        if (variant==24) write32(firstAction+32,0xffffffffu); // Negative duration.
+        if (variant==25) write32(firstAction+36,0); // Pulse interval is1..100 even while inactive.
+        if (variant==26) write32(firstAction+36,101);
+        if (variant==27) write32(firstAction+36,0xffffffffu);
+        if (variant==28) write32(firstAction+32,0); // Level6 cannot remain untimed.
+        if (variant==29) write32(firstAction+actionRecordBytes+28,6);
+        if (variant==30) write32(firstAction+actionRecordBytes+36,0x7fffffffu);
+        RejectAtomically(forged,std::source_location::current(),"money",variant);
     }
     // Poison's partial untimed stacks and warmed timed level0 are real source
     // states. The pulse remainder survives all of them, including INT32 clocks.
@@ -1614,6 +2008,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     baseIce.plants[0].data = {};
     baseIce.plants[0].data.instanceToken = 0x10001u;
     baseIce.plants[0].data.kind = 10;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,InitializeWireDamageFixture41(baseIce.plants[0].data),result);
+    baseIce.plants[0].data.sourceAttribute41={true,1.5f,-1,0,false,0};
     CHECK(ValidateNativeSnapshotFrame(baseIce, eligible));
     baseIce.plants[0].data.firstParent = 0;
     CHECK(!ValidateNativeSnapshotFrame(baseIce, eligible));
@@ -1665,7 +2061,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     }
     // Invalid metadata still rejects if an altered native payload has a valid
     // checksum; no input read position or pre-existing output may be consumed.
-    const size_t projectileMetadata = firstPlant + source.plants.size()*plantBytes + 2;
+    size_t projectileMetadata=0;
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireProjectile41(splitWire,source.projectiles[0].id,projectileMetadata),result);
     CHECK(projectileMetadata+12 < splitWire.Size() && splitWire.mData[projectileMetadata+12] == 2);
     for (int variant = 0; variant < 6; ++variant)
     {
@@ -1913,7 +2310,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
     invalid = source; invalid.packets[0].data.selectionId = 1234;
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
-    invalid = source; ++invalid.packets[0].data.price;
+    // Source CardUI cost is a canonical mutable field (actual surcharge and
+    // achievement writers); selected-card literals are a reference-only gate.
+    {auto priced=source;++priced.packets[0].data.price;
+        NetBuffer encoded;encoded.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(priced,eligible,encoded),result);
+        NativeSnapshotFrame got;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,got,opaque),result);
+        CHECK(got.packets[0].data.price==priced.packets[0].data.price&&opaque.mData==original);}
+    invalid = source;invalid.packets[0].data.sourceCardCostFlags41=4;
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
     invalid = source; invalid.packets.push_back(invalid.packets[0]);
     CHECK(!EncodeNativeSnapshot(invalid, eligible, untouched));
@@ -1966,6 +2369,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     for(const auto& spec:batch268Payloads)
     {
         auto frame=source;auto& shot=frame.projectiles[0].data;shot={};shot.kind=spec.kind;shot.damage=spec.damage;shot.specialType=spec.way;shot.effectVariant=spec.variant;
+        if(spec.kind==72){
+            // Actual914 star-up is status9/scale.8, not the former color variant.
+            shot.effectVariant=0;shot.sourceProjectileScale41=.4f;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(shot,914,spec.damage),result);
+            shot.sourceMelonButterP41=4;
+            if(spec.variant){shot.sourceBulletStatus41=9;shot.sourceProjectileScale41*=2;}
+        }
         CHECK(NativeProjectileMetadataType(shot)==spec.type&&NativeProjectileMetadataMotion(shot)==spec.motion);
         CHECK(NativeProjectileMetadataValid(shot,spec.type,spec.motion));
         CHECK(!NativeProjectileMetadataValid(shot,spec.type==PROJECTILE_PEA?PROJECTILE_SPIKE:PROJECTILE_PEA,spec.motion));
@@ -1976,41 +2386,155 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         for(int corrupt=0;corrupt<4;++corrupt)
         {
             auto forged=encoded;
-            if(corrupt==0)forged.mData[firstProjectile+4]=static_cast<uint8_t>(spec.damage+1);
+            if(corrupt==0){const uint32_t raw=shot.sourceCapturedAttack41?0xffffffffu:uint32_t(spec.damage+1);
+                for(unsigned byte=0;byte<4;++byte)forged.mData[firstProjectile+4+byte]=uint8_t(raw>>(8*byte));}
             if(corrupt==1)forged.mData[firstProjectile+12]=254;
             if(corrupt==2)forged.mData[firstProjectile+21]=7;
             if(corrupt==3)forged.mData[firstProjectile+22]=1;
-            RejectAtomically(forged);
+            RejectAtomically(forged,std::source_location::current(),"batch268",corrupt);
         }
     }
     for(uint16_t kind:{uint16_t(61),uint16_t(62),uint16_t(63),uint16_t(64),uint16_t(72),uint16_t(80),uint16_t(82)})
     {
         auto frame=source;auto& shot=frame.projectiles[0].data;shot={};shot.kind=kind;shot.melonEnhanced=true;
         const auto* p=FindFusionLobberProjectileProfile(kind);CHECK(p!=nullptr);if(!p)continue;shot.damage=p->damage;
+        if(kind!=80){
+            if(kind==72)shot.sourceProjectileScale41=.4f;
+            //914 split children preserve their parent's real sputter flag and
+            // use literal child raw20/40/40/80 rather than a different caster.
+            const uint16_t report=(kind>=61&&kind<=64)||kind==72?914:1142;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,CaptureWireLobberPayloadFixture41(shot,report,p->damage),result);
+            if(kind==72)shot.sourceMelonButterP41=4;
+        }
         CHECK(NativeProjectileMetadataValid(shot,p->nativeType,MOTION_LOBBED));NetBuffer encoded;encoded.mData=original;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,encoded),result);
     }
     // Free typed actors use the existing native level-factory ancestry rule;
     // actual purchase/owner/placement qualification belongs to grouped runtime.
+    // Finite positive Source births. No validator-side repair and no reuse of
+    // another kind's tags, HP, controller, clocks or layer state.
+    const auto initializeTyped268Source41=[](NativePlantData& data) {
+        switch(data.kind) {
+        case 25:case 1100:case 1101:case 1102:case 1092:case 1097:case 1098:case 1099:case 935:
+        case 1027:case 1028:case 1029:case 1154:case 15:case 1049:case 1050:case 1051:case 1066:case 1156:
+        case 252:case 1067:case 1068:case 1069:case 1076:case 1083:case 1120:case 1122:case 1123:case 1132:
+        case 1139:case 1142:case 914:case 915:case 1013:case 903:case 921:case 33:case 1177:case 1129:case 1162:
+        case 941:case 952:case 996:break;
+        default:return false;
+        }
+        if(!FusionUsesSource41Plant(data.kind)||data.sourceAttack41.policy!=SourcePlantAttack41Policy::Unbound||
+            data.sourceTagsReady41||data.sourceDamage41.ready||data.sourceAttribute41.ready)return false;
+        const auto* definition=FusionFindPlant(data.kind);if(!definition||!definition->hasStats)return false;
+        auto next=data;
+        const auto policy=data.kind==915||data.kind==1066||data.kind==941?SourcePlantAttack41Policy::PlainPlant:
+            data.kind==1076||data.kind==252||data.kind==996||data.kind==914||data.kind==952?SourcePlantAttack41Policy::Shooter:SourcePlantAttack41Policy::DamageOnly;
+        const bool timed=policy!=SourcePlantAttack41Policy::DamageOnly;
+        if(!TryInitializeSourcePlantAttack41(policy,definition->damage,timed?definition->attackIntervalSeconds:0,
+            timed?definition->attackIntervalSeconds*.5f:0,next.sourceAttack41)||
+            !Source41Generated::TryGetPlantTags41(data.kind,next.sourceTags41))return false;
+        next.sourceTagsReady41=true;next.sourceDamage41.ready=true;next.idleSeconds=0;next.shootSeconds=-1;
+        Test::CaptureNativePlantHealthFixture41(next,definition->maxHealth,definition->maxHealth);
+        if(data.kind==25||data.kind==1100||data.kind==1101||data.kind==1102)
+            next.sourceAttribute41={true,data.kind==1102?.5f:0.f,-1,0,false,0};
+        if(data.kind==1092||data.kind==1097||data.kind==1098||data.kind==1099)
+            next.sourceAttribute41={true,6,-1,0,false,0};
+        if(data.kind==1154)next.sourceAttribute41={true,10,-1,0,false,0};
+        if(data.kind==1013||data.kind==903||data.kind==921)next.sourceAttribute41.ready=true;
+        if(data.kind==33||data.kind==1177)next.sourceAttribute41={true,.5f,-1,0,false,0};
+        if(data.kind==1083)next.sourceAttribute41={true,60,-1,0,false,0};
+        if(data.kind==1076)next.sourceAttribute41={true,30,-1,0,false,0};
+        if(data.kind==915)next.sourceAttribute41={true,1,-1,0,false,0};
+        if(data.kind==941)next.sourceAttribute41.ready=true;
+        if(data.kind==252||data.kind==996||data.kind==1076||data.kind==914||data.kind==952||data.kind==915||data.kind==1050||data.kind==1066||data.kind==941||data.kind==903||data.kind==921) {
+            next.sourceAttack41.timeline.ready=true;next.sourceAttack41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+        }
+        if(SourceUltimateMelon914Kind41(data.kind)) {
+            next.sourceAttributeCount41=42;next.sourceAttack41.countdown=0;
+            next.sourceAttack41.interval=2.f; // Actual ordinary OnCreate CabbagePotEffect, after raw factory stats.
+            next.sourceAttack41.timeline.phase=FindSourceUltimateMelon914Profile41(data.kind)->phases[0];
+        }
+        if(data.kind==915) {
+            next.sourceCannon915Layer41.timeline.ready=true;
+            next.sourceCannon915Layer41.timeline.phase=SourceAttackPhase41::ShooterEmpty;next.productionTicks=100;
+        }
+        if(data.kind==1050||data.kind==1066||data.kind==941) {
+            next.sourceKelpGrab41.timeline.ready=true;
+            next.sourceKelpGrab41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+        }
+        if(data.kind==1013){next.batchBagCount=4;next.pendingProductionTicks=1;}
+        if(!NativePlantSourceAttack41Valid(next)||!NativePlantSourceAttribute41Valid(next))return false;
+        data=std::move(next);return true;
+    };
     for(uint16_t kind:{uint16_t(25),uint16_t(1100),uint16_t(1101),uint16_t(1102),uint16_t(1092),uint16_t(1097),uint16_t(1098),uint16_t(1099),uint16_t(935),uint16_t(1027),uint16_t(1028),uint16_t(1029),uint16_t(1154),
         uint16_t(15),uint16_t(1049),uint16_t(1050),uint16_t(1051),uint16_t(1066),uint16_t(1156),uint16_t(252),uint16_t(1067),uint16_t(1068),uint16_t(1069),uint16_t(1076),uint16_t(1083),
         uint16_t(1120),uint16_t(1122),uint16_t(1123),uint16_t(1132),uint16_t(1139),uint16_t(1142),uint16_t(914),uint16_t(915),uint16_t(1013),uint16_t(903),uint16_t(921),uint16_t(33),uint16_t(1177),uint16_t(1129),uint16_t(1162)})
     {
         auto frame=source;auto& actor=frame.plants[0].data;actor={};actor.kind=kind;actor.instanceToken=0x10001;actor.owner=LawnNet::NET_SHARED_OWNER;
-        if(const auto* cannon=FindFusionCannon268Profile(kind);cannon&&cannon->manual)actor.productionTicks=kind==1120?501:51;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(actor),result);
+        if(const auto* cannon=FindFusionCannon268Profile(kind);cannon&&cannon->manual&&kind!=915)actor.productionTicks=kind==1120?501:51;
         if(kind==1102){actor.batchMode=kEquipmentBlow;actor.shootSeconds=0;}
-        if(kind==1076||kind==1083)actor.productionTicks=kind==1076?12001:6001;
-        if(kind==1013){actor.batchBagCount=6;actor.productionTicks=4000;}
-        if(FindFusionStrongChomperProfile(kind))actor.pendingProductionTicks=101;
-        if(IsFusionShulk268Kind(kind))actor.productionTicks=51;
-        if(FusionUsesSource41Plant(kind)&&FusionShulkCore41Kind(kind)){actor.productionTicks=0;actor.sourceAttribute41.ready=true;actor.sourceAttribute41.remaining=.5f;actor.sourceDamage41.ready=true;}
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
         CHECK(restored.plants.size()==1&&restored.plants[0].data.kind==kind&&opaque.mData==original);
+        CHECK(restored.plants[0].data.sourceSnapshotHealth41==actor.sourceSnapshotHealth41&&
+            restored.plants[0].data.sourceSnapshotMaximum41==actor.sourceSnapshotMaximum41&&
+            restored.plants[0].data.sourceAttack41.policy==actor.sourceAttack41.policy&&
+            restored.plants[0].data.sourceAttribute41.remaining==actor.sourceAttribute41.remaining&&
+            restored.plants[0].data.sourceAttack41.timeline.ready==actor.sourceAttack41.timeline.ready);
         if(!IsFusionExtras268Kind(kind))for(float speed:{.9f,1.1f}){auto edge=frame;edge.plants[0].data.animationSpeed=speed;CHECK(ValidateNativeSnapshotFrame(edge,eligible));}
         {auto bad=frame;bad.plants[0].data.animationSpeed=1.1001f;CHECK(!ValidateNativeSnapshotFrame(bad,eligible));}
+        WirePlantFields41 actorFields;size_t target=0;
+        const bool plantFound=FindWirePlant41(encoded,frame.plants[0].id,actorFields);
+        const bool targetFound=FindWireWaterTarget41(encoded,frame.plants[0].id,target);
+        if(!plantFound||!targetFound)std::printf("LOCATOR_FAIL kind=%u plant=%d target=%d\n",kind,plantFound,targetFound);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,plantFound&&targetFound,result);
         for(int invalid=0;invalid<3;++invalid)
-        {auto forged=encoded;if(invalid==0)forged.mData[firstPlant+56]=255;if(invalid==1)forged.mData[firstPlant+52]=255;if(invalid==2)forged.mData[firstPlant+57]=1;RejectAtomically(forged);}
+        {
+            auto rejected=frame;auto& data=rejected.plants[0].data;
+            if(invalid==0)data.batchMode=255;if(invalid==1)data.batchRageTicks=255;
+            if(invalid==2){data.waterTargetId=1;data.waterTargetToken=0;}
+            NetBuffer preserved;preserved.mData=original;
+            CHECK(!EncodeNativeSnapshot(rejected,eligible,preserved)&&preserved.mData==original&&!preserved.mReadPos);
+            auto forged=encoded;if(invalid==0)forged.mData[actorFields.mode]=255;if(invalid==1)forged.mData[actorFields.rage]=255;if(invalid==2)forged.mData[target]=1;RejectAtomically(forged);}
     }
+    // Source 4.1 constructor/Encode agreement, independently pinned intervals and Awake count.
+    for(uint16_t kind:{uint16_t(941),uint16_t(1066),uint16_t(914),uint16_t(952),uint16_t(252),uint16_t(996),uint16_t(1076)})
+    {
+        auto frame=source;auto& actor=frame.plants[0].data;actor={};actor.kind=kind;
+        actor.instanceToken=0x10001;actor.owner=LawnNet::NET_SHARED_OWNER;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(actor),result);
+        const float interval=kind==941?5.f:kind==1066?3.f:kind==914||kind==952?2.f:kind==996?.5f:1.5f;
+        CHECK(actor.sourceAttack41.interval==interval);
+        NetBuffer encoded;encoded.mData=original;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,encoded),result);
+        NativeSnapshotFrame restored;NetBuffer opaque;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
+        CHECK(restored.plants[0].data.sourceAttack41.interval==interval&&opaque.mData==original);
+        for(int invalid=0;invalid<4;++invalid)
+        {
+            auto rejected=frame;auto& data=rejected.plants[0].data;
+            if(invalid==0)data.sourceAttack41.timeline.ready=false;
+            if(invalid==1)data.batchBagCount=1;
+            if(invalid==2)data.damageStage=1;
+            if(invalid==3)data.productionTicks=1;
+            NetBuffer preserved;preserved.mData=original;
+            CHECK(!EncodeNativeSnapshot(rejected,eligible,preserved)&&preserved.mData==original&&!preserved.mReadPos);
+        }
+        if(kind==941||kind==1066) {
+            auto rejected=frame;rejected.plants[0].data.sourceAttack41.interval=kind==941?3.f:5.f;
+            CHECK(!NativePlantSourceAttack41Valid(rejected.plants[0].data));
+            CHECK(!ValidateNativeSnapshotFrame(rejected,eligible));
+        }
+        if(kind==952){auto early=frame;early.plants[0].data.sourceAttack41.interval=3.f;
+            CHECK(!ValidateNativeSnapshotFrame(early,eligible));}
+        if(kind==914||kind==952)for(int count:{0,41,43}) {
+            auto rejected=frame;rejected.plants[0].data.sourceAttributeCount41=count;
+            CHECK(!NativePlantSourceAttribute41Valid(rejected.plants[0].data));
+            CHECK(!ValidateNativeSnapshotFrame(rejected,eligible));
+        }
+    }
+    {NativePlantData unknown;unknown.kind=0;const auto before=unknown;
+        CHECK(!initializeTyped268Source41(unknown)&&unknown.sourceAttack41.policy==before.sourceAttack41.policy&&
+            !unknown.sourceTagsReady41&&!unknown.sourceDamage41.ready&&!unknown.sourceSnapshotHealth41&&!unknown.sourceSnapshotMaximum41);}
     // Grap count survives duration expiry; unbounded checked source stacking is
     // represented without inventing a narrower cap or a second cold clock.
     for(const auto pair:{std::pair{0,0},std::pair{0,31},std::pair{200,1},std::pair{1200,6},std::pair{(std::numeric_limits<int>::max)(),(std::numeric_limits<int>::max)()}})
@@ -2019,24 +2543,39 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
         CHECK(restored.zombieActions[0].data.waterGrapTicks==pair.first&&restored.zombieActions[0].data.waterGrapCount==pair.second);
-        for(int field=0;field<2;++field){auto forged=encoded;for(int byte=0;byte<4;++byte)forged.mData[firstAction+(field?25:21)+byte]=255;RejectAtomically(forged);}
-        if(pair.first>0){auto forged=encoded;for(int byte=0;byte<4;++byte)forged.mData[firstAction+25+byte]=0;RejectAtomically(forged);}
+        size_t action=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireAction41(encoded,frame.zombieActions[0].id,action),result);
+        for(int field=0;field<2;++field){auto forged=encoded;for(int byte=0;byte<4;++byte)forged.mData[action+(field?44:40)+byte]=255;RejectAtomically(forged);}
+        if(pair.first>0){auto forged=encoded;for(int byte=0;byte<4;++byte)forged.mData[action+44+byte]=0;RejectAtomically(forged);}
     }
     {
         auto frame=source;auto& plant=frame.plants[0].data;plant={};plant.kind=15;plant.instanceToken=0x10001;plant.owner=LawnNet::NET_SHARED_OWNER;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(plant),result);
         plant.batchMode=1;plant.productionTicks=20;plant.waterTargetId=555;plant.waterTargetToken=0x10003;frame.zombieIdentities={{555,0x10003}};
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);
         if(ok)
         {
-            CHECK(encoded.mData[firstPlant+57]==43&&encoded.mData[firstPlant+58]==2&&encoded.mData[firstPlant+59]==3);
-            for(int invalid=0;invalid<4;++invalid){auto forged=encoded;if(invalid==0){forged.mData[firstPlant+59]=forged.mData[firstPlant+61]=0;}if(invalid==1)forged.mData[firstPlant+56]=0;if(invalid==2)forged.mData[firstPlant+12]=255;if(invalid==3)forged.mData[firstPlant+59]^=1;RejectAtomically(forged);}
+            WirePlantFields41 actorFields;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(encoded,frame.plants[0].id,actorFields),result);
+            size_t target=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireWaterTarget41(encoded,frame.plants[0].id,target),result);
+            CHECK(encoded.mData[target]==43&&encoded.mData[target+1]==2&&encoded.mData[target+2]==3);
+            for(int invalid=0;invalid<4;++invalid){auto forged=encoded;
+                if(invalid==0)for(unsigned byte=0;byte<4;++byte)forged.mData[target+2+byte]=0;
+                if(invalid==1)forged.mData[actorFields.mode]=0;
+                if(invalid==2)for(unsigned byte=0;byte<4;++byte)forged.mData[actorFields.production+byte]=255;
+                if(invalid==3)forged.mData[target+2]^=1;
+                RejectAtomically(forged);}
             auto duplicate=frame;auto copy=duplicate.plants[0];copy.id=22;copy.data.instanceToken=0x10002;duplicate.plants.push_back(copy);CHECK(!ValidateNativeSnapshotFrame(duplicate,eligible));
-            copy.data.kind=1050;copy.data.batchMode=3;copy.data.productionTicks=0;copy.data.shootSeconds=0;duplicate.plants.back()=copy;CHECK(ValidateNativeSnapshotFrame(duplicate,eligible));
+            copy.data={};copy.data.kind=1050;copy.data.instanceToken=0x10002;copy.data.owner=LawnNet::NET_SHARED_OWNER;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(copy.data),result);
+            copy.data.batchMode=20;copy.data.waterTargetId=555;copy.data.waterTargetToken=0x10003;
+            copy.data.sourceAttack41.timeline.shootQueued=true;copy.data.sourceKelpGrab41.timeline.shootQueued=true;
+            duplicate.plants.back()=copy;CHECK(ValidateNativeSnapshotFrame(duplicate,eligible));
             auto missing=frame;missing.zombieIdentities.clear();CHECK(!ValidateNativeSnapshotFrame(missing,eligible));
         }
     }
     {
         auto frame=source;auto& plant=frame.plants[0].data;plant={};plant.kind=25;plant.instanceToken=0x10001;plant.owner=LawnNet::NET_SHARED_OWNER;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(plant),result);
         NativeEquipmentData item;item.type=FusionEquipmentType::Bucket;item.factoryType=FusionEquipmentType::Door;
         item.phase=NativeEquipmentPhase::Attached;item.instanceToken=0x10007;item.sourcePlantId=21;item.sourcePlantToken=plant.instanceToken;
         item.anchorX=200;item.anchorY=250;item.gravity=9.8f;item.disappear=false;item.attachmentBasis={2,1,-1,.5f};
@@ -2048,10 +2587,12 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
             CHECK(restored.equipmentCoins.size()==1&&restored.equipmentPlants.size()==1&&restored.equipmentCoins[0].data.type==FusionEquipmentType::Bucket&&
                 restored.equipmentCoins[0].data.factoryType==FusionEquipmentType::Door&&restored.equipmentCoins[0].data.attachmentBasis==item.attachmentBasis&&opaque.mData==original);
-            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
-            constexpr size_t equipmentBytes=67,equipmentPlantBytes=18; // FNS20 weapon Bool precedes basis.
-            const size_t firstEquipment=end-empty269FamilyCountBytes-2-2-equipmentPlantBytes-equipmentBytes,
-                firstEquipmentPlant=end-empty269FamilyCountBytes-2-equipmentPlantBytes;
+            NetBuffer itemPrefix;itemPrefix.WriteU16(501);itemPrefix.WriteU8(uint8_t(item.type));itemPrefix.WriteU8(uint8_t(item.factoryType));
+            itemPrefix.WriteU8(uint8_t(item.phase));itemPrefix.WriteU32(item.instanceToken);itemPrefix.WriteU16(item.sourcePlantId);itemPrefix.WriteU32(item.sourcePlantToken);
+            NetBuffer plantPrefix;plantPrefix.WriteU16(21);plantPrefix.WriteU32(magnet.seaCallbacks);plantPrefix.WriteU16(magnet.componentSize);
+            plantPrefix.WriteU16(magnet.targetItemId);plantPrefix.WriteU32(magnet.targetItemToken);plantPrefix.WriteU8(uint8_t(magnet.lastCapturedType));
+            size_t firstEquipment=0,firstEquipmentPlant=0;
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,itemPrefix,firstEquipment)&&FindWirePrefix41(encoded,plantPrefix,firstEquipmentPlant),result);
             CHECK(encoded.mData[firstEquipment]==245&&encoded.mData[firstEquipment+2]==0&&encoded.mData[firstEquipment+3]==10&&
                 encoded.mData[firstEquipment+4]==3&&encoded.mData[firstEquipment+48]==0&&encoded.mData[firstEquipment+50]==0&&encoded.mData[firstEquipmentPlant+8]==245);
             for(int invalid=0;invalid<19;++invalid)
@@ -2076,7 +2617,7 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
                 if(invalid==16)forged.mData[firstEquipmentPlant+16]=2;
                 if(invalid==17)forged.mData[firstEquipmentPlant+17]=0; // Only1154 owns pending RNG draw.
                 if(invalid==18)forged.mData[firstEquipment+50]=2; // Noncanonical weapon Bool.
-                RejectAtomically(forged);
+                RejectAtomically(forged,std::source_location::current(),"equipment",invalid);
             }
             for(int invalid=0;invalid<5;++invalid)
             {
@@ -2118,16 +2659,29 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     for(uint16_t kind:{uint16_t(915),uint16_t(1139),uint16_t(1129)})
     {
         auto frame=source;auto& actor=frame.plants[0].data;actor={};actor.kind=kind;actor.instanceToken=0x10001;actor.owner=LawnNet::NET_SHARED_OWNER;
-        if(kind==915){actor.batchMode=2;actor.pendingProductionTicks=117;}
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,InitializeWireDamageFixture41(actor),result);
+        if(kind==915){
+            // Genuine Cannon915 ready graph/attribute state, not the former
+            // second integer cooldown mirror in pendingProductionTicks.
+            actor.sourceAttack41.policy=SourcePlantAttack41Policy::PlainPlant;
+            actor.sourceAttack41.interval=35;actor.sourceAttack41.countdown=7;
+            actor.sourceAttack41.timeline.ready=true;actor.sourceAttack41.timeline.phase=SourceAttackPhase41::GatlingShoot2;
+            actor.sourceCannon915Layer41.timeline.ready=true;actor.sourceCannon915Layer41.timeline.phase=SourceAttackPhase41::ShooterEmpty;
+            actor.sourceAttribute41={true,0,-1,0,false,0};actor.batchMode=2;
+        }
         if(kind==1139){actor.batchMode=1;actor.batchRageTicks=201;actor.shootSeconds=0;}
         if(kind==1129){actor.batchMode=2;actor.damageStage=2;}
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
         CHECK(restored.plants[0].data.kind==kind&&restored.plants[0].data.batchMode==actor.batchMode&&restored.plants[0].data.pendingProductionTicks==actor.pendingProductionTicks);
-        auto forged=encoded;
-        if(kind==915)forged.mData[firstPlant+16]=118;
-        if(kind==1139)forged.mData[firstPlant+12]=1;
-        if(kind==1129)forged.mData[firstPlant+56]=3;
+        auto forged=encoded;WirePlantFields41 fields;
+        if(kind==915){size_t pending=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireScalar41(encoded,4,[](NativeSnapshotFrame& f){f.plants[0].data.productionTicks=1;return true;},pending),result);
+            for(unsigned byte=0;byte<4;++byte)forged.mData[pending+byte]=uint8_t(uint32_t(3501)>>(8*byte));}
+        else{
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(encoded,frame.plants[0].id,fields),result);
+            if(kind==1139)forged.mData[fields.production]=1;
+            if(kind==1129)forged.mData[fields.mode]=3;
+        }
         RejectAtomically(forged);
     }
     // Protocol57 keeps native clock fields exact across the old U16 lifetime
@@ -2216,11 +2770,13 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     for(uint8_t mode:{uint8_t(1),uint8_t(2)})
     {
         auto frame=source;auto& actor=frame.plants[0].data;actor={};actor.kind=15;actor.instanceToken=0x10001;actor.owner=LawnNet::NET_SHARED_OWNER;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,initializeTyped268Source41(actor),result);
         actor.batchMode=mode;actor.productionTicks=mode==1?20:0;actor.pendingProductionTicks=mode==2?25:0;
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
         CHECK(restored.plants[0].data.batchMode==mode&&!restored.plants[0].data.waterTargetId&&!restored.plants[0].data.waterTargetToken);
-        auto mixed=encoded;mixed.mData[firstPlant+57]=1;RejectAtomically(mixed);
+        size_t target=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireWaterTarget41(encoded,frame.plants[0].id,target),result);
+        auto mixed=encoded;mixed.mData[target]=1;RejectAtomically(mixed);
     }
     {
         // SetParent(Board,true) retains its current world basis after Drop.
@@ -2239,7 +2795,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             NativeSnapshotFrame decoded;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,decoded,opaque),result);
             FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,decoded.droppedCards269.size()==1&&decoded.droppedCards269[0].id==501&&decoded.droppedCards269[0].data.instanceToken==card.instanceToken&&decoded.droppedCards269[0].data.heldSlot==1&&decoded.droppedCards269[0].data.landed&&!decoded.droppedCards269[0].data.flashing&&opaque.mData==original,result);
-            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstCard=end-emptyNight291CountBytes-24-4-16;
+            NetBuffer prefix;prefix.WriteU16(501);prefix.WriteU16(card.kind);prefix.WriteI32(card.cost);prefix.WriteU32(card.instanceToken);
+            prefix.WriteU8(card.heldSlot);prefix.WriteU8(card.landed);prefix.WriteU8(card.flashing);
+            size_t firstCard=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,firstCard),result);
             CHECK(encoded.mData[firstCard]==(501&255)&&encoded.mData[firstCard+12]==1&&encoded.mData[firstCard+13]==1&&encoded.mData[firstCard+14]==0);
             for(size_t flag:{firstCard+13,firstCard+14})for(uint8_t invalid:{uint8_t(2),uint8_t(255)})
             {auto forged=encoded;forged.mData[flag]=invalid;RejectAtomically(forged);}
@@ -2263,7 +2821,10 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {auto available=frame;available.droppedCards269[0].data.kind=kind;CHECK(GetNativeSeedForPlant(kind)!=SEED_NONE&&ValidateNativeSnapshotFrame(available,eligible));}
         auto wheatCard=frame;wheatCard.droppedCards269[0].data.kind=253;CHECK(GetNativeSeedForPlant(253)==SEED_SUNFLOWER&&ValidateNativeSnapshotFrame(wheatCard,eligible));
         auto emperorCard=frame;emperorCard.droppedCards269[0].data.kind=900;CHECK(GetNativeSeedForPlant(900)==SEED_HYPNOSHROOM&&ValidateNativeSnapshotFrame(emperorCard,eligible));
-        auto unavailable=frame;unavailable.droppedCards269[0].data.kind=938;CHECK(GetNativeSeedForPlant(938)==SEED_NONE&&!ValidateNativeSnapshotFrame(unavailable,eligible));
+        auto nowAvailable=frame;nowAvailable.droppedCards269[0].data.kind=938;
+        CHECK(GetNativeSeedForPlant(938)!=SEED_NONE&&ValidateNativeSnapshotFrame(nowAvailable,eligible));
+        auto unavailable=frame;unavailable.droppedCards269[0].data.kind=65000;
+        CHECK(GetNativeSeedForPlant(65000)==SEED_NONE&&!ValidateNativeSnapshotFrame(unavailable,eligible));
         auto uses=card;uses.heldSlot=255;CHECK(NativeDroppedCard269CoinStateValid(uses,20,0,0));CHECK(!NativeDroppedCard269CoinStateValid(uses,20,1,0));
         uses.kind=6;CHECK(NativeDroppedCard269CoinStateValid(uses,20,2,0));CHECK(!NativeDroppedCard269CoinStateValid(uses,20,3,0));
     }
@@ -2271,14 +2832,17 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
     // identity. Signed source HP survives even though the legacy raw prefix isU16.
     for(uint16_t factory:{uint16_t(251),uint16_t(255)})for(int health:{4000,0,-25})
     {
-        auto frame=source;auto& plant=frame.plants[0].data;plant={};plant.kind=255;plant.owner=LawnNet::NET_SHARED_OWNER;plant.instanceToken=0x10001;
-        NativeRollingActor269Snapshot rolling;rolling.factoryKind=factory;rolling.instanceToken=plant.instanceToken;rolling.bornTick=123;
+        auto frame=source;auto& plant=frame.plants[0].data;plant={};plant.kind=FusionRollingActor269PhysicalKind(factory);plant.owner=LawnNet::NET_SHARED_OWNER;plant.instanceToken=0x10001;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,InitializeWireDamageFixture41(plant),result);
+        plant.sourceAttribute41={true,plant.kind==251?1.f:0.f,-1,plant.kind==251?1.f:0.f,false,0};
+        plant.animationSpeed=plant.kind==251?2.f:1.f;
+        NativeRollingActor269Snapshot rolling;rolling.kind=plant.kind;rolling.factoryKind=factory;rolling.instanceToken=plant.instanceToken;rolling.bornTick=123;
         rolling.originX=100;rolling.originY=200;rolling.rootOffsetX=40;rolling.rootOffsetY=5;rolling.health=health;
         rolling.lastTick=456;rolling.directDestroy=true;rolling.touching={0x10002};rolling.damageHistory={{0x10002,600}}; // Host-only, not wire-authored.
         frame.rollingPlants269={{frame.plants[0].id,rolling}};
         NetBuffer encoded;encoded.mData=original;const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
         NativeSnapshotFrame restored;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
-        CHECK(restored.rollingPlants269.size()==1&&restored.rollingPlants269[0].id==frame.plants[0].id&&restored.rollingPlants269[0].data.factoryKind==factory&&restored.rollingPlants269[0].data.kind==255&&restored.rollingPlants269[0].data.health==health&&restored.rollingPlants269[0].data.instanceToken==plant.instanceToken&&opaque.mData==original);
+        CHECK(restored.rollingPlants269.size()==1&&restored.rollingPlants269[0].id==frame.plants[0].id&&restored.rollingPlants269[0].data.factoryKind==factory&&restored.rollingPlants269[0].data.kind==plant.kind&&restored.rollingPlants269[0].data.health==health&&restored.rollingPlants269[0].data.instanceToken==plant.instanceToken&&opaque.mData==original);
         if(restored.rollingPlants269.size()==1)CHECK(restored.rollingPlants269[0].data.lastTick==-1&&!restored.rollingPlants269[0].data.directDestroy&&restored.rollingPlants269[0].data.touching.empty()&&restored.rollingPlants269[0].data.damageHistory.empty());
         for(int invalid=0;invalid<5;++invalid)
         {
@@ -2290,7 +2854,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             if(invalid==4)bad.plants.clear();
             CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
         }
-        const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstRolling=end-emptyNight291CountBytes-24-2-34;
+        NetBuffer prefix;prefix.WriteU16(frame.plants[0].id);prefix.WriteU16(rolling.kind);prefix.WriteU16(rolling.factoryKind);prefix.WriteU32(rolling.instanceToken);prefix.WriteI32(rolling.bornTick);
+        size_t firstRolling=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,firstRolling),result);
         auto forged=encoded;forged.mData[firstRolling+6]^=1;RejectAtomically(forged); // Mismatched opaque actor token.
     }
     // FNS22 Fert extends a real Coin. Its nullable target is an opaque current
@@ -2305,8 +2870,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         {
             NativeSnapshotFrame copy;NetBuffer opaque;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,copy,opaque),result);
             CHECK(copy.fertilizeCoins269.size()==1&&copy.fertilizeCoins269[0].id==541&&copy.fertilizeCoins269[0].data.instanceToken==item.instanceToken&&copy.fertilizeCoins269[0].data.targetId==item.targetId&&copy.fertilizeCoins269[0].data.targetToken==item.targetToken&&copy.fertilizeCoins269[0].data.phase==NativeFertilize269Phase::Using&&copy.fertilizeCoins269[0].data.phaseStartAge==10&&copy.fertilizeCoins269[0].data.anchorX==125&&opaque.mData==original);
-            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),firstFert=end-emptyNight291CountBytes-24-26;
-            CHECK(encoded.mData[firstFert]==(541&255)&&encoded.mData[firstFert+12]==3&&encoded.mData[firstFert+13]==255);
+            NetBuffer prefix;prefix.WriteU16(541);prefix.WriteU32(item.instanceToken);prefix.WriteU16(item.targetId);prefix.WriteU32(item.targetToken);
+            size_t firstFert=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,firstFert),result);
+            CHECK(encoded.mData[firstFert]==(541&255)&&encoded.mData[firstFert+12]==3&&encoded.mData[firstFert+13]==0&&encoded.mData[firstFert+14]==255);
             auto bad=encoded;bad.mData[firstFert+12]=4;RejectAtomically(bad); // Unknown phase cannot masquerade as a Bool.
         }
         auto wrongGeneration=frame;++wrongGeneration.fertilizeCoins269[0].data.targetToken;CHECK(!ValidateNativeSnapshotFrame(wrongGeneration,eligible));
@@ -2341,7 +2907,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,19,restored,opaque),result);
         CHECK(restored.wheatPlants269.size()==1&&restored.wheatPlants269[0].id==frame.plants[0].id&&
             restored.wheatPlants269[0].data.isFromWheat&&restored.wheatPlants269[0].data.wheatTime==time&&opaque.mData==original);
-        const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),count=end-emptyNight291CountBytes-11,record=end-emptyNight291CountBytes-9;
+        NetBuffer prefix;prefix.WriteU16(frame.plants[0].id);prefix.WriteU8(1);prefix.WriteF32(time);prefix.WriteU8(0);prefix.WriteU8(0);prefix.WriteF32(-1);prefix.WriteI32(0);
+        size_t record=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,record),result);const size_t count=record-2;const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(encoded);
         CHECK(encoded.mData[count]==1&&encoded.mData[count+1]==0&&encoded.mData[record+2]==1);
         for(uint8_t badBool:{uint8_t(0),uint8_t(2),uint8_t(255)})
         {auto bad=encoded;bad.mData[record+2]=badBool;RejectAtomically(bad);}
@@ -2406,14 +2973,17 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             NetBuffer encoded;encoded.mData=original;
             const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);if(!ok)continue;
             const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded));
-            constexpr size_t dayRecordBytes=2+8+LawnNet::NET_ZOMBIE_ANIM_WIRE_BYTES;
-            const size_t record=end-emptyNight291CountBytes-dayRecordBytes,count=record-2;
-            CHECK(dayRecordBytes==21&&encoded.mData[count]==1&&encoded.mData[count+1]==0&&
+            constexpr size_t dayRecordBytes=2+13+LawnNet::NET_ZOMBIE_ANIM_WIRE_BYTES;
+            NetBuffer prefix;prefix.WriteU16(601);prefix.WriteF32(expected.shootCountdown);prefix.WriteU8(expected.status);
+            prefix.WriteU8(expected.armorStage);prefix.WriteU8(expected.shootEvent);prefix.WriteU8(expected.shadowEnabled);
+            prefix.WriteF32(expected.sourcePoleAcceleration41);prefix.WriteU8(expected.sourceHypnoPea41);
+            size_t record=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,record),result);const size_t count=record-2;
+            CHECK(dayRecordBytes==26&&encoded.mData[count]==1&&encoded.mData[count+1]==0&&
                 encoded.mData[record]==(601&255)&&encoded.mData[record+1]==(601>>8)&&
                 encoded.mData[record+6]==expected.status&&encoded.mData[record+7]==expected.armorStage&&
                 encoded.mData[record+8]==expected.shootEvent&&encoded.mData[record+9]==expected.shadowEnabled);
             NetBuffer headWire;CHECK(LawnNet::NetEncodeZombieAnimState(expected.head,headWire));
-            CHECK(headWire.Size()==11&&std::equal(headWire.mData.begin(),headWire.mData.end(),encoded.mData.begin()+record+10));
+            CHECK(headWire.Size()==11&&std::equal(headWire.mData.begin(),headWire.mData.end(),encoded.mData.begin()+record+15));
             NativeSnapshotFrame restored;NetBuffer opaque;
             const bool read=DecodeNativeSnapshot(encoded,eligible,19,restored,opaque);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,read,result);
             FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,read&&restored.dayZombies273.size()==1&&restored.sourceZombies.size()==1&&opaque.mData==original,result);
@@ -2486,35 +3056,38 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         const bool ok=EncodeNativeSnapshot(frame,eligible,encoded);CHECK(ok);
         if(ok)
         {
-            const size_t end=kNativeFusionSnapshotHeaderBytes+(SnapshotMeta32(encoded)),record=end-emptyNight291CountBytes-21,count=record-2;
+            const size_t end=kNativeFusionSnapshotHeaderBytes+SnapshotMeta32(encoded);const auto& state=frame.dayZombies273[0].data;
+            NetBuffer prefix;prefix.WriteU16(frame.dayZombies273[0].id);prefix.WriteF32(state.shootCountdown);prefix.WriteU8(state.status);prefix.WriteU8(state.armorStage);
+            prefix.WriteU8(state.shootEvent);prefix.WriteU8(state.shadowEnabled);prefix.WriteF32(state.sourcePoleAcceleration41);prefix.WriteU8(state.sourceHypnoPea41);
+            size_t record=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePrefix41(encoded,prefix,record),result);const size_t count=record-2;
             for(int fault=0;fault<12;++fault)
             {
                 auto forged=encoded;
                 if(fault==0)forged.mData[record]=0; // Unknown ID in existing source vector.
-                if(fault==1)forged.mData[record+6]=2; // Shooter status must be0.
+                if(fault==1)forged.mData[record+6]=255; // Source ChangeStatus2 is legal; unknown status is not.
                 if(fault==2)forged.mData[record+7]=3;
                 if(fault==3)forged.mData[record+8]=3;
                 if(fault==4)forged.mData[record+9]=2; // Noncanonical Bool.
                 if(fault==5)forged.mData[record+9]=0;
                 if(fault==6){float n=std::numeric_limits<float>::quiet_NaN();std::memcpy(forged.mData.data()+record+2,&n,4);}
-                if(fault==7)forged.mData[record+20]=4; // Unknown head flags.
-                if(fault==8)forged.mData[record+20]=0; // Absent head with stale frame/time bytes.
-                if(fault==9)forged.mData[record+12]=forged.mData[record+13]=0; // Present head, empty frame span.
-                if(fault==10)forged.mData[record+18]=6;
+                if(fault==7)forged.mData[record+25]=4; // Unknown head flags.
+                if(fault==8)forged.mData[record+25]=0; // Absent head with stale frame/time bytes.
+                if(fault==9)forged.mData[record+17]=forged.mData[record+18]=0; // Present head, empty frame span.
+                if(fault==10)forged.mData[record+23]=6;
                 if(fault==11){forged.mData[count]=1;forged.mData[count+1]=4;} // Count1025.
                 RejectAtomically(forged);
             }
             auto duplicate=encoded;
-            duplicate.mData.insert(duplicate.mData.begin()+end-emptyNight291CountBytes,encoded.mData.begin()+record,encoded.mData.begin()+end-emptyNight291CountBytes);
-            duplicate.mData[count]=2;const size_t larger=end-kNativeFusionSnapshotHeaderBytes+21;
+            duplicate.mData.insert(duplicate.mData.begin()+record+26,encoded.mData.begin()+record,encoded.mData.begin()+record+26);
+            duplicate.mData[count]=2;const size_t larger=end-kNativeFusionSnapshotHeaderBytes+26;
             for(unsigned byte=0;byte<4;++byte)duplicate.mData[8+byte]=uint8_t(larger>>(8*byte));RejectAtomically(duplicate);
-            auto missing=encoded;missing.mData.erase(missing.mData.begin()+record,missing.mData.begin()+end-emptyNight291CountBytes);missing.mData[count]=0;
-            const size_t smaller=end-kNativeFusionSnapshotHeaderBytes-21;for(unsigned byte=0;byte<4;++byte)missing.mData[8+byte]=uint8_t(smaller>>(8*byte));RejectAtomically(missing);
+            auto missing=encoded;missing.mData.erase(missing.mData.begin()+record,missing.mData.begin()+record+26);missing.mData[count]=0;
+            const size_t smaller=end-kNativeFusionSnapshotHeaderBytes-26;for(unsigned byte=0;byte<4;++byte)missing.mData[8+byte]=uint8_t(smaller>>(8*byte));RejectAtomically(missing);
             // Truncate every head suffix while preserving the original native body.
             for(size_t retained=0;retained<11;++retained)
             {
-                auto truncated=encoded;const size_t cut=record+10+retained;
-                truncated.mData.erase(truncated.mData.begin()+cut,truncated.mData.begin()+end-emptyNight291CountBytes);
+                auto truncated=encoded;const size_t cut=record+15+retained;
+                truncated.mData.erase(truncated.mData.begin()+cut,truncated.mData.begin()+record+26);
                 const size_t size=cut-kNativeFusionSnapshotHeaderBytes+emptyNight291CountBytes;for(unsigned byte=0;byte<4;++byte)truncated.mData[8+byte]=uint8_t(size>>(8*byte));RejectAtomically(truncated);
             }
         }
@@ -2702,8 +3275,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         }
         auto disarmed=good;disarmed.boxPresent=false;disarmed.audioPlaying=false;
         roundtripJackbox(makeJackbox(30,disarmed,3.6f));
-        rejectJackbox(makeJackbox(30,good,3.6f));
-        rejectJackbox(makeJackbox(24,disarmed,3.6f));
+        roundtripJackbox(makeJackbox(30,good,3.6f));
+        roundtripJackbox(makeJackbox(24,disarmed,3.6f));
         for(unsigned fault=0;fault<16;++fault)
         {
             auto bad=makeJackbox(30,good);auto& view=bad.jackboxZombies300[0].data;
@@ -2750,8 +3323,9 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
         for(auto bad:{std::vector<uint16_t>{0},std::vector<uint16_t>{501},std::vector<uint16_t>{500,1}})
         {auto invalid=source;invalid.plants[0].data.disable363=bad;NetBuffer untouched;untouched.WriteU8(0x55);const auto original=untouched.mData;CHECK(!EncodeNativeSnapshot(invalid,eligible,untouched)&&untouched.mData==original);}
         NetBuffer bad;bad.WriteU32(0x12345678);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(disabled,eligible,bad),result);
-        // Fixed prefix ends63bytes after this sole metadata record ID; first TTL follows its U16 count.
-        const size_t ttl=firstPlant+63+2;bad.mData[ttl]=0;bad.mData[ttl+1]=0;RejectAtomically(bad);
+        // A legal single deadline probe locates the actual conditional record.
+        size_t ttl=0;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWireScalar41(bad,2,[](NativeSnapshotFrame& f){f.plants[0].data.disable363[0]=2;return true;},ttl),result);
+        bad.mData[ttl]=0;bad.mData[ttl+1]=0;RejectAtomically(bad);
     }
     // Source41 activation cooldown is the actual host Plant counter. The
     // client consumes one explicit canonical mirror; it never runs that clock.
@@ -2805,7 +3379,8 @@ FusionNativeWireTestResult RunFusionNativeWireTests()
             for(size_t i=kNativeFusionSnapshotHeaderBytes;i<one.Size();++i)if(one.mData[i]!=two.mData[i]){changed=i;++differences;}
             CHECK(differences==1&&changed<one.Size());
             if(differences==1){one.mData[changed]=0xdd;one.mData[changed+1]=5;RejectAtomically(one);}
-            auto alien=two;alien.mData[firstPlant+2]=uint8_t(1328);alien.mData[firstPlant+3]=uint8_t(1328>>8);
+            WirePlantFields41 fields;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,FindWirePlant41(two,second.plants[0].id,fields),result);
+            auto alien=two;alien.mData[fields.record+2]=uint8_t(1328);alien.mData[fields.record+3]=uint8_t(1328>>8);
             RejectAtomically(alien); // A source41 actor without this ability cannot carry a positive mirror.
         }
         std::printf("COOLDOWN41 focusedChecks=%d snapshotMirrorOnly=1 nativeRuntime=NotExecuted\n",result.mChecks-firstCheck);

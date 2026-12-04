@@ -4183,9 +4183,78 @@
         "y": 0.0
       },
       "pixelsPerUnit": 100.0
+    },
+    "89586a77435643345af9d3f4d5b86f33": {
+      "texture": "textures/c4e9c1159e7a.png",
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_polevaulter_outerarm_upper2\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 10\n    height: 25\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    d5a786cbf653a954e95dd6509bd100c5: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: c5fa035724cf6a5438c0425670910098, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: cdcc4cbd0000003e00000000cdcc4c3d0000003e00000000cdcc4cbd000000be00000000cdcc4c3d000000be000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 10\n      height: 25\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 5, z: 100, w: 12.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: -0.03, y: 0.125}\n    - {x: -0.049999997, y: 0.085}\n    - {x: -0.049999997, y: -0.125}\n    - {x: 0.049999997, y: -0.125}\n    - {x: 0.049999997, y: 0.125}\n  m_Bones: []\n  m_SpriteID:\n",
+      "hasBoneMetadata": false,
+      "mesh": {
+        "vertices": [
+          {
+            "x": -0.05000000074505806,
+            "y": 0.125,
+            "z": 0.0,
+            "u": -7.450580596923828e-09,
+            "v": 0.0
+          },
+          {
+            "x": 0.05000000074505806,
+            "y": 0.125,
+            "z": 0.0,
+            "u": 1.0000000074505806,
+            "v": 0.0
+          },
+          {
+            "x": -0.05000000074505806,
+            "y": -0.125,
+            "z": 0.0,
+            "u": -7.450580596923828e-09,
+            "v": 1.0
+          },
+          {
+            "x": 0.05000000074505806,
+            "y": -0.125,
+            "z": 0.0,
+            "u": 1.0000000074505806,
+            "v": 1.0
+          }
+        ],
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform"
+      },
+      "sourceSprite": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset",
+      "textureRect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 10.0,
+        "height": 25.0,
+        "yTop": 0.0
+      },
+      "logicalSize": {
+        "width": 10.0,
+        "height": 25.0
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      },
+      "pixelsPerUnit": 100.0
     }
   },
-  "extraSpriteGuids": {},
+  "extraSpriteGuids": {
+    "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset": "89586a77435643345af9d3f4d5b86f33"
+  },
   "anchors": {
     "shadow": {
       "path": "Shadow",
@@ -81451,6 +81520,22 @@
     {
       "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper.asset.meta",
       "sha256": "4418adaeeecfafcc04755ef12cf4232fc7c0b87c6a0cf57b4dd1a9909c711ca5"
+    },
+    {
+      "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset",
+      "sha256": "4f90911a7da1b9bbb6e95e2bd3acfbc904de0caa6f2fee4df4e158d706cee76b"
+    },
+    {
+      "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset.meta",
+      "sha256": "e009e2bbc20d39a1349b4abf4e7773efb64d31daa429d7b564d596a45a632159"
+    },
+    {
+      "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.png",
+      "sha256": "c4e9c1159e7a8f8070b9147e0c8a5b9626801f84eb824dfcb327bb732fe206e5"
+    },
+    {
+      "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.png.meta",
+      "sha256": "f99daca41f5adf6614782c0fcdf7b58e4732c8cbe794dd24aa337e0fc3ededff"
     },
     {
       "path": "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerleg_foot.asset",

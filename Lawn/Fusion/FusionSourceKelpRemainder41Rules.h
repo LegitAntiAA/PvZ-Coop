@@ -5,6 +5,7 @@
 #include <cmath>
 namespace LawnFusion {
 inline bool SourceKelpCore41Kind(uint16_t k){return k==1050||k==941||k==1066;}
+inline constexpr float SourceKelpCore41Interval(uint16_t k){return k==1066?3.f:k==941?5.f:0.f;}
 // Actual independent Animator grab layer and Moving IEnumerator local28.
 // Position is the real mutable Grab Transform, expressed in native Board axes.
 struct SourceKelpGrab41State {SourceAttackTimeline41 timeline;uint32_t events=0;float movingElapsed=-1,grabX=0,grabY=0;};
@@ -34,7 +35,7 @@ inline const SourcePlantGraph41Profile&Main(uint16_t k){return k==1050?searchPro
 inline bool SourceKelpGrab41Shape(const SourceKelpGrab41State&s){return SourceKelpGrab41Fresh(s)||
  (std::isfinite(s.movingElapsed)&&(s.movingElapsed==-1||(s.movingElapsed>=0&&s.movingElapsed<=.511f))&&std::isfinite(s.grabX)&&std::isfinite(s.grabY)&&std::abs(s.grabX)<=4096&&std::abs(s.grabY)<=4096&&SourcePlantGraph41TimelineValid(SourceKelpGraphs41::grabProfile,s.timeline,s.events,false));}
 inline bool SourceKelpGrab41Fields(uint16_t k,bool source,const SourceKelpGrab41State&s){return source&&SourceKelpCore41Kind(k)?SourceKelpGrab41Shape(s):SourceKelpGrab41Fresh(s);}
-inline bool SourceKelpCore41AttackValid(uint16_t k,const SourcePlantAttack41State&s,uint32_t events){return SourceKelpCore41Kind(k)&&s.baseDamage==(k==1050?600:40)&&s.policy==(k==1050?SourcePlantAttack41Policy::DamageOnly:SourcePlantAttack41Policy::PlainPlant)&&s.interval==(k==1050?0:5)&&
+inline bool SourceKelpCore41AttackValid(uint16_t k,const SourcePlantAttack41State&s,uint32_t events){return SourceKelpCore41Kind(k)&&s.baseDamage==(k==1050?600:40)&&s.policy==(k==1050?SourcePlantAttack41Policy::DamageOnly:SourcePlantAttack41Policy::PlainPlant)&&s.interval==SourceKelpCore41Interval(k)&&
  SourceShooterParent41Fresh(s.parent)&&(s.timeline.ready?SourcePlantGraph41TimelineValid(SourceKelpGraphs41::Main(k),s.timeline,events,false):!events);}
 // One actual Zombie.onDeath field, not a global event subscription. Host only.
 struct SourcePresentKelp5003Death41 {NativePlant41Key owner;uint16_t ownerNet=0,zombieNet=0;uint32_t zombieToken=0;int32_t retainedRaw=0;bool retained=false;};

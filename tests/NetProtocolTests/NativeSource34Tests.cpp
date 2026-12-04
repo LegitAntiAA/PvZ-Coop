@@ -22,10 +22,21 @@ NativeSnapshotFrame Frame(){
 NetBuffer Encode(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(f,eligible,b),b);return b;}
 void Bad(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);b.mReadPos=1;const auto before=b.mData;
  C(!ValidateNativeSnapshotFrame(f,eligible));C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==before&&b.mReadPos==1);}
-void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8_t invalid){
- auto wire=Encode(f),other=Encode(probe);FUSION_REQUIRE_NATIVE_FIXTURE(C,other.Size()>=25&&wire.Size()>=25&&(wire.Size()==other.Size()&&wire.mData[6]==0&&other.mData[6]==0));
- size_t at=0,n=0;for(size_t j=24;j<wire.Size();++j)if(wire.mData[j]!=other.mData[j]){at=j;++n;}
- C(n==1);if(n!=1)return;wire.mData[at]=invalid;
+void Corrupt(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8_t invalid,bool conditionalSourceRevision=false){
+ auto wire=Encode(f),other=Encode(probe);FUSION_REQUIRE_NATIVE_FIXTURE(C,other.Size()>=25&&wire.Size()>=25&&wire.mData[6]==0&&other.mData[6]==0);
+ size_t at=0,n=0;
+ if(conditionalSourceRevision){
+  // FNS42 adds real weak-AUX/blocked fields only after sourceRevision=true.
+  // Its Bool is the first changed payload byte; later bytes intentionally move.
+  C(other.Size()>wire.Size());
+  for(size_t j=24;j<wire.Size()&&j<other.Size();++j)if(wire.mData[j]!=other.mData[j]){at=j;break;}
+  FUSION_REQUIRE_NATIVE_FIXTURE(C,at>=24&&wire.mData[at]==0&&other.mData[at]==1);
+ }else{
+  FUSION_REQUIRE_NATIVE_FIXTURE(C,wire.Size()==other.Size());
+  for(size_t j=24;j<wire.Size();++j)if(wire.mData[j]!=other.mData[j]){at=j;++n;}
+  C(n==1);if(n!=1)return;
+ }
+ wire.mData[at]=invalid;
  const auto hash=LawnNet::NetFnv1a32(wire.Data()+24,wire.Size()-24);for(int i=0;i<4;++i)wire.mData[20+i]=uint8_t(hash>>(8*i));
  NetBuffer input;input.WriteU8(0x55);input.WriteBytes(wire.Data(),wire.Size());input.mReadPos=1;const auto before=input.mData;
  auto retained=Frame();retained.money=123;NetBuffer body;body.WriteU8(0x42);body.mReadPos=1;
@@ -87,10 +98,20 @@ int RunNativeSource34Tests(int& total){checks=failures=0;C(kNativeFusionSnapshot
  if(v==0)q.sourceRevision41=false;if(v==1)q.sourceFromType41=-2;if(v==2)q.sourceFromType41=99999;if(v==3)q.sourceMovingWay41=18;
  if(v==4)q.sourceNativeAge41=0x80000000u;if(v==5)q.sourceExistAnchorAge41=151;if(v==6)q.sourceExistBaseSeconds41=std::numeric_limits<float>::quiet_NaN();if(v==7)q.sourceExistBaseSeconds41=-1;
  if(v==8)npc.sourceTakeDamageMultiplier41=std::numeric_limits<float>::infinity();if(v==9)npc.sourceFragileValue41=std::numeric_limits<float>::quiet_NaN();if(v==10)npc.sourceArmor41=std::numeric_limits<float>::infinity();
-  if(v==11)npc.kind=5;if(v==12)bad.plants[0].data.sourceTagsReady41=false;if(v==13)bad.plants[0].data.sourceTags41=1u<<19;if(v==14)bad.plants[0].data.kind=2;Bad(bad);}
+  if(v==11)npc.kind=65000;if(v==12)bad.plants[0].data.sourceTagsReady41=false;if(v==13)bad.plants[0].data.sourceTags41=1u<<19;if(v==14)bad.plants[0].data.kind=65000;Bad(bad);}
  for(int v=0;v<7;++v){auto bad=f;auto& s=bad.plants[0].data.sourceDamage41;
  if(v==0)s.ready=false;if(v==1)s.defence=std::numeric_limits<float>::infinity();if(v==2)s.shield=-1;if(v==3)s.timers[2]=-1;if(v==4)s.timers[5]=std::numeric_limits<float>::quiet_NaN();if(v==5)s.hasEffect101=false;if(v==6)s.effect101=std::numeric_limits<float>::infinity();Bad(bad);}
- auto probe=legacy;probe.projectiles[0].data.sourceRevision41=true;Corrupt(legacy,probe,2);
+ // NPC5 and plant2 are real admitted Source4.1 actors. Retain the old
+ // unsupported-kind negatives above using an actually unknown ID, and prove
+ // these formerly held IDs survive the full wire transaction instead.
+ for(bool plant:{false,true}){auto admitted=f;
+  if(plant){C(FusionUsesSource41Plant(2));admitted.plants[0].data.kind=2;}
+  else{C(FusionUsesSource41Zombie(5));admitted.sourceZombies[0].data.kind=5;}
+  C(ValidateNativeSnapshotFrame(admitted,eligible));auto bytes=Encode(admitted);NativeSnapshotFrame restored;NetBuffer body;
+  FUSION_REQUIRE_NATIVE_FIXTURE(C,DecodeNativeSnapshot(bytes,eligible,19,restored,body)&&bytes.Remaining()==0,failures);
+  C(restored.plants[0].data.kind==admitted.plants[0].data.kind&&restored.sourceZombies[0].data.kind==admitted.sourceZombies[0].data.kind);
+ }
+ auto probe=legacy;probe.projectiles[0].data.sourceRevision41=true;Corrupt(legacy,probe,2,true);
  probe=legacy;probe.sourceZombies[0].data.sourceFragile41=true;Corrupt(legacy,probe,2);
  probe=legacy;probe.plants[0].data.sourceTagsReady41=true;Corrupt(legacy,probe,2);
  total+=checks;std::printf("FNS34_SOURCE checks=%d failures=%d stubs=0 nativeRuntime=NotExecuted\n",checks,failures);return failures;

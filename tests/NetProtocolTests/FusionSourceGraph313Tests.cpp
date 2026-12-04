@@ -1,4 +1,5 @@
 #include "../../Lawn/Fusion/FusionSourceGraph313.h"
+#include "../../Lawn/Fusion/FusionNative313Snapshot.h"
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -93,5 +94,73 @@ int RunFusionSourceGraph313Tests(int& checks)
     Check(eventCount==1&&fade.fadeElapsed>0&&fade.fadeElapsed<fade.fadeDuration,"outgoing sourceAnimThrow event occurs oncewhileblendactive");
     for(uint16_t k:{uint16_t(32),uint16_t(34)})
     {const auto& pg=*FindFusionSourceGraph313(k);const auto& walk=pg.states[State(pg,"walk")];Check(walk.loop&&walk.edges[0].duration>=0,"normalizedsourceedges haveactualclocked loop source");}
+    // Source96 LostSnowMonster: the true tail and color controllers own
+    // independent native auxiliary clocks, not a static palette substitute.
+    const auto* lost=FindFusionSourceGraph313(96);
+    Check(lost&&lost->kind==96&&lost->layerCount==3&&lost->stateCount==7,"LostSnow actual three layers/seven states");
+    if(lost&&lost->layerCount==3&&lost->stateCount==7){
+        Check(!lost->layers[0].additive&&lost->layers[1].additive&&!lost->layers[2].additive,"LostSnow raw Override/Additive/Override layer order");
+        const auto& tail=lost->states[lost->layers[1].defaultState];const auto greenState=State(*lost,"changeColor"),blueState=State(*lost,"New State");
+        Check(std::string(tail.name)=="tail"&&tail.loop&&tail.duration==1&&tail.speedParameter==1,"LostSnow tail uses genuine looping Speed clock");
+        FusionSourceGraph313Cursor after;Check(AdvanceFusionSourceGraph313(tail,{0,.9f},1,.2f,after)&&after.loop==1&&std::abs(after.seconds-.1f)<1e-6,"LostSnow tail loops at its real one-second key");
+        Check(AdvanceFusionSourceGraph313(tail,{0,.9f},0,.2f,after)&&after.loop==0&&after.seconds==.9f,"LostSnow tail Speed0 pauses actual clock");
+        Check(blueState!=255&&greenState!=255&&lost->states[blueState].nullMotion&&lost->layers[2].defaultState==blueState,"LostSnow actual unanimated blue default state");
+        Check(lost->layers[2].anyCount==0,"LostSnow color transitions are state edges, not AnyState");
+        if(blueState!=255&&greenState!=255){
+            const auto& color=lost->states[greenState];Check(color.loop&&color.duration==.18333334f&&color.speedParameter==0,"LostSnow green sprite clip independent from Speed");
+            Check(lost->states[blueState].edgeCount==1&&color.edgeCount==1&&lost->states[blueState].edges[0].conditionCount==1&&color.edges[0].conditionCount==1,"LostSnow each real color edge has exactly its own trigger");
+            const auto green=FusionSourceGraph313Trigger(lost->states[blueState].edges[0].conditions[0].parameter),blue=FusionSourceGraph313Trigger(color.edges[0].conditions[0].parameter);
+            Check(green.low==0&&blue.low==0&&green.high&&blue.high&&(green&blue)==0,"LostSnow trigger masks are distinct and lossless above U64");
+            FusionSourceGraph313View colorView;colorView.state=colorView.outgoing=blueState;FusionSourceGraph313Parameters colorParams;colorParams.speed=0;
+            const FusionSourceGraph313Edge* colorEdge=nullptr;FusionSourceGraph313TriggerMask colorConsumed;
+            colorParams.triggers=green|blue;
+            Check(SelectFusionSourceGraph313Edge(*lost,2,colorView,{},{},colorParams,false,false,colorEdge,colorConsumed)&&colorEdge&&colorEdge->target==greenState&&colorEdge->duration==0&&colorConsumed==green,"LostSnow Awake/recovery green consumes only the real state-edge trigger even at Speed0");
+            colorView.state=colorView.outgoing=greenState;colorEdge=nullptr;
+            Check(SelectFusionSourceGraph313Edge(*lost,2,colorView,{},{},colorParams,false,false,colorEdge,colorConsumed)&&colorEdge&&colorEdge->target==blueState&&colorEdge->duration==0&&colorConsumed==blue,"LostSnow breakdown blue returns to actual null state");
+            Check(AdvanceFusionSourceGraph313(color,{},FusionSourceGraph313Multiplier(color,colorParams),.1f,after)&&after.seconds==.1f,"LostSnow non-Speed color clock advances during movement freeze");
+            colorParams.triggers={};Check(SelectFusionSourceGraph313Edge(*lost,2,colorView,{},{},colorParams,false,false,colorEdge,colorConsumed)&&!colorEdge,"LostSnow no fabricated color transition without real trigger");
+        }
+    }
+    const auto* water=FindFusionSourceGraph313(239);
+    Check(water&&water->kind==239&&water->layerCount==2&&water->stateCount==3,"WaterJackbox actual two layers/three states");
+    if(water&&water->layerCount==2&&water->stateCount==3){
+        const auto& splash=water->states[water->layers[1].defaultState];
+        Check(!water->layers[0].additive&&water->layers[1].additive&&std::string(splash.name)=="water"&&splash.loop&&splash.duration==.21666667f&&splash.speedParameter==1,"WaterJackbox exact independent additive water clip");
+        FusionSourceGraph313Cursor after;Check(AdvanceFusionSourceGraph313(splash,{0,.2f},1,.02f,after)&&after.loop==1&&std::abs(after.seconds-(.22f-.21666667f))<1e-6,"WaterJackbox splash preserves real terminal key and loop");
+        Check(AdvanceFusionSourceGraph313(splash,{0,.2f},0,.02f,after)&&after.loop==0&&after.seconds==.2f,"WaterJackbox Speed0 pauses its actual water clock");
+    }
+    for(auto kind:{uint16_t(96),uint16_t(239)}){
+        NativeSourceGraph313Snapshot snapshot;Check(MakeNative313GraphFixture(kind,snapshot),"source overlay snapshot captures existing layer leases");
+        Check(snapshot.layerCount==(kind==96?3:2),"source overlay snapshot requires every genuine auxiliary clock");
+        Check(Native313GraphViewValid(kind,snapshot),"source overlay fresh native lease metadata valid");
+        auto bad=snapshot;--bad.layerCount;Check(!Native313GraphViewValid(kind,bad),"source overlay refuses old missing-layer snapshot");
+        bad=snapshot;bad.auxiliary[0]={};Check(!Native313GraphViewValid(kind,bad),"source overlay refuses absent real first auxiliary lease");
+        bad=snapshot;bad.layers[1].state=bad.layers[1].outgoing=0;Check(!Native313GraphViewValid(kind,bad),"source overlay cannot alias body state into auxiliary clock");
+        bad=snapshot;
+        if(kind==96){bad.auxiliary[1]={};Check(!Native313GraphViewValid(kind,bad),"LostSnow color requires actual second native lease");
+            snapshot.layers[2].state=snapshot.layers[2].outgoing=State(*lost,"changeColor");snapshot.auxiliary[1].mAnimTime=.5f;Check(Native313GraphViewValid(kind,snapshot),"LostSnow captured green color and real clock resume together");}
+        else{bad.auxiliary[1].mPresent=true;bad.auxiliary[1].mFrameCount=1;Check(!Native313GraphViewValid(kind,bad),"WaterJackbox refuses foreign extra auxiliary lease");}
+    }
+    // Source75 has a separate child Animator, not another root-controller
+    // layer whose Speed follows the zombie's movement/status multipliers.
+    const auto* hypno=FindFusionSourceGraph313(75);
+    Check(hypno&&hypno->layerCount==2&&hypno->stateCount==7,"Hypno Pickaxe real root and child clocks");
+    if(hypno&&hypno->layerCount==2&&hypno->stateCount==7){
+        const auto& childLayer=hypno->layers[1];const auto& child=hypno->states[childLayer.defaultState];
+        Check(!childLayer.additive&&childLayer.stateCount==1&&childLayer.anyCount==0,"Hypno Pickaxe separate child Base Layer Override0");
+        Check(std::string(child.name)=="Zombie_digger_head/Jalapeno_1::idle"&&child.duration==1&&child.speed==1&&child.loop&&child.speedParameter==1&&!child.nullMotion&&!child.edgeCount&&!child.markerCount,"Hypno Pickaxe exact Jalapeno child idle");
+        const auto bodyWalk=State(*hypno,"walk");FusionSourceGraph313Parameters parentParams;parentParams.speed=0;FusionSourceGraph313Parameters childDefaults;
+        Check(FusionSourceGraph313Multiplier(hypno->states[bodyWalk],parentParams)==0&&FusionSourceGraph313Multiplier(child,childDefaults)==1,"Hypno Pickaxe own child defaultSpeed distinct from frozen root");
+        FusionSourceGraph313Cursor next;Check(AdvanceFusionSourceGraph313(child,{0,.9f},FusionSourceGraph313Multiplier(child,childDefaults),.2f,next)&&next.loop==1&&std::abs(next.seconds-.1f)<1e-6,"Hypno Pickaxe actual child loop advances with own parameter");
+        FusionSourceGraph313View childView;childView.state=childView.outgoing=childLayer.defaultState;const FusionSourceGraph313Edge* childEdge=nullptr;FusionSourceGraph313TriggerMask childConsumed;
+        childDefaults.triggers=FusionSourceGraph313Trigger(FusionSourceGraph313Param::Die)|FusionSourceGraph313Trigger(FusionSourceGraph313Param::Rise);
+        Check(SelectFusionSourceGraph313Edge(*hypno,1,childView,{},{},childDefaults,false,false,childEdge,childConsumed)&&!childEdge,"Hypno Pickaxe root triggers never invent a child transition");
+        Check(hypno->layers[0].stateCount==6&&hypno->layers[0].anyCount==1,"Hypno Pickaxe genuine parent state edges retained");
+    }
+    NativeSourceGraph313Snapshot hypnoSnapshot;Check(MakeNative313GraphFixture(75,hypnoSnapshot),"Hypno Pickaxe snapshot uses genuine existing auxiliary lease");
+    Check(hypnoSnapshot.layerCount==2&&Native313GraphViewValid(75,hypnoSnapshot),"Hypno Pickaxe two clocks validated together");
+    auto badHypno=hypnoSnapshot;badHypno.auxiliary[0]={};Check(!Native313GraphViewValid(75,badHypno),"Hypno Pickaxe missing independent child clock refused");
+    badHypno=hypnoSnapshot;badHypno.layers[1].state=badHypno.layers[1].outgoing=0;Check(!Native313GraphViewValid(75,badHypno),"Hypno Pickaxe cannot sample root idle as child idle");
+    badHypno=hypnoSnapshot;badHypno.auxiliary[1].mPresent=true;badHypno.auxiliary[1].mFrameCount=1;Check(!Native313GraphViewValid(75,badHypno),"Hypno Pickaxe unrelated third clock remains neutral");
     checks+=count;return fail;
 }

@@ -88,6 +88,9 @@ const char* CohortPrefab316(uint16_t kind)
 {
     switch(kind)
     {
+    case 96:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostSnowMonster.prefab":nullptr;
+    case 239:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/WaterJackboxJumpZombie.prefab":nullptr;
+    case 75:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/HypnoJalapenoPickaxeZombie.prefab":nullptr;
     case 92:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachine.prefab":nullptr;
     case 93:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineII.prefab":nullptr;
     case 94:return FusionUsesSource41Zombie(kind)?"Resources/zombies/_prefab/LostMachineIII.prefab":nullptr;
@@ -432,22 +435,22 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {0,"c0f9af807e8748b758f2d07e2119ff48892d695455d2f0424a296d14989cf4d7",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {1,"14d876f40dd0ca7f22c9edb1fbc02eb27b01fee1e5d9bf90863465664bda6898",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {2,"3e2ddf7d54232c0d828255d6d2fd5640712b46bbe983f646d1c97a7a05078c16",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {3,"09fc2c5cec7a3bc0e545f0c28df7674b3a3ed0f9070e85812edd6ec5234981f6",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {3,"b66fc3368a3798c36f0c2bfd44ac02bd6e5b311751648254e4a2c89c90962890",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {4,"c069ad4c9a90008220a955ada4bfd0b81a95455c224ef3a1e7c6ac477a4afa07",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.3f,0.3f,0.3f},1.0f},
-    {5,"ad63134a2e9727e4c59c9a088b694459caab2ee2543346a3566c238740482edc",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
-    {6,"6b997d14dcd5f6704bafdf12897d8ca21f84b68ea4ae10ad48392b30bde47c89",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {7,"b61bbfbd73f77c0c9781e643a65764b9a2617e09798dd629346fdc9243befbe5",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {8,"e7daa0dbc7cb92bcf47d2fce5bfddbecab945ad422afd39f0fed656ab2fe6a27",{-0.27f,-2.45f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {5,"6cbbf98738ded9255d3d5db8b98fa2e1dbece2a2cf1c90827ded5b0edfbe9bd6",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {6,"82b373b740255c680960e836ebd55e875979aced094d05bc4568fe146f0ea6e7",{2.934f,1.901f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {7,"e35cbe4c0db2cda2b185d50d66d7b26408a83c2e820263332d71493223960062",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {8,"ca6bd46f4bb9222501fef21580405cbda59e0f1574620c976a3c0aa8fbe678d9",{-0.27f,-2.45f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {9,"b5434c895647ba1d9f4f595a07898fa5f9292ffd8866a3a47045af1e80204329",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
     {10,"c38879569913323582141cb68994fc06f9358e6f1cd3e30eee05f0e0c44ebe4e",{1.436f,0.122f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
-    {11,"ca25b84e6dfbd7b8aa6c226cc3b298751adb93367d9f050ef678e2fa1b1b65d1",{2.988027f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {12,"19c297ff65c34a57a6f9369e192c40ad9f3750cacfc6627e4a378e98976eded8",{1.385f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {13,"f17b5405b54edfb05424b05c7c6e329509d7a15d7217feb507a1df94958c1ffb",{5.43f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {14,"dfc05ddaa428f669d690c0ba674da8358291078e90c17fe970358944240723c3",{7.32f,-1.68f,0.0f,0.0f,0.0f,0.0f,1.0f,0.9f,0.9f,0.9f},1.0f},
-    {15,"57d90b8ebb0243c9f618bb22f391202e67a36f64443173f0590efe7aeb2f06af",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
+    {11,"12a490b9fdcadebc11356e3b56d12e935853020ce116440563dfc6a0476db71e",{2.988027f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {12,"1897713517984f22a66df9670b829334dd18a7b615ec5851a1cc98d87ce53af5",{1.385f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {13,"4f63dc36e18549352035897f2423dae53d2be1a8cfcb3de2646834f795d5c4cb",{5.43f,-1.177417f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {14,"ee6de30168abdc979d255742b6a25d54cd344b438901e5aad89150f6101af2bd",{7.32f,-1.68f,0.0f,0.0f,0.0f,0.0f,1.0f,0.9f,0.9f,0.9f},1.0f},
+    {15,"2493f47e45c6be72cfbeb08838a7ef46cb25c9eb9402a6069407d68c7f61fa48",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {16,"ab8a86b362a1050a3a76f1a81f292cae484623b92b9dd02be6e1f746421b1147",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {17,"1ea283e518973775c2cfd071078650d5583e37925d065c7b75dce08c58177112",{4.493f,-0.049f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
-    {18,"3f943f0c86045f44d28d38f8929629829ed3e56cf386dde4199dde0e82ac05d8",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
+    {18,"4ad5958b39819704543654d2e21ac111e08e05bcefeb5c6f2d7f6df670f5bf0f",{1.727f,-1.88f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {19,"6dd620769fd7097e07b275ede1db892c3d7cce57a563ff7be8b0902290bc63c4",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.35f,1.35f,1.35f},1.0f},
     {20,"6a8d8382c4225fd81239437a6cdae65b5e2fdde40b0ec6b9fc97a3bb5a1090e8",{5.131f,0.01f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {21,"7b049c0509dc3cb87437d86e233d7da1b9344d57d8d3aee91c43628e188bf22c",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
@@ -565,7 +568,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {96,"6c128cb10a308336f07cbabeb970a30fa6f6e43f0411caee64e74a8a42402490",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.4f,0.4f,0.4f},1.0f},
     {98,"8056b109fe7b5826a7658b84f40afb4fe5118ae7fd968bcaf818c34dcb41f953",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.35f,0.35f,0.35f},1.0f},
     {127,"9747944c4c1b4f43120762010477861ed1d670b14dd8655b497cee18766cc70a",{0.903f,-0.395f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
-    {239,"72406ad8ef20517d00c812c6266da363fd502dbbc7f8954a9dc082b7fb4ff6e7",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
+    {239,"19f61bac6acc6e7763fbb095e05841104da9e4b254c263e160dd1b0cc1edbd7a",{0.432f,-2.566f,0.0f,0.0f,0.0f,0.0f,1.0f,0.31f,0.31f,0.31f},1.0f},
     {242,"801c3fbea1d3e9adf07c91cb1c6363af47c5f2ca590f58e26b3fb76c94cf031e",{-0.302f,-1.165f,0.0f,0.0f,0.0f,0.0f,1.0f,0.26f,0.26f,0.26f},1.0f},
     {254,"74d310fce0b360a75b7ace8e69ed8ca5975b638d965b161ff13fb77e0bcbf7d7",{0.61f,-3.78f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.8333333f},1.0f},
     {256,"6fd8ae882085d81bbfe1f0dc7304282886e2edf38e626b09dd9022d3e30f599a",{6.73f,0.71f,0.0f,0.0f,0.0f,0.0f,1.0f,1.2f,1.2f,1.2f},1.0f},
@@ -615,7 +618,7 @@ constexpr MiasmaRootBinding41 kMiasmaRootBindings41[]={
     {89,"87cb5b8d31e17ccb96cc079914615e8e34ed750db3a5994b701cb0cea0c1bba5",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {90,"99c6ccdb14a9d396e42e202c98917db5dbfeaf57fe56bcf6f6b8af8380e2290a",{0.14f,-0.48f,0.0f,0.0f,0.0f,0.0f,1.0f,0.25f,0.25f,0.25f},1.0f},
     {121,"db029613b8960602ae049042383811a850abde9d859cea41857181c845da1ec1",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.38f,0.38f,0.38f},1.0f},
-    {75,"4dfb4ffea5492584b361ec73435517e252f46ca799d5de171585fadd6e834846",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
+    {75,"d59f5d3ce9207a01c77b494f6a86322f7649035927ebb1e244237c460ed12a74",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,1.25f,1.25f,1.25f},1.0f},
     {63,"d8d208b2d996b61e72d985c4f1ed1ef280cb27944bf94ecd577a824ca2b9ce27",{0.413f,-1.854f,0.0f,0.0f,0.0f,0.0f,1.0f,0.68f,0.68f,1.7435899f},1.0f},
     {67,"34709adef75c65fc8d5b9693220696b55185c2f83b48f2c4f20d2f9f5f70d153",{-2.387f,2.438f,0.0f,0.0f,0.0f,0.0f,1.0f,0.29289f,0.29289f,0.29289f},1.0f},
     {68,"c6ceeb64b5d3c5c94559b30faff15faf51ce93b12c4fd229b088e1b5609e73b0",{0.0f,0.0f,0.0f,0.0f,0.0f,0.0f,1.0f,0.2f,0.2f,0.6666666f},1.0f},
@@ -1229,7 +1232,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     case 201:requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage1.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/damage2.asset");requireExtra("Resources/Zombies/InTravel/JacksonDriver/Zombie_zamboni_2_damage2.asset");requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 105:case 110:case 215:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 133:case 115:case 116:case 117:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
-    case 49:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
+    case 75:case 239:case 49:requireExtra("Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");break;
     case 114:
         requireExtra("Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset");
         requireExtra("Resources/Zombies/Image/reanim/Zombie_bucket2.asset");requireExtra("Resources/Zombies/Image/reanim/Zombie_bucket3.asset");
@@ -1493,6 +1496,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
         "Resources/zombies/jackbox/Zombie_jackbox_outerarm_lower2.asset":FusionDayZombie273Pole(kind)?
         "Resources/zombies/zombie_polevaulter/Zombie_polevaulter_outerarm_upper2.asset":
         kind==5?"Resources/zombies/paperzombie/paper_bone.asset":
+        kind==15&&Npc41(kind)?"Resources/zombies/paperzombie/paper_bone1.asset":
         FusionJacksonFamily367Kind(kind)?"Resources/zombies/zombie_jackson/Zombie_Jackson_outerarm_upper2.asset":
         "Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset");
     if(kind==207){for(const char* path:{"Trail_1/Trail_1","Zombie_Jackson_outerarm_upper","Zombie_Jackson_outerarm_upper/Zombie_Jackson_outerarm_upper_1"})
@@ -1541,13 +1545,13 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
     if(kind==109)
     {model->damagedCone[0]=ExtraSprite(package,"Resources/zombies/zombie_football/tallnutfootballz/tnf2.asset");model->damagedCone[1]=ExtraSprite(package,"Resources/zombies/zombie_football/tallnutfootballz/tnf3.asset");}
     if(kind==9)
-    {model->damagedCone[0]=ExtraSprite(package,"Resources/zombies/zombie_football/Zombie_football_helmet2.asset");model->damagedCone[1]=ExtraSprite(package,"Resources/zombies/zombie_football/Zombie_football_helmet3.asset");}
+    {model->damagedCone[0]=ExtraSprite(package,Npc41(kind)?"Resources/zombies/zombie_football/football/Zombie_football_helmet2.asset":"Resources/zombies/zombie_football/Zombie_football_helmet2.asset");model->damagedCone[1]=ExtraSprite(package,Npc41(kind)?"Resources/zombies/zombie_football/football/Zombie_football_helmet3.asset":"Resources/zombies/zombie_football/Zombie_football_helmet3.asset");}
     if(kind==8)
     {model->damagedShield[0]=ExtraSprite(package,"Resources/zombies/door/Zombie_screendoor2.asset");model->damagedShield[1]=ExtraSprite(package,"Resources/zombies/door/Zombie_screendoor3.asset");}
     if(SpecialZombie269PaperKind(kind)&&!SourceGatlingPaper41Kind(kind)&&kind!=242&&kind!=59&&kind!=81&&kind!=82)
     {
-        const char* first=kind==5?"Resources/zombies/paperzombie/paper2.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper1.asset";
-        const char* second=kind==5?"Resources/zombies/paperzombie/paper3.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper2.asset";
+        const char* first=kind==5?"Resources/zombies/paperzombie/paper2.asset":kind==15&&Npc41(kind)?"Resources/zombies/paperzombie/book2.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper1.asset";
+        const char* second=kind==5?"Resources/zombies/paperzombie/paper3.asset":kind==15&&Npc41(kind)?"Resources/zombies/paperzombie/book3.asset":"Resources/Zombies/PlantZombie/Paper/CherryPaper2.asset";
         model->damagedPaper[0]=ExtraSprite(package,first);model->damagedPaper[1]=ExtraSprite(package,second);
     }
     if(kind==18)
@@ -2931,13 +2935,13 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
                 if(!z->mHasHead)pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
                 if(!z->mHasArm){pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
                     for(const auto& arm:model.upperArmPaths){pose.options.spriteEnabledOverrides.push_back({arm,false});pose.options.nodeActivityOverrides.push_back({arm+"/arm1_1",true});}}}
-            else if(kind==133||kind==115||kind==116||kind==117||kind==49||kind==114||kind==118)
+            else if(kind==75||kind==239||kind==133||kind==115||kind==116||kind==117||kind==49||kind==114||kind==118)
             {
                 if(!z->mHasHead)pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.headPaths.begin(),model.headPaths.end());
                 if(!z->mHasArm)
                 {
                     pose.options.hiddenNodePaths.insert(pose.options.hiddenNodePaths.end(),model.handPaths.begin(),model.handPaths.end());
-                    for(const auto& arm:model.upperArmPaths)if(!Extra316(model,pose.options,arm,(kind==133||kind==115||kind==116||kind==117||kind==49)?"Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset":"Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",4.f))return false;
+                    for(const auto& arm:model.upperArmPaths)if(!Extra316(model,pose.options,arm,(kind==75||kind==239||kind==133||kind==115||kind==116||kind==117||kind==49)?"Resources/zombies/image/reanim/Zombie_outerarm_upper2.asset":"Resources/Zombies/Image/reanim/Zombie_outerarm_upper2.asset",4.f))return false;
                 }
             }
             else if(kind==25||kind==29||kind==119||kind==213)
@@ -3123,7 +3127,7 @@ bool NewPose316(const Zombie* z,const ZombieModel& model,Pose316& out)
         if(!model.animation.TryGetNodeActivity("Mask",mask,pose.state,pose.seconds,nullptr,-1,1,&pose.options))return false;
         if(mask)pose.options.nativeMaskClipBottom=sy-z->mY;
     }
-    const bool baseParts=kind==50||FusionPatrolDolphin41Kind(kind)||kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
+    const bool baseParts=kind==75||kind==50||FusionPatrolDolphin41Kind(kind)||kind==133||kind==115||kind==116||kind==117||kind==209||kind==208||kind==49||FusionSnowZombie363Kind(kind)||kind==114||kind==118||kind==119||kind==17||kind==19||kind==20||kind==27||FusionWaterShooter343Kind(kind)||kind==25||kind==29||kind==37||kind==213||
         kind==28||kind==32||FusionLadder313BKind(kind)||kind==34||FusionBungeeShared41Kind(kind)||kind==203||kind==223||
         kind==202||kind==204||kind==218||kind==220;
     if(baseParts)

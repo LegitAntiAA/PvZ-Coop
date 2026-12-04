@@ -21,7 +21,7 @@ NativeSnapshotFrame Frame(){
 }
 NetBuffer Encode(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(f,eligible,b),b);return b;}
 void BadFrame(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);b.mReadPos=1;auto old=b.mData;
- C(!ValidateNativeSnapshotFrame(f,eligible));C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==old&&b.mReadPos==1);}
+ if(ValidateNativeSnapshotFrame(f,eligible))std::printf("DIAG Shared33 bad unexpectedly valid actions=%zu miasmas=%zu beams=%zu layer=%d\n",f.zombieActions.size(),f.worldMiasmas41.size(),f.worldBeams269.size(),int(f.sourceZombies.empty()?MiasmaSourceLayer41::Zombie:f.sourceZombies[0].data.collisionLayer41));C(!ValidateNativeSnapshotFrame(f,eligible));C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==old&&b.mReadPos==1);}
 void BadWire(NetBuffer b){
  FUSION_REQUIRE_NATIVE_FIXTURE(C,b.Size()>=25&&(b.mData[6]==0));const auto hash=LawnNet::NetFnv1a32(b.Data()+24,b.Size()-24);
  for(int j=0;j<4;++j)b.mData[20+j]=uint8_t(hash>>(j*8));
@@ -42,7 +42,7 @@ int RunNativeShared33Tests(int& total){
  auto legacy=Frame();C(ValidateNativeSnapshotFrame(legacy,eligible));
  auto f=legacy;NativeZombieActionData a;a.poisonSource41=true;a.poisonLevel=9;a.poisonRemaining41=5.125f;a.poisonPulseRemaining41=.375f;
  C(TryGetFusionPoison41Mirrors({a.poisonLevel,a.poisonRemaining41,a.poisonPulseRemaining41},a.poisonTicks,a.poisonDamageTicks));
- a.sourceUltiEmbered41=true;a.sourceEmberActive41=true;a.sourceIsSmall41=true;a.sourceSmallFactor41=.7f;f.zombieActions={{41,a}};
+ a.sourceUltiEmbered41=true;a.sourceEmberActive41=true;a.sourceEmberRemaining41=1;a.sourceIsSmall41=true;a.sourceSmallFactor41=.7f;f.zombieActions={{41,a}};
  f.sourceZombies[0].data.collisionLayer41=MiasmaSourceLayer41::Plant;
  GarlicActionState g;g.policy=FusionGarlicPolicy::Source41;g.phase=GarlicActionPhase::Waiting;g.waitTicks=100;f.garlicZombies={{41,g}};
  f.worldMiasmas41={{501,{0x20001,87,.25f,2.5f}}};C(ValidateNativeSnapshotFrame(f,eligible));
@@ -86,11 +86,21 @@ int RunNativeShared33Tests(int& total){
  NativeProjectileData pea;domains.projectiles={{801,pea}};C(ValidateNativeSnapshotFrame(domains,eligible));
  alias=domains;alias.projectiles[0].id=501;BadFrame(alias);
  auto six=legacy;for(int j=0;j<6;++j)six.worldMiasmas41.push_back({uint16_t(501+j),{uint32_t(0x20001+j),1000000,1,0}});
- C(ValidateNativeSnapshotFrame(six,eligible));six.worldMiasmas41.push_back({507,{0x30001,0,1,0}});BadFrame(six);
+ C(ValidateNativeSnapshotFrame(six,eligible));
+ // FNS42 represents up to30 additional managed clouds plus the actual row
+ // count, with an absolute vector encoding bound36. Six is no longer the cap.
+ const int capacity=30+NativeFusionRowsForBackground(six.background);
+ for(int j=6;j<capacity;++j)six.worldMiasmas41.push_back({uint16_t(501+j),{uint32_t(0x20001+j),0,1,0}});
+ C(ValidateNativeSnapshotFrame(six,eligible));six.worldMiasmas41.push_back({uint16_t(501+capacity),{0x30001,0,1,0}});BadFrame(six);
  auto age=f;age.worldMiasmas41[0].data.ageTicks=(std::numeric_limits<int>::max)();C(ValidateNativeSnapshotFrame(age,eligible));
  auto forged=wire;const auto meta=uint32_t(forged.mData[8])|(uint32_t(forged.mData[9])<<8)|(uint32_t(forged.mData[10])<<16)|(uint32_t(forged.mData[11])<<24);
- // The final typed record is id2/token4/age4/pulse4/life4; negative age with a valid checksum.
- forged.mData[24+meta-12+3]=0x80;BadWire(forged);
+ NetBuffer prefix;prefix.WriteU16(501);prefix.WriteU32(0x20001);prefix.WriteI32(87);prefix.WriteF32(.25f);prefix.WriteF32(2.5f);
+ const auto end=forged.mData.begin()+24+meta;
+ const auto actual=std::search(forged.mData.begin()+24,end,prefix.mData.begin(),prefix.mData.end());
+ FUSION_REQUIRE_NATIVE_FIXTURE(C,actual!=end,failures);
+ C(std::search(actual+1,end,prefix.mData.begin(),prefix.mData.end())==end);
+ // id2/token4 precede the actual signed age I32, including its sign byte.
+ forged.mData[size_t(actual-forged.mData.begin())+6+3]=0x80;BadWire(forged);
  NativeWorld269Miasma41State out{9,9,.9f,5},src{0x20001,2,.5f,1};
  C(TryCaptureNativeMiasma41(src,0x20001,321,0,0,0,0,out)&&out.ageTicks==321&&out.instanceToken==src.instanceToken);
  for(int v=0;v<7;++v){out={9,9,.9f,5};const auto before=out;
