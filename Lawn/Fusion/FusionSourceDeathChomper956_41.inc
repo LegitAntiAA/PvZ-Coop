@@ -43,7 +43,7 @@ bool ActivateNativeSourceDeathChomper956_41(Plant*p){
 bool UpdateNativeSourceDeathChomper956_41(Plant*p){
  if(!IsNativeSourceDeathChomper956_41(p))return false;if(!DeathChomper956Native41::Host(p)||p->mDead||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
- if(NativeSourcePlantAnimatorStopped36341(p)||GetNativeSourceAttackSpeedFactor41(p)<=0||p->mSquished||p->mOnBungeeState!=PlantOnBungeeState::NOT_ON_BUNGEE)return true;
+ if(!NativeSourcePlantActiveOrdinary41(p)||p->mSquished||p->mOnBungeeState!=PlantOnBungeeState::NOT_ON_BUNGEE)return true;
  (void)AdvanceNativeAttributeClock41(p,.01f,DeathChomper956Native41::Attribute);p=ResolveNativeAttributePlant41(key);if(!p)return true;
  GetNativePlantData(p)->idleSeconds+=.01f*GetNativePlantData(p)->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(key,SourceDeathChomper956Graph41::profile,.01f,true,DeathChomper956Native41::Event);return true;
 }

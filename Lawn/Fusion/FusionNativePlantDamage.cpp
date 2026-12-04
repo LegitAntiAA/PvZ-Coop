@@ -1,3 +1,4 @@
+#include "FusionNativeOrdinaryCurse3500_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeApple223_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
@@ -497,6 +498,7 @@ void UpdateNativeSourcePlantWet41(Plant* p)
 namespace {thread_local unsigned sourceNutDamageBaseDepth41=0;}
 bool AdjustNativeSourcePlantDamage(Plant* p,int& damage,int sourceType)
 {
+    if(!sourceNutDamageBaseDepth41&&TryNativeSourceCursePumpkin3502Damage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41&&TryNativeSourceVisualPlantDamage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41&&TryNativeSourceUltimateGloom910Damage41(p,damage,sourceType))return true;
     if(!sourceNutDamageBaseDepth41&&TryNativeSourceUltimateBamboo980Damage41(p,damage,sourceType))return true;
@@ -617,6 +619,7 @@ void ApplyNativeSourcePlantBaseDamage41(Plant* p,int damage,int sourceType)
 }
 void ApplyNativeSourcePlantDamage(Plant*p,int damage,int sourceType,Zombie*maker)
 {
+ if(TryNativeSourceCursePumpkin3502Damage41(p,damage,sourceType,maker))return;
  if(TryNativeSourceVisualPlantDamage41(p,damage,sourceType,maker))return;
  if(IsNativeSourceUltimateGloom910_41(p)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Actual own virtual substitutes self before maker listeners.
  if(const auto*d=GetNativePlantData(p);d&&d->kind==980&&FusionUsesSource41Plant(980)){ApplyNativeSourcePlantDamage(p,damage,sourceType);return;} // Explicit self-maker override.

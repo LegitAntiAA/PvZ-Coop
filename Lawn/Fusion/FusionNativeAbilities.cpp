@@ -1,3 +1,4 @@
+#include "FusionNativeOrdinaryCurse3500_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeMagnetNut1279_41.h"
 #include "FusionNativeHypnoCattail993_41.h"
@@ -175,6 +176,7 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceSunStar1307_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSunStar1307_41(plant))plant->Die(255);return;}
     if(IsNativeSourceBigSpike1487_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBigSpike1487_41(plant))plant->Die(255);return;}
     if(IsNativeSourceDiamondImitater227_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceDiamondImitater227_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceOrdinaryCurse3500_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceOrdinaryCurse3500_41(plant))plant->Die(255);return;}
     if(IsNativeSourceDeathChomper956_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceDeathChomper956_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePresentGift41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePresentGift41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldScaryPot220_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldScaryPot220_41(plant))plant->Die(255);return;}
@@ -413,6 +415,7 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(!StartNativeSourceOrdinaryCurse3500_41(plant))return;
     if(!StartNativeSourceDeathChomper956_41(plant))return;
     if(!StartNativeSourceUltimateGatling927_41(plant))return;
     // Real Unity Start precedes the shared Plant.Update prefix exactly once.

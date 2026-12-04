@@ -19,6 +19,7 @@ namespace LawnFusion
 {
 SeedType GetNativeSeedForPlant(FusionPlantId kind)
 {
+    if(SourceOrdinaryCurse3500Kind41(kind)&&FusionUsesSource41Plant(kind))return kind==3501?SEED_SUNFLOWER:kind==3502?SEED_PUMPKINSHELL:SEED_PEASHOOTER;
     if(kind==217&&FusionUsesSource41Plant(217))return SEED_TALLNUT;
     if(kind==958&&FusionUsesSource41Plant(958))return SEED_CATTAIL;
     if(kind==223&&FusionUsesSource41Plant(223))return SEED_WALLNUT;
