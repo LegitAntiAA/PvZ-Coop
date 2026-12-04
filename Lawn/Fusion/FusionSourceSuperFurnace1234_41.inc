@@ -47,8 +47,8 @@ void NativeSourceSuperFurnace1234Moved41(Plant*p){
  if(IsNativeSourceUltimateFurnace5004_41(p)){NativeSourceUltimateFurnace5004Moved41(p);return;}
  using namespace SuperFurnace1234Native41;if(!IsNativeSourceSuperFurnace1234_41(p)||!Host(p))return;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return;std::vector<NativePlant41Key>list;if(!CaptureNativeSourcePlantListOrder41(key.board,list))return;
- bool near=false;for(const auto&other:list){auto*q=ResolveNativeAttributePlant41(other);if(q&&q!=p&&(other.kind==1234||other.kind==5004)&&std::abs(q->mPlantCol-p->mPlantCol)<=1&&std::abs(q->mRow-p->mRow)<=1){near=true;break;}}
- if(!near)return;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;p->Die(8);
+ bool nearby=false;for(const auto&other:list){auto*q=ResolveNativeAttributePlant41(other);if(q&&q!=p&&(other.kind==1234||other.kind==5004)&&std::abs(q->mPlantCol-p->mPlantCol)<=1&&std::abs(q->mRow-p->mRow)<=1){nearby=true;break;}}
+ if(!nearby)return;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return;p->Die(8);
  if(BoardCurrent(key))(void)CreateNativeDroppedCard269(key.board,1234,0,x,y-.5f*float(GetNativeFusionPixelsY(key.board)),true);
 }
 bool InitializeNativeSourceSuperFurnace1234_41(Plant*p){

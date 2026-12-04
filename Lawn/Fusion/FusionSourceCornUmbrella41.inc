@@ -52,14 +52,14 @@ bool FumeEligible(Plant*p,Zombie*z)
 {
  float x=0,y=0,own=0,unused=0;return z&&!z->mDead&&z->mRow==p->mRow&&Land(z)&&Shadow(p,own,unused)&&Shadow(z,x,y)&&x>=own&&x<=own+7*kFusionBasePixelsX;
 }
-std::vector<NativePoisonRecipient41> Targets(Plant*p,bool fume=false,bool small=false)
+std::vector<NativePoisonRecipient41> Targets(Plant*p,bool fume=false,bool smallRadius=false)
 {
  // Capture the source query result first. Every semantic predicate is read
  // again at its actual foreach iteration after earlier synchronous callbacks.
  std::vector<NativePoisonRecipient41> result;std::vector<uint32_t> order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return result;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!z||!GetNativeSourceZombieData(z))continue;
   if(fume){if(z->mRow!=p->mRow)continue;}
-  else if(!Layer(z)||!CircleAt(p,z,small?1.f:2.f,!small))continue;
+  else if(!Layer(z)||!CircleAt(p,z,smallRadius?1.f:2.f,!smallRadius))continue;
   NativePoisonRecipient41 key;if(CaptureNativePoisonRecipient41(z,key))result.push_back(key);
  }return result;
 }
@@ -321,10 +321,10 @@ bool UpdateNativeSourceCornUmbrella41(Plant*p)
  if(d->animationSpeed>0&&!NativePlantDisabled363(p)&&!p->mIsAsleep&&!p->mSquished){
   std::vector<uint32_t> order;if(GetNativeSourceZombieBirthOrder313(h->key.board,order))for(auto uid:order){auto*z=h->key.board->mZombies.DataArrayTryToGet(uid);const auto*zd=GetNativeSourceZombieData(z);
    if(!z||!zd||!Layer(z)||zd->beforeDying||z->mRow!=p->mRow)continue;const int status=GetNativeFusionZombieStatus(z);
-   const bool small=h->key.kind==1301;if(small?(d->batchMode!=0||z->mMindControlled||!Land(z)||status==22):
+   const bool smallUmbrella=h->key.kind==1301;if(smallUmbrella?(d->batchMode!=0||z->mMindControlled||!Land(z)||status==22):
      (d->sourceAttribute41.remaining>0||!FusionPlantSearchUniqueZombieAllowed(status,z->mMindControlled,false)||FusionSourceZombieIsDriver313(zd->kind)))continue;
    if(!RootTouches(p,z))continue;Trigger(p,true);
-   if(small)d->batchMode=25;else {SourceAttributeClock41 next;if(TryAssignSourceAttributeCountdown41(d->sourceAttribute41,1.f,next))d->sourceAttribute41=next;
+   if(smallUmbrella)d->batchMode=25;else {SourceAttributeClock41 next;if(TryAssignSourceAttributeCountdown41(d->sourceAttribute41,1.f,next))d->sourceAttribute41=next;
     LawnNet::NetPlaySourceSound284(p->mApp,106,.5f,1.f);if(!BlockZombies(p))return true;}
    break;
   }

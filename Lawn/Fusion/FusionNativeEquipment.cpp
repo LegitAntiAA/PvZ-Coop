@@ -1,3 +1,4 @@
+#include "FusionNativeDefender.h"
 #include "FusionNativeUltimateMagnet944_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
 #include "FusionNativeIronStrike41.h"

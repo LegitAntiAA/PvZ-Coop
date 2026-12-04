@@ -1,5 +1,6 @@
 #pragma once
 #include "FusionSourcePlantGraph41.h"
+#include "FusionPlantAttack41Timeline.h"
 #include "FusionShooterParent41Rules.h"
 #include "FusionAttributeClock41Rules.h"
 namespace LawnFusion {

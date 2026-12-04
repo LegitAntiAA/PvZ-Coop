@@ -40,7 +40,7 @@ bool UltimateIceAttribute41(const NativePlant41Key&key)
  auto*c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;
  if(!c||!TryAssignSourceAttributeCountdown41(*c,1.f/(1.f+.01f*float(n)),next))return false;*c=next;return true;
 }
-void UltimateIceDoomPoint41(Board*b,int col,int row,float&x,float&y)
+void UltimateIceShroomPoint41(Board*b,int col,int row,float&x,float&y)
 {x=float(b->GetCellCenterX(col,row)-.3*kFusionBasePixelsX);y=float(b->GetPosYBasedOnRow(x,row)+50-.2*GetNativeFusionPixelsY(b));}
 bool UltimateIceShoot41(Plant*p)
 {
@@ -78,7 +78,7 @@ bool UltimateIceShoot41(Plant*p)
   d->batchShotCount=0;if(d->batchBagCount){--d->batchBagCount;++d->sourceAttributeCount41;}
   z=UltimateIceVictimGet41(world,selected,true);float zx=0,zy=0;
   if(z&&GetNativeSourceZombie269NodePoint(z,"",zx,zy)&&int64_t(raw)*6<=(std::numeric_limits<int>::max)()){
-   const int col=key.board->PixelToGridXKeepOnBoard(int(zx),int(zy)),row=z->mRow;float dx=0,dy=0;UltimateIceDoomPoint41(key.board,col,row,dx,dy);
+   const int col=key.board->PixelToGridXKeepOnBoard(int(zx),int(zy)),row=z->mRow;float dx=0,dy=0;UltimateIceShroomPoint41(key.board,col,row,dx,dy);
    (void)ApplyNativeSourceDoom41(key.board,dx,dy,col,row,false,true,raw*6,992);
   }
  }
@@ -106,7 +106,7 @@ void UltimateIceDeath41(Plant*p,int reason)
 {
  if(reason==2||reason==3)return;const auto*d=GetNativePlantData(p);NativePlant41Key key;
  if(!d||!TryBindNativePlant41(p,key)||d->sourceAttack41.policy!=SourcePlantAttack41Policy::DamageOnly||int64_t(d->sourceAttack41.damage)*6>(std::numeric_limits<int>::max)())return;
- float x=0,y=0;UltimateIceDoomPoint41(key.board,p->mPlantCol,p->mRow,x,y);
+ float x=0,y=0;UltimateIceShroomPoint41(key.board,p->mPlantCol,p->mRow,x,y);
  (void)ApplyNativeSourceDoom41(key.board,x,y,p->mPlantCol,p->mRow,true,true,d->sourceAttack41.damage*6,992);
 }
 }

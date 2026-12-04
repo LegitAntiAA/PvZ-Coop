@@ -1,3 +1,6 @@
+#include "FusionNativeFinish363.h"
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionSourceJala41Rules.h"
 #include "FusionNativeEffects269.h"
 #include "FusionMiasmaCollision41.h"

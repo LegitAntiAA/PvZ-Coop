@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionPlantAttack41Timeline.h"
 #include "FusionSourcePlantGraph41.h"
 #include "FusionShooterParent41Rules.h"
 #include <cstdint>

@@ -1,3 +1,5 @@
+#include "FusionNativeEffects269.h"
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeTravelPlantActions369.h"
 #include "FusionNativePlantDisable363.h"

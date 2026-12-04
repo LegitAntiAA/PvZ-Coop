@@ -1,3 +1,4 @@
+#include "FusionNativeZombieVisual.h"
 #include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeFireOcean41.h"
 #include "FusionNativeFire.h"

@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionExtendedZombie347Rules.h"
 #include <algorithm>
 #include <cmath>

@@ -4,6 +4,9 @@
 #include <cmath>
 #include <limits>
 namespace LawnFusion { const FusionSourceGraph313* FindFusionSourceGraph347(uint16_t); namespace {
+// Generated source tangents use JSON's Infinity spelling. Retain the actual
+// IEEE value (including unary-minus signs); Sample keeps its stepped-key path.
+constexpr double Infinity=std::numeric_limits<double>::infinity();
 struct Key {double t,x,inSlope,outSlope;};
 struct Curve {const Key* keys;unsigned count;double scale,duration;bool loop;};
 static const Key k202_1[]={{0.0,1.9616,0.0,0.0},{3.0,1.5680001,-1.1175871e-08,0.0}};

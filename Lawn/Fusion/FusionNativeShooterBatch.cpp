@@ -1,3 +1,5 @@
+#include "FusionMoneyRules.h"
+#include "FusionNativeProjection313.h"
 #include "FusionNativeSourceFreshBulletClass41.h"
 #include "FusionStarMission41Rules.h"
 #include "FusionNativeIFVIronPuff942_41.h"
@@ -597,8 +599,8 @@ bool UpdateSourceSniper41(Plant* p)
         if(direct){if(d->kind!=1448&&d->kind!=986)return true;SourceSniperShoot41(p,false);p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);}
         if(!TryFinishSourceShooterFixed41(d->sourceSniper41.parent,.02f,active))return true;
         if(!p->mBoard->ZombieTryToGet(p->mTargetZombieID))(void)SourceSniperAcquire41(p);
-        if(d->kind==1448){bool near=false;if(!SourceSniperScaredyNear41(p,near)||!TrySetSourceAttackTimelineInputs41(d->sourceAttack41,false,near))return true;
-            if(near)d->sourceSniper41.attackInterval=3.f;}}
+        if(d->kind==1448){bool nearby=false;if(!SourceSniperScaredyNear41(p,nearby)||!TrySetSourceAttackTimelineInputs41(d->sourceAttack41,false,nearby))return true;
+            if(nearby)d->sourceSniper41.attackInterval=3.f;}}
     if(!StepNativeSourceAttack41(p,.01f,1.f,false))return true;
     d=GetNativePlantData(p);auto& current=d->sourceSniper41;
     if(active){current.countdown=current.countdown-.01f*GetNativeSourceAttackSpeedFactor41(p);if(current.countdown<0){

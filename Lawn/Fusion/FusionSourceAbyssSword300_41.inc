@@ -68,7 +68,7 @@ bool InitializeNativeSourceAbyssSword300_41(Plant*p)
 bool UpdateNativeSourceAbyssSword300_41(Plant*p)
 {
  using namespace AbyssSword300Native41;if(!IsNativeSourceAbyssSword300_41(p))return false;
- if(!Playing(p)||p->mDead||!p->mIsOnBoard||!CanInvokeNativeSourceAbyssSword300_41(p))return true;
+ if(!Host(p)||p->mDead||!p->mIsOnBoard||!CanInvokeNativeSourceAbyssSword300_41(p))return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!StepNativeSourceAttack41(p,.01f,1,false))return true;
  if(!Contacts(key)||(p=Owner(key))==nullptr)return true;
  if(NativeSourcePlantAnimatorStopped36341(p)||GetNativeSourceAttackSpeedFactor41(p)<=0||p->mSquished||p->mOnBungeeState!=PlantOnBungeeState::NOT_ON_BUNGEE)return true;

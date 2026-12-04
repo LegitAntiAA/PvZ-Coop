@@ -76,14 +76,14 @@ bool Paper223Revive41(Zombie*z)
 }
 Plant* Paper223Target41(Zombie*z)
 {
- float x=0,y=0;if(!NativeSourcePoint313(z,"Shadow",x,y))return nullptr;Plant*result=nullptr;float far=-(std::numeric_limits<float>::max)();Plant*p=nullptr;
+ float x=0,y=0;if(!NativeSourcePoint313(z,"Shadow",x,y))return nullptr;Plant*result=nullptr;float farthestDistance=-(std::numeric_limits<float>::max)();Plant*p=nullptr;
  while(z->mBoard->IteratePlants(p)){
   const auto*d=GetNativePlantData(p);if(!d||p->mDead||!p->mIsOnBoard||p->mRow!=z->mRow||!NativeSourcePlantListed41(p))continue;
   bool flying=false,pumpkin=false,pot=false,lily=false,spike=false,nut=false;int level=0;
   if(!GetNativeRemaining269PlantTags(p,flying,pumpkin,pot,lily)||!GetNativeSpecialZombie269PlantTraits(p,spike,nut,level))return nullptr;
   if(flying||spike||d->kind==219||d->kind==976||d->kind==1095||d->kind==3500||d->kind==3501||d->kind==3502)continue;
   float px=0,py=0,bx=0,by=0;if(!p->GetShadowCenter(px,py)||!NativeBoardPointToSource313(z->mBoard,p->mRow,py,px,py,bx,by))return nullptr;
-  const float distance=std::abs(bx-x);if(bx<=x&&distance>far){far=distance;result=p;}
+  const float distance=std::abs(bx-x);if(bx<=x&&distance>farthestDistance){farthestDistance=distance;result=p;}
  }
  return result;
 }

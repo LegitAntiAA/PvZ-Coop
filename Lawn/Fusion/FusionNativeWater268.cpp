@@ -25,6 +25,8 @@
 #include "FusionNativeWorldRemainder269.h"
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeWater268.h"
+#include "FusionGeneratedKernel41Rules.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionSourceShooterGrowth3_41Rules.h"
 #include "FusionSourceCactus4_41Rules.h"
 #include "FusionSourceGlobalParticles41.h"

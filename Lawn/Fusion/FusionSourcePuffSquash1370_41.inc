@@ -19,7 +19,7 @@ bool Next(Plant*p)
 {
  auto*d=GetNativePlantData(p);auto&s=d->sourcePuffSquash1370_41;if(s.status==2){s.status=3;d->sourceAttack41.timeline.shoot2Queued=true;return true;}if(s.status)return true;
  SourceIronVector41 axis;if(!Point(p,"Shadow",axis))return false;auto center=axis;center.x=1.35f*float(p->mPlantCol)-4.8f;std::vector<NativePoisonRecipient41>hits;if(!Circle(p,center,1.5f,hits))return false;
- Zombie*best=nullptr;float closest=std::numeric_limits<float>::max();for(auto ref:hits){auto*z=ResolveNativePoisonRecipient41(ref);if(!Allowed(p,z))continue;SourceIronVector41 pos;if(!ZombiePoint(z,pos))return false;const float distance=SourceIronLength41(pos-axis);if(distance<closest){closest=distance;best=z;}}
+ Zombie*best=nullptr;float closest=(std::numeric_limits<float>::max)();for(auto ref:hits){auto*z=ResolveNativePoisonRecipient41(ref);if(!Allowed(p,z))continue;SourceIronVector41 pos;if(!ZombiePoint(z,pos))return false;const float distance=SourceIronLength41(pos-axis);if(distance<closest){closest=distance;best=z;}}
  if(!best){if(s.back){s.timer=.5f;return true;}s.target=axis+SourceIronVector41{2,1.5f,0};s.target.x=center.x+(d->sourcePuffPlace41==1?.25f:d->sourcePuffPlace41==2?-.25f:0);s.back=true;}
  else{SourceIronVector41 pos;float vx=0,vy=0;if(!ZombiePoint(best,pos)||!QueryNativeSourceZombieKinematics41(best,vx,vy))return false;s.target=pos+SourceIronVector41{vx/float(kFusionBasePixelsX)*.5f,-vy/float(GetNativeFusionPixelsY(p->mBoard))*.5f+1.5f,0};s.back=false;}
  d->sourceAttack41.timeline.shootQueued=true;return true;

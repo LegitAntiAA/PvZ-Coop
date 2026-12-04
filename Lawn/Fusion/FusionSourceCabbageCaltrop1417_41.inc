@@ -30,7 +30,14 @@ bool Supply(Plant*p){
  FusionLobberLaunch launch;bool planned=false;
  z=hasTarget?ResolveNativePoisonRecipient41(target):nullptr;
  if(z&&!z->mDead)planned=MakeNativeSourceLobberThrowTo41(key.board,x,y,z,1.5f,launch);
- else planned=TryMakeFusionLobberVelocityLaunch({x,y},{float(key.board->GetCellCenterX(key.board->GetColumnCount()-1,currentRow)),float(key.board->GetCellCenterY(key.board->GetColumnCount()-1,currentRow))},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(key.board));
+ else {
+  const int column=key.board->GetColumnCount()-1;
+  const float targetX=float(key.board->GetCellCenterX(column,currentRow));
+  // Source fallback is the last column's current row ground. GridToPixelY
+  // already delegates to the actual native source roof-row receiver on roofs.
+  const float targetY=float(key.board->GridToPixelY(column,currentRow)+50);
+  planned=TryMakeFusionLobberVelocityLaunch({x,y},{targetX,targetY},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(key.board));
+ }
  if(!planned||!World(key))return false;q=key.board->mProjectiles.DataArrayTryToGet(uid);shot=GetNativeProjectileData(q);if(!q||q->mDead||q->mNetId!=net||!shot||shot->kind!=copied.kind)return true;
  q->mVelX=float(launch.velocityX);q->mAccZ=float(launch.accelerationY);if(IsNativeLobberProjectile(q))q->mVelZ=float(launch.velocityY);else q->mVelY=float(launch.velocityY);
  LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(3,4)),.5f,1.f); // Unity Random.Range(3,5) upper bound is exclusive.

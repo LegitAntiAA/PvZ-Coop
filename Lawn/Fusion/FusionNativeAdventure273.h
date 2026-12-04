@@ -8,6 +8,10 @@ namespace LawnFusion {struct FusionCommand;}
 namespace Sexy {class Graphics;}
 namespace LawnFusion
 {
+// Shared source RNG capability. Preserves native board/host ownership guards;
+// the integer upper bound is Unity-exclusive, including empty-range behavior.
+int BoardRandomInteger(void* owner,int minimum,int maximum);
+float BoardRandomReal(void* owner,float minimum,float maximum);
 // One bounded readiness policy for host entry, remote entry and live scheduler.
 // Public exposure and profile unlocks remain separate requirements.
 bool NativeSourceCampaignLevelReady41(FusionCampaign41Key,uint32_t cycle,std::string* error=nullptr,int coopDifficulty=1);

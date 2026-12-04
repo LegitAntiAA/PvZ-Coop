@@ -1,3 +1,4 @@
+#include "FusionNativeAdventure273.h"
 #include "FusionNativeEffects269.h"
 #include "FusionSourceBamboo41Rules.h"
 #include "FusionNativeRemainingPlants269.h"

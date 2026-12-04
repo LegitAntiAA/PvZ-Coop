@@ -45,7 +45,7 @@ struct FusionBoss361Input
 bool PlanFusionBoss361Tick(const FusionBoss361View&,const FusionBoss361Input&,float delta,FusionBoss361Plan&);
 bool PlanFusionBoss361Skill(const FusionBoss361View&,float sourceHealth,int maximumHealth,FusionBoss361Plan&);
 bool ResolveFusionBoss361Plan(const FusionBoss361Plan&,int rowDraw,int columnDraw,int ballDraw,
-                            FusionBoss361View&,uint64_t& mainTriggers,uint64_t& driverTriggers);
+                            FusionBoss361View&,FusionSourceGraph313TriggerMask& mainTriggers,FusionSourceGraph313TriggerMask& driverTriggers);
 // Exact integer thirds and source min<HP<=max. No write at equality to lower
 // boundary or above the middle interval; previous art survives healing.
 bool PlanFusionBoss361BodyStage(uint16_t kind,int maximum,float health,uint8_t previous,uint8_t& stage);

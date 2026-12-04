@@ -59,7 +59,7 @@ bool Plan(const Call& c,const FusionBoss361Plan& plan)
  const int col=plan.randomColumnUpper?c.h.randomInt(c.board,0,plan.randomColumnUpper):0;
  const int ball=plan.randomBallType?c.h.randomInt(c.board,0,2):0;
  auto* z=c.Resolve();auto* s=State(c);auto* graph=z?c.h.graph->stateFor(z):nullptr;if(!s||!graph)return true;
- uint64_t main=0,driver=0;FusionBoss361View next;
+ FusionSourceGraph313TriggerMask main=0,driver=0;FusionBoss361View next;
  if(!ResolveFusionBoss361Plan(plan,row,col,ball,next,main,driver))return Fail(c,"Boss361 RNG callback returned an invalid source interval.");
  s->view=next;graph->layerParameters361[0].triggers|=main;graph->layerParameters361[2].triggers|=driver;a.view=next;
  if(plan.decision==FusionBoss361Decision::Rv&&!Apply(c,NativeBoss361Operation::AlignRv,a))return false;

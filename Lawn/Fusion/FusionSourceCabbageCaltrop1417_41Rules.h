@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionShooterParent41Rules.h"
 #include "FusionSourcePlantGraph41.h"
 #include "FusionSourceSetBulletChild41Rules.h"
 namespace LawnFusion {

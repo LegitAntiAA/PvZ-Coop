@@ -14,7 +14,9 @@ bool Mode41(uint8_t mode){return mode==0||mode==8||mode==10;}
 bool Level(int level,uint8_t mode=0)
 {return Mode41(mode)&&level>=FirstFusionCampaignLevel41(mode)&&level<=LastFusionCampaignLevel41(mode)&&FindFusionCampaign41({mode,uint16_t(level)});}
 uint64_t LowMask41(uint8_t mode)
-{return mode==10?~uint64_t{}:mode==8?((uint64_t{1}<<18)-1)^((uint64_t{1}<<9)-1):mask;}
+{return mode==10?~uint64_t{}:mode==8?((uint64_t{1}<<18)-1):mask;}
+uint16_t FirstUnclearedBasicSnow41(const FusionAdventureProfile273& p)
+{for(uint16_t level=1;level<=9;++level)if(!(p.completedLevels&(uint64_t{1}<<(level-1))))return level;return 0;}
 bool Cycle(uint32_t cycle){return cycle>0&&cycle<=uint32_t((std::numeric_limits<int32_t>::max)());}
 uint16_t Minus(uint16_t value,uint32_t ticks){return ticks>=value?0:uint16_t(value-ticks);}
 bool TutorialLevel(int level){return level==1||level==4||level==7||level==8||level==10||level==13||level==15||FusionAdventureLesson346Supported(level);}
@@ -72,7 +74,7 @@ bool TutorialValid(const FusionAdventureTutorial273& t,int level)
     return expected!=M::None&&t.message==expected&&t.timerTicks<=maximumTimer;
 }
 }
-uint16_t FirstFusionCampaignLevel41(uint8_t mode){return mode==8?10:Mode41(mode)?1:0;}
+uint16_t FirstFusionCampaignLevel41(uint8_t mode){return Mode41(mode)?1:0;}
 uint16_t LastFusionCampaignLevel41(uint8_t mode){return mode==0?45:mode==8?18:mode==10?72:0;}
 FusionAdventureProfile273 DefaultFusionCampaignProfile41(uint8_t mode)
 {FusionAdventureProfile273 p;p.frontierLevel=FirstFusionCampaignLevel41(mode);return p;}
@@ -101,7 +103,7 @@ bool FusionAdventureLevelCompleted273(const FusionAdventureProfile273& p,int lev
 {if(!FusionAdventureProfileValid273(p,sourceMode41)||!Level(level,sourceMode41))return false;
  return level<=64?(p.completedLevels&(uint64_t{1}<<(level-1))):(p.completedLevelsHigh41&(uint64_t{1}<<(level-65)));}
 bool CanEnterFusionAdventureLevel273(const FusionAdventureProfile273& p,int level,uint8_t sourceMode41)
-{return FusionAdventureProfileValid273(p,sourceMode41)&&Level(level,sourceMode41)&&(level==p.frontierLevel||FusionAdventureLevelCompleted273(p,level,sourceMode41));}
+{return FusionAdventureProfileValid273(p,sourceMode41)&&Level(level,sourceMode41)&&(level==p.frontierLevel||FusionAdventureLevelCompleted273(p,level,sourceMode41)||(sourceMode41==8&&level<=9&&level==FirstUnclearedBasicSnow41(p)));}
 bool FusionAdventureBaseUnlocked273(const FusionAdventureProfile273& p,uint16_t kind)
 {
     int completed=0;

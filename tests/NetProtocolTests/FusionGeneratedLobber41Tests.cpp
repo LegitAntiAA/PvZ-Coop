@@ -13,6 +13,8 @@ struct MiasmaPoint41 {float x,y;};
 int checks=0,failures=0;
 void C(bool v,const char* s){++checks;if(!v){++failures;std::printf("FAIL %s\n",s);}}
 struct Ops {
+ struct Ref {uint32_t uid;uint16_t id;};
+ Ref target{17,3};
  bool ready=true,board=true,owner=true,retireOnDamage=false,resetOnDamage=false;
  std::vector<std::string> log;
  bool Ready()const{return ready&&board&&owner;}
@@ -26,6 +28,13 @@ struct Ops {
  void PoisonAdd(){Add("P");}void PoisonSet(){Add("T");}void Jala(){Add("J");}
  void Butter(float n,bool sprite){Add("U"+std::to_string(int(n))+":"+(sprite?"1":"0"));}
  void ExtendForPoison(){Add("X");}void HalfBounce(){Add("H");}void Money(int k){Add("$"+std::to_string(k));}
+ // The facade owns these composite operations; this recorder checks invocation
+ // and callback order, while preserving the same owner/Board-lifetime gate.
+ void DoomMelon(){Add("DoomMelon");}void PortalMelon(){Add("PortalMelon");}
+ void JalaRow(){Add("JalaRow");}void FireCabbageChildren(){Add("FireCabbageChildren");}
+ void SmallCabbagePrefix(){Add("SmallCabbagePrefix");}void SuperMelonChildren(){Add("SuperMelonChildren");}
+ void DoomCabbage(){Add("DoomCabbage");}
+ void Hypno(Ref ref){Add("Hypno"+std::to_string(ref.uid)+":"+std::to_string(ref.id));}
 };
 void Order(int kind,const char* expected,bool land=false)
 {Ops n;C(land?RunGeneratedLobber41Land(uint16_t(kind),n):RunGeneratedLobber41Hit(uint16_t(kind),n),"known source callback");std::string got;for(auto& s:n.log){if(!got.empty())got+=' ';got+=s;}C(got==expected,"primary ordered operation oracle");}
@@ -43,11 +52,22 @@ FusionGeneratedLobber41TestResult RunFusionGeneratedLobber41Tests()
  Order(63,"X Q0:3 E57 D4:140 P B");Order(64,"E58 D1:140 P A2 Q104:2 R");
  Order(66,"E60 D4:100 A0 Q104:2 R");Order(67,"E61 D4:100 U4:1 A1 Q104:2 R");
  Order(86,"E74 D4:100 J A3 Q104:2 R");
+ Order(223,""); // Target contact is not the ground-owned Doom blast.
+ Order(211,"J D4:100 FireCabbageChildren E116 M R");
+ Order(157,"SmallCabbagePrefix D4:100 M E0 B");
+ Order(71,"E55 E60 D4:100 A0 Q104:2 SuperMelonChildren R");
+ Order(174,"E125 PortalMelon Q104:2 R");Order(219,"Q70:1 D1:100 DoomCabbage R");
+ Order(221,"J JalaRow U4:1 Q100:1 E44 R");
+ Order(158,"E112 D1:100 Hypno17:3 A6 Q104:2 R");
  Order(52,"E0 Q0:3 R",true);Order(53,"E84 S Q0:3 R",true);Order(61,"Q98:2 R",true);
  Order(62,"Q100:1 E57 R",true);Order(63,"Q0:3 E57 R",true);
  Order(59,"E55 A0 Q104:2 R",true);Order(60,"E56 A4 Q104:2 R",true);
  Order(64,"E58 A2 Q104:2 R",true);Order(66,"E60 A0 Q104:2 R",true);
  Order(67,"E61 A1 Q104:2 R",true);Order(86,"E74 A3 Q104:2 R",true);
+ Order(223,"DoomMelon R",true);Order(211,"E116 Q0:3 R",true);
+ Order(157,"Q0:3 E0 R",true);Order(71,"E55 E60 A0 Q104:2 R",true);
+ Order(174,"E125 PortalMelon Q104:2 R",true);Order(219,"E27 Q70:1 R",true);
+ Order(221,"JalaRow Q100:1 E44 R",true);Order(158,"E112 A6 Q104:2 R",true);
  for(const auto& p:generatedLobber41Profiles){
   Ops n;n.ready=false;C(!RunGeneratedLobber41Hit(p.kind,n)&&n.log.empty(),"preflight before all source side effects");
   C(!RunGeneratedLobber41Land(p.kind,n)&&n.log.empty(),"land preflight before effects");

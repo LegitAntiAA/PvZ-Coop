@@ -13,7 +13,8 @@ Zombie* FleetResolve41(Board*b,const NativeEternal41Contact&r)
 bool FleetTrigger41(Zombie*z,FusionSourceGraph313Param p)
 {auto*g=EditNativeSourceGraph313(z);if(!g)return false;g->parameters.triggers|=FusionSourceGraph313Trigger(p);return true;}
 int FleetColumn41(Zombie*z)
-{float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return -1;return int((x+5.6f)/1.35f); // Zombie.get_Column712CB0 -> Lawnf.GetColumnFromX: truncation, no grid clamp.}
+{float x=0,y=0;if(!NativeSourcePoint313(z,"axis",x,y))return -1;return int((x+5.6f)/1.35f); // Zombie.get_Column712CB0 -> Lawnf.GetColumnFromX: truncation, no grid clamp.
+}
 Plant* FleetPlant41(const NativePlant41Key&r)
 {NativePlant41Facts f;if(!TryReadNativePlant41(r,f)||f.dead)return nullptr;auto*p=r.board->mPlants.DataArrayTryToGet(r.fullUid);return p&&p->mIsOnBoard?p:nullptr;}
 bool FleetPumpkin41(Plant*p,NativePlant41Key&out)

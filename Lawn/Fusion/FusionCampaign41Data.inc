@@ -226,6 +226,19 @@ constexpr uint16_t m10l71Roster[] = {49,50,51,84,55,85};
 constexpr uint16_t m10l71Conveyor[] = {0};
 constexpr uint16_t m10l72Roster[] = {84,55,85,49,51,50,62,238,57,83,86,53,131};
 constexpr uint16_t m10l72Conveyor[] = {0};
+// BEGIN ACTUAL BASIC SNOW8 1..9
+constexpr FusionCampaign41SetupOp mode8BasicSnow9Setup41[]={{Field::snowBoss,Operation::Assign,1},{Field::CardBank,Operation::Assign,0},{Field::disableSelectCard,Operation::Assign,1},{Field::isConvey,Operation::Assign,1},{Field::ConveyorInterval,Operation::Assign,3}};
+constexpr uint16_t m8l1Roster[] = {0,55};
+constexpr uint16_t m8l2Roster[] = {0,55,50,8,5};
+constexpr uint16_t m8l3Roster[] = {0,55,50,51,3};
+constexpr uint16_t m8l4Roster[] = {0,55,49,50,4,16};
+constexpr uint16_t m8l5Roster[] = {0,55,49,50,111,51,9,47};
+constexpr uint16_t m8l6Roster[] = {55,49,50,62,47};
+constexpr uint16_t m8l7Roster[] = {0,55,3,50,5,47};
+constexpr uint16_t m8l8Roster[] = {0,55,50,57,47,62};
+constexpr uint16_t m8l9Roster[] = {0,55,111,49,51,50,62,57,47};
+constexpr uint16_t m8l9Conveyor[] = {35,38,33,37,36,39};
+// END ACTUAL BASIC SNOW8 1..9
 const FusionCampaign41Descriptor descriptors[] = {
 {{0,1},0,5,10,10,0,m0l1Roster,{},{},false},
 {{0,2},0,5,10,10,0,m0l2Roster,{},{},false},
@@ -272,6 +285,15 @@ const FusionCampaign41Descriptor descriptors[] = {
 {{0,43},4,5,10,40,0,m0l43Roster,{},{},false},
 {{0,44},4,5,10,40,0,m0l44Roster,{},{},false},
 {{0,45},4,5,10,40,0,m0l45Roster,m0l45Conveyor,mode0Conveyor3,false},
+{{8,1},18,5,10,10,0,m8l1Roster,{},{},false},
+{{8,2},18,5,10,10,0,m8l2Roster,{},{},false},
+{{8,3},18,5,10,20,0,m8l3Roster,{},{},false},
+{{8,4},18,5,10,20,0,m8l4Roster,{},{},false},
+{{8,5},18,5,10,30,0,m8l5Roster,{},{},false},
+{{8,6},18,5,10,30,0,m8l6Roster,{},{},false},
+{{8,7},18,5,10,40,0,m8l7Roster,{},{},false},
+{{8,8},18,5,10,40,0,m8l8Roster,{},{},false},
+{{8,9},18,5,10,40,0,m8l9Roster,m8l9Conveyor,mode8BasicSnow9Setup41,false},
 {{8,10},40,5,10,10,0,m8l10Roster,{},{},true},
 {{8,11},40,5,10,10,0,m8l11Roster,{},{},true},
 {{8,12},40,5,10,10,0,m8l12Roster,{},{},true},

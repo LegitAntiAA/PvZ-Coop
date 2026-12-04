@@ -10,7 +10,7 @@ struct NativeWorld269PlantState;
 struct NativeWorld269BeamState;
 bool NativeWorld269PlantStateValid(uint16_t,const NativeWorld269PlantState&);
 bool NativeWorld269BeamStateValid(const NativeWorld269BeamState&);
-struct FusionWorld269Reference { uint16_t id=0; uint32_t token=0; };
+struct FusionWorld269Reference { uint16_t id=0; uint32_t token=0; bool operator==(const FusionWorld269Reference&) const = default; };
 bool FusionWorld269ReferenceValid(FusionWorld269Reference);
 bool TryGetFusionPrism269Damage(int baseDamage,int contributors,int& damage);
 bool TryGetFusionLaser269Damage(int baseDamage,bool connected,bool advanced47,int status,int& damage);

@@ -131,7 +131,7 @@ bool UpdateNativeSourceDiamondImitater227_41(Plant*p){
  using namespace DiamondImitater227Native41;if(!IsNativeSourceDiamondImitater227_41(p))return false;
  if(!Host(p->mBoard)||p->mNetGhost||p->mDead||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING||NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;
- const auto result=AdvanceNativeAttributeClock41(p,.01f,Attribute);p=ResolveNativeAttributePlant41(key);if(!p||result==NativeAttributeStep41Result::Refused)return true;
+ const auto result=AdvanceNativeAttributeClock41(p,.01f,DiamondImitater227Native41::Attribute);p=ResolveNativeAttributePlant41(key);if(!p||result==NativeAttributeStep41Result::Refused)return true;
  const auto*d=GetNativePlantData(p);const auto&t=d->sourceAttack41.timeline;const auto&profile=SourceDiamondImitater227Graph41::profile;
  if(t.phase==SourceAttackPhase41::ShooterShoot){FusionSourceGraph313Parameters input;if(!ReadNativeSourcePlantGraph41Input(p,profile,t,d->animationSpeed,input))return true;
   const auto&s=profile.graph->states[1];const float rate=FusionSourceGraph313Rate(s,FusionSourceGraph313Multiplier(s,input));

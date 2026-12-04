@@ -124,3 +124,15 @@ bool NativeSourceSnowBossStand22841(const Zombie*z,bool&stand)
  if(!std::isfinite(column)||double(column)<-2147483648.||double(column)>=2147483648.)return false;
  stand=int(column)<=9;return true;
 }
+
+bool InitializeNativeSourceSnowBoss22841(Zombie*z,int maximumHealth)
+{
+ bool oldBoss=false;
+ if(!TryGetNativeSourceSnowBoss22841(z,oldBoss)||!z->mApp||z->mApp->NetIsClient()||z->mNetGhost||z->mDead||
+    (maximumHealth!=60000&&maximumHealth!=90000))return false;
+ auto*d=GetNativeSourceZombieData(z);const auto uid=z->mBoard->mZombies.DataArrayGetID(z);
+ if(!uid||!d||d->instanceToken!=uid||z->mBoard->mZombies.DataArrayTryToGet(uid)!=z)return false;
+ // Source writes these fields directly; no TakeDamage/health-change event.
+ d->health=float(maximumHealth);z->mBodyHealth=maximumHealth;z->mBodyMaxHealth=maximumHealth;
+ d->sourceSnowBoss22841=true;d->sourceBaseAttackDamage41=100;return true;
+}

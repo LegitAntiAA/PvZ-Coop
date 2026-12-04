@@ -77,7 +77,7 @@ bool Winter176Contact41(Projectile*p)
   const auto*s=GetNativeSourceZombieData(z);if(z->mDead||!s||s->collisionLayer41!=MiasmaSourceLayer41::Zombie||!GeneratedKernel41Target(s->kind,GetNativeFusionZombieStatus(z),z->mRow-p->mRow,z->mMindControlled,GetNativeFusionZombieHealth(z)>0))continue;
   std::array<MiasmaPoint41,8> points{};uint8_t count=0;bool active=false;
   if(!c->zombieVisuals->MiasmaRootCollider41(z,points,count,active,true))return true;
-  if(active&&GeneratedKernel41Touches(rect,{points.data(),count}))targets.push_back({w.b->mZombies.DataArrayGetID(z),s->instanceToken,z->mNetId});
+  if(active&&GeneratedKernel41Touches(rect,std::span<const MiasmaPoint41>(points.data(),count)))targets.push_back({w.b->mZombies.DataArrayGetID(z),s->instanceToken,z->mNetId});
  }
  for(auto ref:targets){auto*live=w.P();if(!live)return true;if((z=w.Z(ref)))live->DoImpact(z);}
  if((p=w.P())&&FusionSource41LobberGroundHit(p->mPosZ,p->mVelZ,GetNativeFusionPixelsY(w.b)))p->DoImpact(nullptr);return true;

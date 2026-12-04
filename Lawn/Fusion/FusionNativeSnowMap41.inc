@@ -42,9 +42,27 @@ bool SnowFreeze41(Board*b)
  return true;
 }
 int SnowBirdCount41(uint16_t level){return level==10?0:level<=12?2:level<=15?3:4;}
+bool SnowBossStart41(Board*b)
+{
+ auto*c=GetNativeContext(b);FusionCampaign41Settings settings;
+ if(!c||!FusionCampaign41InitialSettings(c->sourceCampaign41Key,settings))return false;
+ if(!FusionCampaign41HasTag(settings,FusionCampaign41Field::snowBoss))return true;
+ const int maximumHealth=c->adventure.sourceMode41==8?60000:90000;
+ SnowWorld41 world(b);NativeSourceZombieSpawnRequest request;request.kind=228;request.row=2;
+ // CreateZombie.SetZombie resolves its9.9 sentinel to last Mouse columnX+2.6.
+ // SetZombiePosition459280 aligns the actual child named Shadow. The native
+ // positioned factory consumes that same shadow anchor in BOARD PIXELS.
+ const float lastColumnX=float(b->GetColumnCount()-1)*1.35f-4.8f;
+ const float sourceX=lastColumnX+2.6f;float sourceY=0,pixelX=0,pixelY=0;
+ if(!NativeSourceRowLandY313(b,sourceX,request.row,sourceY)||
+    !NativeSourcePointToBoard313(b,request.row,float(b->GridToPixelY(0,request.row)+50),sourceX,sourceY,pixelX,pixelY))return false;
+ request.positioned=true;request.shadowX=pixelX;request.withEffect=false;
+ auto*z=SpawnNativeSourceZombie(b,request);if(!world.Same())return true;
+ return z&&InitializeNativeSourceSnowBoss22841(z,maximumHealth);
+}
 bool SnowRegisteredStart41(Board*b)
 {
- auto*c=GetNativeContext(b);if(c->adventure.sourceMode41!=8)return true;
+ auto*c=GetNativeContext(b);if(c->adventure.sourceMode41!=8||c->adventure.run.level<10||c->adventure.run.level>18)return true;
  const auto level=c->adventure.run.level;SnowWorld41 world(b);
  if(level==14){static constexpr int preplants[][3]={{3,2,1467},{4,2,1469}};for(const auto&cell:preplants){
    if(!TryCreateNativeSourceFreeSet41(b,cell[0],cell[1],uint16_t(cell[2])))return false;if(!world.Same())return true;
@@ -80,7 +98,11 @@ bool StepNativeSourceSnowMap41(Board*b)
 {
  if(!SnowHost41(b)||b->mPaused||b->mApp->mGameScene!=SCENE_PLAYING)return true;
  SnowWorld41 world(b);auto*c=GetNativeContext(b);
- if(!c->sourceSnowMap41.started){c->sourceSnowMap41.started=true;if(!SnowRegisteredStart41(b))return false;if(!world.Same())return true;}
+ if(!c->sourceSnowMap41.started){
+  c->sourceSnowMap41.started=true;
+  if(!SnowBossStart41(b))return false;if(!world.Same())return true;
+  if(!SnowRegisteredStart41(b))return false;if(!world.Same())return true;
+ }
  auto&s=GetNativeContext(b)->sourceSnowMap41;s.elapsed+=.01f;
  if(s.bigSnow){s.timer-=.01f;if(s.timer<0){s.timer=1;s.emission-=5;
   if(s.emission<30){s.emission=30;s.bigSnow=false;s.blizzard=false;}}}
@@ -88,7 +110,7 @@ bool StepNativeSourceSnowMap41(Board*b)
   if(s.rampRemaining>0){s.emission=s.nextEmission;s.nextEmission+=.5f;s.rampRemaining-=.02f;s.rampTick=.02f;}
   else{s.ramping=false;s.bigSnow=true;freeze=true;}}}
  if(freeze&&!SnowFreeze41(b))return false;if(!world.Same())return true;
- c=GetNativeContext(b);if(c->adventure.sourceMode41!=8)return true;
+ c=GetNativeContext(b);if(c->adventure.sourceMode41!=8||c->adventure.run.level<10||c->adventure.run.level>18)return true;
  for(int row=0;row<GetNativeFusionRowCount(b);++row){
   c=GetNativeContext(b);auto&task=c->sourceSnowMap41.legions[size_t(row)];
   if(!task.started){if(c->sourceSnowMap41.elapsed<5.f+30.f*row)continue;task.started=true;}

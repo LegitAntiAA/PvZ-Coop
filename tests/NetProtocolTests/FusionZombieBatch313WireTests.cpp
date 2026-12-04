@@ -103,7 +103,7 @@ int RunFusionZombieBatch313WireTests(int& checks)
         C313(f.sourceGraphs313.size()==1&&f.sourceGraphs313[0].data.layerCount==3);
         FusionBoss361View view;view.kind=kind; // Same source defaults as native Initialize.
         C313(FusionBoss361ViewValid(view));
-        FusionBoss361Plan plan;uint64_t main=0,driver=0;
+        FusionBoss361Plan plan;FusionSourceGraph313TriggerMask main=0,driver=0;
         C313(PlanFusionBoss361Skill(view,float(profile->maxHealth)/4,profile->maxHealth,plan));
         C313(ResolveFusionBoss361Plan(plan,3,2,0,view,main,driver));
         C313(view.phase==FusionBoss361Phase::Rv&&view.targetRow==3&&view.targetColumn==2);

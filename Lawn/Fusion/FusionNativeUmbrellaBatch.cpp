@@ -1,3 +1,5 @@
+#include "FusionNativeProjectileMetadata.h"
+#include "../Net/NetPresentation.h"
 #include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionSourceCabbageFume1369_41.h"

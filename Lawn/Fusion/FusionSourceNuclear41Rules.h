@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionMiasmaRootShapes41.h"
 #include "FusionShulk268Rules.h"
 #include "FusionGeneratedKernel41Rules.h"
 #include <algorithm>
@@ -37,6 +38,6 @@ inline bool SourceNuclear41Touches(float x,float y,float angle,float px,float py
  for(size_t i=0;i<points.size();++i){const float dx=(points[i].x-x)/px,dy=-(points[i].y-y)/py;local[i]={c*dx+s*dy,-s*dx+c*dy};}
  // Bullet_nuclear root BoxCollider2D.size=(4,4), root scale=.124992006.
  constexpr double half=2.*.124992006;
- return FusionShulkBoxPolygon41(-half,-half,half,half,{local.data(),points.size()},touch);
+ return FusionShulkBoxPolygon41(-half,-half,half,half,std::span<const MiasmaPoint41>(local.data(),points.size()),touch);
 }
 }

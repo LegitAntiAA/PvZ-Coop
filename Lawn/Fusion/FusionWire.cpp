@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "FusionWire.h"
 #include "../Net/NetCommon.h"
 #include <cmath>

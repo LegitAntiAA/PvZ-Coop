@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionPlantAttack41Timeline.h"
 #include "FusionSourcePlantGraph41.h"
 namespace LawnFusion {
 inline const SourcePlantGraph41Profile& SourceLittleSquash41Profile()

@@ -18,7 +18,7 @@ bool JalaPuffUpdateShield41(Plant*p)
 }
 bool JalaPuffAttribute41(const NativePlant41Key& key)
 {
- auto*p=ResolveNativeAttributePlant41(key);const auto*d=GetNativePlantData(p);if(!p||!d)return false;World world(key.board);
+ auto*p=ResolveNativeAttributePlant41(key);auto*d=GetNativePlantData(p);if(!p||!d)return false;World world(key.board);
  const auto shield=d->sourceJalaPuffShield41;const int raw=d->sourceAttack41.damage/6,heal=raw/10;std::vector<Ref> hits;
  Zombie*z=nullptr;while(key.board->IterateZombies(z)){
   const auto*source=GetNativeSourceZombieData(z);

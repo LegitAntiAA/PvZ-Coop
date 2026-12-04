@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionShooterParent41Rules.h"
 #include "FusionPlantAttack41Rules.h"
 #include "FusionPlantAttack41Timeline.h"
 #include "FusionAttributeClock41Rules.h"

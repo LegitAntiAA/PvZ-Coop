@@ -1,3 +1,4 @@
+#include "FusionNativeShooter267.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeWorldActors269.h"
 #include "FusionNativeSourceProjectileMotion41.h"

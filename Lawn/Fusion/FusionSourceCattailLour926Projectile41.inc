@@ -12,7 +12,7 @@ Projectile* CreateNativeSourceCattailLour926Bullet41(Plant*p,float x,float y,uin
 namespace {
 bool Lour926Polygons41(std::span<const MiasmaPoint41>a,std::span<const MiasmaPoint41>b){const auto sep=[](auto x,auto y){for(size_t i=0;i<x.size();++i){const auto p=x[i],q=x[(i+1)%x.size()];const double nx=q.y-p.y,ny=p.x-q.x;double lo=nx*x[0].x+ny*x[0].y,hi=lo,l=nx*y[0].x+ny*y[0].y,h=l;for(auto v:x){const double k=nx*v.x+ny*v.y;lo=(std::min)(lo,k);hi=(std::max)(hi,k);}for(auto v:y){const double k=nx*v.x+ny*v.y;l=(std::min)(l,k);h=(std::max)(h,k);}if(hi<l||h<lo)return true;}return false;};return !a.empty()&&!b.empty()&&!sep(a,b)&&!sep(b,a);}
 bool Lour926Touches41(Projectile*p,Zombie*z){FusionAnimationBoxCollider303 collider;if(!GetNativeSourceProjectileBox41(p,collider)||!collider.enabled||!collider.nodeActive)return false;
- std::array<MiasmaPoint41,4>box;const double py=GetNativeFusionPixelsY(p->mBoard);for(unsigned i=0;i<4;++i)box[i]={p->mPosX+20+collider.corners[i][0]*kFusionBasePixelsX,p->mPosY+20-collider.corners[i][1]*py};
+ std::array<MiasmaPoint41,4>box;const double py=GetNativeFusionPixelsY(p->mBoard);for(unsigned i=0;i<4;++i)box[i]={float(p->mPosX+20+collider.corners[i][0]*kFusionBasePixelsX),float(p->mPosY+20-collider.corners[i][1]*py)};
  std::array<MiasmaPoint41,8>victim;uint8_t n=0;bool enabled=false,touch=false;return QueryNativeSourceRawRootCollider41(z,victim,n,enabled)&&enabled&&Lour926Polygons41(box,{victim.data(),n});
 }
 bool Lour926Hit41(Projectile*p,Zombie*z){if(!CanApplyNativeSourceProjectileDamage41(p,z,0,GetNativeProjectileData(p)->damage,GetNativeProjectileData(p)->sourceFromType41,false))return true;
@@ -25,7 +25,7 @@ bool Lour926Hit41(Projectile*p,Zombie*z){if(!CanApplyNativeSourceProjectileDamag
 bool ApplyNativeSourceLourCactus91Hit41(Projectile*p,Zombie*z){if(!NativeSourceCattailLour926Projectile41(p))return false;if(!z){if(p&&!p->mDead)p->Die();return true;}return Lour926Hit41(p,z);}
 void TickNativeSourceLourCactus91Class41(Projectile*p){if(NativeSourceCattailLour926Projectile41(p)&&!p->mDead)GetNativeProjectileData(p)->sourceLourTimer926_41+=.01f;}
 bool UpdateNativeSourceCattailLour926Projectile41(Projectile*p){
- if(!NativeSourceCattailLour926Projectile41(p))return false;if(p->mDead||p->mNetGhost||!Host(p)||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return true;
+ if(!NativeSourceCattailLour926Projectile41(p))return false;if(p->mDead||p->mNetGhost||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||!IsNativeFusionBoard(p->mBoard)||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return true;
  auto*d=GetNativeProjectileData(p);if(Outside(p)||p->mProjectileAge>2000){p->Die();return true;}const float py=float(GetNativeFusionPixelsY(p->mBoard));
  if(d->sourceMovingWay41==3){auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID);if(!SourceTrackSearch41(z)){z=SourceTrackNearest41(p);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}if(z){float x=0,y=0,cx=0,cy=0;if(SourceTrackRoot41(z,x,y,cx,cy))p->mRotation=float(std::atan2(-(cy-p->mPosY-20)/py,(cx-p->mPosX-20)/kFusionBasePixelsX));}p->mVelX=std::cos(p->mRotation)*d->sourceTrackSpeed41*float(kFusionBasePixelsX*.01);p->mVelY=-std::sin(p->mRotation)*d->sourceTrackSpeed41*py*.01f;}
  else if(d->sourceMovingWay41==0){p->mVelX=d->sourceNormalSpeed41*float(kFusionBasePixelsX*.01);p->mVelY=0;}

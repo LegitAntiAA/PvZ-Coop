@@ -9,13 +9,13 @@ struct Key {Board*b;LawnApp*app;uint64_t serial;uint32_t epoch,uid,token;uint16_
 bool Land(Board*b,float x,int row,float&y){float sy=0;const float sx=(x-b->GetCellCenterX(0,0))/float(kFusionBasePixelsX)-4.8f;if(!NativeSourceRowLandY313(b,sx,row,sy))return false;y=float(b->GridToPixelY(0,0)+50)+(2.3f-sy)*float(GetNativeFusionPixelsY(b));return true;}
 bool Start(const Key&key){
  auto*p=key.P();if(!p)return true;auto*s=EditNativeWorldRemainder269AuxState(p);std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(key.b,order))return false;
- std::vector<NativePoisonRecipient41>all,near;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(key.b));
+ std::vector<NativePoisonRecipient41>all,nearby;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(key.b));
  for(auto uid:order){auto*z=key.b->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!z||!d||z->mMindControlled||d->beforeDying||GetNativeFusionZombieStatus(z)==1)continue;
   float x=0,y=0;bool enabled=false;if(!QueryNativeSourceZombieColCenter41(z,x,y,enabled))return false;if(!enabled)continue;
-  NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;all.push_back(ref);const float dx=(x-s->targetX)/px,dy=(y-s->targetY)/py;if(std::sqrt(dx*dx+dy*dy)<1.5f)near.push_back(ref);
+  NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref))return false;all.push_back(ref);const float dx=(x-s->targetX)/px,dy=(y-s->targetY)/py;if(std::sqrt(dx*dx+dy*dy)<1.5f)nearby.push_back(ref);
  }
  if(all.empty()){s->targetX=p->mPosX+20;if(!Land(key.b,s->targetX,p->mRow,s->targetY))return false;}
- else {const int draw=RandRangeInt(0,2);const auto&list=(draw!=0||s->subMelon41.doom)&&!near.empty()?near:all;auto*z=ResolveNativePoisonRecipient41(list[RandRangeInt(0,int(list.size())-1)]);float x=0,y=0;if(!z||!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;s->targetX=x;s->targetY=y;p->mRow=z->mRow;}
+ else {const int draw=RandRangeInt(0,2);const auto&list=(draw!=0||s->subMelon41.doom)&&!nearby.empty()?nearby:all;auto*z=ResolveNativePoisonRecipient41(list[RandRangeInt(0,int(list.size())-1)]);float x=0,y=0;if(!z||!GetNativeSourceZombie269NodePoint(z,"Shadow",x,y))return false;s->targetX=x;s->targetY=y;p->mRow=z->mRow;}
  s->ready=true;return true; // Actual TravelUltimate14 damage*4 is absent in this ordinary world.
 }
 bool Die(const Key&key){

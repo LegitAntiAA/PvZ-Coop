@@ -114,7 +114,7 @@ bool InRange(float value, float low, float high)
 bool ValidOwner(uint8_t owner) { return owner < 4 || owner == 0xff; }
 bool CanAllocate(const FusionSimulationState& state)
 {
-    return state.nextId != 0 && state.nextId < std::numeric_limits<uint32_t>::max();
+    return state.nextId != 0 && state.nextId < (std::numeric_limits<uint32_t>::max)();
 }
 bool EventCrossed(float oldTime, float newTime, float event, float duration)
 {
@@ -268,7 +268,7 @@ bool FusionSimulation::RemovePlant(uint32_t id)
 
 bool FusionSimulation::Step(float delta)
 {
-    if (!InRange(delta, 0.000001f, 0.1f) || mState.tick == std::numeric_limits<uint32_t>::max()) return false;
+    if (!InRange(delta, 0.000001f, 0.1f) || mState.tick == (std::numeric_limits<uint32_t>::max)()) return false;
     // At a bounded storage/ID frontier, roll back rather than consume a shot or
     // sun that could not be represented in the authoritative snapshot.
     FusionSimulationState before = mState;
@@ -376,7 +376,7 @@ bool FusionSimulation::Step(float delta)
         const float oldX = projectile.x;
         const bool backward = projectile.movingWay == 9;
         const float nextX = oldX + (backward ? -6.0f : 6.0f) * delta;
-        const float leftX = std::min(oldX, nextX), rightX = std::max(oldX, nextX);
+        const float leftX = (std::min)(oldX, nextX), rightX = (std::max)(oldX, nextX);
         const float halfX = projectile.type == 8 ? 0.2f : 0.240849f * 1.7f * 0.5f;
         const float halfY = projectile.type == 8 ? 0.2f : 0.23931149f * 1.7f * 0.5f;
         FusionZombieState* target = nullptr;
@@ -388,8 +388,8 @@ bool FusionSimulation::Step(float delta)
                 if (!target || (backward ? zombie.x > target->x : zombie.x < target->x)) target = &zombie;
         if (target)
         {
-            projectile.x = backward ? std::min(oldX, target->x + kZombieCenterX + kZombieHalfX + halfX) :
-                std::max(oldX, target->x + kZombieCenterX - kZombieHalfX - halfX);
+            projectile.x = backward ? (std::min)(oldX, target->x + kZombieCenterX + kZombieHalfX + halfX) :
+                (std::max)(oldX, target->x + kZombieCenterX - kZombieHalfX - halfX);
             target->health -= projectile.damage;
             if (target->health < 180.0f) target->lostArm = true;
             if (target->health < 90.0f)
@@ -423,14 +423,14 @@ bool FusionSimulation::Step(float delta)
             float ticks = delta * 100.0f;
             while (ticks > 0.0f)
             {
-                const float fraction = std::min(1.0f, ticks);
+                const float fraction = (std::min)(1.0f, ticks);
                 const LawnCoinMotion::CollectionStep motion = LawnCoinMotion::AdvanceCollection(nativeX, nativeY,
                     kFusionSunCollectionTargetX * kFusionNativePixelsPerWorldUnit,
                     kFusionSunCollectionTargetY * kFusionNativePixelsPerWorldUnit);
                 if (fraction == 1.0f) { nativeX = motion.x; nativeY = motion.y; }
                 else { nativeX += (motion.x-nativeX)*fraction; nativeY += (motion.y-nativeY)*fraction; }
                 sun.scale = LawnCoinMotion::CollectionScale(motion.distance, sun.amount == 5 ? 0.5f : 1.0f);
-                if (motion.distance < 8.0f && sun.amount <= std::numeric_limits<int>::max() - mState.sun)
+                if (motion.distance < 8.0f && sun.amount <= (std::numeric_limits<int>::max)() - mState.sun)
                 { mState.sun += sun.amount; sun.amount = 0; break; }
                 ticks -= fraction;
             }

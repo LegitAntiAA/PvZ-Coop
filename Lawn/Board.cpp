@@ -1,4 +1,5 @@
 #include "Fusion/FusionNativeLaserUmbrella937_41.h"
+#include "Fusion/FusionNativeBatchActions.h"
 #include "Fusion/FusionNativePainting210_41.h"
 #include "Fusion/FusionNativeVector219_41.h"
 #include "Fusion/FusionNativePuffPlace41.h"

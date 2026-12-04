@@ -11,9 +11,9 @@ bool MelonScaredy1500Bindings41(Plant*p)
  for(uint16_t sound:{3,4,104,105})if(!LawnNet::NetSourceSound284Ready(p->mApp,sound))return false;
  return true;
 }
-bool MelonScaredy1500Near41(Plant*p,bool&near)
+bool MelonScaredy1500Near41(Plant*p,bool&nearby)
 {
- near=false;auto*pumpkin=p->mBoard->GetPumpkinAt(p->mPlantCol,p->mRow);
+ nearby=false;auto*pumpkin=p->mBoard->GetPumpkinAt(p->mPlantCol,p->mRow);
  if(const auto*d=GetNativePlantData(pumpkin);d&&d->kind==1200)return true;
  float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;Zombie*z=nullptr;
  const float py=float(GetNativeFusionPixelsY(p->mBoard));
@@ -23,7 +23,7 @@ bool MelonScaredy1500Near41(Plant*p,bool&near)
   std::array<MiasmaPoint41,8>points{};uint8_t count=0;bool enabled=false;
   if(!QueryNativeSourceRawRootCollider41(z,points,count,enabled))return false;if(!enabled||count<3)continue;
   std::array<SourceAttackPoint41,8> polygon{};for(uint8_t i=0;i<count;++i)polygon[i]={(points[i].x-x)/kFusionBasePixelsX,-(points[i].y-y)/py};
-  bool hit=false;if(!TrySource1425NearBox41(0,0,polygon.data(),count,hit))return false;if(hit){near=true;return true;}
+  bool hit=false;if(!TrySource1425NearBox41(0,0,polygon.data(),count,hit))return false;if(hit){nearby=true;return true;}
  }return true;
 }
 Zombie* MelonScaredy1500ChargedTarget41(Plant*p)
@@ -49,13 +49,13 @@ bool MelonScaredy1500SelfSpeed41(Plant*p,float value)
 }
 bool MelonScaredy1500Fixed41(Plant*p)
 {
- if(!MelonScaredy1500Active41(p))return true;auto*d=GetNativePlantData(p);auto&s=d->sourceMelonScaredy1500_41;bool near=false;
- if(!MelonScaredy1500Near41(p,near))return false;
- if(!near){if(s.scared)s.chargedShotPending=true;}
+ if(!MelonScaredy1500Active41(p))return true;auto*d=GetNativePlantData(p);auto&s=d->sourceMelonScaredy1500_41;bool nearby=false;
+ if(!MelonScaredy1500Near41(p,nearby))return false;
+ if(!nearby){if(s.scared)s.chargedShotPending=true;}
  else if(!s.scared){if(!s.chargedShotPending)s.chargeTime=0;s.chargedShotPending=false;
   if(!MelonScaredy1500SelfSpeed41(p,0))return false;d->sourceAttack41.countdown=d->sourceAttack41.interval;
   d->sourceAttack41.timeline.shootQueued=d->sourceAttack41.timeline.shoot2Queued=false;}
- s.scared=near;s.chargeReady=s.chargedShotPending&&MelonScaredy1500ChargedTarget41(p)!=nullptr;
+ s.scared=nearby;s.chargeReady=s.chargedShotPending&&MelonScaredy1500ChargedTarget41(p)!=nullptr;
  if(s.scared)s.chargeTime=(std::min)(s.chargeTime+.02f,10.f);return true;
 }
 const char* MelonScaredy1500Current41(const NativePlantData&d)

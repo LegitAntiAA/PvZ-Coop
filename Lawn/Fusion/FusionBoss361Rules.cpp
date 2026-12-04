@@ -78,10 +78,10 @@ bool PlanFusionBoss361Skill(const FusionBoss361View& s,float hp,int maximum,Fusi
  else{p.decision=FusionBoss361Decision::Rv;p.randomRowUpper=4;p.randomColumnUpper=3;}
  out=p;return true;
 }
-bool ResolveFusionBoss361Plan(const FusionBoss361Plan& p,int row,int col,int ball,FusionBoss361View& out,uint64_t& main,uint64_t& driver)
+bool ResolveFusionBoss361Plan(const FusionBoss361Plan& p,int row,int col,int ball,FusionBoss361View& out,FusionSourceGraph313TriggerMask& main,FusionSourceGraph313TriggerMask& driver)
 {
  if((p.randomRowUpper&&(row<0||row>=p.randomRowUpper))||(p.randomColumnUpper&&(col<0||col>=p.randomColumnUpper))||(p.randomBallType&&(ball<0||ball>1)))return false;
- auto s=p.next;uint64_t m=0,d=0;using P=FusionSourceGraph313Param;
+ auto s=p.next;FusionSourceGraph313TriggerMask m=0,d=0;using P=FusionSourceGraph313Param;
  if(p.randomRowUpper)s.targetRow=uint8_t(row);if(p.randomColumnUpper)s.targetColumn=uint8_t(col);if(p.randomBallType)s.ballType=uint8_t(ball);
  const auto trigger=[&](P parameter){m|=FusionSourceGraph313Trigger(parameter);};
  switch(p.decision)

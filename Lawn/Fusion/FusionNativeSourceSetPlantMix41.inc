@@ -57,7 +57,7 @@ int SourceSetMixSunCount41(uint16_t old,uint16_t result)
 }
 bool SourceSetMixSkipsEvent41(uint16_t result)
 {constexpr uint16_t skip[]={928,1002,1040,1198,1308,1317,1325,1327,1332,1336,1364,1367};return std::find(std::begin(skip),std::end(skip),result)!=std::end(skip);}
-bool SourceSetMixNight41(const Board*b){const auto*c=GetNativeContext(b);const auto*source=c&&c->sourceCampaign41Enabled?FindFusionCampaign41(c->sourceCampaign41Key):nullptr;return b->StageIsNight()||(source&&source->scene==40);}
+bool SourceSetMixNight41(Board*b){const auto*c=GetNativeContext(b);const auto*source=c&&c->sourceCampaign41Enabled?FindFusionCampaign41(c->sourceCampaign41Key):nullptr;return b->StageIsNight()||(source&&source->scene==40);}
 bool SourceSetMixPostSupported41(uint16_t){return true;} // All formerly held953/955/966 ordinary closures are now genuine.
 
 SourceSetResult41 SourceSetPlanMix41(Board*b,int col,int row,uint16_t used,SourceSetMixPlan41&out)
@@ -156,7 +156,7 @@ SourceSetResult41 SourceSetCommitMix41(Board*b,int col,int row,uint16_t used,Pla
   SourceSetCell41 current;if(!SourceSetCellRead41(b,col,row,current))return SourceSetResult41::Unavailable;
   const auto fail=SourceSetMixFail41(b,current,one.result);if(fail==SourceSetResult41::Unavailable)return fail;if(fail==SourceSetResult41::Rejected)continue;
   if(one.copiedDamage&&!SourceSetMixKindCount41(current,used==42?43:42))continue;
-  if(one.result==955){const int roll=BoardRandomInteger(b,0,100);if(roll<2&&SourceSetMixNight41(b))one.result=302;} // CheckMix44F2C0 ISIL760..777.
+  if(one.result==955){const int roll=RandRangeInt(0,99);if(roll<2&&SourceSetMixNight41(b))one.result=302;} // CheckMix44F2C0 ISIL760..777.
   std::vector<NativePlant41Key>materials=one.materials;
   if(used==1120||used==1247){const auto material=SourceSetMixMaterials41(b,current,one.parent.kind,one.result,materials);if(material!=SourceSetResult41::Ready)return material;}
   const auto*oldData=GetNativePlantData(parent);uint32_t tags=0;if(!oldData||!TryGetNativeSourcePlantTags41(parent,tags))return SourceSetResult41::Unavailable;

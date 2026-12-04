@@ -1,6 +1,7 @@
 #pragma once
+#include "FusionShooterParent41Rules.h"
 #include "FusionSourcePlantGraph41.h"
-#include "FusionWorld269Rules.h"
+#include "FusionWorldActors269Rules.h"
 #include <array>
 #include <map>
 #include <memory>

@@ -1,3 +1,7 @@
+#include "FusionNativeProjection313.h"
+#include "FusionNativeUltimateSnow22841.h"
+#include "FusionNativeBatchActions.h"
+#include "FusionNativeVisual.h"
 #include "FusionNativeSolarLunar41.h"
 #include "FusionAdventureLesson346Rules.h"
 #include "../ModText.h"
@@ -72,18 +76,6 @@ bool Playing(const Board* b)
 {return Current(b)&&b->mApp->mGameScene==SCENE_PLAYING&&!b->mPaused&&!b->mApp->GetDialogCount();}
 bool RandomOwner(const Board* b)
 {return Current(b)&&!b->mApp->NetIsClient();}
-int BoardRandomInteger(void* owner,int minimum,int maximum)
-{
-    auto* b=static_cast<Board*>(owner);
-    if(!RandomOwner(b)||maximum<=minimum)return maximum;
-    return RandRangeInt(minimum,maximum-1);
-}
-float BoardRandomReal(void* owner,float minimum,float maximum)
-{
-    auto* b=static_cast<Board*>(owner);
-    if(!RandomOwner(b))return (std::numeric_limits<float>::quiet_NaN)();
-    return RandRangeFloat(minimum,maximum);
-}
 FusionAdventureScheduler273Random BoardRandom(Board* b)
 {return {b,BoardRandomInteger,BoardRandomReal};}
 void Failed(Board* b,const char* reason)
@@ -120,6 +112,18 @@ void Banners(Board* b,const FusionAdventureScheduler273Events& events)
         if(b->mAdvice)b->mAdvice->mDuration=400;
     }
 }
+}
+int BoardRandomInteger(void* owner,int minimum,int maximum)
+{
+    auto* b=static_cast<Board*>(owner);
+    if(!RandomOwner(b)||maximum<=minimum)return maximum;
+    return RandRangeInt(minimum,maximum-1);
+}
+float BoardRandomReal(void* owner,float minimum,float maximum)
+{
+    auto* b=static_cast<Board*>(owner);
+    if(!RandomOwner(b))return (std::numeric_limits<float>::quiet_NaN)();
+    return RandRangeFloat(minimum,maximum);
 }
 bool IsNativeSourceAdventure273(const Board* board)
 {const auto* c=GetNativeContext(board);return Current(board)&&c&&c->adventure.enabled;}

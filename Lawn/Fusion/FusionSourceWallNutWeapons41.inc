@@ -34,7 +34,7 @@ bool NutWeaponCactusFixed41(Plant*p)
  std::vector<NativePoisonRecipient41> touches;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
   if(!z||!d||!SourceCactusNut1256Balloon41(d->kind)||z->mMindControlled||z->mRow!=p->mRow||GetNativeFusionZombieStatus(z)!=10||NativeSourceDeathIgnoresGarlic313(z))continue;
-  bool near=false;if(NutWeaponActive41(p)){if(!NutWeaponCircle41(p,z,near))return false;rise|=near;}
+  bool nearby=false;if(NutWeaponActive41(p)){if(!NutWeaponCircle41(p,z,nearby))return false;rise|=nearby;}
   if(WallNut41Touches(p,z)){NativePoisonRecipient41 key;if(CaptureNativePoisonRecipient41(z,key))touches.push_back(key);}
  }
  GetNativePlantData(p)->sourceAttack41.timeline.shootQueued=rise;

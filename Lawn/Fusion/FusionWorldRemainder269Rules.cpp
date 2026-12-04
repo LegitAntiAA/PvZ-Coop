@@ -22,7 +22,7 @@ bool TryGetFusionWorldRemainder269StarDamage(int base,int light,int magnets,bool
 {
     if(base<0||light<0||magnets<0)return false;
     double d=(double(base)*(ultimate?2:1)+double(light)*20)*(1+double(magnets)*.05);
-    if(!ultimate&&d>300)d=300;if(!std::isfinite(d)||d>std::numeric_limits<int>::max())return false;damage=int(d);return true;
+    if(!ultimate&&d>300)d=300;if(!std::isfinite(d)||d>(std::numeric_limits<int>::max)())return false;damage=int(d);return true;
 }
 bool FusionWorldRemainder269PlantStateValid(uint16_t kind,uint32_t shots,uint16_t rage,uint16_t bag,uint8_t mode,uint8_t stage)
 {return (kind==909||kind==926||kind==918)&&!shots&&!rage&&!bag&&!mode&&!stage;}

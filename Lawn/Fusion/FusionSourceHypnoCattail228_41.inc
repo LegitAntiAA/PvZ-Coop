@@ -1,7 +1,7 @@
 namespace HypnoCattail228Native41 {
 bool Owned(const Projectile*p){const auto*d=GetNativeProjectileData(p);return d&&NativeSourceHypnoCattail228Tuple41(*d);}
 bool HitTarget(const Projectile*p,Zombie*z)
-{const auto*d=GetNativeSourceZombieData(z);return z&&!z->mDead&&d&&!z->mMindControlled&&d->health>0&&p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z&&(ShooterGroup41Land(GetNativeFusionZombieStatus(z))||GetNativeFusionZombieStatus(z)==10);}
+{const auto*d=GetNativeSourceZombieData(z);return z&&!z->mDead&&d&&!z->mMindControlled&&d->health>0&&p->mBoard->ZombieTryToGet(p->mTargetZombieID)==z&&((GetNativeFusionZombieStatus(z)<=48&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z)))||GetNativeFusionZombieStatus(z)==10);}
 bool Touch(Projectile*p,Zombie*z)
 {
  FusionAnimationBoxCollider303 box;if(!GetNativeSourceProjectileBox41(p,box)||!box.enabled||!box.nodeActive)return false;

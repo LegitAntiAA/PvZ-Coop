@@ -1,3 +1,4 @@
+#include "FusionNativeSourceProjectileMotion41.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeSourceClock313.h"
@@ -473,7 +474,7 @@ bool GetNativeShooter267ProjectileRect(const Projectile* p,Sexy::Rect& rect)
     const int x=int(std::floor(r.x)),y=int(std::floor(r.y));rect=Sexy::Rect(x,y,int(std::ceil(r.x+r.width))-x,int(std::ceil(r.y+r.height))-y);return true;
 }
 bool NativeShooter267ProjectileCanHit(const Projectile* p,Zombie* z)
-{if(IsNativeSourceCoin932_41(p))return NativeSourceCoin932Target41(p,z);if(UltimateSteel41(p))return UltimateSteel41Target(p,z);if(SourceSuperFirePea41(p))return SourceSuperFirePea41Target(p,z);return IsNativeShooter267Projectile(p)&&Target(z)&&p->mBoard==z->mBoard&&
+{if(IsNativeSourceCoin932_41(p))return NativeSourceCoin932Target41(p,z);if(UltimateSteel41(p))return UltimateSteel41Target(p,z);if(SourceSuperFirePea41(p))return NativeSourceCurrentMovementCanHit41(p,z)&&GetNativeFusionZombieStatus(z)!=7;return IsNativeShooter267Projectile(p)&&Target(z)&&p->mBoard==z->mBoard&&
     (p->mRow==z->mRow||(GetNativeProjectileData(p)->kind==7&&GetNativeProjectileData(p)->specialType==2));}
 bool ApplyNativeShooter267ProjectileImpact(Projectile* p,Zombie* z)
 {

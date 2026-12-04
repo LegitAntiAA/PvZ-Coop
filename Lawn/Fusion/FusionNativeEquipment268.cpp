@@ -1,3 +1,5 @@
+#include "FusionNativeSourceClock313.h"
+#include "FusionNativeEffects269.h"
 #include <bit>
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeUltimateMagnet944_41.h"

@@ -1,3 +1,4 @@
+#include "../Net/NetPresentation.h"
 #include <bit>
 #include "FusionNativeAnimatorRoot41.h"
 #include "FusionAnimation.h"

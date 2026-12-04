@@ -1,3 +1,4 @@
+#include "FusionNativeShooterTiming.h"
 #include "FusionNativePainting210_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeDeathChomper956_41.h"

@@ -50,7 +50,7 @@ bool FusionTutorial::Step(float deltaSeconds, const FusionSimulationState& simul
     if (!std::isfinite(deltaSeconds) || deltaSeconds < 0.0f) return false;
     FusionTutorialState next = mState;
     FusionTutorialEvents effects;
-    next.messageRemaining = std::max(0.0f, next.messageRemaining - deltaSeconds);
+    next.messageRemaining = (std::max)(0.0f, next.messageRemaining - deltaSeconds);
     if (next.active)
     {
         next.timer -= deltaSeconds;

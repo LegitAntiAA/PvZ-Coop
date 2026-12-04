@@ -45,7 +45,7 @@ bool GatherKnock(Plant*p)
 }
 Zombie* BodyTarget(Plant*p)
 {
- std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;SourceIronVector41 own;if(!PlantPoint(p,"Shadow",own))return nullptr;Zombie*best=nullptr;float closest=std::numeric_limits<float>::max();bool same=false;
+ std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return nullptr;SourceIronVector41 own;if(!PlantPoint(p,"Shadow",own))return nullptr;Zombie*best=nullptr;float closest=(std::numeric_limits<float>::max)();bool same=false;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!NativeSourceIronStrikeTarget41(z)||!Land(z)||(!SourceSquash41HitStatus(GetNativeFusionZombieStatus(z),false)&&GetNativeFusionZombieStatus(z)!=7))continue;SourceIronVector41 pos;if(!ZombiePoint(z,pos))return nullptr;const auto delta=pos-own;const float distance=delta.x*delta.x+delta.y*delta.y;const bool row=z->mRow==p->mRow;if(!best||(row&&!same)||(row==same&&distance<closest)){best=z;same=row;closest=distance;}}
  return best;
 }
@@ -67,8 +67,8 @@ bool BodyAttack(Plant*p)
 bool BodyMove(Plant*p)
 {
  auto*d=GetNativePlantData(p);auto&s=d->sourceUmbrellaSquash1495_41;SourceIronVector41 start;if(!PlantPoint(p,"Shadow",start))return false;auto end=s.originalTarget+SourceIronVector41{0,1.75f,0};
- auto*z=p->mBoard->mZombies.DataArrayTryToGet(d->waterTargetToken);if(z&&!z->mDead&&z->mNetId==d->waterTargetId){SourceIronVector41 pos;if(!ZombiePoint(z,pos))return false;const float elapsed=std::max(.001f,float(uint32_t(p->mBoard->mMainCounter)-s.jumpTick)*.01f);end=pos+SourceIronVector41{(pos.x-s.originalTarget.x)/elapsed*.5f,1.75f,0};s.row=uint8_t(z->mRow);}
- const float length=SourceIronLength41(end-start);s.start=start;s.end=end;s.elapsed=0;s.duration=std::min(length/(8.f*(length>2?length*.5f:1.f)),.1f/std::max(.01f,d->sourceTowerNutSpeed41));s.moving=s.duration>0;RemoveNativeSourcePlantListOrder41(p);return true;
+ auto*z=p->mBoard->mZombies.DataArrayTryToGet(d->waterTargetToken);if(z&&!z->mDead&&z->mNetId==d->waterTargetId){SourceIronVector41 pos;if(!ZombiePoint(z,pos))return false;const float elapsed=(std::max)(.001f,float(uint32_t(p->mBoard->mMainCounter)-s.jumpTick)*.01f);end=pos+SourceIronVector41{(pos.x-s.originalTarget.x)/elapsed*.5f,1.75f,0};s.row=uint8_t(z->mRow);}
+ const float length=SourceIronLength41(end-start);s.start=start;s.end=end;s.elapsed=0;s.duration=(std::min)(length/(8.f*(length>2?length*.5f:1.f)),.1f/(std::max)(.01f,d->sourceTowerNutSpeed41));s.moving=s.duration>0;RemoveNativeSourcePlantListOrder41(p);return true;
 }
 bool Motion(Plant*p)
 {
@@ -82,14 +82,14 @@ void ResetFume(Plant*p,bool hide)
 bool UpdateLanding(Plant*p)
 {auto&s=GetNativePlantData(p)->sourceFumeSquash1498_41;auto*z=Resolve(p->mBoard,s.target);if(FumeTarget(p,z)){if(!ZombiePoint(z,s.landing))return false;s.row=uint8_t(z->mRow);}return true;}
 bool FumePositions(Plant*p,float t,bool falling)
-{auto&s=GetNativePlantData(p)->sourceFumeSquash1498_41;const float horizontal=Smooth(t),vertical=falling?t*t*t:1-std::pow(1-t,3.f);for(unsigned i=0;i<2;++i){auto aim=s.landing;aim.x+=i?.2f:-.2f;if(!falling)aim.y+=2.25f;auto v=s.start[i]+(aim-s.start[i])*horizontal;v.y=s.start[i].y+(aim.y-s.start[i].y)*vertical;if(!falling)v.y+=(1-t)*t*3*(1-t)*(std::max(s.start[i].y-aim.y,0.f)+.75f);s.position[i]=v;}return true;}
+{auto&s=GetNativePlantData(p)->sourceFumeSquash1498_41;const float horizontal=Smooth(t),vertical=falling?t*t*t:1-std::pow(1-t,3.f);for(unsigned i=0;i<2;++i){auto aim=s.landing;aim.x+=i?.2f:-.2f;if(!falling)aim.y+=2.25f;auto v=s.start[i]+(aim-s.start[i])*horizontal;v.y=s.start[i].y+(aim.y-s.start[i].y)*vertical;if(!falling)v.y+=(1-t)*t*3*(1-t)*((std::max)(s.start[i].y-aim.y,0.f)+.75f);s.position[i]=v;}return true;}
 bool BeginFumeJump(Plant*p)
 {
  auto*d=GetNativePlantData(p);if(d->sourceAttribute41.remaining!=0||d->sourceFumeSquash1498_41.phase)return true;ResetFume(p,false);auto&s=d->sourceFumeSquash1498_41;SourceIronVector41 own;if(!PlantPoint(p,"Shadow",own))return false;
- std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;Zombie*best=nullptr;float nearest=std::numeric_limits<float>::max();bool same=false;
+ std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(p->mBoard,order))return false;Zombie*best=nullptr;float nearest=(std::numeric_limits<float>::max)();bool same=false;
  for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);if(!FumeTarget(p,z))continue;SourceIronVector41 v;if(!ZombiePoint(z,v))return false;const float distance=SourceIronLength41(v-own);const bool row=z->mRow==p->mRow;if(!best||(row&&!same)||(row==same&&distance<nearest)){best=z;nearest=distance;same=row;}}
  if(!best){ResetFume(p,true);return true;}s.target=Ref(best);s.visible=true;if(!UpdateLanding(p))return false;
- for(unsigned i=0;i<2;++i){const char*root=i?"RightSquash":"LeftSquash";const char*body=i?"RightSquash/Squash_body":"LeftSquash/Squash_body";SourceIronVector41 v;if(!PlantPoint(p,root,v))return false;std::array<float,6>matrix;if(!GetNativeSourcePlantNodeTransform(p,body,matrix))return false;float bottom=-std::numeric_limits<float>::max();for(auto point:SourceFumeSquash1498BodyVertices41)bottom=std::max(bottom,matrix[1]*point[0]+matrix[3]*point[1]+matrix[5]);v.y=Read(p->mBoard,0,bottom).y;s.start[i]=s.position[i]=v;}
+ for(unsigned i=0;i<2;++i){const char*root=i?"RightSquash":"LeftSquash";const char*body=i?"RightSquash/Squash_body":"LeftSquash/Squash_body";SourceIronVector41 v;if(!PlantPoint(p,root,v))return false;std::array<float,6>matrix;if(!GetNativeSourcePlantNodeTransform(p,body,matrix))return false;float bottom=-(std::numeric_limits<float>::max)();for(auto point:SourceFumeSquash1498BodyVertices41)bottom=(std::max)(bottom,matrix[1]*point[0]+matrix[3]*point[1]+matrix[5]);v.y=Read(p->mBoard,0,bottom).y;s.start[i]=s.position[i]=v;}
  s.phase=1;s.elapsed=0;return true;
 }
 bool FumeCrash(Plant*p)
@@ -166,10 +166,10 @@ bool UpdateNativeSourceUmbrellaSquash1495Projectile41(Projectile*q)
 {
  using namespace SquashRemainderNative41;auto*aux=EditNativeWorldRemainder269AuxState(q);if(!aux||aux->family!=NativeWorldRemainder269Family::UmbrellaSquashProjectile1495_41)return false;if(q->mDead||q->mNetGhost||q->mApp->NetIsClient()||q->mBoard->mPaused)return true;auto*c=GetNativeContext(q->mBoard);if(!c)return true;const auto found=c->sourceUmbrellaSquash1495Batches41.find(aux->umbrellaSquash1495_41.motion.batch);if(found==c->sourceUmbrellaSquash1495Batches41.end()){q->Die();return true;}auto group=found->second;const auto uid=q->mBoard->mProjectiles.DataArrayGetID(q);const auto net=q->mNetId;if(!group->Same()||group->born[uid]==q->mBoard->mMainCounter)return true;
  auto&v=aux->umbrellaSquash1495_41;auto&s=v.motion;const auto retire=[&](){if(!group->Same())return;if(auto*p=Flight(group->owner.board,uid,net)){Release(*group,EditNativeWorldRemainder269AuxState(p)->umbrellaSquash1495_41.motion);group->born.erase(uid);p->Die();}};
- if(s.impact){s.impactElapsed=std::min(.18f,s.impactElapsed+.01f);ImpactPose(q,v);if(s.impactElapsed>=.18f)retire();return true;}
+ if(s.impact){s.impactElapsed=(std::min)(.18f,s.impactElapsed+.01f);ImpactPose(q,v);if(s.impactElapsed>=.18f)retire();return true;}
  s.elapsed+=.01f;auto*z=Resolve(group->owner.board,{s.targetId,s.targetToken});if(!NativeSourceIronStrikeTarget41(z)){
   Release(*group,s);s.targetId=0;s.targetToken=0;if(s.attempts++>2){retire();return true;}z=Choose(*group);if(!z){retire();return true;}s.targetId=z->mNetId;s.targetToken=group->owner.board->mZombies.DataArrayGetID(z);SourceIronVector41 center;if(!NativeSourceIronStrikeCenter41(z,center))return true;s.aim=center;s.aimVelocity={};
-  if(s.aimed){s.moveStart=Read(q->mBoard,q->mPosX+20,q->mPosY+20);s.moveVelocity=s.velocity;s.moveBegin=s.elapsed-.01f;}s.moveDuration=std::max(.7f,SourceIronLength41(s.moveStart-(s.aim+SourceIronVector41{0,3,0}))/12.f);if(!s.aimed)s.moveVelocity={(s.aim.x-s.start.x<0?-1.f:1.f)*2*RandRangeFloat(.65f,1),6/s.moveDuration,0};s.aimed=true;q->mRow=z->mRow;q->mRenderOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,z->mRow,0);
+  if(s.aimed){s.moveStart=Read(q->mBoard,q->mPosX+20,q->mPosY+20);s.moveVelocity=s.velocity;s.moveBegin=s.elapsed-.01f;}s.moveDuration=(std::max)(.7f,SourceIronLength41(s.moveStart-(s.aim+SourceIronVector41{0,3,0}))/12.f);if(!s.aimed)s.moveVelocity={(s.aim.x-s.start.x<0?-1.f:1.f)*2*RandRangeFloat(.65f,1),6/s.moveDuration,0};s.aimed=true;q->mRow=z->mRow;q->mRenderOrder=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,z->mRow,0);
  }
  SourceIronVector41 center;if(!NativeSourceIronStrikeCenter41(z,center))return true;s.aim=SourceIronSmoothAim41(s.aim,center,s.aimVelocity,.01f);const float t=s.elapsed-s.moveBegin;
  if(t<s.moveDuration){const auto point=SourceIronCurve41(s.moveStart,s.moveVelocity,s.aim+SourceIronVector41{0,3,0},{},t,s.moveDuration,s.velocity);Place(q,point);s.velocity=s.velocity+s.aimVelocity*Smooth(t/s.moveDuration);}

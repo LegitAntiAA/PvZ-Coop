@@ -1,4 +1,5 @@
 #pragma once
+#include "FusionCampaign41Registry.h"
 
 #include "FusionSeedBank.h"
 #include "FusionConveyor305Rules.h"

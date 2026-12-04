@@ -80,7 +80,7 @@ bool InitializeNativeSourceGiftUtility41(Plant*p){using namespace GiftUtilityNat
 bool UpdateNativeSourceGiftUtility41(Plant*p){using namespace GiftUtilityNative41;
  if(!IsNativeSourceGiftUtility41(p))return false;if(!Host(p)||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;if(NativePlantDisabled363(p)||p->mIsAsleep||p->mSquished)return true;
- if(key.kind!=233){(void)AdvanceNativeAttributeClock41(p,.01f,Attribute);p=ResolveNativeAttributePlant41(key);if(!p)return true;}
+ if(key.kind!=233){(void)AdvanceNativeAttributeClock41(p,.01f,GiftUtilityNative41::Attribute);p=ResolveNativeAttributePlant41(key);if(!p)return true;}
  auto*d=GetNativePlantData(p);d->idleSeconds+=.01f*d->animationSpeed;(void)AdvanceNativeSourcePlantGraph41(key,SourceGiftUtilityGraph41::Profile(key.kind),.01f,false,Event);return true;
 }
 bool GetNativeSourceGiftUtilityPose41(const Plant*p,SourceAttackTimelinePose41&out){

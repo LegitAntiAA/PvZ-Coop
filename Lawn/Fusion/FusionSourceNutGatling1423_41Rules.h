@@ -3,7 +3,7 @@
 class Plant;
 namespace LawnFusion {
 bool ReadNativeSourceNutGatling1423Parameters41(const Plant*,FusionSourceGraph313Parameters&);
-bool ConsumeNativeSourceNutGatling1423Parameters41(Plant*,uint64_t);
+bool ConsumeNativeSourceNutGatling1423Parameters41(Plant*,FusionSourceGraph313TriggerMask);
 inline const SourcePlantGraph41Profile& SourceNutGatling1423Profile41()
 {
  using P=FusionSourceGraph313Param;using E=FusionSourceGraph313Event;

@@ -29,14 +29,14 @@ bool InitializeNativeGoldBoss269(Zombie* z)
 }
 Plant* FindNativeGoldBoss269Target(Zombie* z)
 {
-    if(!z||!z->mBoard)return nullptr;Plant* p=nullptr;Plant* target=nullptr;float far=-1;
+    if(!z||!z->mBoard)return nullptr;Plant* p=nullptr;Plant* target=nullptr;float farthestDistance=-1;
     float axisX=0,axisY=0,zx=0,zy=0;
     if(!GetNativeGoldBoss269SourcePoint(z,"axis",axisX,axisY)||!GetNativeGoldBoss269SourcePoint(z,"shadow",zx,zy))return nullptr;
     while(z->mBoard->IteratePlants(p))
     {
         const auto* d=GetNativePlantData(p);if(p->mDead||!p->mIsOnBoard||p->mRow!=z->mRow||!d||d->kind==1095||!NativeGoldBoss269TargetPlantAllowed(p))continue;
         float x=0,y=0;if(!p->GetShadowCenter(x,y)||x>=axisX)continue;
-        const float distance=std::abs(x-zx);if(distance>far){far=distance;target=p;}
+        const float distance=std::abs(x-zx);if(distance>farthestDistance){farthestDistance=distance;target=p;}
     }
     return target;
 }

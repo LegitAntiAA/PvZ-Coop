@@ -29,7 +29,7 @@ bool BuildFusionWorldParticle269Friction(std::span<const FusionWorldParticle269K
     {
         const float t=float(i)/float(ticks-1);float current=0;
         if(!SampleFusionWorldParticle269Curve(keys,t,current)||current< -1e-6f||current>previous+1e-6f)return false;
-        current=std::max(0.f,current);const float coefficient=previous>0?1-current/previous:1;
+        current=(std::max)(0.f,current);const float coefficient=previous>0?1-current/previous:1;
         values.push_back({t,std::clamp(coefficient,0.f,1.f),std::clamp(coefficient,0.f,1.f)});previous=current;
     }
     output=std::move(values);return true;

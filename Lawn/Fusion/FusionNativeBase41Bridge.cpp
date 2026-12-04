@@ -1,3 +1,4 @@
+#include "FusionNativeSourceDamage315.h"
 #include "FusionNativeSuperFurnace1234_41.h"
 #include "FusionNativeBloverRemainder41.h"
 #include "FusionNativeSolarLunar41.h"

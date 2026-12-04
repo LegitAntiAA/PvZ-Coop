@@ -45,7 +45,7 @@ bool DeathMine983SpawnDoll41(const NativePlant41Key&owner,float x,float y,int ro
  }
  if(chosenKind==0xffff)return true;if(total<=0||total>INT_MAX)return false;
  float spawnX=0,spawnY=0;auto*source=DeathMine983Allocated41(owner);if(!source||!GetNativeSourcePlantNodePoint(source,"Shadow",spawnX,spawnY))return false;
- NativeSourceZombieSpawnRequest request;request.kind=247;request.row=row;request.positionedShadowX=true;request.shadowX=spawnX;
+ NativeSourceZombieSpawnRequest request;request.kind=247;request.row=row;request.positioned=true;request.shadowX=spawnX;
  if(!CanSpawnNativeSourceZombie(owner.board,request))return false;auto*z=SpawnNativeSourceZombie(owner.board,request);
  if(!DeathMine983Allocated41(owner)||!z)return true;
  auto*target=owner.board->mZombies.DataArrayTryToGet(chosenUid);const auto*td=GetNativeSourceZombieData(target);

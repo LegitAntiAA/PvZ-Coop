@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionLateZombie363Rules.h"
 #include "FusionNextZombie343Rules.h"
 #include "FusionHeavyZombie313BRules.h"

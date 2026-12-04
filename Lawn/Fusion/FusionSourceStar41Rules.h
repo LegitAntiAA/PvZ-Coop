@@ -1,4 +1,5 @@
 #pragma once
+#include <span>
 #include "FusionGeneratedKernel41Rules.h"
 #include "FusionShooterTiming.h"
 #include "FusionMiasmaCollision41.h"
@@ -62,7 +63,7 @@ inline bool SourceStar41Touches(double x,double y,double angle,double px,double 
     std::array<MiasmaPoint41,8> local;const double c=std::cos(angle),s=std::sin(angle);
     for(size_t i=0;i<points.size();++i){const double dx=(points[i].x-x)/px,dy=-(points[i].y-y)/py;local[i]={float(c*dx+s*dy),float(-s*dx+c*dy)};}
     constexpr double hw=.32703882*1.7*.5,hh=.31575292*1.7*.5;
-    return FusionShulkBoxPolygon41(-hw,-hh,hw,hh,{local.data(),points.size()},touches);
+    return FusionShulkBoxPolygon41(-hw,-hh,hw,hh,std::span<const MiasmaPoint41>(local.data(),points.size()),touches);
 }
 inline bool SourceStar41RayTouches(double x,double y,double dx,double dy,
     std::span<const MiasmaPoint41> points)

@@ -1,3 +1,6 @@
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeTower41.h"
+#include "FusionNativePainting210_41.h"
 #include "FusionNativeElementWallNut41.h"
 #include "FusionNativeHypnoBite41.h"
 #include "FusionNativeWallNutWeapons41.h"

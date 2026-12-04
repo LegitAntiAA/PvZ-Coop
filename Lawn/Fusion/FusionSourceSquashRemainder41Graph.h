@@ -16,8 +16,8 @@ inline const SourcePlantGraph41Profile profile=[] {SourcePlantGraph41Profile p{&
 }
 namespace FumeSquash1498Graph41 {
 using P=FusionSourceGraph313Param;using E=FusionSourceGraph313Event;
-inline constexpr FusionSourceGraph313Condition shoot[]={{P::Shoot,1,0}},small[]={{P::PlantSmallSquash1498_41,1,0}};
-inline constexpr FusionSourceGraph313Edge e0[]={{1,.25f,0,.75f,false,true,true,shoot,1}},e1[]={{0,.25f,0,.75f,true,true,true,nullptr,0}},side0[]={{1,0,0,.75f,false,true,true,small,1}},side1[]={{0,0,0,1,true,true,true,nullptr,0}};
+inline constexpr FusionSourceGraph313Condition shoot[]={{P::Shoot,1,0}},smallSquashCondition[]={{P::PlantSmallSquash1498_41,1,0}};
+inline constexpr FusionSourceGraph313Edge e0[]={{1,.25f,0,.75f,false,true,true,shoot,1}},e1[]={{0,.25f,0,.75f,true,true,true,nullptr,0}},side0[]={{1,0,0,.75f,false,true,true,smallSquashCondition,1}},side1[]={{0,0,0,1,true,true,true,nullptr,0}};
 inline constexpr FusionSourceGraph313Marker shot[]={{.35f,E::PlantAnimShoot41,0}},markers[]={{1.3333334f,E::FumeSquashJumpStart1498_41,0},{1.55f,E::FumeSquashJumpEnd1498_41,0},{1.7833333f,E::FumeSquashFallStart1498_41,0},{2.f,E::FumeSquashFallEnd1498_41,0}};
 inline constexpr FusionSourceGraph313State states[]={{"idle","idle",2,1,true,1,false,e0,1,nullptr,0,-1},{"shoot","shoot",1,1,false,1,false,e1,1,shot,1,-1}},sideStates[]={{"New State","",0,1,false,0,true,side0,1,nullptr,0,-1},{"smallSquash","smallSquash",3,1,false,1,false,side1,1,markers,4,-1}};
 inline constexpr uint8_t ids[]={0,1};inline constexpr FusionSourceGraph313Layer layer={0,ids,2,nullptr,0,false};inline constexpr FusionSourceGraph313 graph={1498,states,2,&layer,1},sideGraph={1498,sideStates,2,&layer,1};

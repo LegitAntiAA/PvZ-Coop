@@ -224,6 +224,8 @@
     <ClCompile Include="FusionRoof350Tests.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionNextZombie343Rules.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionSourceGraph343Generated.cpp" />
+    <ClCompile Include="..\..\Lawn\Fusion\FusionSourceRoot313.cpp" />
+    <ClCompile Include="NativeEntityBoundary.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionSourceRoot343.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionDrown343Rules.cpp" />
     <ClCompile Include="..\..\Lawn\Fusion\FusionExtendedZombie347Rules.cpp" />

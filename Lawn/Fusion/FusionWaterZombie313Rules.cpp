@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionWaterZombie313Rules.h"
 #include "FusionNextZombie343Rules.h"
 #include <algorithm>

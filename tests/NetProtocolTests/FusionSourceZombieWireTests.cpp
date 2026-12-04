@@ -65,7 +65,15 @@ NativeSnapshotFrame Example()
     cone.targetId=65535; cone.targetGeneration=0xffffffff;
     frame.sourceZombies={{41,basic},{42,cone}};
     // Source truth and status tags accompany the same native Zombie IDs.
-    frame.zombieActions={{41,{0,1.0f,true,true,6,1234,37}},{42,{127,.5f,false,false,0,500,100}}};
+    NativeZombieActionData basicAction;
+    basicAction.colorMask=0; basicAction.scale=1.0f;
+    basicAction.doomOnDeath=true; basicAction.jalaedOnDeath=true;
+    basicAction.poisonLevel=6; basicAction.poisonTicks=1234; basicAction.poisonDamageTicks=37;
+    NativeZombieActionData coneAction;
+    coneAction.colorMask=127; coneAction.scale=.5f;
+    coneAction.doomOnDeath=false; coneAction.jalaedOnDeath=false;
+    coneAction.poisonLevel=0; coneAction.poisonTicks=500; coneAction.poisonDamageTicks=100;
+    frame.zombieActions={{41,basicAction},{42,coneAction}};
     frame.temporaryLightLevel=65535;
     return frame;
 }

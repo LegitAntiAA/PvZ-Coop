@@ -1,3 +1,4 @@
+#include "FusionNativeAttributeClock41.h"
 #include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeOrdinaryCurse3500_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"

@@ -74,10 +74,10 @@ bool UpdateNativeSourceGoldTorch932_41(Plant*p){using namespace GoldTorch932Nati
   // Ordinary factor=.5. TravelAdvanced20 money scaling and21 area damage
   // remain their actual explicit feature branches, never a legacy369 alias.
   const auto cvtt=[](float f){return std::isfinite(f)&&double(f)>=-2147483648.&&double(f)<2147483648.?int(f):(std::numeric_limits<int>::min)();};
-  const float half=float(raw)*.5f;const int small=cvtt(half),large=cvtt(half+half);
-  (void)EmitNativeSourceCoinBullet932_41(p,98,row?row-1:row,row?0:.5f,small,speed,row?2:0);
+  const float half=float(raw)*.5f;const int smallDamage=cvtt(half),large=cvtt(half+half);
+  (void)EmitNativeSourceCoinBullet932_41(p,98,row?row-1:row,row?0:.5f,smallDamage,speed,row?2:0);
   p=Owner(key);if(!p)return true;
-  (void)EmitNativeSourceCoinBullet932_41(p,98,row+1<rows?row+1:row,row+1<rows?0:.5f,small,speed,row+1<rows?2:0);
+  (void)EmitNativeSourceCoinBullet932_41(p,98,row+1<rows?row+1:row,row+1<rows?0:.5f,smallDamage,speed,row+1<rows?2:0);
   p=Owner(key);if(!p)return true;(void)EmitNativeSourceCoinBullet932_41(p,99,row,0,large,speed,0);
  }
  return true;

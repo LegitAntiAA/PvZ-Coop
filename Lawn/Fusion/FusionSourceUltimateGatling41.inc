@@ -50,7 +50,7 @@ void UltimateGatling41Sector(Plant*p){
   struct Hit{NativePoisonRecipient41 ref;double distance;};std::vector<Hit> hits;
   for(auto uid:order){auto*z=key.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);if(!z||!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie)continue;
    std::array<MiasmaPoint41,8>shape;uint8_t n=0;bool enabled=false;if(!QueryNativeSourceRawRootCollider41(z,shape,n,enabled)||!enabled||n<3)continue;
-   for(unsigned i=0;i<n;++i)shape[i]={(shape[i].x-x)/PX,-(shape[i].y-y)/GetNativeFusionPixelsY(key.board)};
+   for(unsigned i=0;i<n;++i)shape[i]={float((shape[i].x-x)/PX),float(-(shape[i].y-y)/GetNativeFusionPixelsY(key.board))};
    double distance=0;if(!TrySourceInfiniteRayPolygon41(dx,dy,{shape.data(),n},distance)||!std::isfinite(distance)||distance>20)continue;
    NativePoisonRecipient41 ref;if(CaptureNativePoisonRecipient41(z,ref))hits.push_back({ref,distance});
   }

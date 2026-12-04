@@ -1,5 +1,6 @@
 // Generated from exact serialized source controllers; edit generator, not tables.
 #include "FusionSourceGraph313.h"
+#include "FusionCatalog.h"
 namespace LawnFusion { namespace {
 #include "FusionSourceStorm339Graph41.inc"
 #include "FusionSourceLevitation53_41.inc"

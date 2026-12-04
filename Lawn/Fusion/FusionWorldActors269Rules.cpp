@@ -19,14 +19,14 @@ bool TryGetFusionPrism269Damage(int base,int count,int& damage)
 {
     if(base<0||count<0||count>1024)return false;
     const int64_t value=int64_t(base)*(2+int64_t(count)*3)/2;
-    if(value>std::numeric_limits<int>::max())return false;
+    if(value>(std::numeric_limits<int>::max)())return false;
     damage=int(value);return true;
 }
 bool TryGetFusionLaser269Damage(int base,bool connected,bool advanced47,int status,int& damage)
 {
     if(base<0)return false;
     const int64_t value=int64_t(base)*(connected?2:1)*(advanced47?3:1)*(status==10?3:1);
-    if(value>std::numeric_limits<int>::max())return false;
+    if(value>(std::numeric_limits<int>::max)())return false;
     damage=int(value);return true;
 }
 bool FusionLaser269CanAcquire(int status,bool mc,bool alive,int rowDelta,int light,bool connected,bool air)
@@ -35,7 +35,7 @@ bool FusionLaser269CanAcquire(int status,bool mc,bool alive,int rowDelta,int lig
     return air?status==10:status!=21&&status!=12;
 }
 int FusionLaser269Healing(int maximum)
-{ return maximum>0?std::min(int(float(maximum)*.2f),2000):0; }
+{ return maximum>0?(std::min)(int(float(maximum)*.2f),2000):0; }
 bool TryAdjustFusionLaser269Energy(int before,int maximum,int cost,int& after,bool& depleted)
 {
     if(maximum<=0||before<0||before>maximum)return false;
@@ -43,7 +43,7 @@ bool TryAdjustFusionLaser269Energy(int before,int maximum,int cost,int& after,bo
     depleted=value<=0;after=int(std::clamp<int64_t>(value,0,maximum));return true;
 }
 float FusionPrism269Alpha(int age)
-{ return age<0?0.f:age<=20?1.f:std::max(0.f,1.f-float(age-20)*.05f); }
+{ return age<0?0.f:age<=20?1.f:(std::max)(0.f,1.f-float(age-20)*.05f); }
 bool FusionPrism269Expired(int age) { return age>=50; }
 bool NativeWorld269PlantStateValid(uint16_t kind,const NativeWorld269PlantState& s)
 {

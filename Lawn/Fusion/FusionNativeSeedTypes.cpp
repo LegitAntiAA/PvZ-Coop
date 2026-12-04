@@ -182,7 +182,6 @@ SeedType GetNativeSeedForPlant(FusionPlantId kind)
     case 1417:if(FusionUsesSource41Plant(1417))return SEED_SPIKEWEED;break;
     case 1459:if(FusionUsesSource41Plant(1459))return SEED_PUFFSHROOM;break;
     case 1458:if(FusionUsesSource41Plant(1458))return SEED_CHOMPER;break;
-    case 915:if(FusionUsesSource41Plant(915))return SEED_COBCANNON;break;
     case 953:if(FusionUsesSource41Plant(953))return SEED_COBCANNON;break;
     case 964:if(FusionUsesSource41Plant(964))return SEED_COBCANNON;break;
     case 1120:case 1122:case 1123:case 1132:case 915:return SEED_COBCANNON;

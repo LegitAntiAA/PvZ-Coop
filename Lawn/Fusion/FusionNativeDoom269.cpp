@@ -1,3 +1,4 @@
+#include "../Net/NetPresentation.h"
 #include "FusionNativeProjectileMetadata.h"
 #include "FusionNativeSourceLifecycle313.h"
 #include "FusionNativePoison.h"

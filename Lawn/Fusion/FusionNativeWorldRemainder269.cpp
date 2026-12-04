@@ -1,3 +1,4 @@
+#include "FusionNativeAdventure273.h"
 #include "../MessageWidget.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeDayZombie273.h"
@@ -53,6 +54,7 @@
 #include "FusionNativeSummonPlants269.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeWorldRemainder269.h"
+#include "FusionNativeWire.h"
 #include "FusionNativePlacement.h"
 #include "FusionNative.h"
 #include "FusionNativeVisual.h"

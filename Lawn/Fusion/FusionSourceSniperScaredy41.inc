@@ -1,11 +1,11 @@
 // Included in the SourceSniper controller's private namespace.
 // Actual SniperScaredy.GetNearZombies 18061D480 and its own FixedUpdate.
-bool SourceSniperScaredyNear41(Plant* p,bool& near)
+bool SourceSniperScaredyNear41(Plant* p,bool& nearby)
 {
     const auto* context=GetNativeContext(p->mBoard);
     float x=0,y=0;if(!context||!context->zombieVisuals||!GetNativeSourcePlantNodePoint(p,"Shadow",x,y))return false;
     if(auto* pumpkin=p->mBoard->GetPumpkinAt(p->mPlantCol,p->mRow))
-        if(const auto* d=GetNativePlantData(pumpkin);d&&d->kind==1200){near=false;return true;}
+        if(const auto* d=GetNativePlantData(pumpkin);d&&d->kind==1200){nearby=false;return true;}
     Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))
     {
         const auto* d=GetNativeSourceZombieData(z);
@@ -18,9 +18,9 @@ bool SourceSniperScaredyNear41(Plant* p,bool& near)
         std::array<SourceAttackPoint41,8> source{};
         for(unsigned n=0;n<count;++n)source[n]={(polygon[n].x-x)/kFusionBasePixelsX,-(polygon[n].y-y)/GetNativeFusionPixelsY(p->mBoard)};
         bool touches=false;if(!TrySource1425NearBox41(0,0,source.data(),count,touches))return false;
-        if(touches){near=true;return true;}
+        if(touches){nearby=true;return true;}
     }
-    near=false;return true;
+    nearby=false;return true;
 }
 void SourceSniperShoot41(Plant*,bool parentAnimShoot=true,bool parentShoot1Only=false);
 bool AdvanceSourceSniperTimeline41(Plant* p,float dt)
