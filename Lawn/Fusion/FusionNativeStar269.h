@@ -136,5 +136,7 @@ bool GetNativeStar269ProjectileCenter(const Projectile*,float& x,float& y);
 bool GetNativeStar269ProjectileRect(const Projectile*,Sexy::Rect&);
 bool HandleNativeStar269ProjectileCollision(Projectile*);
 bool ApplyNativeStar269ProjectileImpact(Projectile*,Zombie*);
+bool CanInvokeNativeSourceStarLand41(const Projectile*);
+bool InvokeNativeSourceStarLand41(Projectile*);
 }
 #endif

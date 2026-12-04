@@ -547,6 +547,9 @@ template <typename IO> void Fields(IO& io, NativeProjectileData& v)
     io.F32(v.sourceNormalSpeed41);
     if(v.kind==3||(v.sourceRevision41&&v.kind==145))io.U8(v.sourceRogueStatus41);
     io.F32(v.sourceTrackSpeed41);
+    if(v.sourceRevision41&&SourceCannonPosition41Kind(v.kind)){io.F32(v.sourceCannonPos41[0]);io.F32(v.sourceCannonPos41[1]);}
+    else if(v.sourceCannonPos41[0]!=0||v.sourceCannonPos41[1]!=0)io.valid=false;
+    if(!SourceCannonPosition41Valid(v.sourceRevision41,v.kind,v.sourceCannonPos41))io.valid=false;
     io.I32(v.sourceAttributeCount41);
     if(NativeProjectileHasSourceTarget41Fields(v)){io.U16(v.sourceTargetId41);io.U32(v.sourceTargetToken41);}
     io.F32(v.sourceProjectileScale41);

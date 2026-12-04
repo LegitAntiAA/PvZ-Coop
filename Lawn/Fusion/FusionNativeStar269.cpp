@@ -138,7 +138,7 @@ bool SourceStarImpact41(Projectile*p,Zombie*z)
     if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&call.kind!=146&&!call.Ready())return true;
     if(z&&!StarCanHit41(p,z))return true;
     if(call.kind==104||call.kind==146){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(call.kind,call.way,call.backward));}
-        else{LawnNet::NetPlaySourceSound284(call.app,uint16_t(59+Sexy::Rand(2)),.5f,1);call.app->AddTodParticle(call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);LawnNet::NetBroadcastParticle(call.app,call.x,call.y,call.order,PARTICLE_FIREBALL_DEATH);}
+        else{LawnNet::NetPlaySourceSound284(call.app,uint16_t(59+Sexy::Rand(2)),.5f,1);/* Actual Particle33 Fire presentation is explicitly deferred. */}
         if(auto*q=call.P())q->Die();return true;}
     if(call.kind==243){
         if(z){
@@ -620,6 +620,39 @@ bool MoveNativeStar269Projectile(Projectile* p)
     const float minimumY=float(2.3-(GetNativeFusionRowCount(p->mBoard)-1)*(GetNativeFusionRowCount(p->mBoard)==6?1.45:1.67)-.6);
     if(FusionStar269HomingOutsideX(point.x,-10,maximum)||(d->specialType!=6&&(point.y<minimumY||point.y>6.5f)))p->Die();
     p->mX=int(p->mPosX);p->mY=int(p->mPosY+p->mPosZ);return true;
+}
+bool CanInvokeNativeSourceStarLand41(const Projectile*source)
+{
+ auto*p=const_cast<Projectile*>(source);if(!p||!CanAttractNativeSourceBullet41(p)||!GetNativeStar269ProjectileState(p))return false;
+ const auto kind=GetNativeProjectileData(p)->kind;
+ if(UltimateStar41Native::Kind(p)){
+  const bool fire=kind==144||kind==254||kind==255||UltimateStar41Native::Torch(p);
+  if(!fire&&(kind==249||kind==250)&&!EnsureNativeSourceEffect269(p->mBoard,44))return false;
+  // Particle33 Fire and Particle50 StarSplat have only presentation/lifecycle.
+  // Their exact resources are deferred; no native Fireball alias is admitted.
+  for(uint16_t sound:fire?std::array<uint16_t,3>{59,60,59}:std::array<uint16_t,3>{0,1,2})if(!LawnNet::NetSourceSound284Ready(p->mApp,sound))return false;
+  return true;
+ }
+ if(!SourceStarProjectile41(p))return false;
+ if(kind==104||kind==146)return LawnNet::NetSourceSound284Ready(p->mApp,59)&&LawnNet::NetSourceSound284Ready(p->mApp,60);
+ SourceStarCall41 call(p,nullptr);return call.Ready();
+}
+bool InvokeNativeSourceStarLand41(Projectile*p)
+{
+ if(!CanInvokeNativeSourceStarLand41(p))return false;SourceStarCall41 call(p,nullptr);
+ if(UltimateStar41Native::Kind(p)||call.kind==104||call.kind==146){
+  const bool fire=call.kind==104||call.kind==146||call.kind==144||call.kind==254||call.kind==255||UltimateStar41Native::Torch(p);
+  if(fire){
+   // Actual fire branch: sound59/60 BEFORE Particle33, then base Die.
+   LawnNet::NetPlaySourceSound284(call.app,uint16_t(RandRangeInt(59,60)),.5f,1.f);
+  }else{
+   if(call.kind==249||call.kind==250)(void)SpawnNativeSourceEffect269(call.board,44,call.x,call.y,call.order,true);
+   // Other true ultimate stars use presentation-only Particle50 here.
+   if(!call.P())return true;LawnNet::NetPlaySourceSound284(call.app,uint16_t(RandRangeInt(0,2)),.5f,1.f);
+  }
+  if(auto*q=call.P())q->Die();return true;
+ }
+ return SourceStarImpact41(p,nullptr);
 }
 bool ApplyNativeStar269ProjectileImpact(Projectile* p,Zombie* z)
 {

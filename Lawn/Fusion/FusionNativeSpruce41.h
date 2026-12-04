@@ -22,6 +22,8 @@ bool ApplyNativeSourceSnowBall41PlantImpact(Projectile*,Plant*);
 bool UpdateNativeSourceSnowBall41Projectile(Projectile*);
 bool UpdateNativeSourceSpruce41Projectile(Projectile*);
 bool ApplyNativeSourceSpruce41Impact(Projectile*,Zombie*);
+bool CanInvokeNativeSourceLotus139Land41(const Projectile*);
+bool InvokeNativeSourceLotus139Land41(Projectile*);
 bool ApplyNativeSourceSpruce41PlantImpact(Projectile*,Plant*);
 bool ApplyNativeSourceSpruce41KeepHit(Projectile*,Zombie*);
 void InfluenceNativeSourceSpruce41ByIce(Plant*);

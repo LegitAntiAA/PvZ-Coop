@@ -84,6 +84,8 @@ Projectile* SpawnCannon(Board* b,int row,float x,float y,float targetX,float tar
     NativeProjectileData data;data.kind=kind;data.damage=damage;data.specialType=14;data.effectVariant=status;
     if(source){data=*source;data.effectVariant=status;data.sourceNativeAge41=uint32_t(age);}
     shot->mMotionType=MOTION_LOBBED;shot->mProjectileAge=age;
+    if(data.sourceRevision41&&SourceCannonPosition41Kind(data.kind)){const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
+        if(!SetNativeSourceCannonPos41(data,(targetX-b->GetCellCenterX(0,0))/px-4.8f,2.3f-(targetY-b->GridToPixelY(0,0)-50)/py)){shot->Die();return nullptr;}}
     if(!AttachNativeProjectile(b,shot,data)){shot->Die();return nullptr;}
     shot->mCobTargetX=targetX;shot->mShadowY=targetY;shot->mProjectileAge=age;
     shot->mPosX=x-20;shot->mPosY=targetY-20;shot->mPosZ=y-targetY;
@@ -117,7 +119,8 @@ void Split(Projectile* p)
     if(!count)return;
     const bool global=data->effectVariant==2;data->effectVariant=0; // Before child callbacks: no recursive fork.
     auto* b=p->mBoard;const int columns=b->GetColumnCount(),rows=GetNativeFusionRowCount(b);
-    const int center=global?columns/2:b->PixelToGridXKeepOnBoard(int(p->mCobTargetX),int(p->mShadowY));
+    float targetX=p->mCobTargetX,targetY=p->mShadowY;if(data->sourceRevision41&&SourceCannonPosition41Kind(data->kind)&&!GetNativeSourceCannonPosWorld41(p,targetX,targetY))return;
+    const int center=global?columns/2:b->PixelToGridXKeepOnBoard(int(targetX),int(targetY));
     const int minCol=global?0:(std::max)(0,center-2),maxCol=global?columns-1:(std::min)(columns-1,center+2);
     const int minRow=global?0:(std::max)(0,p->mRow-1),maxRow=global?rows-1:(std::min)(rows-1,p->mRow+1);
     const double py=GetNativeFusionPixelsY(b);const float rootY=p->mPosY+p->mPosZ+20;
@@ -135,80 +138,13 @@ void Split(Projectile* p)
     if(global)p->Die();
 }
 
-bool SourceImpact41(Projectile* p)
+#include "FusionSourceCannonLand41.inc"
+bool SourceImpact41(Projectile*p)
 {
-    const auto* source=GetNativeProjectileData(p);
-    if(source&&source->sourceRevision41&&source->kind==166)return ApplyNativeSourceUltimateExplode166Impact41(p);
-    if(source&&source->sourceRevision41&&source->kind==84)return ApplyNativeSourceUltimateCannon84Impact41(p);
-    if(!source||!source->sourceRevision41||!SourceCannon41Projectile(source->kind))return false;
-    if(!Host(p)||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
-    const auto data=*source;auto* b=p->mBoard;auto* app=p->mApp;
-    const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
-    const uint32_t projectileUid=b->mProjectiles.DataArrayGetID(p);
-    const int row=p->mRow,report=data.sourceFromType41,raw=data.damage;
-    const bool sun=data.kind==184;
-    const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
-    const float x=sun?p->mPosX+20:p->mCobTargetX,y=sun?p->mPosY+p->mPosZ+20-.5f*py:p->mShadowY;
-    const auto same=[&]{const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch;};
-    struct Ref{uint32_t uid,token;};std::vector<Ref> victims,plants;
-    Zombie* z=nullptr;
-    while(b->IterateZombies(z)){
-        const auto* d=GetNativeSourceZombieData(z);
-        if(!d||z->mDead||z->mMindControlled||(!sun&&std::abs(z->mRow-row)>1))continue;
-        std::array<MiasmaPoint41,8> polygon{};uint8_t n=0;bool active=false,hit=false;
-        if(!QueryNativeMiasmaRootCollider41(z,polygon,n,active)||!active)continue;
-        for(unsigned i=0;i<n;++i)polygon[i]={(polygon[i].x-x)/px,(polygon[i].y-y)/py};
-        if(!TryMiasmaCirclePolygon41(0,0,2,{polygon.data(),n},hit)||!hit)continue;
-        if(data.kind==73?!CanApplyNativeSourceTypedDamage41(z,1,raw,report,false):!CanApplyNativeSourceCharred315(z,raw,nullptr,report))return true;
-        if(data.kind==68&&!CanApplyNativeSource41Jala(z))return true;
-        victims.push_back({b->mZombies.DataArrayGetID(z),d->instanceToken});
-    }
-    if(data.kind==68||data.kind==69){
-        Plant* q=nullptr;while(b->IteratePlants(q)){
-            const auto*d=GetNativePlantData(q);if(!d||q->mDead||q->mSquished||q->mIsAsleep||std::abs(q->mRow-row)>1||!NativeSourcePlantColliderEnabled(q))continue;
-            const auto rect=q->GetPlantRect();if(FusionCannon268AreaTouches(x,y,rect.mX,rect.mY,rect.mWidth,rect.mHeight,py))plants.push_back({b->mPlants.DataArrayGetID(q),d->instanceToken});
-        }
-    }
-    for(auto ref:victims){
-        if(!same())return true;z=b->mZombies.DataArrayTryToGet(ref.uid);const auto*d=GetNativeSourceZombieData(z);
-        if(!z||z->mDead||!d||d->instanceToken!=ref.token)continue;
-        if(data.kind==68){ApplyNativeAction266Jalaed(z,true);if(!same())return true;z=b->mZombies.DataArrayTryToGet(ref.uid);d=GetNativeSourceZombieData(z);if(!z||z->mDead||!d||d->instanceToken!=ref.token)continue;}
-        if(data.kind==73)ApplyNativeSourceTypedDamage41(z,1,raw,report,false);else ApplyNativeSourceCharred315(z,raw,report);
-        if(!same())return true;
-        if(data.kind==69){z=b->mZombies.DataArrayTryToGet(ref.uid);d=GetNativeSourceZombieData(z);if(z&&!z->mDead&&d&&d->instanceToken==ref.token)ApplyNativeColdFreeze(z,500);}
-    }
-    for(auto ref:plants){
-        if(!same())return true;auto*q=b->mPlants.DataArrayTryToGet(ref.uid);const auto*d=GetNativePlantData(q);
-        const uint16_t material=data.kind==68?16:10;
-        if(!q||q->mDead||!d||d->instanceToken!=ref.token||!FindFusionRecipe(d->kind,material))continue;
-        NativePlantData incoming;incoming.kind=material;incoming.owner=d->owner;incoming.packetId=d->packetId;incoming.randomOrigin=d->randomOrigin;
-        (void)TrySpawnNativeFusionPlant(b,q->mPlantCol,q->mRow,incoming);
-    }
-    if(!same())return true;
-    // Source HitLand includes the real FrozenPlant8 query. Capture identities
-    // before thaw can create another plant or a hostile NPC.
-    std::vector<uint32_t> frozenIds;GridItem* ice=nullptr;
-    while(b->IterateGridItems(ice))if(!ice->mDead&&ice->mGridItemType==GRIDITEM_FUSION_FREEZED&&
-        (sun||std::abs(ice->mGridY-row)<=1)){
-        const double dx=(ice->mPosX-x)/px+.0006259203,dy=(ice->mPosY-y)/py-.51460497;
-        const double ex=(std::max)(0.,std::abs(dx)-1.0536288*.5),ey=(std::max)(0.,std::abs(dy)-1.2320547*.5);
-        if(ex*ex+ey*ey<=4)frozenIds.push_back(b->mGridItems.DataArrayGetID(ice));
-    }
-    for(auto uid:frozenIds){if(!same())return true;ice=b->mGridItems.DataArrayTryToGet(uid);
-        if(ice&&!ice->mDead)DamageNativeFrozenPlant41(ice,raw,false);
-    }
-    if(data.kind!=73&&!sun){
-        GridItem* grid=nullptr;while(b->IterateGridItems(grid))if(!grid->mDead&&grid->mGridItemType==GRIDITEM_LADDER&&std::abs(grid->mGridY-row)<=1){
-            const double gx=b->GetCellCenterX(grid->mGridX,grid->mGridY)+.3*px,gy=b->GridToPixelY(grid->mGridX,grid->mGridY)+50-.6*py;
-            if(FusionCannon268AreaTouches(x,y,gx-.343*px,gy-.7315*py,.686*px,1.463*py,py))grid->GridItemDie();
-        }
-        b->ShakeBoard(3,-4);LawnNet::NetPlaySourceSound284(app,41,.5f,1.f);
-    }
-    (void)SpawnNativeSourceEffect269(b,sun?100:data.kind==73?55:59,x,y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true);
-    if(sun){b->ShakeBoard(3,-4);LawnNet::NetPlaySourceSound284(app,40,.5f,1.f);if(auto* coin=b->AddCoin(int(x),int(y),COIN_SUN,COIN_MOTION_FROM_PLANT,SEED_NONE,25))AttachNativeCoinValue(b,coin,25);}
-    if(data.kind==73)LawnNet::NetPlaySourceSound284(app,uint16_t(104+Sexy::Rand(2)),.5f,1.f);
-    if(same())if(auto* current=b->mProjectiles.DataArrayTryToGet(projectileUid);current&&!current->mDead)current->Die();
-    return true;
+ const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41)return false;
+ if(d->kind==184){(void)InvokeNativeSourceBulletHitLand41(p);return true;}
+ if(!SourceCannonPosition41Kind(d->kind))return false;
+ (void)SourceCannonLand41(p);return true;
 }
 
 void Impact(Projectile* p)
@@ -268,6 +204,8 @@ Projectile* SpawnNativeSourceSunCannon41(Board* b,int row,int raw,float x,float 
     if(!PrepareNativeProjectileSource41(source,-1,9))return nullptr;
     return SpawnCannon(b,row,x,y,targetX,targetY,184,raw,0,0,&source);
 }
+bool CanInvokeNativeSourceCannonLand41(const Projectile*p){return SourceCannonLandCan41(p);}
+bool InvokeNativeSourceCannonLand41(Projectile*p){return SourceCannonLand41(p);}
 bool IsNativeCannon268(const Plant* p)
 {
     const auto* d=GetNativePlantData(p);const auto* profile=d?FindFusionCannon268Profile(d->kind):nullptr;
@@ -390,15 +328,17 @@ bool MoveNativeCannon268Projectile(Projectile* p)
 {
     if(IsNativeSourceDefault187Way8_41(p)||IsNativeSourceDefault166Way8_41(p))return MoveSourceDefaultCannonWay8_41(p);
     if(!IsNativeCannon268Projectile(p))return false;if(!Host(p)||p->mDead)return true;
-    if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->sourceRevision41&&GetNativeProjectileData(p)->kind==187){
-        p->mPosX=p->mCobTargetX-20;p->mX=int(p->mPosX);p->mRotation=kFusionCannon268DownRotation;
+    float targetX=p->mCobTargetX,targetY=p->mShadowY;const auto*source=GetNativeProjectileData(p);
+    if(source->sourceRevision41&&SourceCannonPosition41Kind(source->kind)&&!GetNativeSourceCannonPosWorld41(p,targetX,targetY))return true;
+    if(p->mProjectileAge>=100&&source->sourceRevision41&&source->kind==187){
+        p->mPosX=targetX-20;p->mX=int(p->mPosX);p->mRotation=kFusionCannon268DownRotation;
         (void)CreateNativeSourceSubMelon187_41(p);return true;
     }
     if(p->mProjectileAge>=100&&GetNativeProjectileData(p)->effectVariant)
     {Split(p);if(p->mDead)return true;}
     float x=0,y=0;GetNativeCannon268ProjectileCenter(p,x,y);bool land=false;
     if(!TryStepFusionCannon268(GetNativeProjectileData(p)->kind,p->mProjectileAge,GetNativeFusionRowCount(p->mBoard),
-        GetNativeFusionPixelsY(p->mBoard),p->mCobTargetX,p->mShadowY,x,y,p->mVelZ,p->mRotation,land))return true;
+        GetNativeFusionPixelsY(p->mBoard),targetX,targetY,x,y,p->mVelZ,p->mRotation,land))return true;
     if(land){Impact(p);return true;}
     p->mPosX=x-20;p->mPosZ=y-p->mShadowY;p->mX=int(p->mPosX);p->mY=int(p->mPosY+p->mPosZ);
     return true;

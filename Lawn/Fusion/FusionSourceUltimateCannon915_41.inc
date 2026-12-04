@@ -87,7 +87,7 @@ bool ApplyNativeSourceUltimateCannon84Impact41(Projectile*p){
  const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=84)return false;
  if(!Host(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
  const auto data=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
- const auto uid=b->mProjectiles.DataArrayGetID(p);const auto net=p->mNetId;const int row=p->mRow;const float x=p->mCobTargetX,y=p->mShadowY,px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
+ const auto uid=b->mProjectiles.DataArrayGetID(p);const auto net=p->mNetId;const int row=p->mRow;float x=0,y=0;if(!GetNativeSourceCannonPosWorld41(p,x,y))return true;const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
  const auto same=[&]{return app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial&&GetNativeContext(b)&&GetNativeContext(b)->epoch==epoch;};
  const auto retire=[&]{if(same()){auto*current=b->mProjectiles.DataArrayTryToGet(uid);if(current&&!current->mDead&&current->mNetId==net)current->Die();}};
  // Check currently selected real recipes before the first irreversible callback.
@@ -104,7 +104,7 @@ bool ApplyNativeSourceUltimateCannon84Impact41(Projectile*p){
   if(!QueryNativeSourceRawRootCollider41(z,polygon,count,enabled))return true;if(!enabled)continue;
   for(unsigned i=0;i<count;++i)polygon[i]={(polygon[i].x-x)/px,(polygon[i].y-y)/py};
   if(!TryMiasmaCirclePolygon41(0,0,2,{polygon.data(),count},hit))return true;if(!hit)continue;
-  NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref)||!CanApplyNativeSourceCharred315(z,data.damage,nullptr,915))return true;victims.push_back(ref);
+  NativePoisonRecipient41 ref;if(!CaptureNativePoisonRecipient41(z,ref)||!CanApplyNativeSourceCharred315(z,data.damage,nullptr,data.sourceFromType41))return true;victims.push_back(ref);
  }
  struct GridRef{uint32_t uid;bool frozen;};std::vector<GridRef>grids;GridItem*g=nullptr;
  while(b->IterateGridItems(g)){
@@ -117,8 +117,8 @@ bool ApplyNativeSourceUltimateCannon84Impact41(Projectile*p){
  b->ShakeBoard(3,-4);LawnNet::NetPlaySourceSound284(app,41,.5f,1.f);
  for(auto ref:grids){if(!same())return true;g=b->mGridItems.DataArrayTryToGet(ref.uid);if(g&&!g->mDead){if(ref.frozen)DamageNativeFrozenPlant41(g,data.damage,false);else g->GridItemDie();}}
  if(!same())return true;(void)SpawnNativeSourceEffect269(b,59,x,y,Board::MakeRenderOrder(RENDER_LAYER_PARTICLE,row,0),true);
- for(auto ref:victims){if(!same())return true;z=ResolveNativePoisonRecipient41(ref);if(z&&!z->mDead)(void)ApplyNativeSourceCharred315(z,data.damage,915);}
- if(!same())return true;if(!ApplyNativeSourceIceDoomNoPit41(b,x,y,row,data.damage,915,2)){retire();return true;}if(!same())return true;
+ for(auto ref:victims){if(!same())return true;z=ResolveNativePoisonRecipient41(ref);if(z&&!z->mDead)(void)ApplyNativeSourceCharred315(z,data.damage,data.sourceFromType41);}
+ if(!same())return true;if(!ApplyNativeSourceIceDoomNoPit41(b,x,y,row,data.damage,data.sourceFromType41,2)){retire();return true;}if(!same())return true;
  std::vector<NativePlant41Key>plants;if(!CaptureNativeSourcePlantListOrder41(b,plants)){retire();return true;}
  for(auto key:plants){if(!same())return true;auto*q=ResolveNativeAttributePlant41(key);if(!q)continue;uint32_t tags=0;if(!TryGetNativeSourcePlantTags41(q,tags)){retire();return true;}
   if(tags&((1u<<4)|(1u<<14)))continue;

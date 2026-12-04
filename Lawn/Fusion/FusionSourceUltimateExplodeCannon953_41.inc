@@ -66,9 +66,7 @@ bool ApplyNativeSourceUltimateExplode166Impact41(Projectile*p){
  const auto data=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto epoch=GetNativeContext(b)->epoch;
  const uint32_t uid=b->mProjectiles.DataArrayGetID(p);const uint16_t net=p->mNetId;const int row=p->mRow,raw=data.damage,report=data.sourceFromType41;
  const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(b));
- const bool copied=data.sourceMovingWay41==8;
- const float x=copied?b->GetCellCenterX(0,0)+4.8f*px:p->mCobTargetX;
- const float y=copied?b->GridToPixelY(0,0)+50+2.3f*py:p->mShadowY;
+ float x=0,y=0;if(!GetNativeSourceCannonPosWorld41(p,x,y))return true;
  const float splatX=p->mPosX+20,splatY=p->mPosY+p->mPosZ+20;
  const auto same=[&]{const auto*c=app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==serial?GetNativeContext(b):nullptr;return c&&c->epoch==epoch&&!c->adventureTeardown;};
  const auto retire=[&]{if(same()){auto*q=b->mProjectiles.DataArrayTryToGet(uid);if(q&&q->mNetId==net&&!q->mDead)q->Die();}};

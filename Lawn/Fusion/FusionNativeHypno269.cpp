@@ -243,12 +243,12 @@ bool SourceHypnoPea41Impact(Projectile*p,Zombie*z)
 }
 
 namespace {
-bool SourcePuffLoveImpact41(Projectile*p,Zombie*primary)
+bool SourcePuffLoveImpact41(Projectile*p,Zombie*primary,bool directLand=false)
 {
     const auto*d=GetNativeProjectileData(p);if(!d||!d->sourceRevision41||d->kind!=14)return false;
     if(!Playing(p)||p->mDead||!NativeSourceDamage41WorldSupported(p->mBoard))return true;
-    const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mProjectiles.DataArrayGetID(p);
-    const auto current=[&](){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial)return static_cast<Projectile*>(nullptr);auto*q=b->mProjectiles.DataArrayTryToGet(uid);return q&&!q->mDead?q:nullptr;};
+    const auto shot=*d;auto*b=p->mBoard;auto*app=p->mApp;const auto serial=GetNativeContextLifetimeSerial41(b);const auto uid=b->mProjectiles.DataArrayGetID(p);const auto epoch=GetNativeContext(b)->epoch;const auto net=p->mNetId;
+    const auto current=[&](){if(app->mBoard!=b||GetNativeContextLifetimeSerial41(b)!=serial||!GetNativeContext(b)||GetNativeContext(b)->epoch!=epoch)return static_cast<Projectile*>(nullptr);auto*q=b->mProjectiles.DataArrayTryToGet(uid);const auto*data=GetNativeProjectileData(q);return q&&!q->mDead&&q->mNetId==net&&data&&data->sourceRevision41&&data->kind==14?q:nullptr;};
     const int row=primary?primary->mRow:p->mRow;std::vector<uint32_t> ids;Zombie*z=nullptr;
     while(b->IterateZombies(z)){
         const auto*a=GetNativeSourceZombieData(z);const int status=GetNativeFusionZombieStatus(z);
@@ -260,18 +260,22 @@ bool SourcePuffLoveImpact41(Projectile*p,Zombie*primary)
     else if(!pd||!QueryNativeSource41ArmorFacts(primary,facts)||!TryPlanGarlic177ImpactSound41(pd->kind,facts,sound))sound.groups=0;
     for(uint8_t i=0;i<sound.groups;++i)LawnNet::NetPlaySourceSound284(app,uint16_t(sound.first[i]+Sexy::Rand(sound.count[i])),.5f,1);
     const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;
-    app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);LawnNet::NetBroadcastParticle(app,x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);
+    if(!directLand){app->AddTodParticle(x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);LawnNet::NetBroadcastParticle(app,x,y,p->mRenderOrder+1,PARTICLE_MIND_CONTROL);} // Direct virtual Land retains exact pure CreateParticle22 as deferred.
     for(auto zid:ids){if(!(p=current()))return true;z=b->mZombies.DataArrayTryToGet(zid);const auto*a=GetNativeSourceZombieData(z);if(!z||z->mDead||!a)continue;const auto token=a->instanceToken;
-        (void)ApplyNativeSourceProjectileDamage41(p,z,1,shot.damage,shot.sourceFromType41,false);if(!(p=current()))return true;z=b->mZombies.DataArrayTryToGet(zid);a=GetNativeSourceZombieData(z);if(!z||z->mDead||!a||a->instanceToken!=token)continue;
+        (void)ApplyNativeSourceProjectileDamage41(p,z,1,shot.damage,shot.sourceFromType41,false);if(!(p=current()))return true;z=b->mZombies.DataArrayTryToGet(zid);a=GetNativeSourceZombieData(z);if(!z||(!directLand&&z->mDead)||!a||a->instanceToken!=token)continue;
         const float maximum=float(int64_t(z->mBodyMaxHealth)+z->mHelmMaxHealth);
-        if(maximum<=0)continue;const float ratio=std::clamp((GetNativeFusionZombieHealth(z)+float(z->mHelmHealth))/maximum,0.f,1.f);
-        const float chance=(std::min)(.25f,1.f-std::sqrt(ratio/.6f));
+        if(!directLand&&maximum<=0)continue;float ratio=(float(int64_t(a->health)+int64_t(z->mHelmHealth)))/maximum;
+        if(ratio<0)ratio=0;if(ratio>1)ratio=1;float chance=1.f-std::sqrt(ratio/.6f);if(chance>.25f)chance=.25f;
         // Actual source consumes one Random.Range even when chance is negative.
-        if(RandRangeFloat(0,1)<chance){z->StopEating();z->StartMindControlled();}
+        if(RandRangeFloat(0,1)<chance){if(!directLand)z->StopEating();z->StartMindControlled();}
     }
     if(auto*q=current())q->Die();return true;
 }
 }
+bool CanInvokeNativeSourcePuffLoveLand41(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&d->kind==14&&!p->mDead&&Playing(p)&&NativeSourceDamage41WorldSupported(p->mBoard)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType)&&LawnNet::NetSourceSound284Ready(p->mApp,0)&&LawnNet::NetSourceSound284Ready(p->mApp,1)&&LawnNet::NetSourceSound284Ready(p->mApp,2);}
+bool InvokeNativeSourcePuffLoveLand41(Projectile*p)
+{if(!CanInvokeNativeSourcePuffLoveLand41(p))return false;return SourcePuffLoveImpact41(p,nullptr,true);}
 bool ApplyNativeHypno269ProjectileImpact(Projectile* p,Zombie* primary)
 {
     if(SourcePuffLoveImpact41(p,primary))return true;

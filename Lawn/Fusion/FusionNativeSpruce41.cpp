@@ -348,6 +348,10 @@ bool IsNativeSourceSpruce41Projectile(const Projectile*p)
         (SourceSpruce41Projectile(d->kind)||(d->kind==94&&((d->sourceMovingWay41==14&&d->sourceFromType41==1217)||NativeSourceProjectilePhysicalMode41(*d)))||
          (d->kind==101&&d->sourceParentId41&&d->sourceMovingWay41==5))&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType));
 }
+bool CanInvokeNativeSourceLotus139Land41(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&d->kind==139&&ShotHost(const_cast<Projectile*>(p))&&NativeSourceDamage41WorldSupported(p->mBoard)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+bool InvokeNativeSourceLotus139Land41(Projectile*p)
+{if(!CanInvokeNativeSourceLotus139Land41(p))return false;ShotKey k(p,nullptr);LotusArea(k);if((p=k.P()))p->Die();return true;}
 bool ApplyNativeSourceSpruce41Impact(Projectile*p,Zombie*z)
 {
     if(IsNativeSourceSnowBall41Projectile(p))return ApplyNativeSourceSnowBall41Impact(p,z);

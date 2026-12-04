@@ -104,6 +104,11 @@ bool ApplyNativeGeneratedKernel41Impact(Projectile* p,Zombie* z)
  else(void)LawnFusionGenerated41::DispatchGeneratedKernel41Land(n.kind,n);
  return true;
 }
+bool CanInvokeNativeSourceGeneratedKernelLand41(const Projectile*source)
+{auto*p=const_cast<Projectile*>(source);if(!IsNativeGeneratedKernel41(p)||p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mBoard->mPaused||!CanApplyNativeFusionGameplay(p->mBoard))return false;
+ KernelFacade41 n(p,nullptr);return n.BindingsReady();}
+bool InvokeNativeSourceGeneratedKernelLand41(Projectile*p)
+{if(!CanInvokeNativeSourceGeneratedKernelLand41(p))return false;return ApplyNativeGeneratedKernel41Impact(p,nullptr);}
 bool NativeGeneratedKernel41Contact(Projectile* p)
 {
  if(!IsNativeGeneratedKernel41(p))return false;

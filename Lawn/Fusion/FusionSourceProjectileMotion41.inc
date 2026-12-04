@@ -13,6 +13,7 @@ struct SourcePhysicalBulletKey41 {
  LawnApp*app;Board*b;uint64_t lifetime;uint32_t epoch,uid;uint16_t net,kind;
  explicit SourcePhysicalBulletKey41(Projectile*p):app(p->mApp),b(p->mBoard),lifetime(GetNativeContextLifetimeSerial41(b)),epoch(GetNativeContext(b)->epoch),uid(b->mProjectiles.DataArrayGetID(p)),net(p->mNetId),kind(GetNativeProjectileData(p)->kind){}
  bool World()const{const auto*c=app&&app->mBoard==b&&GetNativeContextLifetimeSerial41(b)==lifetime?GetNativeContext(b):nullptr;return lifetime&&c&&c->epoch==epoch&&!c->adventureTeardown;}
+ Projectile*Allocated()const{if(!World())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);return p&&p->mNetId==net?p:nullptr;}
  Projectile*P()const{if(!World())return nullptr;auto*p=b->mProjectiles.DataArrayTryToGet(uid);const auto*d=GetNativeProjectileData(p);return p&&!p->mDead&&p->mNetId==net&&d&&d->kind==kind?p:nullptr;}
 };
 bool SourcePhysicalBulletBox41(Projectile*p,std::array<MiasmaPoint41,4>&out)
@@ -111,6 +112,30 @@ Projectile*ResolveNativeSourceProjectileBlackHole41(const Projectile*p)
  const auto*c=GetNativeContext(p->mBoard);if(!c||!c->epoch||c->adventureTeardown)return nullptr;
  auto*hole=p->mBoard->mProjectiles.DataArrayTryToGet(d->sourceBlackHole41.token);const auto*s=GetNativeWorldRemainder269AuxState(hole);
  return hole&&!hole->mDead&&hole->mNetId==d->sourceBlackHole41.id&&s&&s->instanceToken==d->sourceBlackHole41.token&&s->family==NativeWorldRemainder269Family::PortalCornBlackHole41&&s->type==1?hole:nullptr;
+}
+bool GetNativeSourceCannonPos41(const Projectile*p,float&x,float&y)
+{
+ const auto*d=GetNativeProjectileData(p);const auto*c=GetNativeContext(p?p->mBoard:nullptr);
+ if(!p||!d||!d->sourceRevision41||!SourceCannonPosition41Kind(d->kind)||!SourceCannonPosition41Valid(true,d->kind,d->sourceCannonPos41)||
+  !p->mApp||p->mApp->mBoard!=p->mBoard||!c||!c->epoch||c->adventureTeardown||!GetNativeContextLifetimeSerial41(p->mBoard)||!NativeSourceDamage41WorldSupported(p->mBoard))return false;
+ const auto uid=p->mBoard->mProjectiles.DataArrayGetID(const_cast<Projectile*>(p));if(!uid||p->mBoard->mProjectiles.DataArrayTryToGet(uid)!=p)return false;
+ x=d->sourceCannonPos41[0];y=d->sourceCannonPos41[1];return true;
+}
+bool GetNativeSourceCannonPosWorld41(const Projectile*p,float&x,float&y)
+{
+ float sx=0,sy=0;if(!GetNativeSourceCannonPos41(p,sx,sy))return false;
+ x=p->mBoard->GetCellCenterX(0,0)+(sx+4.8f)*float(kFusionBasePixelsX);
+ y=p->mBoard->GridToPixelY(0,0)+50+(2.3f-sy)*float(GetNativeFusionPixelsY(p->mBoard));return std::isfinite(x)&&std::isfinite(y);
+}
+bool SetNativeSourceCannonPos41(NativeProjectileData&data,float x,float y)
+{
+ if(!data.sourceRevision41||!SourceCannonPosition41Kind(data.kind)||!std::isfinite(x)||!std::isfinite(y))return false;
+ data.sourceCannonPos41={x,y};return true;
+}
+bool SetNativeSourceCannonPos41(Projectile*p,float x,float y)
+{
+ float sx=0,sy=0;if(!p||p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeSourceCannonPos41(p,sx,sy))return false;
+ return SetNativeSourceCannonPos41(*GetNativeProjectileData(p),x,y);
 }
 bool CanAttractNativeSourceBullet41(const Projectile*p)
 {
@@ -254,7 +279,7 @@ bool MoveNativeSourceRuntimePhysical41(Projectile*p)
   }
   p->mVelY+=p->mAccZ*2; // The same real acceleration survives MoveWay changes.
   GetNativeContext(p->mBoard)->sourceFlatShootingFloat41.try_emplace(p->mBoard->mProjectiles.DataArrayGetID(p),.3f);
-  bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;if(land){p->DoImpact(nullptr);return true;}
+  bool land=false;if(!StepNativeSourceFlatBulletRoof41(p,.02f,land))return true;if(land){(void)InvokeNativeSourceBulletHitLand41(p);return true;}
   if(d->kind==210){Shooter33ProjectileKey41 owner(p);if(!Shadow210FixedDamage41(owner)||!(p=key.P()))return true;}
   if(d->kind==227){Source41StarBurst(p);if(!(p=key.P()))return true;}
   if(d->kind==143)p->mRotation=std::atan2(-p->mVelY/py,p->mVelX/px)-1.57079637f; // Real iceSword.rb.rotation writer.
@@ -265,4 +290,64 @@ bool MoveNativeSourceRuntimePhysical41(Projectile*p)
  p->mShadowY=d->sourceMovingWay41==0||d->sourceMovingWay41==6?Shooter33LandY41(p->mBoard,p->mPosX+20,p->mRow)-.2f*py:oldY+.7f*py;
  p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mX=int(p->mPosX);p->mY=int(p->mPosY);
  return SourcePhysicalBulletCollision41(p);
+}
+
+namespace {
+bool SourceParticleLandReady41(const Projectile*p,const SourceParticleBulletLand41&plan)
+{
+ if(plan.route==1&&!EnsureNativeOrdinary7Effect41(p->mBoard,plan.effect))return false;
+ if(plan.route==2&&!EnsureNativeLobberEffect41(p->mBoard,plan.effect))return false;
+ if(plan.route>=3&&!EnsureNativeSourceEffect269(p->mBoard,plan.route==4?9045:plan.effect))return false;
+ for(int sound=plan.first;sound<plan.lastExclusive;++sound)if(!LawnNet::NetSourceSound284Ready(p->mApp,uint16_t(sound)))return false;
+ return true;
+}
+void SourceParticleLandEffect41(const SourcePhysicalBulletKey41&key,const SourceParticleBulletLand41&plan,float x,float y,int order)
+{
+ if(plan.route==1)(void)SpawnNativeOrdinary7Effect41(key.b,plan.effect,x,y,order,true);
+ else if(plan.route==2)(void)SpawnNativeLobberEffect41(key.b,plan.effect,x,y,order,true);
+ else if(plan.route>=3)(void)SpawnNativeSourceEffect269(key.b,plan.route==4?9045:plan.effect,x,y,order,true);
+ // route0: only the pinned raw presentation tail is deferred, never gameplay.
+}
+bool SourceParticleLand41(Projectile*p,const SourceParticleBulletLand41&plan)
+{
+ SourcePhysicalBulletKey41 key(p);const float x=p->mPosX+20,y=p->mPosY+p->mPosZ+20;const int order=Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,p->mRow,1);
+ const auto sound=[&](){const int id=plan.lastExclusive==plan.first+1?plan.first:RandRangeInt(plan.first,plan.lastExclusive-1);LawnNet::NetPlaySourceSound284(key.app,uint16_t(id),.5f,1.f);};
+ const auto setMax=[&](){if((p=key.P())){const auto*d=GetNativeProjectileData(p);p->mNumPierced=d->sourcePierceMaxHits41?d->sourcePierceMaxHits41:1;}};
+ if(plan.effectAfterDie){setMax();sound();if((p=key.P()))p->Die();if((p=key.Allocated()))SourceParticleLandEffect41(key,plan,p->mPosX+20,p->mPosY+p->mPosZ+20,order);return true;}
+ if(plan.soundFirst){sound();if(!key.P())return true;SourceParticleLandEffect41(key,plan,x,y,order);}
+ else{SourceParticleLandEffect41(key,plan,x,y,order);if(!key.P())return true;if(plan.setMax)setMax();sound();}
+ if((p=key.P()))p->Die();return true;
+}
+}
+// Slot18 dispatch is independent of every current physics manager.
+#include "FusionSourceBulletCustomLand41.inc"
+bool CanInvokeNativeSourceBulletHitLand41(const Projectile*p)
+{
+ if(!CanAttractNativeSourceBullet41(p))return false;SourcePhysicalBulletKey41 key(const_cast<Projectile*>(p));SourceSimpleBulletLand41 plan;
+ if(FindSourceSimpleBulletLand41(GetNativeProjectileData(p)->kind,plan)){
+  for(int sound=plan.first;sound<plan.lastExclusive;++sound)if(!LawnNet::NetSourceSound284Ready(p->mApp,uint16_t(sound)))return false;
+  return key.P()!=nullptr;
+ }
+ const auto kind=GetNativeProjectileData(p)->kind;SourceParticleBulletLand41 particle;
+ if(FindSourceParticleBulletLand41(kind,particle))return SourceParticleLandReady41(p,particle)&&key.P();
+ if(SourceSpecialBulletLandKind41(kind))return SourceSpecialBulletLandCan41(p)&&key.P();
+ if(GetNativeStar269ProjectileState(p))return CanInvokeNativeSourceStarLand41(p)&&key.P();
+ if(FindGeneratedKernel41(kind))return CanInvokeNativeSourceGeneratedKernelLand41(p)&&key.P();
+ if(FindGeneratedLobber41(kind))return CanInvokeNativeSourceGeneratedLobberLand41(p)&&key.P();
+ return false;
+}
+bool InvokeNativeSourceBulletHitLand41(Projectile*p)
+{
+ if(!CanInvokeNativeSourceBulletHitLand41(p))return false;SourcePhysicalBulletKey41 key(p);SourceSimpleBulletLand41 plan;const auto*d=GetNativeProjectileData(p);const auto kind=d->kind;
+ if(FindSourceSimpleBulletLand41(kind,plan)){
+  if(plan.setMax)p->mNumPierced=d->sourcePierceMaxHits41?d->sourcePierceMaxHits41:1; // Bullet ctor maxHitCount1, or its real canonical writer.
+  if(plan.first<plan.lastExclusive)LawnNet::NetPlaySourceSound284(key.app,uint16_t(RandRangeInt(plan.first,plan.lastExclusive-1)),.5f,1.f);
+  if((p=key.P()))p->Die();return true;
+ }
+ SourceParticleBulletLand41 particle;if(FindSourceParticleBulletLand41(kind,particle))return SourceParticleLand41(p,particle);
+ if(SourceSpecialBulletLandKind41(kind))return SourceSpecialBulletLand41(p);
+ if(GetNativeStar269ProjectileState(p))return InvokeNativeSourceStarLand41(p);
+ if(FindGeneratedKernel41(kind))return InvokeNativeSourceGeneratedKernelLand41(p);
+ if(FindGeneratedLobber41(kind))return InvokeNativeSourceGeneratedLobberLand41(p);
+ return false;
 }

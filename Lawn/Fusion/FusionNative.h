@@ -1,4 +1,5 @@
-#include "FusionSourceOrdinaryCurse3500_41Rules.h"
+﻿#include "FusionSourceOrdinaryCurse3500_41Rules.h"
+#include "FusionSourceCannonPosition41Rules.h"
 #include "FusionSourceUltimatePortalNut945_41State.h"
 #include "FusionSourceMagnetNut1279_41State.h"
 #include "FusionSourceHypnoCattail993_41Rules.h"
@@ -1197,6 +1198,7 @@ struct NativeProjectileData
     float sourceBaseAngle41=0; // Actual Bullet.angle130; Stars reuse their existing canonical angle.
     float sourceNormalSpeed41=6.f; // Actual Bullet.normalSpeed12C; independent of current velocity and moveSpeed.
     float sourceLourTimer926_41=0; // Actual Bullet_lourCactus160, advances even after current manager changes.
+    std::array<float,2> sourceCannonPos41{}; // Actual Bullet.cannonPos+B8; Source Cannon9 classes only.
     float sourceTrackSpeed41=5.f; // Actual Bullet.trackSpeed128; separate from normalSpeed and Star269's own state.
     FusionWorld269Reference sourceBlackHole41; // Actual Bullet.blackHole(+A8), weak full AUX identity.
     float sourceProjectileScale41=1.f; // Actual176 root scale after InitData/cloud override.
@@ -1225,6 +1227,7 @@ inline bool NativeProjectileSource41FieldsValidRaw(const NativeProjectileData& d
     if(d.sourceRogueStatus41!=0&&(!d.sourceRevision41||(d.kind!=3&&d.kind!=145)||d.sourceRogueStatus41!=3||!FusionUsesSource41Plant(352)))return false;
     if(!std::isfinite(d.sourceProjectileScale41)||
        (d.sourceRevision41&&SourceUltimateMelon914Bullet41(d.kind)?d.sourceProjectileScale41!=(d.sourceBulletStatus41==9?.8f:.4f):d.sourceRevision41&&d.kind==176?(d.sourceProjectileScale41<.16f||d.sourceProjectileScale41>.4f):d.sourceRevision41&&(SourceUltimateTorchFlat41(d.kind)||SourceSquashDoomClass41(d.kind))&&(d.lastTorchId&&d.lastTorchToken||d.sourceProjectileScale41!=1.f)?d.sourceProjectileScale41<=0:d.sourceProjectileScale41!=1.f))return false;
+    if(!SourceCannonPosition41Valid(d.sourceRevision41,d.kind,d.sourceCannonPos41))return false;
     if(!std::isfinite(d.sourceTrackSpeed41)||d.sourceTrackSpeed41<0||
        ((!d.sourceRevision41||(d.kind!=8&&d.kind!=20&&d.kind!=34&&d.kind!=198&&d.kind!=35&&d.kind!=37&&d.kind!=97&&d.kind!=116&&d.kind!=210&&d.kind!=234&&d.kind!=253&&d.kind!=257))&&d.sourceTrackSpeed41!=5.f))return false;
     if(d.sourceRevision41&&d.kind==210&&d.sourceTrackSpeed41>8)return false;

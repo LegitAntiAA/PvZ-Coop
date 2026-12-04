@@ -36,5 +36,7 @@ bool HandleNativeHypno269ProjectileCollision(Projectile*);
 // nullptr is actual land impact. HitZombie's base virtual is sound, not damage;
 // the area pass includes the primary and applies NormalAll1 exactly once.
 bool ApplyNativeHypno269ProjectileImpact(Projectile*,Zombie*);
+bool CanInvokeNativeSourcePuffLoveLand41(const Projectile*);
+bool InvokeNativeSourcePuffLoveLand41(Projectile*);
 }
 #endif

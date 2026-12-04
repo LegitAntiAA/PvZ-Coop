@@ -52,6 +52,10 @@
 #include <limits>
 
 namespace LawnFusion {
+namespace {
+bool SourceGeneratedLobberClass41(const Projectile*p)
+{const auto*d=GetNativeProjectileData(p);return p&&d&&d->sourceRevision41&&FindGeneratedLobber41(d->kind)&&NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType);}
+}
 bool IsNativeGeneratedLobber41(const Projectile* p)
 {
  const auto* d=GetNativeProjectileData(p);
@@ -167,7 +171,7 @@ struct LobberOps41 {
  }
  bool Preflight()
  {
-  if(!Playing()||!IsNativeGeneratedLobber41(P())||!NativeSourceDamage41WorldSupported(board)||
+  if(!Playing()||!SourceGeneratedLobberClass41(P())||!NativeSourceDamage41WorldSupported(board)||
    !std::isfinite(x)||!std::isfinite(y)||base<0||!EnsureWideLobberEffects41(board,kind))return false;
   const auto* profile=FindGeneratedLobber41(kind);
   if(kind==158){FusionSourceDeathBudget319 peak;if(!PrepareNativeSourceMindControl313(board,peak)||!CanAllocateNativeSourceBudget319(board,peak))return false;}
@@ -417,7 +421,7 @@ bool ApplyNativeSourceSnowBall41LandingSplash(Projectile* p)
 #include "FusionSourceSpringMelon111_41.inc"
 #include "FusionSourceCabbageSdk1417_41.inc"
 #include "FusionSourceUltimateMelon914Projectiles41.inc"
-bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
+bool ApplyNativeGeneratedLobber41ImpactCore(Projectile* p,Zombie* z,bool explicitVirtualLand)
 {
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
  NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
@@ -434,7 +438,7 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
  if(data->kind==176)return Winter176Impact41(p,z);
  if(Lobber8Leaf41Kind(data->kind))return Lobber8Leaf41Impact(p,z);
  if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||!GetNativeContext(p->mBoard)||data->hitLatched)return true;
- if(!IsNativeGeneratedLobber41(p))return true;LobberOps41 n(p,z);
+ if(!IsNativeGeneratedLobber41(p)&&!explicitVirtualLand)return true;LobberOps41 n(p,z);
  if(!n.Preflight())return true;
  const bool pierce=FindGeneratedLobber41(n.kind)->pierces;
  if(pierce&&z)
@@ -455,6 +459,32 @@ bool ApplyNativeGeneratedLobber41Impact(Projectile* p,Zombie* z)
    bool retire=false;if(limit==c->lobberPierceLimits.end()||!TryGeneratedLobber41AfterCallback(n.prior,limit->second,retire)||retire)live->Die();}
  }
  return true;
+}
+bool ApplyNativeGeneratedLobber41Impact(Projectile*p,Zombie*z)
+{return ApplyNativeGeneratedLobber41ImpactCore(p,z,false);}
+bool CanInvokeNativeSourceGeneratedLobberLand41(const Projectile*source)
+{auto*p=const_cast<Projectile*>(source);if(!SourceGeneratedLobberClass41(p))return false;LobberOps41 n(p,nullptr);return n.Preflight();}
+bool InvokeNativeSourceGeneratedLobberLand41(Projectile*p)
+{if(!CanInvokeNativeSourceGeneratedLobberLand41(p))return false;return ApplyNativeGeneratedLobber41ImpactCore(p,nullptr,true);}
+bool CanInvokeNativeSourceMelonClassLand41(const Projectile*source)
+{
+ auto*p=const_cast<Projectile*>(source);const auto*d=GetNativeProjectileData(p);
+ if(!p||!d||!d->sourceRevision41||(d->kind!=101&&d->kind!=224&&d->kind!=172&&d->kind!=173)||
+  !NativeProjectileMetadataValid(*d,p->mProjectileType,p->mMotionType)||!NativeSourceDamage41WorldSupported(p->mBoard))return false;
+ LobberOps41 n(p,nullptr);if(!n.Playing())return false;
+ if(d->kind==101||d->kind==224){if(!EnsureNativeSourceEffect269(p->mBoard,24))return false;for(uint16_t s:{0,1,2})if(!LawnNet::NetSourceSound284Ready(p->mApp,s))return false;}
+ else{if(!EnsureNativeOrdinary7Effect41(p->mBoard,d->kind==172?123:124))return false;for(uint16_t s:{104,105})if(!LawnNet::NetSourceSound284Ready(p->mApp,s))return false;}
+ return n.P()!=nullptr;
+}
+bool InvokeNativeSourceMelonClassLand41(Projectile*p)
+{
+ if(!CanInvokeNativeSourceMelonClassLand41(p))return false;const auto shot=*GetNativeProjectileData(p);LobberOps41 n(p,nullptr);n.ready=true;
+ if(shot.kind==101||shot.kind==224){
+  n.Effect(24);if(!n.P())return true;n.Sound(0,3);
+  if(!shot.isZombieBullet)n.Splash(4); // Source42B0D0 tests actual Team0, not shootByZombie.
+ }else if(shot.kind==172){n.Splash(0);if(!n.P())return true;(void)SpawnNativeOrdinary7Effect41(n.board,123,n.x,n.y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,n.row,1),true);if(!n.P())return true;n.Sound(104,2);}
+ else{(void)SpawnNativeOrdinary7Effect41(n.board,124,n.x,n.y,Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,n.row,1),true);if(!n.P())return true;n.Splash(0);if(!n.P())return true;n.Sound(104,2);}
+ n.Retire();return true;
 }
 bool NativeGeneratedLobber41Contact(Projectile* p)
 {

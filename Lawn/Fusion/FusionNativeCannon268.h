@@ -33,6 +33,8 @@ void NativeCannon268LobberChildren(Projectile* projectile,Zombie* primary);
 bool ApplyNativeCannon268SplashDamage(Projectile* projectile,Zombie* target,int distributedDamage);
 // Payload80 is a source MidBomb, never ordinary melon distributed splash.
 bool ApplyNativeCannon268LittleGoldImpact(Projectile* projectile);
+bool CanInvokeNativeSourceCannonLand41(const Projectile*);
+bool InvokeNativeSourceCannonLand41(Projectile*);
 // After shared Lobber motion; source child0 Quaternion.Slerp(dt*15).
 bool UpdateNativeCannon268LittleGoldRotation(Projectile* projectile);
 // After the existing mDoSpecialCountdown decrement, independently of main shot.
