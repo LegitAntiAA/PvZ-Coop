@@ -5423,21 +5423,26 @@ void Zombie::Update()
     if(LawnFusion::UpdateNativeSourceHorseFade41(this))return;
 
     mZombieAge++;
-    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
-     LawnFusion::UpdateNativeSourceTimeBomb41(this);
-     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
-    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
-     LawnFusion::UpdateNativeSourceSuperHypnoTransform41(this);
-     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
-    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
-     LawnFusion::UpdateNativeSourcePortalEffect41(this);
-     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
-    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
-     LawnFusion::UpdateNativeSourceSpruceEffects41(this);
-     if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+    // Standalone UI/cutscene previews have no board-owned allocation or Source lifetime.
+    // Keep their age and legacy animation path; only Source callbacks need array identity.
+    if (mApp && mBoard && mApp->mBoard == mBoard && IsOnBoard() && LawnFusion::GetNativeContext(mBoard))
+    {
+        {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+         LawnFusion::UpdateNativeSourceTimeBomb41(this);
+         if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+        {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+         LawnFusion::UpdateNativeSourceSuperHypnoTransform41(this);
+         if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+        {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+         LawnFusion::UpdateNativeSourcePortalEffect41(this);
+         if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+        {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);
+         LawnFusion::UpdateNativeSourceSpruceEffects41(this);
+         if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
 
-    {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);LawnFusion::UpdateNativeSourceBlows41(this);if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
-    if(LawnFusion::FusionDriver363Kind(LawnFusion::GetNativeSourceZombieData(this)?LawnFusion::GetNativeSourceZombieData(this)->kind:0xffff)){const uint32_t uid=mBoard->mZombies.DataArrayGetID(this);auto* board=mBoard;auto* app=mApp;LawnFusion::UpdateNativeDriver363PendingDeath(this);if(app->mBoard!=board||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+        {auto* board=mBoard;auto* app=mApp;const auto serial=LawnFusion::GetNativeContextLifetimeSerial41(board);const auto uid=board->mZombies.DataArrayGetID(this);LawnFusion::UpdateNativeSourceBlows41(this);if(app->mBoard!=board||LawnFusion::GetNativeContextLifetimeSerial41(board)!=serial||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+        if(LawnFusion::FusionDriver363Kind(LawnFusion::GetNativeSourceZombieData(this)?LawnFusion::GetNativeSourceZombieData(this)->kind:0xffff)){const uint32_t uid=mBoard->mZombies.DataArrayGetID(this);auto* board=mBoard;auto* app=mApp;LawnFusion::UpdateNativeDriver363PendingDeath(this);if(app->mBoard!=board||board->mZombies.DataArrayTryToGet(uid)!=this||mDead)return;}
+    }
     bool doUpdate = false;
     if (mApp->mGameScene == GameScenes::SCENE_LEVEL_INTRO && mZombieType == ZombieType::ZOMBIE_BOSS)
     {

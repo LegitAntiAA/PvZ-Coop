@@ -2,6 +2,10 @@
 #include "../LawnApp.h"
 #include "Graphics.h"
 #include "TextEncoding.h"
+#include "DDImage.h"
+#include "SDL3Image.h"
+#include <cstring>
+#include <memory>
 
 using namespace Sexy;
 
@@ -198,7 +202,35 @@ int SDL3Font::StringWidth(const SexyString& theString)
 
 void SDL3Font::DrawString(Graphics* g, int theX, int theY, const SexyString& theString, const Color& theColor, const Rect& theClipRect)
 {
-	if (!mFont || !g || !LawnApp::mSDLRenderer) return;
+	if (!mFont || !g) return;
+
+	// Unicode fallback also serves cached offscreen text. Rendering those glyphs
+	// to the window leaves the MemoryImage empty and corrupts the current frame.
+	if (g->mDestImage && !dynamic_cast<DDImage*>(g->mDestImage) && !dynamic_cast<SDL3Image*>(g->mDestImage))
+	{
+		const auto text = WStringToString(SexyStringToWString(theString));
+		const SDL_Color color{Uint8(theColor.mRed), Uint8(theColor.mGreen), Uint8(theColor.mBlue), Uint8(theColor.mAlpha)};
+		std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> surface(
+			TTF_RenderText_Blended(mFont, text.c_str(), text.size(), color), SDL_DestroySurface);
+		if (!surface) return;
+		std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)> pixels(
+			SDL_ConvertSurface(surface.get(), SDL_PIXELFORMAT_ARGB8888), SDL_DestroySurface);
+		if (!pixels) return;
+		MemoryImage raster(mApp);
+		raster.Create(pixels->w, pixels->h);
+		auto* bits = raster.GetBits();
+		for (int row = 0; row < pixels->h; ++row)
+			std::memcpy(bits + row * pixels->w, static_cast<const char*>(pixels->pixels) + row * pixels->pitch, pixels->w * sizeof(ulong));
+		raster.BitsChanged();
+		g->PushState();
+		g->mClipRect = g->mClipRect.Intersection(theClipRect);
+		g->SetColorizeImages(false);
+		g->DrawImage(&raster, Rect(theX, theY - GetAscent(),
+			max(1, int(pixels->w / GetRelativeScale())), max(1, int(pixels->h / GetRelativeScale()))), Rect(0, 0, pixels->w, pixels->h));
+		g->PopState();
+		return;
+	}
+	if (!LawnApp::mSDLRenderer) return;
 
 	SDL_Renderer* aRenderer = LawnApp::mSDLRenderer;
 	SDL_Rect aPreviousClip = {};

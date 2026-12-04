@@ -1,3 +1,4 @@
+#include "FusionNativeProjection313.h"
 #include "FusionSourceZombieTypes313.h"
 #include "FusionNativePainting210_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
@@ -668,7 +669,6 @@ bool SourceSquashHit41(Plant* p)
  if(victims.size()>=5&&SourceSquashBoardCurrent41(key))AddNativeSourceStarMissionCount41(key.board,26);
  return true;
 }
-#include "FusionSourcePuffSquash1370_41.inc"
 // Actual inherited Plant.AttributeEvent is empty.
 bool SourceNuclearSquashAttribute41(const NativePlant41Key&key){return key.kind==965&&SourceSquashBoardCurrent41(key);}
 void Squash(Plant* plant)
@@ -819,6 +819,7 @@ void Squash(Plant* plant)
     else if (plant->mState==STATE_SQUASH_DONE_FALLING && !plant->mStateCountdown) plant->Die();
 }
 }
+#include "FusionSourcePuffSquash1370_41.inc"
 #include "FusionSourceSquashTail4_41.inc"
 #include "FusionSourceSquashRemainder41.inc"
 

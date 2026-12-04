@@ -16,12 +16,14 @@ void Check(bool ok,int line)
 {++result.mChecks;if(!ok){++result.mFailures;std::printf("    AdventureSession273 failed line=%d\n",line);}}
 #define CHECK(value) Check(!!(value),__LINE__)
 
-// Fixed field offsets of the59-byte enabled DTO, independent of native struct
-// layout/padding. These probes represent malformed input, not another codec.
-constexpr size_t Difficulty=1,CompletedHigh=6,ProfileCycle=10,Frontier=14,RunCycle=16,Level=20,
-    TutorialActive=22,TutorialStage=23,TutorialMessage=24,TutorialTimer=25,MessageTicks=27,
-    TrophyId=29,TrophyToken=31,RewardTicks=35,SpawnX=37,SpawnY=41,RunFlags=45,
-    Wave=46,MaximumWaves=48,Countdown=50,HugeElapsed=54,Flags=58;
+// Fixed offsets of the60-byte enabled mode0 DTO. The sourceMode41 byte
+// precedes packed source/co-op difficulty; this map is independent of struct
+// layout and intentionally does not describe mode10's conditional mission tail.
+constexpr size_t EnabledMode0Bytes=60,SourceMode=1,Difficulty=2,CompletedHigh=7,ProfileCycle=11,Frontier=15,RunCycle=17,Level=21,
+    TutorialActive=23,TutorialStage=24,TutorialMessage=25,TutorialTimer=26,MessageTicks=28,
+    TrophyId=30,TrophyToken=32,RewardTicks=36,SpawnX=38,SpawnY=42,RunFlags=46,
+    Wave=47,MaximumWaves=49,Countdown=51,HugeElapsed=55,Flags=59;
+static_assert(Flags+1==EnabledMode0Bytes);
 
 FusionAdventureSession273 Tutorial()
 {
@@ -63,6 +65,7 @@ void RoundTrip(const FusionAdventureSession273& source,const FusionAdventureSess
     auto decoded=sentinel;CHECK(DecodeFusionAdventureSession273(framed,decoded));
     CHECK(framed.mReadPos==3+wire.Size()&&framed.Remaining()==4);
     CHECK(Encoded(decoded).mData==wire.mData);
+    CHECK(decoded.sourceMode41==source.sourceMode41&&decoded.sourceDifficulty==source.sourceDifficulty&&decoded.coopDifficulty==source.coopDifficulty);
     uint32_t trailing=0;CHECK(framed.ReadU32(&trailing)&&trailing==0x53647586);
     // Every missing suffix byte must reject without cursor/destination writes.
     for(size_t length=0;length<wire.Size();++length)
@@ -79,14 +82,15 @@ FusionAdventureSession273TestResult RunFusionAdventureSession273Tests()
     {
         auto session=tutorial;session.coopDifficulty=uint8_t(d);int waves=0;
         CHECK(TryGetFusionCoopAdventureWaves272(1,1,d,waves));session.maximumWaves=uint16_t(waves);
-        auto bytes=Encoded(session);CHECK(bytes.Size()==59);FusionAdventureSession273 restored;
+        auto bytes=Encoded(session);CHECK(bytes.Size()==EnabledMode0Bytes);FusionAdventureSession273 restored;
+        CHECK(bytes.mData[SourceMode]==0&&bytes.mData[Difficulty]==uint8_t(2|((d-1)<<3)));
         CHECK(DecodeFusionAdventureSession273(bytes,restored)&&restored.coopDifficulty==d&&restored.sourceDifficulty==2&&restored.maximumWaves==waves);
         auto invalid=session;invalid.coopDifficulty=11;CHECK(!FusionAdventureSessionValid273(invalid));
     }
 
     FusionAdventureSession273 disabled;
     CHECK(Encoded(disabled).mData==std::vector<uint8_t>{0});
-    CHECK(Encoded(tutorial).Size()==59);
+    CHECK(Encoded(tutorial).Size()==EnabledMode0Bytes);
     RoundTrip(disabled,collected);RoundTrip(tutorial,collected);
     RoundTrip(waiting,tutorial);RoundTrip(collected,tutorial);
     NetBuffer decodedWire=Encoded(waiting);FusionAdventureSession273 decoded;
@@ -120,6 +124,8 @@ FusionAdventureSession273TestResult RunFusionAdventureSession273Tests()
     {auto bad=good;Put(bad,RunFlags,bit);Rejected(bad,collected);}
     for(uint8_t bit:{uint8_t(4),uint8_t(8),uint8_t(128)})
     {auto bad=good;Put(bad,Flags,bit);Rejected(bad,collected);}
+    for(uint8_t mode:{uint8_t(1),uint8_t(2),uint8_t(7),uint8_t(9),uint8_t(11),uint8_t(255)})
+    {auto bad=good;Put(bad,SourceMode,mode);Rejected(bad,collected);}
     auto bad=good;Put(bad,Difficulty,uint8_t(6));Rejected(bad,collected);
     bad=good;Put(bad,CompletedHigh,uint32_t(1U<<13));Rejected(bad,collected); // Completion level46, outside45 bits.
     bad=good;Put(bad,ProfileCycle,uint32_t(0));Rejected(bad,collected);

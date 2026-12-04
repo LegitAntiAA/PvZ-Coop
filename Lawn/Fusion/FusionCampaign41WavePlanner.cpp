@@ -59,7 +59,8 @@ Result PreparePool41(const FusionCampaign41WaveInput& in,Prepared41& out,std::st
     }
     auto& dependencies=out.dependencies;dependencies=roster;
     const auto addDependency=[&](uint16_t k){if(!Contains(dependencies,k))dependencies.push_back(k);};
-    if(maximum>=10&&descriptor->scene!=40)addDependency(1);
+    // Every non-NightSnow final wave emits Flag1, including Star1's eight waves.
+    if(descriptor->scene!=40)addDependency(1);
     if(in.key==FusionCampaign41Key{10,22})for(uint16_t kind:{uint16_t(0),uint16_t(2),uint16_t(4),uint16_t(9),uint16_t(15),uint16_t(16),uint16_t(35)})addDependency(kind);
     if(FusionCampaign41HasTag(in.settings,FusionCampaign41Field::snowBoss))addDependency(228);
     if(FusionCampaign41HasTag(in.settings,FusionCampaign41Field::bungiBattle))for(uint16_t child:{uint16_t(0),uint16_t(2),uint16_t(4),uint16_t(33),uint16_t(9),uint16_t(32)})addDependency(child);
@@ -110,8 +111,8 @@ Result BuildFusionCampaign41Waves(const FusionCampaign41WaveInput& in,const Fusi
             if(int(list.size())>=capacity)return -1;
             list.push_back(emitted);return data->points;
         };
-        // Authored maxima are multiples of10. The existing native co-op
-        // projection also marks its extended final wave as a huge wave.
+        // Source/native final-wave handling also applies below ten waves
+        // and to the extended final wave at higher co-op difficulty.
         const bool huge=wave%10==0||wave==maximum;
         if(huge)
         {

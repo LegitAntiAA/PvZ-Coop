@@ -17,6 +17,9 @@ NativeSnapshotFrame Frame(uint16_t kind)
     NativeSnapshotFrame f;f.epoch=19;f.selectionCommitted=true;f.selection=bank.State();
     for(const auto& p:f.selection.packets){NativePacketData d;d.selectionId=p.id;d.kind=p.kind;d.owner=p.owner;d.price=p.price;d.rechargeSeconds=p.rechargeSeconds;f.packets.push_back({uint16_t(p.id+10),d});}
     NativePlantData plant;plant.kind=kind;plant.owner=LawnNet::NET_SHARED_OWNER;plant.instanceToken=0x20001;
+    // A snapshot carries captured native HP, including for an otherwise unbound
+    // Source actor. Zero maximum is an uncaptured initializer, not an adoptable frame.
+    plant.sourceSnapshotHealth41=300;plant.sourceSnapshotMaximum41=300;
     if(kind==1425)
     {
         plant.animationSpeed=.904202104f; // Actual first native birth; legacy fallback rejected it.
@@ -39,8 +42,12 @@ NetBuffer Encode(const NativeSnapshotFrame& f)
 }
 void Bad(const NativeSnapshotFrame& f)
 {
-    NetBuffer b;b.WriteU8(0x55);b.mReadPos=1;const auto saved=b.mData;
+    NetBuffer b;b.WriteU8(0x55);const auto saved=b.mData;
     C(!ValidateNativeSnapshotFrame(f,eligible));
+    // Exercise malformed-state rejection with a valid writer cursor as well as
+    // retaining the original read-cursor transactionality check below.
+    C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==saved&&b.mReadPos==0);
+    b.mReadPos=1;
     C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==saved&&b.mReadPos==1);
 }
 void Roundtrip(const NativeSnapshotFrame& f)
@@ -52,7 +59,8 @@ void Roundtrip(const NativeSnapshotFrame& f)
 }
 void RejectWire(NetBuffer wire)
 {
-    C(wire.Size()>24&&wire.mData[6]==0);
+    const bool encoded=wire.Size()>kNativeFusionSnapshotHeaderBytes&&wire.mData[6]==0;
+    C(encoded);if(!encoded)return; // Retain the failure; never checksum a failed encode.
     const auto checksum=LawnNet::NetFnv1a32(wire.Data()+24,wire.Size()-24);
     for(int i=0;i<4;++i)wire.mData[20+i]=uint8_t(checksum>>(8*i));
     NetBuffer input;input.WriteU8(0x55);input.WriteBytes(wire.Data(),wire.Size());input.mReadPos=1;
@@ -62,15 +70,21 @@ void RejectWire(NetBuffer wire)
 }
 void CorruptSingleByte(const NativeSnapshotFrame& f,const NativeSnapshotFrame& probe,uint8_t invalid)
 {
-    auto wire=Encode(f),other=Encode(probe);C(wire.Size()==other.Size()&&wire.mData[6]==0);
+    auto wire=Encode(f),other=Encode(probe);
+    const bool comparable=wire.Size()>kNativeFusionSnapshotHeaderBytes&&wire.Size()==other.Size()&&wire.mData[6]==0;
+    C(comparable);if(!comparable)return;
     size_t at=0,count=0;for(size_t i=24;i<wire.Size();++i)if(wire.mData[i]!=other.mData[i]){at=i;++count;}
     C(count==1);if(count!=1)return;wire.mData[at]=invalid;RejectWire(wire);
 }
 }
 int RunNativeSource35Tests(int& total)
 {
-    checks=failures=0;C(kNativeFusionSnapshotVersion==36&&LawnNet::NET_PROTOCOL_VERSION==83);
-    Roundtrip(Frame(0));auto mutablePlant=Frame(1425);
+    checks=failures=0;C(kNativeFusionSnapshotVersion==42&&LawnNet::NET_PROTOCOL_VERSION==89);
+    Roundtrip(Frame(0));
+    auto dying=Frame(0);dying.plants[0].data.sourceSnapshotHealth41=0;Roundtrip(dying);
+    auto uncaptured=Frame(0);uncaptured.plants[0].data.sourceSnapshotMaximum41=0;Bad(uncaptured);
+    auto negativeHealth=Frame(0);negativeHealth.plants[0].data.sourceSnapshotHealth41=-1;Bad(negativeHealth);
+    auto mutablePlant=Frame(1425);
     auto& s=mutablePlant.plants[0].data.sourceAttack41;
     SourceAttackEmission41 emission;
     for(int i=0;i<30;++i)C(TrySource1425Shot41(s,emission));
@@ -88,11 +102,17 @@ int RunNativeSource35Tests(int& total)
     Bad(initializing); // Valid initializer prefix must never reach client adoption.
     auto missingDamage=mutablePlant;missingDamage.plants[0].data.sourceDamage41.ready=false;Bad(missingDamage);
     auto missingTags=mutablePlant;missingTags.plants[0].data.sourceTagsReady41=false;Bad(missingTags);
+    // Current SDK preserves direct Damage assignment and independent dictionary
+    // entries. These valid states must round-trip without recomputing the cache.
+    auto assigned=mutablePlant;
+    C(TryAssignSourcePlantDamage41(assigned.plants[0].data.sourceAttack41,s.damage+1));Roundtrip(assigned);
+    auto dictionary=mutablePlant;
+    C(TryModifySourcePlantDamage41(dictionary.plants[0].data.sourceAttack41,53,0.f));Roundtrip(dictionary);
     for(int i=0;i<11;++i)
     {
         auto bad=mutablePlant;auto& a=bad.plants[0].data.sourceAttack41;
-        if(i==0)a.baseDamage=21;if(i==1)a.damage++;if(i==2)a.policy=SourcePlantAttack41Policy::GatlingDoom930;
-        if(i==3)a.damageCount=3;if(i==4)a.jalaRemaining[0]=-1;if(i==5)a.timeline.phase=SourceAttackPhase41(255);
+        if(i==0)a.baseDamage=21;if(i==1)a.damage=-1;if(i==2)a.policy=SourcePlantAttack41Policy::GatlingDoom930;
+        if(i==3)a.damageCount=uint8_t(a.damageEntries.size()+1);if(i==4)a.jalaRemaining[0]=-1;if(i==5)a.timeline.phase=SourceAttackPhase41(255);
         if(i==6)a.parent.dreamTime=std::numeric_limits<float>::quiet_NaN();if(i==7)a.parent.fastShootTimer=1.1f;
         if(i==8)bad.plants[0].data.kind=0;if(i==9)a.timeline.ready=false;if(i==10)a.jalaRemaining.resize(65536,3.f);
         Bad(bad);
@@ -123,6 +143,8 @@ int RunNativeSource35Tests(int& total)
         auto readyProbe=f;readyProbe.plants[0].data.sourceAttribute41.completionPending=!readyProbe.plants[0].data.sourceAttribute41.completionPending;
         CorruptSingleByte(f,readyProbe,2);
     }
-    auto wire=Encode(Frame(0));wire.mData[4]=34;wire.mData[5]=0;RejectWire(wire);
+    auto wire=Encode(Frame(0));
+    C(wire.Size()>kNativeFusionSnapshotHeaderBytes);
+    if(wire.Size()>kNativeFusionSnapshotHeaderBytes){wire.mData[4]=34;wire.mData[5]=0;RejectWire(wire);}
     total+=checks;std::printf("FNS35_SOURCE checks=%d failures=%d stubs=0 nativeRuntime=NotExecuted\n",checks,failures);return failures;
 }

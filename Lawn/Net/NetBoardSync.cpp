@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativeShooterBatch.h"
 #include "../Fusion/FusionNativeLaserUmbrella937_41.h"
 #include "../Fusion/FusionNativePuffChomper1459_41.h"
 #include "../Fusion/FusionNativePeaPult41.h"

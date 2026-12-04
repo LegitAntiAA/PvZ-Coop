@@ -83,7 +83,7 @@ void ShooterGroup41Three(Plant*p,bool extra=false)
   for(auto uid:order){auto*z=p->mBoard->mZombies.DataArrayTryToGet(uid);float zx=0,zy=0;if(!z||!ShooterGroup41Target(p,z)||!GetNativeSourceZombie269NodePoint(z,"",zx,zy))continue;
    auto it=std::find_if(rows.begin(),rows.end(),[&](const auto&r){return r.first==z->mRow;});if(it!=rows.end()){if(zx>=0)continue;it->second=zx;}else rows.push_back({z->mRow,zx});}
   std::stable_sort(rows.begin(),rows.end(),[](const auto&a,const auto&b){return a.second<b.second;});if(rows.size()>3)rows.resize(3);
-  for(int row:{p->mRow,p->mRow-1,p->mRow+1})if(rows.size()<3&&row>=0&&row<GetNativeFusionRowCount(p->mBoard)&&std::none_of(rows.begin(),rows.end(),[&](const auto&r){return r.first==row;}))rows.push_back({row,0});
+  for(int row:{p->mRow,p->mRow-1,p->mRow+1})if(rows.size()<3&&row>=0&&row<GetNativeFusionRowCount(p->mBoard)&&std::none_of(rows.begin(),rows.end(),[&](const auto&r){return r.first==row;}))rows.push_back({row,0.f});
   for(const auto&row:rows)emit(NativeRemaining269SnowGatlingPayload(p),row.first);ShooterGroup41Sound(p);return;
  }
  emit(178,p->mRow);if(extra)return;ShooterGroup41Sound(p);

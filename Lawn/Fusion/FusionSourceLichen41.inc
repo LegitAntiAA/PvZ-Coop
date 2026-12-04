@@ -1,4 +1,6 @@
 // Included in the existing Reactive41 private callback namespace.
+// Actual Lawnf.InLandStatus over the finite source ZombieStatus enum0..48.
+bool LichenLand41(int status){return status>=0&&status<=48&&GeneratedKernel41GroundStatus(status);}
 Zombie* LichenTarget41(const NativePlant41Key& key,SourceLichen41Target target,bool allocatedDead=false)
 {
  if(!ResolveNativeAttributePlant41(key))return nullptr;
@@ -36,7 +38,7 @@ bool LichenAttribute41(const NativePlant41Key& key)
   if(!enabled)continue;
   for(unsigned i=0;i<count;++i){polygon[i].x=(polygon[i].x-x)/float(kFusionBasePixelsX);polygon[i].y=(polygon[i].y-y)/float(GetNativeFusionPixelsY(key.board));}
   if(!TryMiasmaCirclePolygon41(0,0,2.f,{polygon.data(),count},hit))return false;
-  if(hit&&std::abs(z->mRow-p->mRow)<=1&&Land(GetNativeFusionZombieStatus(z))){
+  if(hit&&std::abs(z->mRow-p->mRow)<=1&&LichenLand41(GetNativeFusionZombieStatus(z))){
    if(targets.size()>=1024)return false;targets.push_back({z->mNetId,d->instanceToken});}
  }
  p=ResolveNativeAttributePlant41(key);if(!p)return true;auto&s=GetNativePlantData(p)->sourceLichen41;s.targets=std::move(targets);
@@ -54,7 +56,7 @@ void LichenShoot41(const NativePlant41Key& key)
  const unsigned signal=key.kind==1477?1:0;
  int raw=0;const float initialMultiplier=firstStrike?firstMultiplier:key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0?2.f:1.f;
  if(!LichenDamage41(p,initialMultiplier,raw))return;
- for(const auto&target:targets)if(auto*z=LichenTarget41(key,target);z&&!z->mMindControlled&&Land(GetNativeFusionZombieStatus(z))){
+ for(const auto&target:targets)if(auto*z=LichenTarget41(key,target);z&&!z->mMindControlled&&LichenLand41(GetNativeFusionZombieStatus(z))){
   if(!CanApplyNativeSourceTypedDamage41(z,4,raw,key.kind,false))return;
   if(key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0&&(!GetNativeColdPolicy(z).coldImplemented||!GetNativeColdPolicy(z).freezeImplemented))return;
   if(firstStrike&&key.kind==1477&&!CanApplyNativeSourceLaunch41(z))return;
@@ -63,7 +65,7 @@ void LichenShoot41(const NativePlant41Key& key)
  }
  for(const auto&target:targets){
   p=ResolveNativeAttributePlant41(key);if(!p)return;auto*z=LichenTarget41(key,target);
-  if(!z||z->mMindControlled||!Land(GetNativeFusionZombieStatus(z)))continue;
+  if(!z||z->mMindControlled||!LichenLand41(GetNativeFusionZombieStatus(z)))continue;
   const bool charged=key.kind==1479&&GetNativePlantData(p)->sourceAttributeCount41>0;
   if(charged){
    (void)ApplyNativeColdSlowFor41(z,1500,1);if(!ResolveNativeAttributePlant41(key))return;

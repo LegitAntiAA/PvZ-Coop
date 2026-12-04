@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionProducerTests.h"
 #include "../../Lawn/Fusion/FusionProducerRules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
@@ -40,7 +41,7 @@ LawnFusion::NativeSnapshotFrame Example()
     plant.kind=1006; plant.firstParent=1; plant.secondParent=3;
     plant.instanceToken=0x10001; plant.owner=0; plant.packetId=2;
     plant.productionTicks=501; plant.pendingProductionTicks=50; plant.producerRewardFlags=2;
-    frame.plants.push_back({100,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     return frame;
 }
 }
@@ -156,12 +157,12 @@ FusionProducerTestResult RunFusionProducerTests()
     invalid.plants[0].data.producerRewardFlags=0;
     CHECK(ValidateNativeSnapshotFrame(invalid,eligible));
     LawnNet::NetBuffer wire; wire.WriteU8(0x88);
-    CHECK(EncodeNativeSnapshot(frame,eligible,wire));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,wire),result);
     LawnNet::NetBuffer input=wire,native;
     NativeSnapshotFrame decoded;
-    CHECK(DecodeNativeSnapshot(input,eligible,88,decoded,native) && input.Remaining()==0);
-    CHECK(decoded.plants[0].data.producerRewardFlags==2 && decoded.plants[0].data.pendingProductionTicks==50 &&
-        decoded.plants[0].data.productionTicks==501 && native.Size()==1 && native.mData[0]==0x88);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,88,decoded,native) && input.Remaining()==0,result);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,native.Size()>=1&&(decoded.plants[0].data.producerRewardFlags==2 && decoded.plants[0].data.pendingProductionTicks==50 &&
+        decoded.plants[0].data.productionTicks==501 && native.Size()==1 && native.mData[0]==0x88),result);
     std::printf("[ %s ] Fusion.NativeProducerSourceTimingAndRewards checks=%d failures=%d\n",
         result.mFailures ? "  FAILED  " : "       OK ",result.mChecks,result.mFailures);
     return result;

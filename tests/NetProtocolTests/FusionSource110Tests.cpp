@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Fusion/FusionSplitShooterRules.h"
 #include "../../Lawn/Fusion/FusionStraightProjectileRules.h"
@@ -22,18 +23,18 @@ NativeSnapshotFrame Frame(uint16_t kind)
     for(const auto& p:f.selection.packets){NativePacketData d;d.selectionId=p.id;d.kind=p.kind;d.owner=p.owner;d.price=p.price;d.rechargeSeconds=p.rechargeSeconds;f.packets.push_back({uint16_t(p.id+10),d});}
     NativePlantData p;p.kind=kind;p.owner=LawnNet::NET_SHARED_OWNER;p.instanceToken=0x20001;
     if(SourceFreePeaTap41Kind(kind))C(TryInitSourceFreePeaTap41Clock(p.sourceAttribute41,p.sourceAttribute41));
-    f.plants={{21,p}};return f;
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(p);f.plants={{21,p}};return f;
 }
 NetBuffer Encode(const NativeSnapshotFrame& f)
-{NetBuffer b;b.WriteU32(0x12345678);C(EncodeNativeSnapshot(f,eligible,b));return b;}
+{NetBuffer b;b.WriteU32(0x12345678);FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(f,eligible,b),b);return b;}
 void Roundtrip(const NativeSnapshotFrame& f)
 {
     C(ValidateNativeSnapshotFrame(f,eligible));auto wire=Encode(f),input=wire;NativeSnapshotFrame got;NetBuffer body;
-    const bool decoded=DecodeNativeSnapshot(input,eligible,19,got,body);C(decoded&&input.Remaining()==0&&got.plants.size()==1);
+    const bool decoded=DecodeNativeSnapshot(input,eligible,19,got,body);FUSION_REQUIRE_NATIVE_FIXTURE(C,decoded&&input.Remaining()==0&&got.plants.size()==1);
     if(decoded){const auto& a=f.plants[0].data;const auto& b=got.plants[0].data;
         C(a.kind==b.kind&&a.instanceToken==b.instanceToken&&a.sourceAbilityCooldown41==b.sourceAbilityCooldown41);
         C(a.sourceAttribute41.ready==b.sourceAttribute41.ready&&a.sourceAttribute41.remaining==b.sourceAttribute41.remaining&&a.sourceAttribute41.maximum==b.sourceAttribute41.maximum&&a.sourceAttribute41.last==b.sourceAttribute41.last&&a.sourceAttribute41.revision==b.sourceAttribute41.revision&&a.sourceAttribute41.completionPending==b.sourceAttribute41.completionPending);
-        C(EncodeNativeSnapshot(got,eligible,body)&&body.mData==wire.mData);}
+        FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(got,eligible,body)&&body.mData==wire.mData);}
 }
 void Bad(const NativeSnapshotFrame& f)
 {
@@ -42,19 +43,20 @@ void Bad(const NativeSnapshotFrame& f)
 }
 size_t SinglePayloadDiff(const NetBuffer& a,const NetBuffer& b)
 {
-    C(a.Size()==b.Size()&&a.Size()>24&&a.mData[6]==0&&b.mData[6]==0);
+    FUSION_REQUIRE_NATIVE_FIXTURE(C,a.Size()>=25&&b.Size()>=25&&(a.Size()==b.Size()&&a.Size()>24&&a.mData[6]==0&&b.mData[6]==0),0);
     size_t at=0,count=0;if(a.Size()!=b.Size())return 0;
     for(size_t i=24;i<a.Size();++i)if(a.mData[i]!=b.mData[i]){at=i;++count;}
     C(count==1);return count==1?at:0;
 }
 void RejectWire(NetBuffer wire)
 {
+    FUSION_REQUIRE_NATIVE_FIXTURE(C,wire.Size()>kNativeFusionSnapshotHeaderBytes);
     const auto hash=LawnNet::NetFnv1a32(wire.Data()+24,wire.Size()-24);
     for(int i=0;i<4;++i)wire.mData[20+i]=uint8_t(hash>>(8*i));
     NetBuffer input;input.WriteU8(0x55);input.WriteBytes(wire.Data(),wire.Size());input.mReadPos=1;const auto saved=input.mData;
     auto retained=Frame(0);retained.money=921;NetBuffer body;body.WriteU8(0x42);body.mReadPos=1;
     C(!DecodeNativeSnapshot(input,eligible,19,retained,body));
-    C(input.mData==saved&&input.mReadPos==1&&retained.money==921&&retained.plants[0].data.kind==0&&body.Size()==1&&body.mData[0]==0x42&&body.mReadPos==1);
+    FUSION_REQUIRE_NATIVE_FIXTURE(C,body.Size()>=1&&(input.mData==saved&&input.mReadPos==1&&retained.money==921&&retained.plants[0].data.kind==0&&body.Size()==1&&body.mData[0]==0x42&&body.mReadPos==1));
 }
 }
 int RunFusionSource110Tests(int& total)

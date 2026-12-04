@@ -369,7 +369,7 @@ inline bool TryApplyFusionSource41ArmorEvent(uint16_t kind,const FusionSource41A
         if(!SourceArmorHeadLossFactsAdmitted41(kind))return false; // Composite callback closure remains separately admitted.
         // Exact referenced GameObjects under source ZombieHead-tagged deletion
         // roots. Do not infer current presence from HP/type/native HasHead.
-        switch(kind){case 92:case 93:case 94:case 99:case 250:case 61:case 134:case 324:case 325:case 326:case 319:case 320:case 126:case 127:case 128:case 129:case 78:case 66:case 256:case 257:case 80:case 225:case 58:case 318:case 306:case 305:case 227:case 248:case 303:case 304:case 82:case 79:case 87:case 2:case 4:case 9:case 12:case 13:case 21:case 22:case 23:case 29:case 30:case 34:case 43:case 48:case 55:case 85:case 103:case 105:case 106:case 107:case 109:case 110:case 111:case 114:case 118:case 202:case 204:case 209:case 212:case 215:case 220:case 223:next.firstPresent=false;break;default:break;}
+        switch(kind){case 121:case 253:case 262:case 315:case 316:case 317:case 92:case 93:case 94:case 99:case 250:case 61:case 134:case 324:case 325:case 326:case 319:case 320:case 126:case 127:case 128:case 129:case 78:case 66:case 256:case 257:case 80:case 225:case 58:case 318:case 306:case 305:case 227:case 248:case 303:case 304:case 82:case 79:case 87:case 2:case 4:case 9:case 12:case 13:case 21:case 22:case 23:case 29:case 30:case 34:case 43:case 48:case 55:case 85:case 103:case 105:case 106:case 107:case 109:case 110:case 111:case 114:case 118:case 202:case 204:case 209:case 212:case 215:case 220:case 223:next.firstPresent=false;break;default:break;}
         // Source BodyTakeDamage invokes virtual SecondArmorFall after head
         // removal. Only these current97 overrides change these source facts.
         if(kind==8||kind==50||kind==52||kind==114)next.secondPresent=false;
@@ -412,10 +412,15 @@ inline bool TryPlanGarlic177ImpactSound41(uint16_t sourceZombieKind,const Fusion
     case 2:case 3:case 8:case 10:return one(14,2);
     default:break;
     }
+    // Source unlisted nonzero first armor types5/6/9 use plain impact;
+    // only firstType0 reaches the body-kind material switch (180AEB4E0).
+    if(facts.firstType)return one(0,3);
     switch(sourceZombieKind)
     {
-    case 14:case 16:case 18:case 26:case 38:case 39:case 40:case 44:case 46:
-    case 200:case 201:case 205:case 206:case 210:case 219:case 221:case 222:return one(14,2);
+    case 14:case 16:case 18:case 26:case 38:case 39:case 40:case 44:case 46:case 53:
+    case 200:case 201:case 205:case 206:case 210:case 219:case 221:case 222:
+    case 234:case 236:case 237:case 245:case 310:case 311:case 312:case 313:case 314:
+    case 321:case 322:case 323:case 327:case 328:case 329:return one(14,2);
     default:return one(0,3);
     }
 }

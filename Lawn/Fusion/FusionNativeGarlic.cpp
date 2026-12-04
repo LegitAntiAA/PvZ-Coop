@@ -1,3 +1,4 @@
+#include "../Net/NetPresentation.h"
 #include "FusionEatEffect41Rules.h"
 #include "FusionNativeGarlic.h"
 #include "FusionNativeProjection313.h"

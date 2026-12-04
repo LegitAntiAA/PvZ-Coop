@@ -9,7 +9,7 @@ bool Gold141GatherZombies41(const PortalCornHoleWorld41&w,std::vector<NativePois
   std::array<MiasmaPoint41,8>shape{};uint8_t count=0;bool enabled=false;
   if(!QueryNativeSourceRawRootCollider41(z,shape,count,enabled))return false;if(!enabled||count<3)continue;bool hit=false;
   if(blast){for(unsigned i=0;i<count;++i)shape[i]={(shape[i].x-x)/px,(shape[i].y-y)/py};if(!TryMiasmaCirclePolygon41(0,0,10,{shape.data(),count},hit))return false;}
-  else hit=GeneratedKernel41Touches(box,{shape.data(),count});
+  else hit=GeneratedKernel41Touches(box,std::span<const MiasmaPoint41>(shape.data(),count));
   NativePoisonRecipient41 target;if(hit&&CaptureNativePoisonRecipient41(z,target))out.push_back(target);
  }return true;
 }

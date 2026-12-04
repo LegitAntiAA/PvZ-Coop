@@ -1837,10 +1837,10 @@ void GameSelector::Update()
 	}
 #endif
 	
-    // Main-thread cache and source layout; the original NewLawnButton objects
-    // continue to route native input to their existing listeners.
+    // Source 4.1 presenter owns child NewLawnButtons; native game-start and
+    // co-op authority remain in the existing application/session paths.
     if(mApp->GetContentMode()==LawnFusion::ContentMode::Fusion&&!mLoading&&
-       mApp->mLoadingThreadCompleted&&mSelectorState==SELECTOR_IDLE&&!mApp->mFusionMenuVisuals)
+       mApp->mLoadingThreadCompleted&&!mApp->mFusionMenuVisuals)
     {
         mApp->mFusionMenuVisuals=std::make_unique<LawnFusion::NativeFusionMenu>();
         std::string error;
@@ -1908,6 +1908,7 @@ void GameSelector::AddedToManager(WidgetManager* theWidgetManager)
 //0x44BCA0
 void GameSelector::RemovedFromManager(WidgetManager* theWidgetManager)
 {
+    if(mApp->mFusionMenuVisuals)mApp->mFusionMenuVisuals->Detach(this);
 	Widget::RemovedFromManager(theWidgetManager);
 	theWidgetManager->RemoveWidget(mGithubIconHitbox);
 	theWidgetManager->RemoveWidget(mCoopHelpIconHitbox);
@@ -1986,6 +1987,7 @@ void GameSelector::OrderInManagerChanged()
 //0x44BE60
 void GameSelector::KeyDown(KeyCode theKey)
 {
+    if(mApp->mFusionMenuVisuals&&mApp->mFusionMenuVisuals->KeyDown(this,int(theKey)))return;
 	if (mApp->mKonamiCheck->Check(theKey))
 	{
 		mApp->mTodCheatKeys = !mApp->mTodCheatKeys;
@@ -2320,6 +2322,7 @@ bool GameSelector::ShouldDoZenTuturialBeforeAdventure()
 //0x44C8C0
 void GameSelector::ButtonDepress(int theId)
 {
+    if(mApp->mFusionMenuVisuals&&mApp->mFusionMenuVisuals->ButtonDepress(this,theId))return;
 	if (theId == GameSelector_Language)
 	{
 		mApp->ShowUpdateDialog(true);
@@ -2354,15 +2357,18 @@ void GameSelector::ButtonDepress(int theId)
 		}
 	}
 
-    if(theId==GameSelector::GameSelector_Minigame&&mApp->GetContentMode()==LawnFusion::ContentMode::Fusion)
+    // These source categories must never fall through to Classic game modes,
+    // including when the optional presentation package failed to load.
+    if(mApp->GetContentMode()==LawnFusion::ContentMode::Fusion&&
+       (theId==GameSelector_Minigame||theId==GameSelector_Puzzle||theId==GameSelector_Survival||
+        theId==GameSelector_Store||theId==GameSelector_ZenGarden||theId==GameSelector_Help))
     {
-        const int choice=mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE,
-            LawnModText::Text("fusion.campaign_pick_title").c_str(),LawnModText::Text("fusion.campaign_pick_body").c_str(),
-            LawnModText::Text("fusion.campaign_star").c_str(),LawnModText::Text("fusion.campaign_snow").c_str(),Dialog::BUTTONS_YES_NO);
-        if(choice==Dialog::ID_YES)mApp->StartFusionSourceAdventure(0,false,10);
-        else if(choice==Dialog::ID_NO)mApp->StartFusionSourceAdventure(0,false,8);
+        mApp->LawnMessageBox(DIALOG_MESSAGE,_S("Fusion"),LawnModText::Locale()=="ru"?
+            _S("Этот исходный режим ещё не перенесён."):_S("This source mode is not ported yet."),
+            _S("[DIALOG_BUTTON_OK]"),_S(""),Dialog::BUTTONS_FOOTER);
         return;
     }
+
 	if (theId == GameSelector::GameSelector_Minigame && mMinigamesLocked)
 	{
 		mApp->LawnMessageBox(Dialogs::DIALOG_MESSAGE, _S("[MODE_LOCKED]"), _S("[MINIGAME_LOCKED_MESSAGE]"), _S("[DIALOG_BUTTON_OK]"), _S(""), Dialog::BUTTONS_FOOTER);
@@ -2700,4 +2706,10 @@ void GameSelector::DisableButtons(bool isDisabled){
 #ifdef _HAS_UNLOCK
 	mUnlockButton->SetDisabled(isDisabled);
 #endif
+}
+
+void GameSelector::MouseWheel(int theDelta)
+{
+    if(mApp->mFusionMenuVisuals&&mApp->mFusionMenuVisuals->MouseWheel(this,theDelta))return;
+    Widget::MouseWheel(theDelta);
 }

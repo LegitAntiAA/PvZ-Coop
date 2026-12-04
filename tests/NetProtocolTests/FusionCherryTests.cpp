@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionCherryTests.h"
 #include "../../Lawn/Fusion/FusionCherryRules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
@@ -113,12 +114,12 @@ FusionCherryTestResult RunFusionCherryTests()
     }
     NativePlantData plant;plant.instanceToken=0x10001u;
     plant.kind=2; plant.packetId=cherryPacket; plant.owner=0;
-    source.plants.push_back({201,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);source.plants.push_back({201,plant});
     CHECK(cherryPacket && ValidateNativeSnapshotFrame(source,eligible));
     NetBuffer wire; wire.WriteU32(0x12345678);
-    CHECK(EncodeNativeSnapshot(source,eligible,wire));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(source,eligible,wire),result);
     NativeSnapshotFrame decoded; NetBuffer body, input=wire;
-    CHECK(DecodeNativeSnapshot(input,eligible,35,decoded,body) && input.Remaining()==0 && body.Size()==4);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,35,decoded,body) && input.Remaining()==0 && body.Size()==4,result);
     CHECK(decoded.plants.size()==1 && decoded.plants[0].data.kind==2 && decoded.plants[0].data.packetId==cherryPacket);
     auto invalid=source; invalid.plants[0].data.kind=1003;
     CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
@@ -129,7 +130,7 @@ FusionCherryTestResult RunFusionCherryTests()
         NetBuffer truncated; truncated.mData.assign(wire.mData.begin(),wire.mData.begin()+length);
         NativeSnapshotFrame saved; saved.epoch=77; NetBuffer savedBody; savedBody.WriteU8(99);
         CHECK(!DecodeNativeSnapshot(truncated,eligible,35,saved,savedBody));
-        CHECK(truncated.mReadPos==0 && saved.epoch==77 && savedBody.Size()==1 && savedBody.mData[0]==99);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,savedBody.Size()>=1&&(truncated.mReadPos==0 && saved.epoch==77 && savedBody.Size()==1 && savedBody.mData[0]==99),result);
     }
     std::printf(result.mFailures ? "[  FAILED  ] Fusion.CherrySourceRulesAndWire\n" : "[       OK ] Fusion.CherrySourceRulesAndWire\n");
     return result;

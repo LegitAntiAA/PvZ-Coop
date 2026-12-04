@@ -10,6 +10,8 @@
 #include "MoreScreen.h"
 #include "QuickplayScreen.h"
 
+namespace LawnFusion { class NativeFusionMenu; }
+
 class LawnApp;
 class ToolTipWidget;
 class LawnStoneButton;
@@ -31,6 +33,7 @@ enum SelectorAnimState
 
 class GameSelector : public Widget, public ButtonListener
 {
+    friend class LawnFusion::NativeFusionMenu;
 private:
     enum
     {
@@ -159,6 +162,7 @@ public:
     virtual void                ButtonPress(int theId, int theClickCount);
     virtual void                ButtonDepress(int theId);
     virtual void                KeyDown(KeyCode theKey);
+    virtual void                MouseWheel(int theDelta);
     virtual void                KeyChar(char theChar);
     virtual void                MouseDown(int x, int y, int theClickCount);
     void                        TrackButton(DialogButton* theButton, const char* theTrackName, float theOffsetX, float theOffsetY);

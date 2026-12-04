@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionSplitShooterTests.h"
 #include "../../Lawn/Fusion/FusionSplitShooterRules.h"
 #include "../../Lawn/Fusion/FusionStraightProjectileRules.h"
@@ -42,7 +43,7 @@ LawnFusion::NativeSnapshotFrame Example()
     NativePlantData plant;
     plant.kind=1090; plant.firstParent=0; plant.secondParent=1030;
     plant.instanceToken=0x10001; plant.owner=0; plant.packetId=1;
-    frame.plants.push_back({100,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     NativeProjectileData projectile;
     projectile.kind=0; projectile.damage=20; projectile.specialType=1;
     frame.projectiles.push_back({101,projectile});
@@ -190,12 +191,12 @@ FusionSplitShooterTestResult RunFusionSplitShooterTests()
             projectile.kind=kind; projectile.damage=kind==1 ? 60 : 20; projectile.specialType=special;
             CHECK(ValidateNativeSnapshotFrame(frame,eligible));
             LawnNet::NetBuffer body; body.WriteU8(0x98);
-            CHECK(EncodeNativeSnapshot(frame,eligible,body));
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),result);
             NativeSnapshotFrame decoded;
             LawnNet::NetBuffer native;
-            CHECK(DecodeNativeSnapshot(body,eligible,98,decoded,native) && body.Remaining()==0);
-            CHECK(decoded.projectiles.size()==1 && decoded.projectiles[0].data.specialType==special &&
-                decoded.projectiles[0].data.kind==kind && native.Size()==1 && native.mData[0]==0x98);
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(body,eligible,98,decoded,native) && body.Remaining()==0,result);
+            FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,native.Size()>=1&&(decoded.projectiles.size()==1 && decoded.projectiles[0].data.specialType==special &&
+                decoded.projectiles[0].data.kind==kind && native.Size()==1 && native.mData[0]==0x98),result);
             projectile.specialType=5; CHECK(!ValidateNativeSnapshotFrame(frame,eligible)); //3/4 now represent Threepeater lanes.
             projectile.specialType=special; projectile.damage+=1; CHECK(!ValidateNativeSnapshotFrame(frame,eligible));
             --projectile.damage; projectile.sunOnHit=5; CHECK(!ValidateNativeSnapshotFrame(frame,eligible));

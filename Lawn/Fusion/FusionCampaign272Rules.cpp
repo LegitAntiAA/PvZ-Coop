@@ -36,6 +36,12 @@ bool TryGetFusionCoopAdventureWaves272(int level,int cycle,int difficulty,int& w
 bool BuildFusionCoopAdventureRoster272(int level,int difficulty,std::vector<uint16_t>& roster)
 {
  const auto* source=FindFusionSourceAdventure272(level);if(!source||difficulty<1||difficulty>10)return false;
+ // Both additive stages below belong only to raised co-op difficulty. Baseline
+ // and authored conveyors must not acquire extra actors or readiness dependencies.
+ if(difficulty==1||source->conveyor)
+ {
+  roster.assign(source->allowedZombieKinds.begin(),source->allowedZombieKinds.end());return true;
+ }
  std::vector<uint16_t> next;
  const auto main=[](uint16_t k){
   for(const auto& r:campaignMainNpc41)if(r.kind==k)return true;return false;

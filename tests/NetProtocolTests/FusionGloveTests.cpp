@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionGloveTests.h"
 #include "../../Lawn/Fusion/FusionGloveRules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
@@ -40,9 +41,9 @@ LawnFusion::NativeSnapshotFrame Example()
     }
     NativePlantData plant;
     plant.kind=0; plant.packetId=11; plant.owner=0; plant.instanceToken=0x10021;
-    frame.plants.push_back({21,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({21,plant});
     plant.kind=1; plant.packetId=13; plant.owner=1; plant.instanceToken=0x10022;
-    frame.plants.push_back({22,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({22,plant});
     frame.gloveHolds[0]={21,0x10021}; frame.gloveHolds[1]={22,0x10022};
     frame.gloveCooldownTicks=334;
     return frame;
@@ -113,7 +114,7 @@ FusionGloveTestResult RunFusionGloveTests()
     }
     NetBuffer preserved; preserved.WriteU8(0x5a);
     command.sourceToken=0;
-    CHECK(!EncodeFusionCommand(command,preserved) && preserved.Size()==1 && preserved.mData[0]==0x5a);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,preserved.Size()>=1&&(!EncodeFusionCommand(command,preserved) && preserved.Size()==1 && preserved.mData[0]==0x5a),result);
     command.sourceToken=0x10021;
     command.action=FusionCommandKind::GlovePlace; command.column=9; command.row=4;
     NetBuffer emptyPlace;
@@ -141,14 +142,14 @@ FusionGloveTestResult RunFusionGloveTests()
     const auto frame=Example();
     CHECK(ValidateNativeSnapshotFrame(frame,eligible));
     NetBuffer body; body.WriteU8(0x6a);
-    CHECK(EncodeNativeSnapshot(frame,eligible,body));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),result);
     NativeSnapshotFrame snapshot;
     NetBuffer native;
     incoming=body;
-    CHECK(DecodeNativeSnapshot(incoming,eligible,29,snapshot,native) && incoming.Remaining()==0);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(incoming,eligible,29,snapshot,native) && incoming.Remaining()==0,result);
     CHECK(snapshot.gloveCooldownTicks==334 && snapshot.gloveHolds[0].plantId==21 &&
         snapshot.gloveHolds[1].instanceToken==0x10022 && snapshot.plants[0].data.instanceToken==0x10021);
-    CHECK(native.Size()==1 && native.mData[0]==0x6a);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,native.Size()>=1&&(native.Size()==1 && native.mData[0]==0x6a),result);
     auto forged=frame;
     forged.gloveHolds[1]=forged.gloveHolds[0];
     CHECK(!ValidateNativeSnapshotFrame(forged,eligible));
@@ -165,12 +166,12 @@ FusionGloveTestResult RunFusionGloveTests()
     forged=frame; forged.gloveCooldownTicks=1001;
     CHECK(!ValidateNativeSnapshotFrame(forged,eligible));
     forged.gloveCooldownTicks=-1;
-    CHECK(!EncodeNativeSnapshot(forged,eligible,preserved) && preserved.Size()==1 && preserved.mData[0]==0x5a);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,preserved.Size()>=1&&(!EncodeNativeSnapshot(forged,eligible,preserved) && preserved.Size()==1 && preserved.mData[0]==0x5a),result);
     auto legacy=body;
     legacy.mData[4]=3; legacy.mData[5]=0;
     snapshot.epoch=999; native.Clear(); native.WriteU8(0x91);
-    CHECK(!DecodeNativeSnapshot(legacy,eligible,29,snapshot,native) && legacy.mReadPos==0 &&
-        snapshot.epoch==999 && native.Size()==1 && native.mData[0]==0x91);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,native.Size()>=1&&(!DecodeNativeSnapshot(legacy,eligible,29,snapshot,native) && legacy.mReadPos==0 &&
+        snapshot.epoch==999 && native.Size()==1 && native.mData[0]==0x91),result);
     std::printf("[ %s ] Fusion.NativeGloveLeasesCooldownAndWire checks=%d failures=%d\n",
         result.mFailures ? "  FAILED  " : "       OK ",result.mChecks,result.mFailures);
     return result;

@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionRollingProjectileTests.h"
 #include "../../Lawn/Fusion/FusionRollingProjectileRules.h"
 #include "../../Lawn/Fusion/FusionShooterTiming.h"
@@ -108,7 +109,7 @@ FusionRollingProjectileTestResult RunFusionRollingProjectileTests()
         frame.packets.push_back({selected.id,p});
     }
     NativePlantData plant;plant.instanceToken=0x10001u;plant.kind=1004;plant.firstParent=0;plant.secondParent=3;plant.packetId=2;plant.owner=0;
-    plant.animationSpeed=1.03f;plant.shootSeconds=.1f;frame.plants.push_back({100,plant});
+    plant.animationSpeed=1.03f;plant.shootSeconds=.1f;LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     NativeProjectileData bullet;bullet.kind=2;frame.projectiles.push_back({101,bullet});
     CHECK(ValidateNativeSnapshotFrame(frame,eligible));
     auto reverse=frame;reverse.plants[0].data.firstParent=3;reverse.plants[0].data.secondParent=0;reverse.plants[0].data.packetId=1;
@@ -119,10 +120,10 @@ FusionRollingProjectileTestResult RunFusionRollingProjectileTests()
     bad=frame;bad.projectiles[0].data.sunOnHit=5;CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
     bad=frame;bad.projectiles[0].data.kind=3;CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
     bad=frame;bad.plants[0].data.shootSeconds=1;CHECK(!ValidateNativeSnapshotFrame(bad,eligible));
-    LawnNet::NetBuffer wire;wire.WriteU32(66);CHECK(EncodeNativeSnapshot(frame,eligible,wire));
-    CHECK(wire.mData[4]==kNativeFusionSnapshotVersion && wire.mData[5]==0); // Exact source status; impact history stays host-only.
+    LawnNet::NetBuffer wire;wire.WriteU32(66);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,wire),result);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,wire.Size()>=25&&(wire.mData[4]==kNativeFusionSnapshotVersion && wire.mData[5]==0),result); // Exact source status; impact history stays host-only.
     NativeSnapshotFrame decoded;LawnNet::NetBuffer native,input=wire;
-    CHECK(DecodeNativeSnapshot(input,eligible,66,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,66,decoded,native),result);
     CHECK(decoded.plants[0].data.kind==1004 && decoded.projectiles[0].data.kind==2 && decoded.projectiles[0].data.damage==20);
     std::printf(result.mFailures ? "[  FAILED  ] Fusion.RollingPierceSourceRulesAndWire\n" : "[       OK ] Fusion.RollingPierceSourceRulesAndWire\n");
     return result;

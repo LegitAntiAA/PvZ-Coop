@@ -1,3 +1,5 @@
+#include "../Net/NetPresentation.h"
+#include "FusionNativeLantern41.h"
 #include <bit>
 #include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeDefender.h"

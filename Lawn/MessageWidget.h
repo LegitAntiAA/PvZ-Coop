@@ -11,6 +11,7 @@ class LawnApp;
 namespace Sexy
 {
 	class Font;
+	class Color;
 	class Graphics;
 }
 
@@ -38,7 +39,7 @@ public:
 	void				ClearReanim();
 	/*inline*/ void		ClearLabel();
 	inline bool			IsBeingDisplayed() { return mDuration != 0; }
-	/*inline*/ Font*	GetFont();
+	/*inline*/ Sexy::Font*	GetFont();
 	void				DrawReanimatedText(Sexy::Graphics* g, Sexy::Font* theFont, const Sexy::Color& theColor, float thePosY);
 	void				LayoutReanimText();
 };

@@ -1,8 +1,10 @@
 #include "../Lawn/Fusion/FusionNativeEquipment268.h"
 #include "../Lawn/Fusion/FusionNativeWire.h"
 #include "../Lawn/Net/NetCommon.h"
+#include "NetProtocolTests/NativeSnapshotFixture41.h"
+#include "../Lawn/Fusion/FusionPlantTags41.h"
 #include <cstdio>
-// Pure family-state admission and the shared FNS18 metadata codec.
+// Pure family-state admission and the current shared native metadata codec.
 int RunFusionNativeEquipment268Tests(int& checks)
 {
     using namespace LawnFusion;int failures=0;checks=0;
@@ -21,7 +23,10 @@ int RunFusionNativeEquipment268Tests(int& checks)
     s.seaCallbacks=3;CHECK(!NativeEquipmentPlantStateValid(1101,s));s.seaGrown=true;CHECK(NativeEquipmentPlantStateValid(1101,s));
     CHECK(!NativeEquipmentPlantStateValid(25,s));s.seaCallbacks=0;s.seaGrown=false;
     s.pendingItemDraw=0;CHECK(NativeEquipmentPlantStateValid(1154,s));CHECK(!NativeEquipmentPlantStateValid(25,s));
-    s.pendingItemDraw=9;CHECK(NativeEquipmentPlantStateValid(1154,s));s.pendingItemDraw=10;CHECK(!NativeEquipmentPlantStateValid(1154,s));
+    // Source SunMagnetShroom.AnimProduce5CD5F0 chooses one of six entries.
+    // The separate reference weighted producer still has ten choices.
+    for(int draw=0;draw<6;++draw){s.pendingItemDraw=int8_t(draw);CHECK(NativeEquipmentPlantStateValid(1154,s));}
+    for(int draw=6;draw<=10;++draw){s.pendingItemDraw=int8_t(draw);CHECK(!NativeEquipmentPlantStateValid(1154,s));}
 
     const std::vector<FusionBankEligibleCard> eligible={{0,false,100,7.5f}};
     FusionSeedBank bank;
@@ -36,20 +41,37 @@ int RunFusionNativeEquipment268Tests(int& checks)
     }
     // Real equipment Pumpkins retain the common Defender thirds stage in the
     // same native Plant record; component metadata must not force stage zero.
-    for(uint16_t kind:{uint16_t(1092),uint16_t(1097),uint16_t(1098),uint16_t(1099),uint16_t(935)})
+    // Independent4.1 plant facts: actual maxHP and attack; the first four
+    // own MagnetPumpkin's6s attribute clock, IFVPumpkin935 does not.
+    struct PumpkinFixture {uint16_t kind;int maximum,damage;bool magnetClock;};
+    const PumpkinFixture pumpkins[]={{1092,4000,20,true},{1097,8000,0,true},
+        {1098,4000,0,true},{1099,4000,0,true},{935,8000,0,false}};
+    for(const auto& fixture:pumpkins)
     {
+        const uint16_t kind=fixture.kind;
         NativePlantData plant;plant.kind=kind;plant.instanceToken=0x10000u+kind;plant.owner=LawnNet::NET_SHARED_OWNER;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,TryInitializeSourcePlantAttack41(
+            SourcePlantAttack41Policy::DamageOnly,fixture.damage,0,0,plant.sourceAttack41),failures);
+        plant.sourceDamage41.ready=true;
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,Source41Generated::TryGetPlantTags41(kind,plant.sourceTags41),failures);
+        plant.sourceTagsReady41=true;
+        if(fixture.magnetClock)plant.sourceAttribute41={true,6.f,-1.f,0.f,false,0};
+        LawnFusion::Test::CaptureNativePlantHealthFixture41(plant,fixture.maximum,fixture.maximum);
         frame.plants={{201,plant}};frame.equipmentPlants={{201,NativeEquipmentPlantState{}}};
         for(uint8_t stage:{uint8_t(0),uint8_t(1),uint8_t(2)})
         {
             frame.plants[0].data.damageStage=stage;
+            const int health=stage==0?fixture.maximum:stage==1?fixture.maximum/2:fixture.maximum/4;
+            LawnFusion::Test::CaptureNativePlantHealthFixture41(frame.plants[0].data,health,fixture.maximum);
             CHECK(ValidateNativeSnapshotFrame(frame,eligible));
             LawnNet::NetBuffer wire;wire.WriteU16(0xa55a);
             CHECK(EncodeNativeSnapshot(frame,eligible,wire));
             NativeSnapshotFrame decoded;LawnNet::NetBuffer body;
             CHECK(DecodeNativeSnapshot(wire,eligible,268,decoded,body));
             CHECK(wire.Remaining()==0 && decoded.plants.size()==1 && decoded.plants[0].data.kind==kind &&
-                decoded.plants[0].data.damageStage==stage && decoded.equipmentPlants.size()==1 &&
+                decoded.plants[0].data.damageStage==stage &&
+                decoded.plants[0].data.sourceSnapshotHealth41==health &&
+                decoded.plants[0].data.sourceSnapshotMaximum41==fixture.maximum && decoded.equipmentPlants.size()==1 &&
                 decoded.equipmentPlants[0].data.componentSize==1 && body.Size()==2 && body.mData[0]==0x5a && body.mData[1]==0xa5);
         }
         frame.plants[0].data.damageStage=3;

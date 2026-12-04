@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "WorldRemainder269StateTests.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Fusion/FusionNativeWorldRemainder269.h"
@@ -75,7 +76,7 @@ int RunWorldRemainder269StateTests(int& checks)
     invalid=frame;invalid.worldRemainder269Shots[0].id=504;CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame;invalid.worldRemainder269Shots.clear();CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame;invalid.projectiles[0].data.kind=0;CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
-    NativePlantData parent;parent.kind=0;parent.owner=LawnNet::NET_SHARED_OWNER;parent.instanceToken=0x20001;
+    NativePlantData parent;parent.kind=0;parent.owner=LawnNet::NET_SHARED_OWNER;parent.instanceToken=0x20001;LawnFusion::Test::CaptureNativePlantHealthFixture41(parent);
     invalid=frame;invalid.plants={{401,parent}};CHECK(!ValidateNativeSnapshotFrame(invalid,eligible)); // Live owner must be actual926.
     parent.kind=926;auto live=frame;live.plants={{401,parent}};CHECK(ValidateNativeSnapshotFrame(live,eligible));
     live.plants[0].data.instanceToken=0x20002;CHECK(!ValidateNativeSnapshotFrame(live,eligible));
@@ -83,21 +84,21 @@ int RunWorldRemainder269StateTests(int& checks)
     CHECK(ValidateNativeSnapshotFrame(summon,eligible));summon.plants[0].data.pendingProductionTicks=254;CHECK(!ValidateNativeSnapshotFrame(summon,eligible));
     summon.plants[0].data.kind=1093;summon.plants[0].data.pendingProductionTicks=1;CHECK(!ValidateNativeSnapshotFrame(summon,eligible));
 
-    LawnNet::NetBuffer body;body.WriteU8(0x42);CHECK(EncodeNativeSnapshot(frame,eligible,body));
-    NativeSnapshotFrame decoded;LawnNet::NetBuffer raw;CHECK(DecodeNativeSnapshot(body,eligible,19,decoded,raw));
-    CHECK(decoded.goldHypnoSummoned&&decoded.worldRemainder269Board.pending.size()==4&&
+    LawnNet::NetBuffer body;body.WriteU8(0x42);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),failures);
+    NativeSnapshotFrame decoded;LawnNet::NetBuffer raw;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(body,eligible,19,decoded,raw),failures);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,raw.Size()>=1&&(decoded.goldHypnoSummoned&&decoded.worldRemainder269Board.pending.size()==4&&
         decoded.worldRemainder269Board.passiveDeadline==(std::numeric_limits<int>::max)()&&
         decoded.worldRemainder269Aux.size()==2&&decoded.worldRemainder269Aux[1].data.parent.token==0x20001&&
-        decoded.worldRemainder269Aux[1].data.nextShotAge==110&&decoded.worldRemainder269Shots[0].data.ageTicks==42&&raw.Size()==1&&raw.mData[0]==0x42);
-    auto empty=Example();LawnNet::NetBuffer emptyWire;CHECK(EncodeNativeSnapshot(empty,eligible,emptyWire));
+        decoded.worldRemainder269Aux[1].data.nextShotAge==110&&decoded.worldRemainder269Shots[0].data.ageTicks==42&&raw.Size()==1&&raw.mData[0]==0x42),failures);
+    auto empty=Example();LawnNet::NetBuffer emptyWire;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(empty,eligible,emptyWire),failures);
     constexpr size_t headerBytes=kNativeFusionSnapshotHeaderBytes;
     const size_t meta=size_t(emptyWire.mData[8])|(size_t(emptyWire.mData[9])<<8)|
         (size_t(emptyWire.mData[10])<<16)|(size_t(emptyWire.mData[11])<<24),end=headerBytes+meta;
     // Locate this semantic Bool by a single-field encoded probe. Later FNS
     // vectors/board fields may be appended without changing this assertion.
     auto goldProbe=empty;goldProbe.goldHypnoSummoned=true;LawnNet::NetBuffer goldWire;
-    CHECK(EncodeNativeSnapshot(goldProbe,eligible,goldWire));CHECK(goldWire.Size()==emptyWire.Size());
-    CHECK(emptyWire.mData[6]==0&&goldWire.mData[6]==0); // Small offset fixtures use the raw FNS32 payload.
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(goldProbe,eligible,goldWire),failures);CHECK(goldWire.Size()==emptyWire.Size());
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,emptyWire.Size()>=25&&goldWire.Size()>=25&&(emptyWire.mData[6]==0&&goldWire.mData[6]==0),failures); // Small offset fixtures use the raw FNS32 payload.
     if(emptyWire.mData[6]||goldWire.mData[6])return failures;
     size_t boolOffset=end,differences=0;
     for(size_t i=headerBytes;i<end;++i)if(goldWire.mData[i]!=emptyWire.mData[i]){boolOffset=i;++differences;}
@@ -107,7 +108,7 @@ int RunWorldRemainder269StateTests(int& checks)
     const uint32_t hash=LawnNet::NetFnv1a32(forged.Data()+headerBytes,forged.Size()-headerBytes);
     for(unsigned byte=0;byte<4;++byte)forged.mData[20+byte]=uint8_t(hash>>(8*byte));
     NativeSnapshotFrame retained;retained.epoch=777;LawnNet::NetBuffer retainedBody;retainedBody.WriteU8(0x99);
-    CHECK(!DecodeNativeSnapshot(forged,eligible,19,retained,retainedBody)&&forged.mReadPos==0&&retained.epoch==777&&retainedBody.mData[0]==0x99);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,retainedBody.Size()>=1&&(!DecodeNativeSnapshot(forged,eligible,19,retained,retainedBody)&&forged.mReadPos==0&&retained.epoch==777&&retainedBody.mData[0]==0x99),failures);
 #undef CHECK
     return failures;
 }

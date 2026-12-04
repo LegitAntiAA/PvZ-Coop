@@ -1,3 +1,4 @@
+#include "FusionNativeAttributeClock41.h"
 #include <limits>
 #include "FusionSourcePeaPult41Rules.h"
 #include "FusionSourceMelonScaredy1500_41Rules.h"

@@ -54,7 +54,11 @@ int RunFusionAttributeFurnace41Tests(int& totalChecks){
  }
  for(int dc=-3;dc<=3;++dc)for(int dr=-3;dr<=3;++dr)C(SourceFurnace41HeatCell(35,dc,dr,false)==(!dc&&!dr),"ordinary base GetResult61false samecell");
  C(SourceFurnace41HeatCell(35,1,1,true)&&!SourceFurnace41HeatCell(35,2,0,true),"actual Snow61 expands only1cell");
- uint16_t special=0;C(TryGetSourceFurnace41Mix(1227,special)&&special==1234&&!FindSourceFurnace41Profile(special),"complete rawmapping explicitunsupported SuperFurnace");
+ uint16_t special=0;C(TryGetSourceFurnace41Mix(1227,special)&&special==1234,"actual LotusAloes mix keeps SuperFurnace identity");
+ const auto* super=FindSourceFurnace41Profile(special);
+ C(super&&super->advanced&&super->ingredient==1227&&super->ingredientSunCost==125,"joined1234 retains real parent ingredient profile");
+ const auto* ultimate=FindSourceFurnace41Profile(5004);
+ C(ultimate&&ultimate->advanced&&ultimate->ingredient==-1&&SourceFurnace41StateValid(5004,{}),"joined5004 has own neutral parent state, not an ordinary ingredient alias");
  for(float hp:{0.f,1.f,4.f,270.f,1000.f,2000.f,300000.f}){int32_t damage=0;C(TrySourceFurnace41HeatDamage(hp,damage)&&damage==int(hp*.25f+1.f),"real frozen maximum quarter+1 not static500");}
  int32_t damage=99;C(!TrySourceFurnace41HeatDamage(-1,damage)&&damage==99,"negative maximum transactional");C(!TrySourceFurnace41HeatDamage(std::numeric_limits<float>::infinity(),damage)&&damage==99,"invalid maximum transactional");
  SourceFurnace41State invalidFurnace,unchanged;unchanged.consumedIngredient=999;

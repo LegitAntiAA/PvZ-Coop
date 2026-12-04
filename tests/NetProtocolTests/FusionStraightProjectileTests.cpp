@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionStraightProjectileTests.h"
 #include "../../Lawn/Fusion/FusionStraightProjectileRules.h"
 #include "../../Lawn/Fusion/FusionCherryShooterRules.h"
@@ -45,7 +46,7 @@ LawnFusion::NativeSnapshotFrame Example()
     plant.kind=1018; plant.firstParent=6; plant.secondParent=0;
     plant.instanceToken=0x10001; plant.owner=0; plant.packetId=1;
     plant.animationSpeed=1.03f; plant.shootSeconds=.1f;
-    frame.plants.push_back({100,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     NativeProjectileData projectile;
     projectile.kind=10; projectile.damage=20; projectile.sunOnHit=0;
     frame.projectiles.push_back({101,projectile});
@@ -153,13 +154,13 @@ FusionStraightProjectileTestResult RunFusionStraightProjectileTests()
     reversed.plants[0].data.firstParent=0; reversed.plants[0].data.secondParent=6;
     CHECK(!ValidateNativeSnapshotFrame(reversed,eligible));
     LawnNet::NetBuffer wire; wire.WriteU8(0x78);
-    CHECK(EncodeNativeSnapshot(frame,eligible,wire));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,wire),result);
     NativeSnapshotFrame decoded;
     LawnNet::NetBuffer native,input=wire;
-    CHECK(DecodeNativeSnapshot(input,eligible,78,decoded,native) && input.Remaining()==0);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,78,decoded,native) && input.Remaining()==0,result);
     CHECK(decoded.plants[0].data.kind==1018 && decoded.projectiles[0].data.kind==10 &&
         decoded.projectiles[0].data.damage==20 && decoded.projectiles[0].data.sunOnHit==0);
-    CHECK(native.Size()==1 && native.mData[0]==0x78);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,native.Size()>=1&&(native.Size()==1 && native.mData[0]==0x78),result);
     std::printf("[ %s ] Fusion.SharedStraightProjectileProfiles checks=%d failures=%d\n",
         result.mFailures ? "  FAILED  " : "       OK ",result.mChecks,result.mFailures);
     return result;

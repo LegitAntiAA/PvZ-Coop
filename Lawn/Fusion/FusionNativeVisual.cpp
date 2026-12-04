@@ -1,3 +1,4 @@
+#include "FusionNativeSourceDamage315.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeIFVIronPuff942_41.h"
@@ -850,7 +851,6 @@ PlantPackage{251,"plant-source41-251","portrait-source41-251"},
 PlantPackage{253,"plant-source41-253","portrait-source41-253"},
 PlantPackage{254,"plant-source41-254","portrait-source41-254"},
 PlantPackage{255,"plant-source41-255","portrait-source41-255"},
-PlantPackage{256,"batch269-256","portrait269-256"},
 PlantPackage{900,"plant-source41-900","portrait-source41-900"},
 PlantPackage{905,"plant-source41-905","portrait-source41-905",true},
 PlantPackage{909,"plant-source41-909","portrait-source41-909",true},
@@ -997,7 +997,6 @@ PlantPackage{1489, "plant-source41-1489", "portrait-source41-1489"},
 PlantPackage{1490, "plant-source41-1490", "portrait-source41-1490"},
 PlantPackage{kPeaSunFlower, "peasunflower", "portrait-peasunflower"},
             PlantPackage{kCherryShooter,"plant-source41-1001","portrait-source41-1001"},
-            PlantPackage{kNutShooter, "nutshooter", "portrait-nutshooter"},
             PlantPackage{kSunNut,"sunnut","portrait-source41-1006"},
             PlantPackage{kTwinFlower,"plant-source41-1033","portrait-source41-1033"},
             PlantPackage{1187,"plant-source41-1187","portrait-source41-1187"},
@@ -1360,8 +1359,6 @@ ProjectilePackage{79,"projectile-source41-79","idle",0.0f},
 ProjectilePackage{80,"projectile-source41-80","idle",0.0f},
 ProjectilePackage{82,"projectile-source41-82","idle",0.0f},
 ProjectilePackage{83,"projectile-source41-83","idle",0.0f},
-ProjectilePackage{84,"projectile-batch-84","idle",0.0f},
-ProjectilePackage{85,"projectile-batch-85","idle",0.0f},
 ProjectilePackage{89,"projectile-source41-89","idle",0.0f},
 ProjectilePackage{94,"projectile-source41-94","idle",0.0f},
 ProjectilePackage{91,"projectile-source41-91","idle",0.0f},
@@ -2351,19 +2348,28 @@ bool NativeVisuals::Load(LawnApp* app, std::string& error)
         result->app = app;
         result->resourceThread = GetCurrentThreadId();
         result->root = PackageRoot();
+        // Validate both complete registries before loading portraits. Otherwise
+        // a duplicate reports the previous successful portrait's stale stage.
         std::set<uint16_t> kinds;
         for (const auto& package : plantPackages)
         {
+            stage = "plant binding kind="+std::to_string(package.kind)+" package="+package.name+": ";
             if (!kinds.insert(package.kind).second) throw std::runtime_error("duplicate native Fusion plant visual binding");
+        }
+        kinds.clear();
+        for (const auto& package : projectilePackages)
+        {
+            stage = "projectile binding kind="+std::to_string(package.kind)+" package="+package.name+": ";
+            if (!kinds.insert(package.kind).second) throw std::runtime_error("duplicate native Fusion projectile visual binding");
+        }
+        for (const auto& package : plantPackages)
+        {
             if (IsNativeBasePlantKind(package.kind) && GetNativeSeedForPlant(package.kind) != SEED_NONE)
             {
                 stage = "portrait kind="+std::to_string(package.kind)+": ";
                 result->portraits.emplace(package.kind,Impl::BakePortrait(app,result->root,package));
             }
         }
-        kinds.clear();
-        for (const auto& package : projectilePackages)
-            if (!kinds.insert(package.kind).second) throw std::runtime_error("duplicate native Fusion projectile visual binding");
         mImpl = std::move(result);
         TraceVisualResidency(app,mImpl->plants.size(),mImpl->projectiles.size(),mImpl->portraits.size());
         if(Perf377::Enabled())LawnNet::NetTrace("FUSION_PERF377_LOAD portraits=%zu ms=%.3f",mImpl->portraits.size(),perf377.MillisecondsSoFar());

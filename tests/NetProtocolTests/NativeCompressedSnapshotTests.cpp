@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "NativeCompressedSnapshotTests.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Net/NetCommon.h"
@@ -40,27 +41,27 @@ NetBuffer Repack(const NetBuffer& header,const std::vector<uint8_t>& raw){
 }
 }
 int RunNativeCompressedSnapshotTests(int& total){
- checks=failed=0;CHECK(kNativeFusionSnapshotVersion==36&&kNativeFusionSnapshotHeaderBytes==24);
+ checks=failed=0;CHECK(kNativeFusionSnapshotVersion==42&&kNativeFusionSnapshotHeaderBytes==24);
  NetBuffer compressed;
  for(size_t count:{size_t(1),size_t(500),size_t(1024)}){
   auto f=Frame(count);CHECK(ValidateNativeSnapshotFrame(f,eligible));auto b=Body(count*100);const auto original=b.mData;
-  const auto begin=std::chrono::steady_clock::now();CHECK(EncodeNativeSnapshot(f,eligible,b));
+  const auto begin=std::chrono::steady_clock::now();FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(f,eligible,b),failed);
   const auto us=std::chrono::duration<double,std::micro>(std::chrono::steady_clock::now()-begin).count();
-  CHECK(b.Size()<=size_t(LawnNet::NET_MAX_FRAME-8));CHECK(b.mData[6]==(count==1?0:1));
-  NativeSnapshotFrame restored;NetBuffer native,wire=b;CHECK(DecodeNativeSnapshot(wire,eligible,19,restored,native));
+  CHECK(b.Size()<=size_t(LawnNet::NET_MAX_FRAME-8));FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,b.Size()>=25&&(b.mData[6]==(count==1?0:1)),failed);
+  NativeSnapshotFrame restored;NetBuffer native,wire=b;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(wire,eligible,19,restored,native),failed);
   CHECK(wire.Remaining()==0&&native.mData==original&&restored.sourceZombies.size()==count&&restored.zombieIdentities.size()==count);
   for(size_t i=0;i<count&&restored.sourceZombies.size()==count;++i)CHECK(restored.sourceZombies[i].id==1001+i&&restored.sourceZombies[i].data.instanceToken==0x10001+i&&restored.sourceZombies[i].data.health==270);
-  CHECK(EncodeNativeSnapshot(restored,eligible,native)&&native.mData==b.mData);
+  FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(restored,eligible,native)&&native.mData==b.mData,failed);
   std::printf("SCALE377 count=%zu rawBody=%zu metadata=%u encoded=%zu encode_us=%.3f codec_fixture_only=1\n",count,original.size(),U32(b,8),b.Size(),us);
   if(count==1024)compressed=b;
  }
  { // Explicit u32 metadata length as well as the u32 body length tested above.
   auto f=Frame(1024);for(const auto& actor:f.sourceZombies)f.zombieActions.push_back({actor.id,{}});
   CHECK(ValidateNativeSnapshotFrame(f,eligible));auto b=Body(100);const auto original=b.mData;
-  CHECK(EncodeNativeSnapshot(f,eligible,b));CHECK(b.mData[6]==1&&U32(b,8)>65535);
-  NativeSnapshotFrame restored;NetBuffer native,input=b;CHECK(DecodeNativeSnapshot(input,eligible,19,restored,native));
+  FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(f,eligible,b),failed);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,b.Size()>=25&&(b.mData[6]==1&&U32(b,8)>65535),failed);
+  NativeSnapshotFrame restored;NetBuffer native,input=b;FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,19,restored,native),failed);
   CHECK(restored.sourceZombies.size()==1024&&restored.zombieActions.size()==1024&&native.mData==original&&input.Remaining()==0);
-  CHECK(EncodeNativeSnapshot(restored,eligible,native)&&native.mData==b.mData);
+  FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(restored,eligible,native)&&native.mData==b.mData,failed);
   std::printf("SCALE377 wide_metadata=%u encoded=%zu actors=1024 actions=1024 codec_fixture_only=1\n",U32(b,8),b.Size());
  }
  CHECK(!compressed.mData.empty());if(compressed.Size()<24){total+=checks;return failed;}

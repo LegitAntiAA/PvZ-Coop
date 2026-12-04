@@ -1,3 +1,5 @@
+#include "FusionGeneratedKernel41Rules.h"
+#include <numbers>
 #include "FusionNativeFleet5_41.h"
 #include "FusionNativeTravelConsumers369.h"
 #include "FusionNativeCherryShooter.h"

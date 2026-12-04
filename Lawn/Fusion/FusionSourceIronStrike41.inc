@@ -86,7 +86,7 @@ bool UpdateNativeSourceIronStrike41(Coin*c)
  auto&s=d->sourceIronStrike41;
  if(s.impact){s.impactElapsed=(std::min)(.18f,s.impactElapsed+.01f);ImpactPose(c,s);if(s.impactElapsed>=.18f)RetireNativeEquipment(c,false);return true;}
  s.elapsed+=.01f;auto*z=Selected(key);
- if(!Target(z)){
+ if(!SourceIronStrikeNative41::Target(z)){
   if(s.attempts++>2){RetireNativeEquipment(c,false);return true;}z=Choose(key);if(!z){RetireNativeEquipment(c,false);return true;}
   s.targetToken=key.group->b->mZombies.DataArrayGetID(z);s.targetId=z->mNetId;
   SourceIronVector41 center;if(!BoundsCenter(z,center))return true;s.aim=center;s.aimVelocity={};

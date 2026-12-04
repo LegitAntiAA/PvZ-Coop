@@ -8,8 +8,9 @@ namespace Sexy { class Graphics; }
 
 namespace LawnFusion
 {
-// App-owned, main-thread-only source art cache. Native widgets keep all input,
-// visibility/availability and listeners. Detach before destroying a selector.
+// App-owned source 4.1 presenter and local navigation. Actual source Images and
+// RectTransforms use native child widgets; game starts retain host authority.
+// Detach before removing or destroying a selector.
 class NativeFusionMenu
 {
 public:
@@ -21,6 +22,9 @@ public:
     void Detach(GameSelector*);
     bool Active(const GameSelector*) const;
     bool Draw(Sexy::Graphics*,GameSelector*) const;
+    bool ButtonDepress(GameSelector*,int id);
+    bool KeyDown(GameSelector*,int key);
+    bool MouseWheel(GameSelector*,int delta);
 private:
     struct Impl;
     std::unique_ptr<Impl> mImpl;

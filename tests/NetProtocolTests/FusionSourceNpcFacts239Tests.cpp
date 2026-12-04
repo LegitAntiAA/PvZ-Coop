@@ -46,11 +46,32 @@ int RunFusionSourceNpcFacts239Tests(int& total)
         Check(resolved==poisonKnown,"239 exacteffective poison table joins existingrealCPP");
         if(resolved)Check(input.addAllowed==FusionZombieControlAllowed41(add,0,true,false)&&input.setAllowed==FusionZombieControlAllowed41(set,0,true,false)&&input.effectAccepted&&input.cap==30&&!input.ultiEmbered&&!input.embered,"per-operation poison contract preserved");
         else Check(input.cap==120,"held poison transaction no commit");
+        // Admission is an explicit capability, not a consequence of raw birth.
+        // For each admitted operation, compare actual outcomes to independent source.
+        const bool soundReady=SourceImpactSoundFactsAdmitted41(raw.kind);
+        for(uint8_t firstType=0;firstType<=10;++firstType)for(uint8_t secondType=0;secondType<=6;++secondType)
+            for(bool firstPresent:{false,true})for(bool secondPresent:{false,true})
+            {
+                const FusionSource41ArmorFacts current{firstType,secondType,firstPresent,secondPresent};
+                FusionSource41ImpactSoundPlan sound;sound.groups=9;sound.first={91,92};sound.count={93,94};
+                const auto before=sound;
+                const bool accepted=TryPlanGarlic177ImpactSound41(raw.kind,current,sound);
+                Check(accepted==soundReady,"sound operation obeys explicit capability, not raw-facts admission");
+                const auto expected=accepted?SourceNpc239Golden::Sound(raw.kind,current):before;
+                Check(sound.groups==expected.groups&&sound.first==expected.first&&sound.count==expected.count,
+                    "source material branch matrix or unsupported transaction preserved");
+            }
+        auto headAfter=armor;
+        const bool headReady=SourceArmorHeadLossFactsAdmitted41(raw.kind);
+        const bool headAccepted=TryApplyFusionSource41ArmorEvent(raw.kind,armor,FusionSource41ArmorEvent::BodyHeadLossCompleted,headAfter);
+        Check(headAccepted==headReady,"head event obeys explicit callback capability");
+        const auto expectedHead=headAccepted?SourceNpc239Golden::HeadLoss(raw.kind,armor):armor;
+        Check(headAfter.firstType==expectedHead.firstType&&headAfter.secondType==expectedHead.secondType&&
+            headAfter.firstPresent==expectedHead.firstPresent&&headAfter.secondPresent==expectedHead.secondPresent,
+            "source tagged head deletion plus effective SecondArmorFall, or no mutation");
         if(!MiasmaLegacyConversionKind41(raw.kind))
         {
-            ++newPolicies;FusionSource41ImpactSoundPlan sound;sound.groups=9;
-            Check(!TryPlanGarlic177ImpactSound41(raw.kind,armor,sound)&&sound.groups==9,"rawbirth doesn't silentlyadmit bodymaterialsound");
-            auto state=armor;Check(!TryApplyFusionSource41ArmorEvent(raw.kind,armor,FusionSource41ArmorEvent::BodyHeadLossCompleted,state)&&state.firstType==armor.firstType&&state.firstPresent==armor.firstPresent,"rawbirth doesn't silentlyadmit compositeheadcallback");
+            ++newPolicies;
             for(int level:{-1,0,1,100})
             {
                 auto after=MiasmaSourceLayer41::Zombie;const auto policy=FusionZombieControlPolicy41(raw.kind,FusionControlOperation41::SetMindControl);
@@ -62,6 +83,15 @@ int RunFusionSourceNpcFacts239Tests(int& total)
             }
         }
     }
+    for(const FusionSource41ArmorFacts invalid:{FusionSource41ArmorFacts{11,0,true,true},FusionSource41ArmorFacts{0,7,true,true}})
+    {
+        FusionSource41ImpactSoundPlan sound;sound.groups=9;sound.first={91,92};sound.count={93,94};
+        Check(!TryPlanGarlic177ImpactSound41(0,invalid,sound)&&sound.groups==9&&sound.first[0]==91&&sound.count[1]==94,
+            "invalid armor sound input has no output commit");
+    }
+    FusionSource41ImpactSoundPlan unknownSound;unknownSound.groups=9;
+    Check(!TryPlanGarlic177ImpactSound41(65535,FusionSource41ArmorFacts{},unknownSound)&&unknownSound.groups==9,
+        "unknown source sound has no inferred fallback");
     Check(newPolicies==141,"newraw domains separatedfromexisting98callbacks");
     for(const auto& shape:LegacyGeometry239::kMiasmaRootShapes41)
     {

@@ -12,7 +12,7 @@ bool Sphere(Board*b,Zombie*z,float x,float y,float radius){
  const auto*d=GetNativeSourceZombieData(z);if(!d||d->collisionLayer41!=MiasmaSourceLayer41::Zombie)return false;
  std::array<MiasmaPoint41,8>poly{};uint8_t count=0;bool enabled=false,hit=false;
  if(!QueryNativeSourceRawRootCollider41(z,poly,count,enabled)||!enabled||count<3)return false;
- for(unsigned i=0;i<count;++i)poly[i]={(poly[i].x-x)/kFusionBasePixelsX,(poly[i].y-y)/GetNativeFusionPixelsY(b)};
+ for(unsigned i=0;i<count;++i)poly[i]={float((poly[i].x-x)/kFusionBasePixelsX),float((poly[i].y-y)/GetNativeFusionPixelsY(b))};
  return TryMiasmaCirclePolygon41(0,0,radius,{poly.data(),count},hit)&&hit;
 }
 bool EndPoint(Zombie*z,float&x,float&y){if(!GetNativeSourceZombie269NodePoint(z,"",x,y))return false;y-=.8f*float(GetNativeFusionPixelsY(z->mBoard));return true;}

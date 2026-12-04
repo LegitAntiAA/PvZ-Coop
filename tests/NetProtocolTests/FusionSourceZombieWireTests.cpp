@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionSourceZombieWireTests.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Fusion/FusionPoisonRules.h"
@@ -85,7 +86,7 @@ NetBuffer Body()
 }
 NetBuffer Encode(const NativeSnapshotFrame& frame)
 {
-    auto body=Body(); CHECK(EncodeNativeSnapshot(frame,eligible,body)); return body;
+    auto body=Body(); FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),body); return body;
 }
 uint16_t U16(const NetBuffer& buffer,size_t offset)
 { return buffer.mData[offset] | (static_cast<uint16_t>(buffer.mData[offset+1])<<8); }
@@ -153,7 +154,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
         auto terrainWire=Encode(terrain);
         CHECK(terrainWire.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+4]==background && terrainWire.mData[LawnFusion::kNativeFusionSnapshotHeaderBytes+5]==1);
         NativeSnapshotFrame restored;NetBuffer nativeTerrain;
-        CHECK(DecodeNativeSnapshot(terrainWire,eligible,kEpoch,restored,nativeTerrain));
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(terrainWire,eligible,kEpoch,restored,nativeTerrain),result);
         CHECK(restored.background==background && restored.sourceZombies.size()==terrain.sourceZombies.size() && nativeTerrain.mData==Body().mData);
         if(!restored.sourceZombies.empty())CHECK(restored.sourceZombies[0].data.health==frame.sourceZombies[0].data.health);
         CHECK(Encode(restored).mData==terrainWire.mData);
@@ -175,14 +176,14 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     {
         auto dying=frame;dying.sourceZombies[0].data.beforeDying=true;dying.sourceZombies[0].data.sourceStatusLevel=3;
         auto encoded=Encode(dying);NativeSnapshotFrame restored;NetBuffer body;
-        CHECK(DecodeNativeSnapshot(encoded,eligible,kEpoch,restored,body)&&restored.sourceZombies.size()==2&&restored.sourceZombies[0].data.beforeDying&&restored.sourceZombies[0].data.sourceStatusLevel==3);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,kEpoch,restored,body)&&restored.sourceZombies.size()==2&&restored.sourceZombies[0].data.beforeDying&&restored.sourceZombies[0].data.sourceStatusLevel==3,result);
     }
     const size_t equipmentTail=second+kSourceRecordBytes;
     CHECK(equipmentTail+kEmptyEquipmentTailBytes==kHeaderBytes+SnapshotMeta32(wire));
     CHECK(U16(wire,equipmentTail)==0 && U16(wire,equipmentTail+2)==0 && U16(wire,equipmentTail+4)==0);
     NetBuffer input; input.WriteU32(0x12345678); input.WriteBytes(wire.Data(),wire.Size()); input.mReadPos=4;
     NativeSnapshotFrame decoded; NetBuffer native;
-    CHECK(DecodeNativeSnapshot(input,eligible,kEpoch,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,kEpoch,decoded,native),result);
     CHECK(input.mReadPos==input.Size() && native.mReadPos==0 && native.mData==Body().mData);
     CHECK(decoded.sourceZombies.size()==2);
     CHECK(decoded.temporaryLightLevel==65535 && decoded.zombieActions.size()==2 &&
@@ -208,7 +209,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     dangling.sourceZombies[0].data.targetId=65000; dangling.sourceZombies[0].data.targetGeneration=0xffee1234;
     CHECK(ValidateNativeSnapshotFrame(dangling,eligible));
     auto danglingWire=Encode(dangling);
-    CHECK(DecodeNativeSnapshot(danglingWire,eligible,kEpoch,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(danglingWire,eligible,kEpoch,decoded,native),result);
     CHECK(decoded.sourceZombies[0].data.targetId==65000 && decoded.sourceZombies[0].data.targetGeneration==0xffee1234);
 
     for (float health : {0.0f,-.27f,-12.5f,static_cast<float>((std::numeric_limits<int>::min)()),
@@ -216,7 +217,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     {
         auto boundary=frame; boundary.sourceZombies[0].data.health=health;
         auto encoded=Encode(boundary);
-        CHECK(DecodeNativeSnapshot(encoded,eligible,kEpoch,decoded,native));
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,kEpoch,decoded,native),result);
         CHECK(decoded.sourceZombies[0].data.health==health);
     }
     // All byte truncations, including the appended record's final target token.
@@ -291,19 +292,19 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     }
     CHECK(ValidateNativeSnapshotFrame(maximum,eligible));
     auto maximumWire=Encode(maximum);
-    CHECK(DecodeNativeSnapshot(maximumWire,eligible,kEpoch,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(maximumWire,eligible,kEpoch,decoded,native),result);
     CHECK(decoded.sourceZombies.size()==1024);
     maximum.sourceZombies.push_back({1025,frame.sourceZombies[0].data}); RejectFrame(maximum);
     auto duplicate=frame; duplicate.sourceZombies[1].id=41; RejectFrame(duplicate);
     duplicate=frame; duplicate.sourceZombies[1].data.instanceToken=0x10029; RejectFrame(duplicate);
     auto unknown=frame; unknown.sourceZombies[0].data.kind=1; RejectFrame(unknown);
     auto empty=frame; empty.sourceZombies.clear(); auto emptyWire=Encode(empty);
-    CHECK(DecodeNativeSnapshot(emptyWire,eligible,kEpoch,decoded,native) && decoded.sourceZombies.empty());
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(emptyWire,eligible,kEpoch,decoded,native) && decoded.sourceZombies.empty(),result);
 
     // FNS19: real parent and stored projectile generations survive one transaction.
     auto linked=frame;
     NativePlantData parent;parent.kind=1084;parent.instanceToken=0x20001;parent.batchMode=1;
-    linked.plants.push_back({60,parent});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(parent);linked.plants.push_back({60,parent});
     linked.sourceZombies[0].data.sourceParentId=60;
     linked.sourceZombies[0].data.sourceParentToken=parent.instanceToken;
     linked.sourceZombies[0].data.dieWithParent=true;
@@ -315,11 +316,11 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     flight.ownerToken=parent.instanceToken;flight.ownerSlot=79;flight.accelerated=true;flight.colliderEnabled=false;
     linked.star269Projectiles.push_back({61,flight});
     NativePlantData doom;doom.kind=930;doom.instanceToken=0x20002;
-    linked.plants.push_back({62,doom});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(doom);linked.plants.push_back({62,doom});
     NativeDoom269PlantState doomState;doomState.interval=.2f;doomState.ordinal=3;doomState.queuedTrigger=true;doomState.lastUpdateTick=999;
     linked.doom269Plants.push_back({62,doomState});
     auto linkedWire=Encode(linked);
-    CHECK(DecodeNativeSnapshot(linkedWire,eligible,kEpoch,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(linkedWire,eligible,kEpoch,decoded,native),result);
     CHECK(decoded.star269Plants.size()==1&&decoded.star269Plants[0].data.slots[79].token==0x30001);
     CHECK(decoded.star269Projectiles.size()==1&&decoded.star269Projectiles[0].data.ownerToken==parent.instanceToken);
     CHECK(decoded.sourceZombies[0].data.sourceParentToken==parent.instanceToken&&decoded.sourceZombies[0].data.dieWithParent);
@@ -360,7 +361,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
         auto armor=frame;auto& actor=armor.sourceZombies[0].data;actor.kind=111;actor.firstArmorStage=stage;
         CHECK(NativeSourceZombieDataValid(actor,270));
         auto encoded=Encode(armor);NativeSnapshotFrame copy;NetBuffer opaque;
-        CHECK(DecodeNativeSnapshot(encoded,eligible,kEpoch,copy,opaque));
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,kEpoch,copy,opaque),result);
         CHECK(copy.sourceZombies.size()==2&&copy.sourceZombies[0].data.kind==111&&copy.sourceZombies[0].data.firstArmorStage==stage&&opaque.mData==Body().mData);
         const size_t firstArmor=SourceCountOffset(encoded)+2;
         CHECK(encoded.mData[firstArmor+30]==stage);
@@ -377,7 +378,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     auto& head=actor.paperHead;head.mPresent=true;head.mFrameStart=5;head.mFrameCount=12;
     head.mAnimTime=.625f;head.mAnimRate=36;head.mLoopType=3;head.mLoopCount=0;
     auto paperWire=Encode(paper);NativeSnapshotFrame paperCopy;NetBuffer paperBody;
-    CHECK(DecodeNativeSnapshot(paperWire,eligible,kEpoch,paperCopy,paperBody));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(paperWire,eligible,kEpoch,paperCopy,paperBody),result);
     CHECK(paperCopy.sourceZombies[0].data.paperShootTicks==75&&paperCopy.sourceZombies[0].data.paperShootEvent==1&&
         paperCopy.sourceZombies[0].data.paperHead.mPresent&&paperCopy.sourceZombies[0].data.paperHead.mAnimTime==.625f&&
         paperCopy.sourceZombies[0].data.paperHead.mFrameStart==5&&Encode(paperCopy).mData==paperWire.mData);
@@ -400,7 +401,7 @@ FusionSourceZombieWireTestResult RunFusionSourceZombieWireTests()
     }
     auto stoppedVehicle=frame;stoppedVehicle.sourceZombies[0].data.kind=18;
     stoppedVehicle.sourceZombies[0].data.vehicleStopped=true;
-    auto stoppedWire=Encode(stoppedVehicle);CHECK(DecodeNativeSnapshot(stoppedWire,eligible,kEpoch,paperCopy,paperBody));
+    auto stoppedWire=Encode(stoppedVehicle);FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(stoppedWire,eligible,kEpoch,paperCopy,paperBody),result);
     CHECK(paperCopy.sourceZombies[0].data.vehicleStopped);
     auto corruptStopped=stoppedWire;corruptStopped.mData[SourceCountOffset(stoppedWire)+2+49]=2;RejectWireAtomically(corruptStopped);
     corruptStopped=stoppedWire;PutU16(corruptStopped,SourceCountOffset(stoppedWire)+2+2,0);RejectWireAtomically(corruptStopped);

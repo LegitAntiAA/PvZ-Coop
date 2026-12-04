@@ -12,7 +12,7 @@ bool IsNativeSourceKelpHolding41(const Zombie*);
 bool RestoreNativeSourceKelpCoreClock41(Plant*);
 bool ReadNativeSourceKelpGrab41(const Plant*,SourceAttackTimeline41&,uint32_t&);
 bool WriteNativeSourceKelpGrab41(Plant*,const SourceAttackTimeline41&,uint32_t);
-Projectile* CreateNativeSourceKelpBullet41(Board*,int row,float x,float y,uint16_t kind,int raw,int report,uint8_t way,const Plant*owner=nullptr);
+Projectile* CreateNativeSourceKelpBullet41(Board*,int row,float x,float y,uint16_t kind,int raw,int report,uint8_t way,Plant*owner=nullptr);
 bool NativeSourcePresentKelp5003Start41(Plant*);
 bool NativeSourcePresentKelp5003BeforeShoot41(Plant*);
 void NativeSourcePresentKelp5003Fixed41(Plant*);

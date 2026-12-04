@@ -1,6 +1,9 @@
 #include "FusionAdventureScheduler273Tests.h"
 #include "../../Lawn/Fusion/FusionAdventureScheduler273.h"
 #include "../../Lawn/Fusion/FusionCampaign342Rules.h"
+#include "../../Lawn/Fusion/FusionCampaign41WavePlanner.h"
+#include "../../Lawn/Fusion/FusionCampaign41Adapter.h"
+#include "../../Lawn/Fusion/FusionSourceZombieClosure280.h"
 #include "../../Lawn/Net/NetGameplayPolicy.h"
 #include <algorithm>
 #include <cmath>
@@ -65,10 +68,83 @@ struct Fixture
 FusionAdventureScheduler273Input Playing(float dt)
 {FusionAdventureScheduler273Input input;input.host=true;input.deltaSeconds=dt;return input;}
 bool Near(float a,float b){return std::abs(a-b)<.00001f;}
+
+// Match the native adapter's real nominal -> row variants -> factory closure
+// boundary. A ready profile alone must not stand in for prepared dependencies.
+struct PreparedCampaign41
+{
+    FusionCampaign342Plan spawn;
+    std::vector<uint16_t> closure;
+    uint32_t randomState=424242;
+    int randomCalls=0;
+    static int Integer(void* user,int minimum,int maximum)
+    {
+        auto& f=*static_cast<PreparedCampaign41*>(user);++f.randomCalls;
+        f.randomState=f.randomState*1664525u+1013904223u;
+        return minimum+int(f.randomState%uint32_t(maximum-minimum));
+    }
+    static bool Ready(void* user,uint16_t kind)
+    {
+        auto& f=*static_cast<PreparedCampaign41*>(user);std::vector<uint16_t> actual;
+        if(!FusionCampaign342SpawnKinds(f.spawn,kind,actual)||actual.empty())return false;
+        return std::all_of(actual.begin(),actual.end(),[&](uint16_t k)
+        {return std::find(f.closure.begin(),f.closure.end(),k)!=f.closure.end();});
+    }
+    bool Prepare(const FusionCampaign41WaveInput& input,std::vector<uint16_t>& nominal,std::string& error)
+    {
+        if(!BuildFusionCampaign41SpawnPlan(input.key,input.cycle,spawn,&error,input.coopDifficulty)||
+           CollectFusionCampaign41WaveDependencies(input,nominal,error)!=FusionCampaign41WaveResult::Okay)return false;
+        std::vector<uint16_t> roots;
+        for(auto kind:nominal)
+        {
+            std::vector<uint16_t> actual;if(!FusionCampaign342SpawnKinds(spawn,kind,actual))return false;
+            for(auto k:actual)if(std::find(roots.begin(),roots.end(),k)==roots.end())roots.push_back(k);
+        }
+        return BuildFusionSourceZombieClosure280(roots,closure,&error);
+    }
+    FusionAdventureScheduler273Random Random(){return {this,Integer,nullptr};}
+};
+
 }
 FusionAdventureScheduler273TestResult RunFusionAdventureScheduler273Tests()
 {
     result={};std::printf("[ RUN      ] Fusion.AdventureScheduler273\n");
+
+    // Star1's eight-wave final Flag1 used to pass nominal preflight and fail
+    // only when the actual generated wave was adopted by the native scheduler.
+    // Exercise that same strict boundary across all 135 descriptors and both
+    // authored/expanded co-op projections, retaining water and no-ice variants.
+    for(const auto& descriptor:FusionCampaign41Descriptors())for(int coop:{1,2})for(int sourceDifficulty:{0,2,5})
+    {
+        FusionCampaign41WaveInput input;input.key=descriptor.key;input.coopDifficulty=coop;input.sourceDifficulty=sourceDifficulty;
+        CHECK(FusionCampaign41InitialSettings(input.key,input.settings));
+        PreparedCampaign41 prepared;std::vector<uint16_t> nominal;std::string error;
+        const bool available=prepared.Prepare(input,nominal,error);CHECK(available);if(!available)continue;
+        if(descriptor.scene!=40)CHECK(std::find(nominal.begin(),nominal.end(),1)!=nominal.end());
+        FusionCampaign41WavePlan waves;
+        const auto built=BuildFusionCampaign41Waves(input,prepared.Random(),&prepared,PreparedCampaign41::Ready,waves,error);
+        CHECK(built==FusionCampaign41WaveResult::Okay);if(built!=FusionCampaign41WaveResult::Okay)continue;
+        FusionAdventureScheduler273State scheduler;
+        CHECK(InitializeFusionCampaign41Scheduler(scheduler,true,input.key,input.cycle,input.sourceDifficulty,
+            input.coopDifficulty,input.settings,waves.waves,&prepared,PreparedCampaign41::Ready)==Result::Okay);
+        CHECK(scheduler.waves==waves.waves&&scheduler.sourceMode41==input.key.mode&&scheduler.level==input.key.level);
+        for(const auto& wave:waves.waves)for(auto kind:wave)CHECK(PreparedCampaign41::Ready(&prepared,kind));
+        if(input.key==FusionCampaign41Key{10,1}&&coop==1&&sourceDifficulty==2)
+        {
+            CHECK(waves.maximumWaves==8&&waves.waves.size()==8);
+            CHECK(std::find(waves.waves.back().begin(),waves.waves.back().end(),1)!=waves.waves.back().end());
+            prepared.closure.erase(std::remove(prepared.closure.begin(),prepared.closure.end(),1),prepared.closure.end());
+            prepared.randomCalls=0;
+            FusionCampaign41WavePlan untouched;untouched.maximumWaves=-17;untouched.waves={{65535}};
+            CHECK(BuildFusionCampaign41Waves(input,prepared.Random(),&prepared,PreparedCampaign41::Ready,untouched,error)==FusionCampaign41WaveResult::NotReady);
+            CHECK(prepared.randomCalls==0&&untouched.maximumWaves==-17&&untouched.waves==std::vector<std::vector<uint16_t>>{{65535}});
+            FusionAdventureScheduler273State unchanged;unchanged.level=777;
+            CHECK(InitializeFusionCampaign41Scheduler(unchanged,true,input.key,input.cycle,input.sourceDifficulty,
+                input.coopDifficulty,input.settings,waves.waves,&prepared,PreparedCampaign41::Ready)==Result::NotReady);
+            CHECK(unchanged.level==777&&!unchanged.initialized);
+        }
+    }
+
     {
         Fixture f;FusionAdventureScheduler273State plan;
         CHECK(InitializeFusionAdventureScheduler273(plan,true,1,1,2,f.Random(),&f,Fixture::Ready,2)==Result::Okay);

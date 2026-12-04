@@ -38,7 +38,7 @@ bool PortalCornHoleShape41(const PortalCornHoleWorld41&w,std::vector<NativePorta
   bool touches=false;
   if(circle){for(uint8_t i=0;i<count;++i){shape[i].x=(shape[i].x-x)/kFusionBasePixelsX;shape[i].y=(shape[i].y-y)/py;}
    if(!TryMiasmaCirclePolygon41(0,0,2,{shape.data(),count},touches))return false;
-  }else touches=GeneratedKernel41Touches(box,{shape.data(),count});
+  }else touches=GeneratedKernel41Touches(box,std::span<const MiasmaPoint41>(shape.data(),count));
   if(touches)out.push_back({uid,d->instanceToken,z->mNetId});
  }return true;
 }

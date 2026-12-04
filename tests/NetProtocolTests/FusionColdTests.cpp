@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionColdTests.h"
 #include "../../Lawn/Fusion/FusionColdRules.h"
 #include "../../Lawn/Fusion/FusionStraightProjectileRules.h"
@@ -43,7 +44,7 @@ LawnFusion::NativeSnapshotFrame Example()
     }
     NativePlantData plant;
     plant.kind=10; plant.instanceToken=0x10001; plant.owner=0; plant.packetId=1;
-    frame.plants.push_back({100,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({100,plant});
     NativeProjectileData projectile;
     projectile.kind=15; projectile.damage=20;
     frame.projectiles.push_back({101,projectile});
@@ -163,10 +164,10 @@ FusionColdTestResult RunFusionColdTests()
     auto frame=Example();
     CHECK(ValidateNativeSnapshotFrame(frame,eligible));
     LawnNet::NetBuffer encoded; encoded.WriteU8(0xC6);
-    CHECK(EncodeNativeSnapshot(frame,eligible,encoded));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,encoded),result);
     NativeSnapshotFrame decoded;
     LawnNet::NetBuffer body;
-    CHECK(DecodeNativeSnapshot(encoded,eligible,106,decoded,body) && encoded.Remaining()==0);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(encoded,eligible,106,decoded,body) && encoded.Remaining()==0,result);
     CHECK(decoded.coldZombies.size()==1 && decoded.coldZombies[0].data.level==250 &&
         decoded.coldZombies[0].data.threshold==200 && decoded.coldZombies[0].data.chilledTicks==1400 &&
         decoded.coldZombies[0].data.frozenTicks==400);

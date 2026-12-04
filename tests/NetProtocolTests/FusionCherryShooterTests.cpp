@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionCherryShooterTests.h"
 #include "../../Lawn/Fusion/FusionCherryShooterRules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
@@ -117,7 +118,7 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
     NativePlantData plant;plant.instanceToken=0x10001u;
     plant.kind=1001; plant.firstParent=2; plant.secondParent=0; plant.packetId=usedPeaPacket; plant.owner=0;
     plant.animationSpeed=1.03f; plant.idleSeconds=2; plant.shootSeconds=.1f;
-    frame.plants.push_back({201,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({201,plant});
     NativeProjectileData projectile; projectile.kind=1; projectile.damage=60; projectile.sunOnHit=0;
     frame.projectiles.push_back({202,projectile});
     CHECK(usedPeaPacket && ValidateNativeSnapshotFrame(frame,eligible));
@@ -134,10 +135,10 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
     invalid=frame; invalid.projectiles[0].data.sunOnHit=5; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.projectiles[0].data.kind=3; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     NetBuffer wire; wire.WriteU32(0x12345678);
-    CHECK(EncodeNativeSnapshot(frame,eligible,wire));
-    CHECK(wire.Size()>6 && wire.mData[4]==kNativeFusionSnapshotVersion && wire.mData[5]==0);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,wire),result);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,wire.Size()>=25&&(wire.Size()>6 && wire.mData[4]==kNativeFusionSnapshotVersion && wire.mData[5]==0),result);
     NativeSnapshotFrame decoded; NetBuffer body,input=wire;
-    CHECK(DecodeNativeSnapshot(input,eligible,4242,decoded,body) && input.Remaining()==0 && body.Size()==4);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,4242,decoded,body) && input.Remaining()==0 && body.Size()==4,result);
     CHECK(decoded.plants[0].data.animationSpeed == plant.animationSpeed && decoded.plants[0].data.shootSeconds == .1f);
     CHECK(decoded.projectiles[0].data.kind == 1 && decoded.projectiles[0].data.damage == 60);
     for (size_t length=0;length<wire.Size();++length)
@@ -145,7 +146,7 @@ FusionCherryShooterTestResult RunFusionCherryShooterTests()
         NetBuffer cut; cut.mData.assign(wire.mData.begin(),wire.mData.begin()+length);
         NativeSnapshotFrame previous; previous.epoch=7; NetBuffer previousBody; previousBody.WriteU8(99);
         CHECK(!DecodeNativeSnapshot(cut,eligible,4242,previous,previousBody));
-        CHECK(cut.mReadPos==0 && previous.epoch==7 && previousBody.Size()==1 && previousBody.mData[0]==99);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,previousBody.Size()>=1&&(cut.mReadPos==0 && previous.epoch==7 && previousBody.Size()==1 && previousBody.mData[0]==99),result);
     }
     input=wire; input.mData[4]=2;
     NativeSnapshotFrame previous; previous.epoch=7; NetBuffer previousBody; previousBody.WriteU8(99);

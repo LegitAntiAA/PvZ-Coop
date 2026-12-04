@@ -4,9 +4,9 @@
 using namespace LawnFusion;
 int RunFusionFurnaceGlove41Tests(int& totalChecks) {
  int checks=0,failed=0;auto check=[&](bool b){++checks;if(!b){++failed;std::printf("FAIL FurnaceGlove41 %d\n",checks);}};
- const uint16_t allowed[]={35,1223,1224,1225,1226,1265,1480,1481,1482,1483};
+ const uint16_t allowed[]={35,1223,1224,1225,1226,1234,1265,1480,1481,1482,1483,5004};
  for(auto k:allowed){check(FusionSourceFlyGlove41Kind(k,true));check(!FusionSourceFlyGlove41Kind(k,false));}
- for(uint16_t k:{0,33,36,211,219,235,241,912,1234,1492,5000,5004,65535})check(!FusionSourceFlyGlove41Kind(k,true));
+ for(uint16_t k:{0,33,36,211,219,235,241,912,1492,5000,65535})check(!FusionSourceFlyGlove41Kind(k,true));
  const FusionGloveIdentity original{77,0x10077},same{77,0x10077},reused{77,0x20077},other{78,0x10078};
  check(FusionGloveIdentityMatches(original,same));check(!FusionGloveIdentityMatches(original,reused));
  check(!FusionGloveIdentityMatches(original,other));check(!FusionGloveIdentityMatches(original,{}));

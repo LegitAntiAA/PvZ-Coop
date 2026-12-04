@@ -17,6 +17,10 @@ void Check(bool ok,int line)
 #define CHECK(value) Check(!!(value),__LINE__)
 constexpr int modeCount=int(GameMode::NUM_GAME_MODES),tower=int(GameMode::GAMEMODE_COOP_TOWER_DEFENSE);
 constexpr size_t Content=0,Game=1,NativeLevel=2,Players=6,PathLength=11,Epoch=12,Source=16;
+// Enabled session mode0 grew by its explicit sourceMode41 byte. Classic's
+// header/golden payload is unchanged; nested probes address named fields.
+constexpr size_t EnabledMode0SessionBytes=60,SessionMode=Source+1,SessionDifficulty=Source+2,
+    SessionRunFlags=Source+46,SessionWave=Source+47,SessionMaximumWaves=Source+49,SessionFlags=Source+59;
 NetStartGameState Classic(bool td=false)
 {
     NetStartGameState s;s.mGameMode=uint8_t(td?tower:int(GameMode::GAMEMODE_ADVENTURE));
@@ -57,6 +61,7 @@ void RoundTrip(const NetStartGameState& source,const NetStartGameState& sentinel
     input.WriteBytes(bytes.Data(),bytes.Size());input.mReadPos=5;auto decoded=sentinel;
     CHECK(NetDecodeStartGame(input,decoded,modeCount,tower));CHECK(input.Remaining()==0&&input.mReadPos==input.Size());
     CHECK(Encoded(decoded).mData==bytes.mData);
+    CHECK(decoded.mSourceAdventure.sourceMode41==source.mSourceAdventure.sourceMode41);
     CHECK(decoded.mContentMode==source.mContentMode&&decoded.mContentEpoch==source.mContentEpoch&&
         decoded.mGameMode==source.mGameMode&&decoded.mLevel==source.mLevel&&
         decoded.mBoardSeed==source.mBoardSeed&&decoded.mPlayerCount==source.mPlayerCount&&decoded.mTDPath==source.mTDPath);
@@ -72,9 +77,10 @@ FusionAdventureStart273TestResult RunFusionAdventureStart273Tests()
     const auto classic=Classic(),classicTD=Classic(true);
     RoundTrip(first,classic);RoundTrip(second,first);RoundTrip(replay,first);
     const auto firstWire=Encoded(first),secondWire=Encoded(second);
-    CHECK(firstWire.Size()==75&&secondWire.Size()==75&&Encoded(replay).Size()==75);
+    CHECK(firstWire.Size()==Source+EnabledMode0SessionBytes&&secondWire.Size()==Source+EnabledMode0SessionBytes&&Encoded(replay).Size()==Source+EnabledMode0SessionBytes);
     CHECK(first.mSourceAdventure.run.tutorial.active&&!second.mSourceAdventure.run.tutorial.active&&replay.mSourceAdventure.run.replay);
     CHECK(firstWire.mData[Source]==1&&firstWire.mData[Epoch]==0x40&&firstWire.mData[Epoch+3]==0x10);
+    CHECK(firstWire.mData[SessionMode]==0&&secondWire.mData[SessionMode]==0&&firstWire.mData[SessionDifficulty]==2);
     // The projection gap at source10 is intentional geometry reuse, not a
     // source-level renumbering. The descriptor keeps level10 but carries11.
     const auto night=SourceStart(10,10,511);CHECK(night.mLevel==11&&night.mSourceAdventure.run.level==10);
@@ -111,18 +117,19 @@ FusionAdventureStart273TestResult RunFusionAdventureStart273Tests()
     bad=firstWire;Put(bad,PathLength,uint8_t(255));Rejected(bad,second);
     // Valid ongoing/reward Session DTOs are not fresh START_GAME descriptors.
     badState=second;badState.mSourceAdventure.wave=1;CHECK(FusionAdventureSessionValid273(badState.mSourceAdventure));InvalidEncode(badState);
-    bad=secondWire;Put(bad,Source+46,uint16_t(1));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionWave,uint16_t(1));Rejected(bad,first);
     badState=second;badState.mSourceAdventure.wave=badState.mSourceAdventure.maximumWaves;
     CHECK(TryArmFusionAdventureReward273(badState.mSourceAdventure.run,10,10,0,false));
     CHECK(FusionAdventureSessionValid273(badState.mSourceAdventure));InvalidEncode(badState);
-    bad=secondWire;Put(bad,Source+45,uint8_t(2));Put(bad,Source+46,uint16_t(10));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionRunFlags,uint8_t(2));Put(bad,SessionWave,uint16_t(10));Rejected(bad,first);
     badState=second;badState.mSourceAdventure.schedulerFailed=true;CHECK(FusionAdventureSessionValid273(badState.mSourceAdventure));InvalidEncode(badState);
-    bad=secondWire;Put(bad,Source+58,uint8_t(2));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionFlags,uint8_t(2));Rejected(bad,first);
     badState=second;badState.mSourceAdventure.wave=9;badState.mSourceAdventure.hugeWarning=true;
     CHECK(FusionAdventureSessionValid273(badState.mSourceAdventure));InvalidEncode(badState);
-    bad=secondWire;Put(bad,Source+46,uint16_t(9));Put(bad,Source+58,uint8_t(1));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionWave,uint16_t(9));Put(bad,SessionFlags,uint8_t(1));Rejected(bad,first);
     bad=secondWire;Put(bad,Source,uint8_t(2));Rejected(bad,first);
-    bad=secondWire;Put(bad,Source+48,uint16_t(20));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionMode,uint8_t(255));Rejected(bad,first);
+    bad=secondWire;Put(bad,SessionMaximumWaves,uint16_t(20));Rejected(bad,first);
     std::printf("[ %s ] Fusion.AdventureStart273 checks=%d failures=%d\n",result.mFailures?"FAILED":"OK",result.mChecks,result.mFailures);
     return result;
 }

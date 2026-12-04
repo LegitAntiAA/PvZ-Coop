@@ -90,8 +90,11 @@ void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
     if(book.at("schema")!=1||book.at("sourceVersion")!="4.1"||book.at("language")!=locale||book.at("group")!=groupName)
         throw std::runtime_error("invalid source4.1 almanac overlay schema");
     size_t expected=0;
-    for(size_t i=0;i<(plants?FusionPlantCount():FusionZombieCount());++i)
-        if(plants?FusionUsesSource41Plant(FusionPlantAt(i)->id):FusionUsesSource41Zombie(FusionZombieAt(i)->id))++expected;
+    for(size_t i=0;i<(plants?FusionPlantAlmanacCount():FusionZombieAlmanacCount());++i)
+    {
+        const auto* entry=plants?FusionPlantAlmanacAt(i):FusionZombieAlmanacAt(i);
+        if(entry&&(plants?FusionUsesSource41Plant(entry->id):FusionUsesSource41Zombie(entry->id)))++expected;
+    }
     const auto& rows=book.at("entries");
     if(!rows.is_array()||rows.size()!=expected)throw std::runtime_error("source4.1 almanac overlay coverage mismatch");
     std::set<int> seen;
@@ -108,7 +111,7 @@ void ApplySource41Overlay(const std::filesystem::path& root,const char* locale,
             row.at("introduce").get<std::string>(),row.at("cost").get<std::string>()};
         if(text.nameUtf8.empty()||text.infoUtf8.empty()||text.loreUtf8.empty()!=(!source->loreUtf8||!*source->loreUtf8)||
             text.costUtf8.empty()!=(!source->costUtf8||!*source->costUtf8))
-            throw std::runtime_error("source4.1 almanac overlay field coverage mismatch");
+            throw std::runtime_error(std::string("source4.1 almanac overlay field coverage mismatch: ")+groupName+"/"+std::to_string(id));
         entries[TextKey(group,static_cast<uint16_t>(id))]=std::move(text);
     }
 }

@@ -27,7 +27,7 @@ bool Take(Plant*p,uint16_t kind){if(!Owned(p)||!Host(p->mBoard))return false;Nat
  auto&contains=GetNativePlantData(p)->sourcePumpinerChest41.contains;if(const auto i=std::find(contains.begin(),contains.end(),kind);i!=contains.end())contains.erase(i);OnRemove(p);
  LawnNet::NetPlaySourceSound284(owner.app,23,.5f,1.f);
  // Lawnf.RandomPos(...,.5) adapted to the native host RNG's uniform disk.
- const float angle=RandRangeFloat(0,float(2*pi)),radius=std::sqrt(RandRangeFloat(0,1))*.5f;x+=std::cos(angle)*radius*float(kFusionBasePixelsX);y-=std::sin(angle)*radius*float(GetNativeFusionPixelsY(owner.board));
+ const float angle=RandRangeFloat(0,2.f*std::numbers::pi_v<float>),radius=std::sqrt(RandRangeFloat(0,1))*.5f;x+=std::cos(angle)*radius*float(kFusionBasePixelsX);y-=std::sin(angle)*radius*float(GetNativeFusionPixelsY(owner.board));
  const float minY=RandRangeFloat(-4,4); // Actual DroppedCard.Awake RNG precedes velocity draws.
  auto*c=CreateNativeDroppedCard269(owner.board,kind,0,x,y,true);if(!world.Same())return true;if(!c)return false;auto*d=EditNativeDroppedCard269Data(c);if(!d)return false;d->sourceFromPumpiner41=true;
  if(NativeDroppedCard269Puff41(kind)){d->sourceMovingWay41=2;d->sourceMinY41=minY;} // TypeMgr.IsPuff8DD340, category14; not a water policy.

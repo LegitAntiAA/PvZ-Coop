@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionBasePlantTests.h"
 #include "../../Lawn/Fusion/FusionBasePlantRules.h"
 #include "../../Lawn/Fusion/FusionShooterTiming.h"
@@ -138,7 +139,7 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
         packet.price=selected.price; packet.rechargeSeconds=selected.rechargeSeconds;
         frame.packets.push_back({selected.id,packet});
         NativePlantData plant;plant.instanceToken=0x10000u+selected.id; plant.kind=selected.kind; plant.owner=selected.owner; plant.packetId=selected.id; plant.animationSpeed=1.03f;
-        frame.plants.push_back({static_cast<uint16_t>(selected.id + 20),plant});
+        LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);frame.plants.push_back({static_cast<uint16_t>(selected.id + 20),plant});
     }
     NativeProjectileData puff; puff.kind=9;
     frame.projectiles.push_back({100,puff});
@@ -151,9 +152,9 @@ FusionBasePlantTestResult RunFusionBasePlantTests()
     invalid=frame; invalid.plants[1].data.shootSeconds=FusionBaseShootDuration(6,1.03f); CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     invalid=frame; invalid.plants[1].data.firstParent=0; CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
     LawnNet::NetBuffer body; body.WriteU32(49);
-    CHECK(EncodeNativeSnapshot(frame,eligible,body));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(frame,eligible,body),result);
     NativeSnapshotFrame decoded; LawnNet::NetBuffer native, input=body;
-    CHECK(DecodeNativeSnapshot(input,eligible,49,decoded,native));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,49,decoded,native),result);
     CHECK(decoded.projectiles.size()==1 && decoded.projectiles[0].data.kind==9 && decoded.projectiles[0].data.damage==20);
     CHECK(decoded.plants.size()==3 && decoded.plants[1].data.animationSpeed==1.03f);
     std::printf(result.mFailures ? "[  FAILED  ] Fusion.BasePlantSourceRulesAndWire\n" : "[       OK ] Fusion.BasePlantSourceRulesAndWire\n");

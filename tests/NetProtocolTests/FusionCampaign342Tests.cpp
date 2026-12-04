@@ -1,4 +1,5 @@
 #include "FusionCampaign342Tests.h"
+#include "../../Lawn/Fusion/FusionCatalog.h"
 #include "../../Lawn/Fusion/FusionCampaign342Rules.h"
 #include "../../Lawn/Fusion/FusionZombieRules.h"
 #include <algorithm>
@@ -23,6 +24,21 @@ struct Random
     FusionAdventureScheduler273Random API(){return {this,Integer,Real};}
 };
 bool AllReady(void*,uint16_t){return true;}
+// Joined ID/profile capability only; this pure test does not stand in for native
+// asset loading or actor creation. Both readiness policies must preserve D1.
+bool AllJoined(void*,uint16_t kind)
+{return FusionUsesSource41Zombie(kind)&&FindFusionZombieProfile(kind)&&GetNativeSourceZombieCarrier(kind)>=0;}
+struct ReadinessProbe
+{
+    int level=0;uint16_t denied=65535;bool authoredOnly=false;
+    std::vector<uint16_t> asked;
+    static bool Ready(void* user,uint16_t kind)
+    {
+        auto& self=*static_cast<ReadinessProbe*>(user);self.asked.push_back(kind);
+        return kind!=self.denied&&AllJoined(nullptr,kind)&&
+            (!self.authoredOnly||kind==0||FusionSourceAdventureAllowsZombie272(self.level,kind));
+    }
+};
 int PickFirst(void*,int minimum,int){return minimum;}
 int PickLast(void*,int,int maximum){return maximum-1;}
 }
@@ -102,6 +118,39 @@ FusionCampaign342TestResults RunFusionCampaign342Tests()
     FusionCampaign342Plan untouched=pool;CHECK(!BuildFusionCampaign342Plan(46,1,untouched)&&untouched.source==pool.source&&untouched.possibleKinds==pool.possibleKinds);
     CHECK(!BuildFusionCampaign342Plan(1,0,untouched)&&untouched.source==pool.source);
     CHECK(!BuildFusionCampaign342Plan(1,(std::numeric_limits<uint32_t>::max)(),untouched));
+    // D1 needs exactly the authored dependencies, with the same wave/RNG result
+    // whether readiness accepts every numeric ID or only genuinely joined IDs.
+    for(int level=1;level<=45;++level)
+    {
+        Random allRandom,joinedRandom;FusionAdventureScheduler273State all,joined;
+        CHECK(InitializeFusionAdventureScheduler273(all,true,level,1,2,allRandom.API(),nullptr,AllReady,1)==FusionAdventureScheduler273Result::Okay);
+        CHECK(InitializeFusionAdventureScheduler273(joined,true,level,1,2,joinedRandom.API(),nullptr,AllJoined,1)==FusionAdventureScheduler273Result::Okay);
+        CHECK(all.waves==joined.waves&&allRandom.calls==joinedRandom.calls);
+        ReadinessProbe authored;authored.level=level;authored.authoredOnly=true;
+        Random sourceRandom;FusionAdventureScheduler273State sourcePlan;
+        CHECK(InitializeFusionAdventureScheduler273(sourcePlan,true,level,1,2,sourceRandom.API(),&authored,ReadinessProbe::Ready,1)==FusionAdventureScheduler273Result::Okay);
+        CHECK(sourcePlan.waves==all.waves&&sourceRandom.calls==allRandom.calls);
+    }
+    // Level3 source roster is0/2/4. Main NPC7 is an additional high-difficulty
+    // introduction, so unavailable7 must not invalidate ordinary baseline play.
+    {
+        CHECK(!FusionSourceAdventureAllowsZombie272(3,7)&&AllJoined(nullptr,7));
+        ReadinessProbe readiness;readiness.level=3;readiness.denied=7;
+        Random random;FusionAdventureScheduler273State baseline;
+        CHECK(InitializeFusionAdventureScheduler273(baseline,true,3,1,2,random.API(),&readiness,ReadinessProbe::Ready,1)==FusionAdventureScheduler273Result::Okay);
+        CHECK(std::find(readiness.asked.begin(),readiness.asked.end(),7)==readiness.asked.end());
+        readiness.asked.clear();Random highRandom;FusionAdventureScheduler273State high;
+        CHECK(InitializeFusionAdventureScheduler273(high,true,3,1,2,highRandom.API(),&readiness,ReadinessProbe::Ready,2)==FusionAdventureScheduler273Result::NotReady);
+        CHECK(highRandom.calls==0&&!high.initialized&&high.waves.empty());
+        CHECK(std::find(readiness.asked.begin(),readiness.asked.end(),7)!=readiness.asked.end());
+    }
+    // Conveyors preserve their authored dependency set at every lobby difficulty.
+    for(int level:{27,36,45})for(int coop=1;coop<=10;++coop)
+    {
+        ReadinessProbe readiness;readiness.level=level;readiness.authoredOnly=true;
+        Random random;FusionAdventureScheduler273State plan;
+        CHECK(InitializeFusionAdventureScheduler273(plan,true,level,1,2,random.API(),&readiness,ReadinessProbe::Ready,coop)==FusionAdventureScheduler273Result::Okay);
+    }
 #undef CHECK
     return result;
 }

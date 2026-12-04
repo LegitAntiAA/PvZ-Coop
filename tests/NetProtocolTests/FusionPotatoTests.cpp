@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "FusionPotatoTests.h"
 #include "../../Lawn/Fusion/FusionPotatoRules.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
@@ -97,12 +98,12 @@ FusionPotatoTestResult RunFusionPotatoTests()
         if (data.kind==4 && data.isExtra) { minePacket=nativeId; CHECK(data.price==50 && data.rechargeSeconds==30); }
     }
     NativePlantData plant;plant.instanceToken=0x10001u; plant.kind=4; plant.packetId=minePacket; plant.owner=1;
-    source.plants.push_back({201,plant});
+    LawnFusion::Test::CaptureNativePlantHealthFixture41(plant);source.plants.push_back({201,plant});
     CHECK(minePacket && ValidateNativeSnapshotFrame(source,eligible));
     NetBuffer encoded; encoded.WriteU32(0x39415450);
-    CHECK(EncodeNativeSnapshot(source,eligible,encoded));
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,EncodeNativeSnapshot(source,eligible,encoded),result);
     NativeSnapshotFrame decoded; NetBuffer body,input=encoded;
-    CHECK(DecodeNativeSnapshot(input,eligible,39,decoded,body) && input.Remaining()==0 && body.Size()==4);
+    FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,DecodeNativeSnapshot(input,eligible,39,decoded,body) && input.Remaining()==0 && body.Size()==4,result);
     CHECK(decoded.plants.size()==1 && decoded.plants[0].data.kind==4 && decoded.plants[0].data.packetId==minePacket);
     auto invalid=source; invalid.plants[0].data.kind=1007;
     CHECK(!ValidateNativeSnapshotFrame(invalid,eligible));
@@ -115,7 +116,7 @@ FusionPotatoTestResult RunFusionPotatoTests()
         NetBuffer truncated; truncated.mData.assign(encoded.mData.begin(),encoded.mData.begin()+length);
         NativeSnapshotFrame saved; saved.epoch=77; NetBuffer savedBody; savedBody.WriteU8(99);
         CHECK(!DecodeNativeSnapshot(truncated,eligible,39,saved,savedBody));
-        CHECK(truncated.mReadPos==0 && saved.epoch==77 && savedBody.Size()==1 && savedBody.mData[0]==99);
+        FUSION_REQUIRE_NATIVE_FIXTURE(CHECK,savedBody.Size()>=1&&(truncated.mReadPos==0 && saved.epoch==77 && savedBody.Size()==1 && savedBody.mData[0]==99),result);
     }
     std::printf(result.mFailures ? "[  FAILED  ] Fusion.PotatoSourceRulesAndWire\n" : "[       OK ] Fusion.PotatoSourceRulesAndWire\n");
     return result;

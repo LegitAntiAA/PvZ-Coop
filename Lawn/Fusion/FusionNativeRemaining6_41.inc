@@ -297,7 +297,9 @@ bool RemainingMoveCell6_41(Zombie*z,int row,float x)
  if(row<0||row>=GetNativeFusionRowCount(z->mBoard))return false;
  // Mouse.MoveZombie/AdjustPosition is an immediate source placement. It does
  // not acquire a Garlic coroutine or require the old/new terrain to match.
- const float old=z->mPosY;const float next=z->mBoard->StageHasRoof()?GetNativeFusionRoofZombieRowY350(z,z->mPosX,row):z->mBoard->GetPosYBasedOnRow(z->mPosX+40,row)-30.f;
+ const float old=z->mPosY;float next=0;
+ if(z->mBoard->StageHasRoof()){if(!GetNativeFusionRoofZombieRowY350(z,z->mPosX,row,next))return false;}
+ else next=z->mBoard->GetPosYBasedOnRow(z->mPosX+40,row)-30.f;
  z->mRow=row;z->mPosY=next;z->mAltitude+=next-old;z->mY=int(next);z->mRenderOrder=Board::MakeRenderOrder(RENDER_LAYER_ZOMBIE,row,0);
  float land=0;return NativeSourceRowLandY313(z->mBoard,x,row,land)&&SetNativeSourceAxis313(z,x,land);
 }

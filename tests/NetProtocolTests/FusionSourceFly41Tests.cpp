@@ -17,11 +17,11 @@ int RunFusionSourceFly41Tests(int& totalChecks) {
     check(FusionSourceFlyDirect41Allowed(true,false,true,false,false));
     check(FusionSourceFlyDirect41Allowed(true,true,false,false,false));
     check(!FusionSourceFlyDirect41Allowed(false,true,true,true,false));
-    // Layer metadata alone does not opt all33 into Glove. Source proof admits
-    // the10 live Furnace profiles; absent1234/5004 remain held.
+    // Layer metadata alone does not opt all33 into Glove. The12 actual
+    // Furnace profiles include joined1234/5004 with their own controllers.
     check(FusionSourceFlyGlove41Kind(35,true));check(!FusionSourceFlyGlove41Kind(35,false));
     for(auto kind:source)if(kind!=35) {
-        const bool furnace=kind==1223||kind==1224||kind==1225||kind==1226||kind==1265||
+        const bool furnace=kind==1234||kind==5004||kind==1223||kind==1224||kind==1225||kind==1226||kind==1265||
             kind==1480||kind==1481||kind==1482||kind==1483;
         check(FusionSourceFlyGlove41Kind(kind,true)==furnace);
     }

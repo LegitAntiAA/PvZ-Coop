@@ -1,3 +1,6 @@
+#include "FusionNativeShooterBatch.h"
+#include "FusionNativeAttributeClock41.h"
+#include "../../Sexy.TodLib/Reanimator.h"
 #include "FusionNativeFleet5_41.h"
 #include "FusionNativeLevitation53_41.h"
 #include "FusionNativeStorm339_41.h"

@@ -24,7 +24,7 @@ FusionSource41CohortTestResult RunFusionSource41CohortTests()
         CHECK41(profile&&FusionShooterTimingProfileValid(*profile)&&profile->muzzleNodePath&&*profile->muzzleNodePath);
         CHECK41(profile==FindFusionShooterTimingProfile(kind));
     }
-    CHECK41(!FusionUsesSource41Plant(934)&&!FusionUsesSource41Plant(1005)&&!FusionUsesSource41Plant(1047));
+    CHECK41(FusionUsesSource41Plant(934)&&FusionUsesSource41Plant(1005)&&FusionUsesSource41Plant(1047));
     CHECK41(!FindFusionSource41ShooterTimingProfile(1005));
     const auto* adaptive=FindFusionSource41ShooterTimingProfile(1025,"shoot1");
     CHECK41(adaptive&&adaptive->projectileKind==0xffff&&adaptive->eventClipSeconds.size()==1);

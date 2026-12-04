@@ -12,6 +12,7 @@
 #include <iterator>
 #include <stdexcept>
 #include <string>
+#include <set>
 #include <vector>
 
 namespace
@@ -20,13 +21,42 @@ using namespace LawnFusion;
 using Json = nlohmann::json;
 namespace fs = std::filesystem;
 FusionAlmanac41TestResult result;
-constexpr int ids[] = {0,1,3,6,7,9,14,18,19,24,26,27,32,902,1000,1017,1018,1019,1020,1023,1024,1025,1026,1027,1028,1029,1032,1034,1035,1037,1038,1042,1046,1048,1052,1053,1055,1058,1073,1088,1089,1111,1112,1114,1116,1117,1118,1119,1121,1125,1130,1133,1149,1182,1187,1189,1200,1209,1211,1235,1263,1278,1280,1283,1284,1289,1311,1314,1315,1319,1322,1323,1328,1334,1385,1386,1387,1388,1412,1489,1490,1065,1158,1159,1160,1172,28,1376,8,1021,36,1425,35,1223,1224,1225,1226,1265,1480,1481,1482,1483,1001,1008,1030,1090,1106,1108,1320,1321,33,1177};
+std::set<uint16_t> SourcePlantBookIds()
+{
+    std::set<uint16_t> ids;
+    for(int id=0;id<=5008;++id)
+        if((id >= 0 && id <= 44) || (id >= 210 && id <= 245) ||
+        (id >= 248 && id <= 256) || (id >= 300 && id <= 313) ||
+        (id >= 350 && id <= 368) || (id >= 900 && id <= 1503) || id == 3000 ||
+        (id >= 3500 && id <= 3502) || (id >= 4000 && id <= 4001) ||
+        (id >= 5000 && id <= 5008))ids.insert(static_cast<uint16_t>(id));
+    return ids;
+}
+std::set<uint16_t> SourceZombieBookIds()
+{
+    std::set<uint16_t> ids;
+    for(int id=0;id<=339;++id)
+        if(((id<=135)||(id>=200&&id<=262)||(id>=300&&id<=339))&&id!=247)
+            ids.insert(static_cast<uint16_t>(id));
+    return ids;
+}
+void CheckBookIds(const Json& book,const std::set<uint16_t>& expected);
 void Check(bool ok,const char* expression,int line)
 {
     ++result.mChecks;
     if(!ok){++result.mFailures;std::printf("    Almanac41 failed line=%d: %s\n",line,expression);}
 }
 #define CHECK(expression) Check(!!(expression),#expression,__LINE__)
+void CheckBookIds(const Json& book,const std::set<uint16_t>& expected)
+{
+    std::set<uint16_t> actual;
+    for(const auto& row:book.at("entries"))
+    {
+        CHECK(row.at("id").is_number_integer());
+        CHECK(actual.insert(row.at("id").get<uint16_t>()).second);
+    }
+    CHECK(actual==expected);
+}
 Json Read(const fs::path& path)
 {
     std::ifstream input(path);
@@ -139,7 +169,10 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
         const auto enOverlay=Read(catalog/"almanac.source41.en.json");
         const auto ruZombies=Read(catalog/"almanac.source41.zombies.ru.json");
         const auto enZombies=Read(catalog/"almanac.source41.zombies.en.json");
-        CHECK(ruOverlay.at("entries").size()==std::size(ids));CHECK(enOverlay.at("entries").size()==std::size(ids));
+        const auto plantIds=SourcePlantBookIds(),zombieIds=SourceZombieBookIds();
+        CHECK(plantIds.size()==742);CHECK(zombieIds.size()==238);
+        CheckBookIds(ruOverlay,plantIds);CheckBookIds(enOverlay,plantIds);
+        CheckBookIds(ruZombies,zombieIds);CheckBookIds(enZombies,zombieIds);
         Test("NativeRichTextStylesAndFieldIsolation",[&]
         {
             CHECK(FusionAlmanacRichText("<color=#3D1400>A<color=red>B</color>C</color>")==
@@ -163,11 +196,11 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
         Test("ActualBundledRussianCohort",[&]
         {
             Fixture f(catalog);FusionAlmanacTextProvider provider;std::string error;
-            CHECK(provider.Load(f.root.string(),error));CHECK(error.empty());
+            CHECK(provider.Load(f.root.string(),error));if(!error.empty())std::printf("    load error: %s\n",error.c_str());CHECK(error.empty());
             for(const auto& row:ruOverlay.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Plants,row.at("id").get<uint16_t>()),row));
             CHECK(provider.FindRussian(FusionPortraitGroup::Plants,1)!=nullptr);
             CHECK(provider.FindRussian(FusionPortraitGroup::Zombies,0)!=nullptr);
-            CHECK(ruZombies.at("entries").size()==19);
+            CHECK(ruZombies.at("entries").size()==238);
             for(const auto& row:ruZombies.at("entries"))CHECK(Matches(provider.FindRussian(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>()),row));
         });
         Test("CompleteLegacyEnglishThenExactCurrentCohort",[&]
@@ -183,9 +216,12 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
                     translated->loreUtf8==source->loreUtf8&&translated->costUtf8==source->costUtf8);
             }
             bool english=false;const auto* untouched=provider.Find(FusionPortraitGroup::Plants,2,&english);
-            CHECK(english&&untouched&&untouched->nameUtf8=="Legacy name 2");
-            const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,5,&english);CHECK(english&&zombie&&zombie->infoUtf8=="Legacy info 5");
-            CHECK(enZombies.at("entries").size()==19);
+            CHECK(english&&untouched&&untouched->nameUtf8=="Cherry Bomb");
+            const auto* zombie=provider.Find(FusionPortraitGroup::Zombies,5,&english);
+            CHECK(english&&zombie&&zombie->nameUtf8==FusionFindZombieAlmanac(5)->nameUtf8);
+            CHECK(!provider.Find(FusionPortraitGroup::Plants,246,&english)&&!english);
+            CHECK(!provider.Find(FusionPortraitGroup::Zombies,247,&english)&&!english);
+            CHECK(enZombies.at("entries").size()==238);
             for(const auto& row:enZombies.at("entries"))
             {
                 const auto* text=provider.Find(FusionPortraitGroup::Zombies,row.at("id").get<uint16_t>(),&english);
@@ -198,7 +234,7 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             for(int variant=0;variant<3;++variant)
             {
                 auto bad=ruOverlay;
-                if(variant==0)bad["entries"][0]["id"]=1047;
+                if(variant==0)bad["entries"][0]["id"]=65534;
                 if(variant==1)bad["entries"][1]["id"]=bad["entries"][0]["id"];
                 if(variant==2)bad["entries"].erase(bad["entries"].begin());
                 Write(f.Overlay("ru"),bad);FusionAlmanacTextProvider provider;std::string error;
@@ -225,7 +261,7 @@ FusionAlmanac41TestResult RunFusionAlmanac41Tests(const char* catalogDirectory)
             for(int variant=0;variant<3;++variant)
             {
                 auto bad=ruZombies;
-                if(variant==0)bad["entries"][0]["id"]=130;
+                if(variant==0)bad["entries"][0]["id"]=65534;
                 if(variant==1)bad["entries"][0]["sourceFieldsSha256"]=std::string(64,'0');
                 if(variant==2)bad["entries"].erase(bad["entries"].begin());
                 Write(f.root/"almanac.source41.zombies.ru.json",bad);

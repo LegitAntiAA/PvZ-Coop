@@ -71,8 +71,14 @@ FusionCold41TestResult RunFusionCold41Tests(){
  C(TryPrepareFusionColdHit(15,{90,100,0,0},(std::numeric_limits<int>::max)(),out,damage,snow,0)&&damage==(std::numeric_limits<int>::max)());
  for(int amount:{0,-1}){out=sentinel;C(!TryAddFusionColdLevels({},amount,out,normal)&&Same(out,sentinel));}
  out=sentinel;C(!TryAddFusionColdLevels({(std::numeric_limits<int>::max)(),100,0,0},1,out,normal)&&Same(out,sentinel));
- for(int ticks:{0,-1,501}){out=sentinel;C(!TrySetFusionColdFreeze({},ticks,out,normal)&&Same(out,sentinel));}
- out=sentinel;C(!TrySetFusionColdSlow({},out,normal,1,1501)&&Same(out,sentinel));
+ C(FusionColdFreezeLimit(normal.simulation)==3000&&FusionColdSlowLimit(normal.simulation)==4000);
+ C(FusionColdFreezeLimit(ref.simulation)==500&&FusionColdSlowLimit(ref.simulation)==1500);
+ C(TrySetFusionColdFreeze({},3000,out,normal)&&Same(out,{0,100,4000,3000}));
+ C(TrySetFusionColdSlow({},out,normal,1,4000)&&Same(out,{0,100,4000,0}));
+ for(int ticks:{0,-1,3001}){out=sentinel;C(!TrySetFusionColdFreeze({},ticks,out,normal)&&Same(out,sentinel));}
+ for(int ticks:{0,-1,501}){out=sentinel;C(!TrySetFusionColdFreeze({},ticks,out,ref)&&Same(out,sentinel));}
+ out=sentinel;C(!TrySetFusionColdSlow({},out,ref,1,1501)&&Same(out,sentinel));
+ out=sentinel;C(!TrySetFusionColdSlow({},out,normal,1,4001)&&Same(out,sentinel));
  out=sentinel;damage=99;C(!TryPrepareFusionColdHit(999,{},20,out,damage,normal)&&Same(out,sentinel)&&damage==99);
  out=sentinel;C(!TryEndFusionColdFreeze({0,1000,0,0},out)&&Same(out,sentinel));
  const FusionColdPolicy bad{FusionColdSimulation(9),false,false};out=sentinel;

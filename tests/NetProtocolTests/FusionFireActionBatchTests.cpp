@@ -1,4 +1,5 @@
 #include "FusionFireActionBatchTests.h"
+#include "../../Lawn/Fusion/FusionCatalog.h"
 #include "../../Lawn/Fusion/FusionSourceBlow41Rules.h"
 #include "../../Lawn/Fusion/FusionFireActionBatchRules.h"
 #include "../../Lawn/Fusion/FusionFireRules.h"
@@ -14,7 +15,9 @@ FusionFireActionBatchTestResult RunFusionFireActionBatchTests()
     using namespace LawnFusion;
 #define CHECK(x) do{++result.mChecks;if(!(x)){++result.mFailures;std::printf("FireActionBatch:%d %s\n",__LINE__,#x);}}while(0)
     const uint16_t enabled[]={20,22,1052,1053,1055,1059,1061,1062,1063,1064,1080,1091,1173,1179,1182};
-    for(auto kind:enabled)CHECK(IsFusionFireActionSupported(kind));
+    for(auto kind:enabled)
+        CHECK(kind==1173?(FusionUsesSource41Plant(kind)&&!FindFusionFireActionProfile(kind)):
+            IsFusionFireActionSupported(kind));
     // Real FireAction initialization rolls this source Speed before the first
     // snapshot. It must use the same finite interval as other native families.
     for(auto kind:enabled)
@@ -26,8 +29,10 @@ FusionFireActionBatchTestResult RunFusionFireActionBatchTests()
     }
     CHECK(!IsFusionFireActionSupported(30)&&!IsFusionFireActionSupported(1178));
     CHECK(!FindFusionFireActionProfile(65535));
-    CHECK(FindFusionFireActionProfile(1173)->maximumHealth==32000);
-    CHECK(FindFusionFireActionProfile(1091)->maximumHealth==4000);
+    // Genuine Source1173 is owned by Reactive, not the legacy FireAction driver.
+    const auto* obsidian=FusionFindPlant(1173);CHECK(obsidian&&obsidian->maxHealth==32000);
+    const auto* bloverShell=FindFusionFireActionProfile(1091);
+    CHECK(bloverShell&&bloverShell->maximumHealth==4000);
     CHECK(FusionFireActionInvincible(22)&&FusionFireActionInvincible(1080)&&FusionFireActionInvincible(1179));
     CHECK(!FusionFireActionInvincible(1173)); // Instead35B050 returns false.
 

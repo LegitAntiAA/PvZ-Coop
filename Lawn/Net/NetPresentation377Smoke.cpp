@@ -26,6 +26,9 @@
 #include <cstring>
 #include <algorithm>
 #include <typeinfo>
+#include <map>
+#include "../Board.h"
+#include "../Fusion/FusionNative.h"
 
 namespace
 {
@@ -580,6 +583,144 @@ bool UpdateUi377(LawnApp* app)
     app->CoopSmokeWriteResult(true,nullptr);return true;
 }
 
+
+struct SourceMenu41Control {std::string menu,path;int id=0;nlohmann::json action;};
+std::vector<SourceMenu41Control>& SourceMenu41Controls()
+{
+    static std::vector<SourceMenu41Control> controls;
+    if(!controls.empty())return controls;
+    std::wstring exe(32768,L'\0');const DWORD n=GetModuleFileNameW(nullptr,exe.data(),DWORD(exe.size()));
+    if(!n||n>=exe.size())throw std::runtime_error("menu41 executable path missing");exe.resize(n);
+    std::ifstream input(std::filesystem::path(exe).parent_path()/"fusion/menu/source41-menu.json");
+    const auto data=nlohmann::json::parse(input);
+    if(data.at("schema")!=2||data.at("sourceVersion")!="4.1")throw std::runtime_error("menu41 source schema mismatch");
+    const auto menus=data.at("menus").get<std::map<std::string,nlohmann::json>>();
+    for(const auto&[name,menu]:menus)for(size_t i=0;i<menu.at("nodes").size();++i)
+    {
+        const auto& node=menu.at("nodes")[i];if(!node.contains("action")||node.at("action").is_null())continue;const auto& action=node.at("action");
+        const int hit=action.value("hitNode",int(i));if(hit<0||hit>=int(menu.at("nodes").size()))continue;
+        controls.push_back({name,node.at("path").get<std::string>(),5000+int(controls.size()),action});
+    }
+    return controls;
+}
+NewLawnButton* SourceMenu41Button(LawnApp* app,const char* path)
+{
+    const auto& controls=SourceMenu41Controls();const auto found=std::find_if(controls.begin(),controls.end(),[&](const auto& c){return c.path==path;});
+    if(!Require(app,found!=controls.end(),"menu41 requested source action missing"))return nullptr;
+    if(!app->mGameSelector)return nullptr;
+    for(auto* child:app->mGameSelector->mWidgets)if(auto* button=dynamic_cast<NewLawnButton*>(child);button&&button->mId==found->id)
+        return button->mVisible&&button->mMouseVisible&&!button->mDisabled?button:nullptr;
+    return nullptr;
+}
+bool SourceMenu41Key(LawnApp* app,SDL_Keycode key)
+{
+    SDL_Event down{};down.type=SDL_EVENT_KEY_DOWN;down.key.windowID=SDL_GetWindowID(app->mSDLWindow);down.key.key=key;down.key.down=true;
+    SDL_Event up=down;up.type=SDL_EVENT_KEY_UP;up.key.down=false;
+    return Require(app,SDL_PushEvent(&down)&&SDL_PushEvent(&up),"menu41 SDL key input failed");
+}
+bool SourceMenu41Mode(LawnApp* app,LawnFusion::ContentMode target)
+{
+    if(app->GetContentMode()==target)return Menu(app);
+    auto* dialog=dynamic_cast<GameModesDialog*>(app->GetDialog(DIALOG_GAME_MODES));
+    if(dialog)Click(app,dialog->GetModeButtonRect(target));
+    else if(Menu(app))Click(app,app->mGameSelector->GetGameModesButtonRect());
+    return false;
+}
+bool SourceMenu41(LawnApp* app)
+{
+    if(app->mCoopSmokeResultWritten)return true;
+    if(!Require(app,app->IsFusionValidationFixture()&&app->mCoopSmokeManifest.IsHost(),"menu41 requires isolated FusionValidation host"))return true;
+    if(!app->NetIsHost())return true;
+    if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);Next(app,0);}
+    const char* locale=std::getenv("PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE");
+    if(locale&&!Require(app,LawnModText::Locale()==locale,"menu41 actual installed locale differs from requested fixture"))return true;
+    if(GetTickCount()-s.since>30000){app->CoopSmokeFail("menu41 native action/witness deadline");return true;}
+    app->mCoopSmokePeerReady=true;
+    if(s.stage<31&&!Require(app,!app->mBoard&&!app->mSeedChooserScreen,"menu41 premature game start"))return true;
+    const auto advance=[&]{s.prepared=false;Next(app,s.stage+1);};
+    const auto ready=[&]{if(!s.prepared){s.prepared=true;s.since=GetTickCount();}return GetTickCount()-s.since>=2000;};
+    if(s.stage==27)
+    {
+        if(!SourceMenu41Mode(app,LawnFusion::ContentMode::Classic)||!ready())return true;
+        if(!Require(app,(!app->mFusionMenuVisuals||!app->mFusionMenuVisuals->Active(app->mGameSelector))&&app->mGameSelector->mAdventureButton->mVisible,"menu41 Classic widgets not restored"))return true;
+        for(auto* child:app->mGameSelector->mWidgets)if(auto* button=dynamic_cast<NewLawnButton*>(child))
+            if(!Require(app,button->mId!=4999&&(button->mId<5000||button->mId>=5000+int(SourceMenu41Controls().size())),"menu41 detached source child retained"))return true;
+        if(Capture(app,"menu41_classic_restored"))advance();return true;
+    }
+    if(s.stage==31)
+    {
+        if(!app->mBoard||app->mGameSelector||!ready())return true;
+        if(!Require(app,app->mBoard->mApp==app&&LawnFusion::IsNativeFusionBoard(app->mBoard),"menu41 source level widget did not create valid native Board"))return true;
+        if(!Capture(app,"menu41_started_board"))return true;
+        LawnNet::NetTrace("SMOKE_FUSION_MENU41_COMPLETE views=7 nativeSDL=1 fixtureUnlockAll=1 sourceActionIDs=1 classicRestore=1 deferredStart=1 validBoard=1 visualReviewPending=1 locale=%s",LawnModText::Locale().c_str());
+        app->CoopSmokeWriteResult(true,nullptr);return true;
+    }
+    if(!Require(app,app->NetUnlockAllMinigames(),"menu41 explicit isolated unlock-all fixture required"))return true;
+    if(s.stage==14)
+    {
+        auto* dialog=dynamic_cast<LawnDialog*>(app->GetDialog(DIALOG_MESSAGE));if(!dialog||!ready())return true;
+        if(Capture(app,"menu41_unavailable_notice")&&Button(app,dialog->mLawnYesButton,dialog))advance();return true;
+    }
+    if(s.stage==19)
+    {
+        auto* book=Book(app);if(!book||!ready())return true;
+        if(Capture(app,"menu41_native_almanac")&&Button(app,book->mCloseButton,book))advance();return true;
+    }
+    if(!SourceMenu41Mode(app,LawnFusion::ContentMode::Fusion))return true;
+    if(s.stage==0)if(auto* lobby=app->mNetLobbyPanel;lobby&&lobby->mVisible&&!lobby->IsCollapsed())
+    {Click(app,Local(lobby,lobby->GetButtonRect(LawnNet::NetLobbyPanel::BTN_TOGGLE)),lobby);return true;}
+    // Witnesses and actions are authored node paths; IDs are derived from the exact source schema.
+    struct Step{const char* tag;const char* witness;const char* action;};
+    static const Step steps[]={
+      {"main","MainMenu/Grave/GraveButtons/ChallengeLevels","MainMenu/Grave/GraveButtons/ChallengeLevels"},
+      {"challenge","ChallengeMenu/Levels/FirstBtns/Advanture2","ChallengeMenu/Levels/FirstBtns/Advanture/Window"},
+      {"challenge_adventure","ChallengeMenu/Levels/PageAdvantureLevel/Pages/Page1/Lv1/Window","ChallengeMenu/Levels/PageAdvantureLevel/Nextpage"},
+      {"challenge_page2","ChallengeMenu/Levels/PageAdvantureLevel/Pages/Page2/Lv21/Window","ChallengeMenu/Levels/PageAdvantureLevel/LastPage"},
+      {"challenge_page1_return","ChallengeMenu/Levels/PageAdvantureLevel/Pages/Page1/Lv1/Window","ChallengeMenu/Levels/PageAdvantureLevel/BackToIndex"},
+      {"challenge_index","ChallengeMenu/Levels/FirstBtns/Advanture2","ChallengeMenu/Levels/FirstBtns/Advanture2"},
+      {"star_chapter1","AdvantureMenu/Pages/Page1/Lv1","AdvantureMenu/NextScene"},
+      {"star_chapter2","AdvantureMenu/Pages/Page2/Lv1","AdvantureMenu/LastScene"},
+      {"star_chapter1_return","AdvantureMenu/Pages/Page1/Lv1","AdvantureMenu/StarGame"},
+      {"star_challenges","AdvantureMenu2/Goback","AdvantureMenu2/Goback"},
+      {"star_return","AdvantureMenu/StarGame","AdvantureMenu/Goback"},
+      {"challenge_return","ChallengeMenu/Levels/FirstBtns/Advanture2","ChallengeMenu/Goback"},
+      {"main_return","MainMenu/Grave/LowerButtons/Travel","MainMenu/Grave/LowerButtons/Travel"},
+      {"travel","MainMenu_travel/Grave/LowerButtons/Shop","MainMenu_travel/Grave/GraveButtons/ClassicTravel"},
+      {"unused_dialog",nullptr,nullptr},
+      {"travel_home","MainMenu_travel/Grave/LowerButtons/Shop","MainMenu_travel/Grave/LowerButtons/Shop"},
+      {"main_home","MainMenu/Grave/LowerButtons/Travel","MainMenu/Grave/LowerButtons/Travel"},
+      {"travel_escape","MainMenu_travel/Grave/LowerButtons/Shop",nullptr},
+      {"main_after_escape","MainMenu/Grave/LowerButtons/Almanac","MainMenu/Grave/LowerButtons/Almanac"},
+      {"unused_book",nullptr,nullptr},
+      {"main_after_book","MainMenu/Leaves/HotLevel","MainMenu/Leaves/HotLevel"},
+      {"hotlevels","HotLevelMenu/Levels/NightSnowAdvanture","HotLevelMenu/Levels/NightSnowAdvanture"},
+      {"nightsnow","NightSnowAdvantureMenu/Map/Viewport/Content/Level_1",nullptr},
+      {"nightsnow_scrolled","NightSnowAdvantureMenu/Goback",nullptr},
+      {"nightsnow_restored","NightSnowAdvantureMenu/Goback","NightSnowAdvantureMenu/Goback"},
+      {"hotlevels_return","HotLevelMenu/Levels/NightSnowAdvanture","HotLevelMenu/Goback"},
+      {"main_before_classic","MainMenu/Grave/GraveButtons/ChallengeLevels",nullptr},
+      {"unused_classic",nullptr,nullptr},
+      {"main_reentered","MainMenu/Grave/GraveButtons/ChallengeLevels","MainMenu/Grave/GraveButtons/ChallengeLevels"},
+      {"challenge_start","ChallengeMenu/Levels/FirstBtns/Advanture2","ChallengeMenu/Levels/FirstBtns/Advanture2"},
+      {"star_before_start","AdvantureMenu/Pages/Page1/Lv1","AdvantureMenu/Pages/Page1/Lv1"}
+    };
+    if(!Require(app,s.stage>=0&&s.stage<int(std::size(steps)),"menu41 invalid fixture stage"))return true;
+    const auto& step=steps[s.stage];if(!SourceMenu41Button(app,step.witness)||!ready())return true;
+    static int initialMapX=0;auto* firstMap=SourceMenu41Button(app,"NightSnowAdvantureMenu/Map/Viewport/Content/Level_1");
+    if(s.stage==22)initialMapX=firstMap->mX;
+    if(s.stage==23&&firstMap&&firstMap->mX==initialMapX)return true;
+    if(s.stage==24&&(!firstMap||firstMap->mX!=initialMapX))return true;
+    const std::string tag="menu41_"+std::string(step.tag);if(!Capture(app,tag.c_str()))return true;
+    LawnNet::NetTrace("SMOKE_FUSION_MENU41_VIEW stage=%d tag=%s witness=%s nativeSDL=1 capturedDraw=%d",s.stage,step.tag,step.witness,app->mCoopSmokeFrameDrawCount);
+    bool sent=false;
+    if(s.stage==17)sent=SourceMenu41Key(app,SDLK_ESCAPE);
+    else if(s.stage==22)sent=SourceMenu41Key(app,SDLK_RIGHT);
+    else if(s.stage==23)sent=SourceMenu41Key(app,SDLK_LEFT);
+    else if(s.stage==26)sent=true;
+    else sent=Button(app,SourceMenu41Button(app,step.action));
+    if(sent)advance();return true;
+}
+
 const char* MenuPairRole377(LawnApp* app){return app->NetIsHost()?"host":"client";}
 bool MenuPairBarrier377(LawnApp* app)
 {
@@ -593,6 +734,7 @@ bool MenuPairBarrier377(LawnApp* app)
 bool MenuPair377(LawnApp* app)
 {
     static int recordedStage=-1;
+    static uint32_t sourceActiveAt=0;
     if(app->mCoopSmokeResultWritten)return true;
     if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);QueryPerformanceCounter(&s.previous);Next(app,0);}
     if(!Require(app,app->mCoopSmokeManifest.mScenario==LawnNet::NETSMOKE_SCENARIO_ADVENTURE_1,
@@ -630,13 +772,19 @@ bool MenuPair377(LawnApp* app)
         }
         return true;
     }
-    if(app->GetContentMode()!=target||!Menu(app))return true;
+    if(app->GetContentMode()!=target||!Menu(app)){sourceActiveAt=0;return true;}
     const bool sourceActive=app->mFusionMenuVisuals&&app->mFusionMenuVisuals->Active(app->mGameSelector);
-    if(sourceActive!=(target==LawnFusion::ContentMode::Fusion))return true;
+    if(sourceActive!=(target==LawnFusion::ContentMode::Fusion)){sourceActiveAt=0;return true;}
+    if(sourceActive)
+    {
+        if(!sourceActiveAt)sourceActiveAt=GetTickCount();
+        if(GetTickCount()-sourceActiveAt<2000)return true; // Authored MainMenu entrance lasts1.5s.
+    }
+    else sourceActiveAt=0;
     const char* tag=s.stage==0?"pair_classic_initial":s.stage==1?"pair_fusion":"pair_classic_return";
     if(!Capture(app,tag))return true;
-    LawnNet::NetTrace("SMOKE_MENU_MODE377_STATE role=%s stage=%d mode=%s sourceActive=%d noBoard=1 noChooser=1 capturedDraw=%d nativeRenderer=1 authoritativeLobby=1",
-        MenuPairRole377(app),s.stage,LawnFusion::ContentModeName(target),sourceActive?1:0,app->mCoopSmokeFrameDrawCount);
+    LawnNet::NetTrace("SMOKE_MENU_MODE377_STATE role=%s stage=%d mode=%s sourceActive=%d noBoard=1 noChooser=1 capturedDraw=%d nativeRenderer=1 authoritativeLobby=1 sourceEntranceSettledMs=%u",
+        MenuPairRole377(app),s.stage,LawnFusion::ContentModeName(target),sourceActive?1:0,app->mCoopSmokeFrameDrawCount,static_cast<unsigned>(sourceActive?GetTickCount()-sourceActiveAt:0u));
     recordedStage=s.stage;return true;
 }
 
@@ -659,6 +807,9 @@ bool NetSmokeUpdatePresentation377(LawnApp* app)
     }
     const char* updateFlag=std::getenv("PVZ_COOP_SMOKE_UPDATE_UI377");
     if(app&&updateFlag&&std::strcmp(updateFlag,"1")==0&&app->CoopSmokeActive())return UpdateUi377(app);
+    const char* fullMenu=std::getenv("PVZ_COOP_SMOKE_FUSION_MENU41");
+    if(app&&fullMenu&&std::strcmp(fullMenu,"1")==0&&app->CoopSmokeActive())
+    {try{return SourceMenu41(app);}catch(const std::exception& e){app->CoopSmokeFail(e.what());return true;}}
     const char* enabled=std::getenv("PVZ_COOP_SMOKE_PRESENTATION377");
     const char* pairFlag=std::getenv("PVZ_COOP_SMOKE_MENU_MODE377");
     const bool pair=pairFlag&&std::strcmp(pairFlag,"1")==0;

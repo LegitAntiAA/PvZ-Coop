@@ -41,7 +41,7 @@ bool PeaPultHeadLocalScale41(Plant*p,SourcePultSprite41&scale)
 bool PeaPultPlan41(Plant*p,float x,float y,FusionLobberLaunch&launch,uint32_t&relay)
 {NativePlant41Key key;bool redirected=false;if(!Thrower8Relay41(p,p->mRow,x,key,redirected))return false;
  if(redirected){NativePlant41Facts f;if(!TryReadNativePlant41(key,f)||!f.rootBoardPointAvailable)return false;relay=key.fullUid;return TryMakeFusionLobberVelocityLaunch({x,y},{f.rootBoardX,f.rootBoardY-.75*GetNativeFusionPixelsY(p->mBoard)},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(p->mBoard));}
- auto*z=Thrower8Enemy41(p,p->mRow);return z?MakeNativeSourceLobberThrowTo41(p->mBoard,x,y,z,1.5f,launch):TryMakeFusionLobberVelocityLaunch({x,y},{float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)),float(p->mBoard->GetCellCenterY(p->mBoard->GetColumnCount()-1,p->mRow))},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(p->mBoard));}
+ auto*z=Thrower8Enemy41(p,p->mRow);return z?MakeNativeSourceLobberThrowTo41(p->mBoard,x,y,z,1.5f,launch):TryMakeFusionLobberVelocityLaunch({x,y},{float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow)),float(p->mBoard->GridToPixelY(p->mBoard->GetColumnCount()-1,p->mRow)+50)},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(p->mBoard));}
 Projectile*PeaPultEmit41(Plant*p,bool head)
 {NativePlant41Key owner;if(!TryBindNativePlant41(p,owner))return nullptr;auto*d=GetNativePlantData(p);auto&s=d->sourcePeaPult41;
  const uint16_t kind=d->kind==1496?(head?265:264):(head?267:266);const char*node=head?"Body/PeaHead":"Body/PeaHead/Mouth/Shoot";
@@ -49,7 +49,7 @@ Projectile*PeaPultEmit41(Plant*p,bool head)
  Plant*receiver=head&&owner.kind==1499?PeaPultFindReceiver41(p):nullptr;float receiverX=0,receiverY=0;
  if(receiver){float tx=0,ty=0;if(!GetNativeSourcePlantNodePoint(receiver,"",tx,ty)||!TryMakeFusionLobberVelocityLaunch({x,y},{tx,ty-.75f*GetNativeFusionPixelsY(p->mBoard)},{},1.5f,nullptr,launch,GetNativeFusionPixelsY(p->mBoard)))return nullptr;receiverX=tx;receiverY=ty-.75f*GetNativeFusionPixelsY(p->mBoard);}
  else if(!PeaPultPlan41(p,x,y,launch,relay))return nullptr;
- if(!head){const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));float tx=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow))+.5f*1.35f*px,ty=float(p->mBoard->GetCellCenterY(p->mBoard->GetColumnCount()-1,p->mRow))-.5f*1.67f*py,vx=0,vy=0;
+ if(!head){const float px=float(kFusionBasePixelsX),py=float(GetNativeFusionPixelsY(p->mBoard));float tx=float(p->mBoard->GetCellCenterX(p->mBoard->GetColumnCount()-1,p->mRow))+.5f*1.35f*px,ty=float(p->mBoard->GridToPixelY(p->mBoard->GetColumnCount()-1,p->mRow)+50)-.5f*1.67f*py,vx=0,vy=0;
   if(relay){if(auto*q=p->mBoard->mPlants.DataArrayTryToGet(relay))GetNativeSourcePlantNodePoint(q,"",tx,ty);ty-=.75f*py;}
   else if(auto*z=p->mBoard->ZombieTryToGet(p->mTargetZombieID)){if(!GetNativeSourceZombie269NodePoint(z,"",tx,ty))return nullptr;float nativeVx=0,nativeVy=0;if(!QueryNativeSourceZombieKinematics41(z,nativeVx,nativeVy))return nullptr;vx=nativeVx/px;vy=-nativeVy/py;}
   const float time=(std::max)(.3f,((tx-x)/px)/(std::max)(1.f,12.f-vx)),height=(std::max)(.05f,(y-ty)/-py-vy*time);

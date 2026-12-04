@@ -1,3 +1,4 @@
+#include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativePoison.h"
 #include "FusionQuickJackson367Rules.h"
 #include "FusionRandomZombie360Rules.h"
@@ -417,7 +418,7 @@ struct ZombieModel
     std::map<std::string,std::string,std::less<>> stateAliases;
 };
 
-static void PrepareStormBall33941(LawnApp*,ZombieModel&);
+static void PrepareStormBall33941(LawnApp*,std::unique_ptr<Sexy::MemoryImage>&);
 // Private QA executes only for explicit capture/check flags.
 #include "FusionPerf377Geometry.inc"
 
@@ -924,6 +925,7 @@ void ValidateSnowPackage41(uint16_t kind,const std::filesystem::path& path,const
 
 struct ZombiePreviewModel
 {
+    std::unique_ptr<Sexy::MemoryImage> stormBall33941;
     std::vector<std::string> spritePaths41;
     FusionAnimation animation;
     FusionAnimationDrawOptions options;
@@ -1261,7 +1263,7 @@ std::unique_ptr<ZombieModel> LoadCohort316(Board* board,uint16_t kind,const std:
     stages377.Mark("embedded-preflight");
     if(!model->animation.LoadParsed(board->mApp,path.string(),(kind==245||kind==236)?LevitationRenderPackage41(kind,package):package,error,particles))throw std::runtime_error(error);
     stages377.Mark("animation-load");
-    if(kind==339)PrepareStormBall33941(board->mApp,*model);
+    if(kind==339)PrepareStormBall33941(board->mApp,model->stormBall33941);
     const auto* graph=FindFusionSourceGraph313(kind);
     const auto& states=package.at("controller").at("states");
     const auto layerOf=[&](const Json& state)
@@ -3262,7 +3264,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         for(const auto&sprite:package.at("sprites"))model->spritePaths41.push_back(package.at("nodes").at(sprite.at("node").get<int>()).at("path").get<std::string>());
         for(const auto& state:package.at("controller").at("states"))
             if(state.at("name")=="idle"){model->state="idle";break;}
-        if(kind==339)PrepareStormBall33941(app,*model);
+        if(kind==339)PrepareStormBall33941(app,model->stormBall33941);
         if(model->state.empty())if(const auto* state=model->animation.GetDefaultStateName())model->state=state;
         float x=0,y=0;
         if(!model->animation.TryGetNodeOffset("",x,y,model->state.c_str(),0,nullptr,-1,1,&model->options))

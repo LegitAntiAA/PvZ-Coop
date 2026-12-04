@@ -1,3 +1,4 @@
+#include "NativeSnapshotFixture41.h"
 #include "../../Lawn/Fusion/FusionNativeWire.h"
 #include "../../Lawn/Net/NetCommon.h"
 #include <cstdio>
@@ -18,26 +19,26 @@ NativeSnapshotFrame Frame(){
  f.sourceZombies={{41,z}};f.zombieIdentities={{41,z.instanceToken}};
  return f;
 }
-NetBuffer Encode(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);C(EncodeNativeSnapshot(f,eligible,b));return b;}
+NetBuffer Encode(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(f,eligible,b),b);return b;}
 void BadFrame(const NativeSnapshotFrame& f){NetBuffer b;b.WriteU32(0x12345678);b.mReadPos=1;auto old=b.mData;
  C(!ValidateNativeSnapshotFrame(f,eligible));C(!EncodeNativeSnapshot(f,eligible,b)&&b.mData==old&&b.mReadPos==1);}
 void BadWire(NetBuffer b){
- C(b.mData[6]==0);const auto hash=LawnNet::NetFnv1a32(b.Data()+24,b.Size()-24);
+ FUSION_REQUIRE_NATIVE_FIXTURE(C,b.Size()>=25&&(b.mData[6]==0));const auto hash=LawnNet::NetFnv1a32(b.Data()+24,b.Size()-24);
  for(int j=0;j<4;++j)b.mData[20+j]=uint8_t(hash>>(j*8));
  NetBuffer in;in.WriteU8(0x55);in.WriteBytes(b.Data(),b.Size());in.mReadPos=1;const auto saved=in.mData;
  auto f=Frame();f.money=99;f.sourceZombies[0].data.health=44.5f;NetBuffer body;body.WriteU8(0x42);body.mReadPos=1;
  C(!DecodeNativeSnapshot(in,eligible,19,f,body));
- C(in.mData==saved&&in.mReadPos==1&&f.money==99&&f.sourceZombies[0].data.health==44.5f&&body.Size()==1&&body.mData[0]==0x42&&body.mReadPos==1);
+ FUSION_REQUIRE_NATIVE_FIXTURE(C,body.Size()>=1&&(in.mData==saved&&in.mReadPos==1&&f.money==99&&f.sourceZombies[0].data.health==44.5f&&body.Size()==1&&body.mData[0]==0x42&&body.mReadPos==1));
 }
 // Locate a source field by a valid single-byte probe, avoiding format-offset duplication.
 void CorruptByte(const NativeSnapshotFrame& before,const NativeSnapshotFrame& probe,uint8_t bad){
- auto a=Encode(before),b=Encode(probe);C(a.Size()==b.Size()&&a.mData[6]==0&&b.mData[6]==0);
+ auto a=Encode(before),b=Encode(probe);FUSION_REQUIRE_NATIVE_FIXTURE(C,a.Size()>=25&&b.Size()>=25&&(a.Size()==b.Size()&&a.mData[6]==0&&b.mData[6]==0));
  size_t at=0,n=0;for(size_t j=24;j<a.Size();++j)if(a.mData[j]!=b.mData[j]){at=j;++n;}
  C(n==1);if(n==1){a.mData[at]=bad;BadWire(a);}
 }
 }
 int RunNativeShared33Tests(int& total){
- checks=failures=0;C(kNativeFusionSnapshotVersion==36&&LawnNet::NET_PROTOCOL_VERSION==83);
+ checks=failures=0;C(kNativeFusionSnapshotVersion==42&&LawnNet::NET_PROTOCOL_VERSION==89);
  auto legacy=Frame();C(ValidateNativeSnapshotFrame(legacy,eligible));
  auto f=legacy;NativeZombieActionData a;a.poisonSource41=true;a.poisonLevel=9;a.poisonRemaining41=5.125f;a.poisonPulseRemaining41=.375f;
  C(TryGetFusionPoison41Mirrors({a.poisonLevel,a.poisonRemaining41,a.poisonPulseRemaining41},a.poisonTicks,a.poisonDamageTicks));
@@ -45,14 +46,14 @@ int RunNativeShared33Tests(int& total){
  f.sourceZombies[0].data.collisionLayer41=MiasmaSourceLayer41::Plant;
  GarlicActionState g;g.policy=FusionGarlicPolicy::Source41;g.phase=GarlicActionPhase::Waiting;g.waitTicks=100;f.garlicZombies={{41,g}};
  f.worldMiasmas41={{501,{0x20001,87,.25f,2.5f}}};C(ValidateNativeSnapshotFrame(f,eligible));
- auto wire=Encode(f),input=wire;NativeSnapshotFrame got;NetBuffer body;C(DecodeNativeSnapshot(input,eligible,19,got,body));
+ auto wire=Encode(f),input=wire;NativeSnapshotFrame got;NetBuffer body;FUSION_REQUIRE_NATIVE_FIXTURE(C,DecodeNativeSnapshot(input,eligible,19,got,body),failures);
  C(input.Remaining()==0&&body.Size()==4&&got.zombieActions.size()==1&&got.worldMiasmas41.size()==1);
  if(got.zombieActions.size()==1&&got.worldMiasmas41.size()==1){const auto& d=got.zombieActions[0].data;
  C(d.poisonSource41&&d.poisonLevel==9&&d.poisonTicks==513&&d.poisonDamageTicks==38&&d.poisonRemaining41==5.125f&&d.poisonPulseRemaining41==.375f);
  C(d.sourceUltiEmbered41&&d.sourceEmberActive41&&d.sourceIsSmall41&&d.sourceSmallFactor41==.7f);
  C(got.sourceZombies[0].data.collisionLayer41==MiasmaSourceLayer41::Plant&&got.garlicZombies[0].data.policy==FusionGarlicPolicy::Source41);
  C(got.worldMiasmas41[0].id==501&&got.worldMiasmas41[0].data.instanceToken==0x20001&&got.worldMiasmas41[0].data.ageTicks==87&&got.worldMiasmas41[0].data.pulseRemaining==.25f&&got.worldMiasmas41[0].data.lifeSeconds==2.5f);
- auto again=body;C(EncodeNativeSnapshot(got,eligible,again)&&again.mData==wire.mData);}
+ auto again=body;FUSION_REQUIRE_NATIVE_FIXTURE(C,EncodeNativeSnapshot(got,eligible,again)&&again.mData==wire.mData,failures);}
  for(int v=0;v<16;++v){auto bad=f;auto& d=bad.zombieActions[0].data;
  if(v==0)++d.poisonTicks;if(v==1)++d.poisonDamageTicks;if(v==2)d.poisonSource41=false;
  if(v==3)d.poisonRemaining41=-1;if(v==4)d.poisonPulseRemaining41=1.1f;

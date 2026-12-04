@@ -1,5 +1,5 @@
 // Source5003 owns a genuine per-Zombie onDeath field, not Event2.
-Projectile* CreateNativeSourceKelpBullet41(Board*b,int row,float x,float y,uint16_t kind,int raw,int report,uint8_t way,const Plant*owner){
+Projectile* CreateNativeSourceKelpBullet41(Board*b,int row,float x,float y,uint16_t kind,int raw,int report,uint8_t way,Plant*owner){
  if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||(kind!=32&&kind!=115)||raw<0||row<0||row>=GetNativeFusionRowCount(b)||(way!=0&&way!=2)||!std::isfinite(x)||!std::isfinite(y)||!EnsureNativeProjectileVisuals(b,kind))return nullptr;
  NativeProjectileData d;d.kind=kind;d.damage=raw;d.specialType=way==2?4:0;if(!PrepareNativeProjectileSource41(d,report,way)||(owner&&!MarkNativeSourceCapturedAttack41(d,owner)))return nullptr;
  auto*q=b->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,PROJECTILE_PEA);if(!q)return nullptr;
@@ -14,12 +14,14 @@ bool NativeSourcePresentKelp5003BeforeShoot41(Plant*p){
  NativePlant41Key key;if(!TryBindNativePlant41(p,key))return false;float x=0,y=0;if(!GetNativeSourcePlantNodePoint(p,"",x,y))return false;
  const float sourceX=(x-p->mBoard->GetCellCenterX(0,0))/float(kFusionBasePixelsX)-4.8f-.5f;
  // Actual enemy DollGold22. SetHealthInTravel has no ordinary-world mutation.
- auto*z=SpawnNativeExtendedZombieAtAxis313(p->mBoard,22,p->mRow,sourceX,NativeSourceRowLandY313(p->mBoard,p->mRow),false);
+ float sourceY=0;if(!NativeSourceRowLandY313(p->mBoard,sourceX,p->mRow,sourceY))return false;
+ auto*z=SpawnNativeExtendedZombieAtAxis313(p->mBoard,22,p->mRow,sourceX,sourceY,false);
  if(!z)return true;NativePoisonRecipient41 victim;if(!CaptureNativePoisonRecipient41(z,victim))return false;
  if(!SetNativeSourceGold41(z))return false;p=ResolveNativeAttributePlant41(key);z=ResolveNativePoisonRecipient41(victim);if(!p||!z)return true;
  int raw=0;if(!GetNativeSourceAttackDamage41(p,raw))return false;
  // '=' overwrites exactly this fresh Zombie's callback, with managed owner.
- GetNativeContext(key.board)->sourcePresentKelpDeaths41[victim.localUID]={key,p->mNetId,z->mNetId,victim.instanceToken,raw,false};
+ SourcePresentKelp5003Death41 callback;callback.owner=key;callback.ownerNet=p->mNetId;callback.zombieNet=z->mNetId;callback.zombieToken=victim.instanceToken;callback.retainedRaw=raw;
+ GetNativeContext(key.board)->sourcePresentKelpDeaths41[victim.localUID]=callback;
  (void)SpawnNativeNpc41Effect(key.board,11,x-.5f*float(kFusionBasePixelsX),y-.7f*float(GetNativeFusionPixelsY(key.board)),p->mRenderOrder,true);return true;
 }
 void NativeSourcePresentKelp5003Fixed41(Plant*p){const auto*d=GetNativePlantData(p);if(!p||!d||d->kind!=5003||!FusionUsesSource41Plant(5003)||!Host(p))return;

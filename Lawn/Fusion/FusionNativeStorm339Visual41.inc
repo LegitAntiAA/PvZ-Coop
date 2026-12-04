@@ -26,14 +26,14 @@ static bool StormArmPose33941(const ZombieModel&m,FusionAnimationDrawOptions&o,c
  const auto a=point(first,{-.035f,-.07f}),b=point(second,{0,.03f});const float t=Storm339Clamp01((2.85f-gripLocal.x)/2.85f);const auto target=Storm339Lerp(a,b,t);
  o.nodeWorldPositions.push_back({"Weapon",target.x-(grip[4]-weapon[4]),target.y-(grip[5]-weapon[5])});return true;
 }
-static void PrepareStormBall33941(LawnApp*app,ZombieModel&m)
+static void PrepareStormBall33941(LawnApp*app,std::unique_ptr<Sexy::MemoryImage>&ball)
 {
  // Exact source ShowBallLightning Texture2D96^2: white RGB, alpha
  // Pow(Clamp01(1-distance((x,y),(47.5,47.5))/47.5),1.5). No asset alias.
- m.stormBall33941=std::make_unique<Sexy::MemoryImage>(app);m.stormBall33941->Create(96,96);auto*bits=m.stormBall33941->GetBits();if(!bits)throw std::runtime_error("Source339 procedural ball texture allocation failed");
+ ball=std::make_unique<Sexy::MemoryImage>(app);ball->Create(96,96);auto*bits=ball->GetBits();if(!bits)throw std::runtime_error("Source339 procedural ball texture allocation failed");
  for(int y=0;y<96;++y)for(int x=0;x<96;++x){const float px=(x-47.5f)/47.5f,py=(y-47.5f)/47.5f;
   const float a=std::pow(Storm339Clamp01(1.f-std::sqrt(px*px+py*py)),1.5f);bits[y*96+x]=(uint32_t(std::lround(a*255))<<24)|0xffffffU;}
- m.stormBall33941->BitsChanged();m.stormBall33941->SetImageMode(true,true);
+ ball->BitsChanged();ball->SetImageMode(true,true);
 }
 static bool DrawStorm33941(Sexy::Graphics*graphics,Zombie*z,const ZombieModel&m,const Pose316&pose)
 {

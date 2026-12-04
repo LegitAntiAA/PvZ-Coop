@@ -87,7 +87,7 @@ bool IsNativeSourceSquashDrone41(const Plant*p)
 bool InitializeNativeSourceSquashDrone41(Plant*p)
 {
  if(!IsNativeSourceSquashDrone41(p))return false;if(p->mNetGhost||p->mApp->NetIsClient())return true;
- if(GetNativePlantData(p)->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly)){p->Die(255);return true;}
+ if(GetNativePlantData(p)->sourceAttack41.policy==SourcePlantAttack41Policy::Unbound&&!InitializeNativeSourceAttack41(p,SourcePlantAttack41Policy::DamageOnly,0.f)){p->Die(255);return true;}
  auto*d=GetNativePlantData(p);d->animationSpeed=RandRangeFloat(.9f,1.1f);
  auto&t=d->sourceAttack41.timeline;t={};t.ready=true;t.phase=SourceAttackPhase41::DroneIdle;
  d->batchMode=0;p->mLaunchCounter=p->mShootingCounter=p->mDoSpecialCountdown=p->mStateCountdown=0;

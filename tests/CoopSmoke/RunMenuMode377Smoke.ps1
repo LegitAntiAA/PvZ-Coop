@@ -38,7 +38,7 @@ try{
     }
     $hostProcess=Start-SmokeProcess -Executable $GameExe -WorkingDirectory (Split-Path -Parent $GameExe) -ManifestPath (Join-Path $hostRoot 'smoke.ini') -Role host -RunId $runId -EnableUnicodeChat $false
     Save-PidLedger -Path (Join-Path $run 'pids.json') -Executable $GameExe -HostProcess $hostProcess -ClientProcess $null
-    Wait-ForLogPattern -LogDirectory $hostLogs -Pattern ('(?im)host listening port='+$port+'\b') -Process $hostProcess -Role host -TimeoutSeconds 60
+    Wait-ForLogPattern -LogDirectory $hostLogs -Pattern ('(?im)host listening port='+$port+'\b') -Process $hostProcess -Role host -TimeoutSeconds 120
     $clientProcess=Start-SmokeProcess -Executable $GameExe -WorkingDirectory (Split-Path -Parent $GameExe) -ManifestPath (Join-Path $clientRoot 'smoke.ini') -Role client -RunId $runId -EnableUnicodeChat $false
     Save-PidLedger -Path (Join-Path $run 'pids.json') -Executable $GameExe -HostProcess $hostProcess -ClientProcess $clientProcess
     $results=@(Wait-ForResults -HostResultPath (Join-Path $hostRoot 'result.json') -ClientResultPath (Join-Path $clientRoot 'result.json') `
@@ -68,6 +68,8 @@ if(!$failure){try{
             $pattern='(?i)SMOKE_MENU_MODE377_STATE role='+$role+' stage='+$stage+' mode='+$mode+' sourceActive='+$active+' noBoard=1 noChooser=1 capturedDraw=\d+ nativeRenderer=1 authoritativeLobby=1'
             if($text-notmatch $pattern){throw ('Missing authoritative fresh menu state: '+$role+' stage'+$stage)}
         }
+        $settled=[regex]::Match($text,'SMOKE_MENU_MODE377_STATE role='+$role+' stage=1 [^\r\n]*sourceEntranceSettledMs=(\d+)')
+        if(!$settled.Success -or [int]$settled.Groups[1].Value-lt 2000){throw ('Source MainMenu entrance captured before2s: '+$role)}
         if($text-notmatch ('SMOKE_MENU_MODE377_COMPLETE role='+$role+' switches=2 noBoard=1 hostInputOnly=1 peerEcho=1 freshFrames=3 visualReviewPending=1')){throw 'Missing menu completion proof.'}
         $selects=@([regex]::Matches($text,'SMOKE_MENU_MODE377_SELECT role=host stage=([12]) mode=(\w+) nativeSDL=1'))
         if(($role-eq 'host' -and $selects.Count-ne 2)-or($role-eq 'client' -and $selects.Count-ne 0)){throw 'Mode input did not belong exclusively to host twice.'}

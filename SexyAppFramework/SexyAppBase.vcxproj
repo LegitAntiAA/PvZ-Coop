@@ -207,10 +207,14 @@
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -249,10 +253,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -292,10 +300,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -336,10 +348,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -379,10 +395,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -424,10 +444,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -468,10 +492,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x86" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
@@ -513,10 +541,14 @@ EXIT /B 0</Command>
       <Command>set "PVZ_DIR=$(SolutionDir)Plants Vs Zombies"
 if not exist "%PVZ_DIR%" set "PVZ_DIR=$(SolutionDir)Plants Vs. Zombies"
 
-robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S
-robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S
-robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S
-robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S
+robocopy "$(SolutionDir)assets" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "$(SolutionDir)bin\x64" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.dll /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin" *.pak /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
+robocopy "%PVZ_DIR%\properties" "$(SolutionDir)build\$(Configuration)_$(Platform)\bin\properties" /S /R:2 /W:1
+if errorlevel 8 EXIT /B %ERRORLEVEL%
 
 EXIT /B 0</Command>
     </PostBuildEvent>
