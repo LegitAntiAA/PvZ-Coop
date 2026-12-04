@@ -147,7 +147,8 @@ bool TryGetFusionJackbox300ArmorStage(uint16_t kind,int hp,int max,uint8_t previ
 }
 bool TryDoubleFusionJackbox300Speed(uint16_t kind,float before,float& after)
 {
-    if(kind!=30||!std::isfinite(before)||before<.9f||(!FusionUsesSource41Zombie(kind)&&before>1.8f))return false;after=before+before;return std::isfinite(after);
+    if(kind!=30||!std::isfinite(before)||before<.9f||(!FusionUsesSource41Zombie(kind)&&before>1.8f))return false;
+    const float next=before+before;if(!std::isfinite(next))return false;after=next;return true;
 }
 bool FusionJackbox300RuntimeSpeedValid(uint16_t kind,const FusionJackbox300View& v,float speed)
 {

@@ -1,12 +1,14 @@
 #include "../../Lawn/Fusion/FusionLobberRules.h"
 #include "../../Lawn/Fusion/FusionShooterTiming.h"
+#include "../../Lawn/Fusion/FusionGeneratedLobber41Rules.h"
 #include "../../Lawn/Fusion/FusionNativeProjectileMetadata.h"
 #include <cstdio>
 #include <cmath>
 #include <limits>
 #include <initializer_list>
 
-namespace {int checks=0,failures=0;void Check(bool b){++checks;if(!b)++failures;}}
+namespace {int checks=0,failures=0;void CheckAt(bool b,int line){++checks;if(!b){++failures;std::printf("Ordinary9Policy failed line=%d\n",line);}}}
+#define Check(b) CheckAt((b),__LINE__)
 int RunSource41LobberPolicyTests(int& total)
 {
     using namespace LawnFusion;
@@ -30,8 +32,14 @@ int RunSource41LobberPolicyTests(int& total)
         Check(p&&!FusionSource41LobberMetadataValid(p->projectileKind,p->damage,5,p->nativeType));
         Check(!FindFusionSource41LobberTiming(kind,"idle"));
     }
-    Check(!FusionSource41LobberPlant(1316)&&!FusionSource41LobberProjectile(174));
-    Check(!FindFusionSource41LobberProfile(1286));
+    // Current source PortalMelon/HypnoMelon override GetBulletType, and both
+    // have real loader/root bindings; they are no longer held ordinary kinds.
+    Check(FusionSource41LobberPlant(1316)&&FindGeneratedLobber41(174));
+    const auto* portal=FindFusionSource41LobberProfile(1316);
+    const auto* hypno=FindFusionSource41LobberProfile(1286);
+    Check(portal&&portal->projectileKind==174&&portal->damage==80);
+    Check(hypno&&hypno->projectileKind==158);
+    Check(!FusionSource41LobberPlant(65534)&&!FusionSource41LobberProjectile(65534)&&!FindFusionSource41LobberProfile(65534));
     for(auto k:{1209,1211})
     {
         const auto* a=FindFusionSource41LobberProfile(k,true);const auto* p=FindFusionSource41LobberProfile(k);
@@ -53,7 +61,10 @@ int RunSource41LobberPolicyTests(int& total)
     }
     int unchanged=987;
     Check(!TryGetFusionSource41LobberDamage(156,(std::numeric_limits<int>::max)(),true,false,0,unchanged)&&unchanged==987);
+    // Portal callbacks use the generated policy; the ordinary damage helper
+    // must continue to reject that projectile without modifying its output.
     Check(!TryGetFusionSource41LobberDamage(174,80,false,false,0,unchanged)&&unchanged==987);
+    unchanged=987;Check(!TryGetFusionSource41LobberDamage(65534,80,false,false,0,unchanged)&&unchanged==987);
     Check(!TryGetFusionSource41LobberSplashDamage(120,0,false,unchanged)&&unchanged==987);
     Check(TryGetFusionSource41LobberSplashDamage(120,1,false,unchanged)&&unchanged==39); // .33, not1/3.
     Check(TryGetFusionSource41LobberSplashDamage(200,1,true,unchanged)&&unchanged==134); // .67, not2/3.

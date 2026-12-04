@@ -164,7 +164,13 @@ FusionZombieTestResult RunFusionZombieTests()
     CHECK(FindFusionZombieProfile(1)&&FindFusionZombieProfile(1)->maxHealth==270);
     FusionZombieSpawn flagSpawn=sentinel;
     CHECK(TryPrepareFusionZombieSpawn(1,2,1.f,flagSpawn)&&flagSpawn.kind==1&&flagSpawn.biteDamage==50);
-    for(uint16_t kind:{uint16_t(130),uint16_t(65000),uint16_t(65535)})
+    // Source4.1 GatlingPeaZombie130 is admitted: the loader binds PeaShooterZ
+    // and its own ZombieData specifies500 HP, no armor and50 bite damage.
+    const auto* gatling=FindFusionZombieProfile(130);
+    CHECK(gatling&&gatling->maxHealth==500&&gatling->firstArmor==0&&gatling->secondArmor==0&&gatling->biteDamage==50);
+    FusionZombieSpawn gatlingSpawn=sentinel;
+    CHECK(TryPrepareFusionZombieSpawn(130,2,1.f,gatlingSpawn)&&gatlingSpawn.kind==130&&gatlingSpawn.maxHealth==500&&gatlingSpawn.biteDamage==50);
+    for(uint16_t kind:{uint16_t(65000),uint16_t(65535)})
     {
         CHECK(!FindFusionZombieProfile(kind));FusionZombieSpawn spawn=sentinel;CHECK(!TryPrepareFusionZombieSpawn(kind,2,1.f,spawn) && spawn==sentinel);
         float factor=77;CHECK(!TryGetFusionZombieStatusSpeedFactor(kind,true,false,false,false,factor) && factor==77);

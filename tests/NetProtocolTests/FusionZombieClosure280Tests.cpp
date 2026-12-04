@@ -18,9 +18,11 @@ int RunFusionZombieClosure280Tests(int& checks)
     // Caller may reuse the output as input; failure must not invalidate aliases.
     result={21,21,23};CHECK(BuildFusionSourceZombieClosure280(result,result,&error));
     CHECK(result==std::vector<uint16_t>({21,22,23,2}));
-    const auto before=result;const uint16_t partial[]={0,21,130};
+    const uint16_t gatling[]={130};CHECK(BuildFusionSourceZombieClosure280(gatling,result,&error));
+    CHECK(result==std::vector<uint16_t>({130})&&error.empty());
+    const auto before=result;const uint16_t partial[]={0,21,65000};
     CHECK(!BuildFusionSourceZombieClosure280(partial,result,&error));CHECK(result==before);
-    CHECK(error.find("rootKind=130")!=std::string::npos&&error.find("dependencyKind=130")!=std::string::npos);
+    CHECK(error.find("rootKind=65000")!=std::string::npos&&error.find("dependencyKind=65000")!=std::string::npos);
     const uint16_t flag[]={1};CHECK(BuildFusionSourceZombieClosure280(flag,result,&error)&&result==std::vector<uint16_t>({1}));
     // Paper family members retain distinct source identities.
     const uint16_t paper[]={15,104};CHECK(BuildFusionSourceZombieClosure280(paper,result,&error));CHECK(result==std::vector<uint16_t>({15,104}));

@@ -1,4 +1,5 @@
 #include "../../Lawn/Fusion/FusionJackbox300Rules.h"
+#include "../../Lawn/Fusion/FusionCatalog.h"
 #include <cmath>
 #include <cstdio>
 #include <limits>
@@ -60,17 +61,21 @@ int RunFusionJackbox300Tests(int& checks)
         C(!TryPlanFusionJackbox300Death(kind,v,0,4.4001f,child));
         C(!TryPlanFusionJackbox300Death(kind,v,0,nan,child));
         C(FusionJackbox300RuntimeSpeedValid(kind,v,.9f)&&FusionJackbox300RuntimeSpeedValid(kind,v,1.8f));
-        C(!FusionJackbox300RuntimeSpeedValid(kind,v,1.80001f));
+        // Source Scared70F8D0 and SuperJackbox.AnimExplode6C4900 can
+        // multiply an already modified origin speed, outside the spawn range.
+        C(FusionJackbox300RuntimeSpeedValid(kind,v,1.80001f)==FusionUsesSource41Zombie(kind));
         if(kind==30)
         {
             next=v;next.boxPresent=false;next.audioPlaying=false;next.countdown=0;
             C(FusionJackbox300ViewValid(kind,next));
             C(FusionJackbox300RuntimeSpeedValid(kind,next,1.8f)&&FusionJackbox300RuntimeSpeedValid(kind,next,3.6f));
-            C(FusionJackbox300RuntimeSpeedValid(kind,next,1.79f)&&!FusionJackbox300RuntimeSpeedValid(kind,next,3.6001f));
+            C(FusionJackbox300RuntimeSpeedValid(kind,next,1.79f));
+            C(FusionJackbox300RuntimeSpeedValid(kind,next,3.6001f)==FusionUsesSource41Zombie(kind));
             C(TryPlanFusionJackbox300Death(kind,next,0,next.originalCountdown,child)&&!child);
         }
         for(float bad:{nan,inf,-inf})
-        {next=v;next.countdown=bad;C(!FusionJackbox300ViewValid(kind,next));next=v;next.originalCountdown=bad;C(!FusionJackbox300ViewValid(kind,next));}
+        {C(!FusionJackbox300RuntimeSpeedValid(kind,v,bad));next=v;next.countdown=bad;C(!FusionJackbox300ViewValid(kind,next));next=v;next.originalCountdown=bad;C(!FusionJackbox300ViewValid(kind,next));}
+        C(!FusionJackbox300RuntimeSpeedValid(kind,v,std::nextafter(.9f,0.f)));
         C(TryInitializeFusionJackbox300(kind,50,15,false,v));v.audioPlaying=true;
         C(TryDisarmFusionJackbox300(kind,v,next)&&!next.boxPresent&&!next.audioPlaying&&next.countdown==15&&next.originalCountdown==15);
         C(TryStepFusionJackbox300Countdown(kind,next,{},30,next)&&next.countdown==15&&!next.popTriggered);
@@ -111,7 +116,10 @@ int RunFusionJackbox300Tests(int& checks)
     C(TryGetFusionJackbox300ArmorStage(30,370,370,2,stage,sprite)&&stage==2);
     C(!TryGetFusionJackbox300ArmorStage(24,100,370,0,stage,sprite));
     float speed=99;C(TryDoubleFusionJackbox300Speed(30,1.8f,speed)&&speed==3.6f);
-    C(!TryDoubleFusionJackbox300Speed(30,3.6f,speed)&&speed==3.6f);
+    C(TryDoubleFusionJackbox300Speed(30,3.6f,speed)==FusionUsesSource41Zombie(30));
+    C(speed==(FusionUsesSource41Zombie(30)?7.2f:3.6f));
+    for(float invalid:{nan,inf,-inf,-1.f,std::nextafter(.9f,0.f),(std::numeric_limits<float>::max)()})
+    {speed=19.f;C(!TryDoubleFusionJackbox300Speed(30,invalid,speed)&&speed==19.f);}
     C(!TryDoubleFusionJackbox300Speed(24,1,speed));
     return failed;
 }
