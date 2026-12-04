@@ -630,6 +630,36 @@ bool SourceMenu41(LawnApp* app)
 {
     if(app->mCoopSmokeResultWritten)return true;
     if(!Require(app,app->IsFusionValidationFixture()&&app->mCoopSmokeManifest.IsHost(),"menu41 requires isolated FusionValidation host"))return true;
+    const char* offline = std::getenv("PVZ_COOP_SMOKE_FUSION_SOLO41");
+    if(offline && std::strcmp(offline,"1")==0)
+    {
+        static bool disconnected=false;
+        if(!disconnected)
+        {
+            if(app->mNetManager)app->mNetManager->Disconnect();
+            disconnected=true;Next(app,0);
+            LawnNet::NetTrace("SMOKE_FUSION_SOLO41_BEGIN netActive=%d",int(app->NetActive()));
+            return true;
+        }
+        if(!Require(app,!app->NetActive(),"solo41 unexpectedly connected"))return true;
+        if(GetTickCount()-s.since>60000){app->CoopSmokeFail("solo41 offline Adventure deadline");return true;}
+        const auto ready=[&]{if(!s.prepared){s.prepared=true;s.since=GetTickCount();}return GetTickCount()-s.since>=2000;};
+        if(s.stage==0)
+        {
+            if(!SourceMenu41Mode(app,LawnFusion::ContentMode::Fusion)||!ready())return true;
+            const auto& controls=SourceMenu41Controls();
+            const auto action=std::find_if(controls.begin(),controls.end(),[](const auto& c){return c.menu=="MainMenu"&&c.action.value("kind",std::string{})=="adventure";});
+            if(!Require(app,action!=controls.end(),"solo41 source Adventure action missing"))return true;
+            auto* button=SourceMenu41Button(app,action->path.c_str());if(!button)return true;
+            if(Capture(app,"menu41_solo_main")&&Button(app,button)){s.prepared=false;Next(app,1);}
+            return true;
+        }
+        if(!app->mBoard||app->mGameSelector||!ready())return true;
+        if(!Require(app,LawnFusion::IsNativeFusionBoard(app->mBoard),"solo41 offline board is not Fusion"))return true;
+        if(!Capture(app,"menu41_solo_board"))return true;
+        LawnNet::NetTrace("SMOKE_FUSION_SOLO41_COMPLETE netActive=0 nativeSDL=1 validBoard=1");
+        app->CoopSmokeWriteResult(true,nullptr);return true;
+    }
     if(!app->NetIsHost())return true;
     if(!s.frequency.QuadPart){QueryPerformanceFrequency(&s.frequency);Next(app,0);}
     const char* locale=std::getenv("PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE");

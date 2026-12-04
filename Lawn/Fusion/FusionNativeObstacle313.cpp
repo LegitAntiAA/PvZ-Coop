@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionNativeDiamondImitater227_41.h"
 #include "FusionNativeFireOcean41.h"
@@ -69,7 +70,7 @@ unsigned ObstacleModelKey41(FusionSourceObstacle313Kind kind,uint8_t variant,boo
 {return unsigned(kind)*256+variant+(source41&&kind==FusionSourceObstacle313Kind::DrownWeapon?65536:0);}
 std::string DrownModelHash41(const std::filesystem::path&path)
 {
- std::ifstream in(path,std::ios::binary);if(!in)return {};
+ FusionAssetInputStream in(path,std::ios::binary);if(!in)return {};
  std::vector<unsigned char>bytes((std::istreambuf_iterator<char>(in)),{});HCRYPTPROV provider=0;HCRYPTHASH hash=0;
  if(!CryptAcquireContextW(&provider,nullptr,nullptr,PROV_RSA_AES,CRYPT_VERIFYCONTEXT))return {};
  bool okay=CryptCreateHash(provider,CALG_SHA_256,0,0,&hash)!=0;
@@ -244,17 +245,17 @@ NativeSourceObstacle313Visuals::~NativeSourceObstacle313Visuals()=default;
 bool NativeSourceObstacle313Visuals::Ensure(FusionSourceObstacle313Kind k,uint8_t v,std::string& error,bool source41)
 {if(k==FusionSourceObstacle313Kind::JackboxBomb){ReanimatorEnsureDefinitionLoaded(REANIM_JACKINTHEBOX,false);return v==0&&Sexy::IMAGE_REANIM_ZOMBIE_JACKBOX_BOX;}if(unsigned(k)<1||(unsigned(k)>7&&k!=FusionSourceObstacle313Kind::SwordQi&&k!=FusionSourceObstacle313Kind::BigSnowBall228&&k!=FusionSourceObstacle313Kind::FootballFlag260)||(k==FusionSourceObstacle313Kind::FootballFlag260?((v&3)>=3||bool(v&~uint8_t(7))):k==FusionSourceObstacle313Kind::DrownWeapon?v>3:k==FusionSourceObstacle313Kind::SpiderWeapon?v!=0:v>1))return false;if(source41&&(k!=FusionSourceObstacle313Kind::DrownWeapon||v>1))return false;if(mImpl->Find(k,v,source41))return true;auto a=std::make_unique<FusionAnimation>();if(!a->Load(mImpl->board->mApp,Path(k,v,source41).string(),error))return false;if(k==FusionSourceObstacle313Kind::FootballFlag260){
  static const char*hashes[]={"11e2c9ce382fc97fa7c4e25d0c68c39b9fbefac4100a84471cb948fbe9094909","3b0e6f0c459ec2e6540771a4b7d41caf86192eef69c14e398877724883274e50","433c5b7af25612d97c317fb4ccea460038bfea8c2832befb444eaf2ada103190"};
- try{std::ifstream f(Path(k,v));nlohmann::json j;f>>j;if(DrownModelHash41(Path(k,v))!=hashes[v&3]||j.at("sourcePrefab")!="Resources/zombies/_prefab/FootballBoss.prefab"||j.at("nodes").size()!=3||j.at("sprites").size()!=2||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty()||!j.contains("sourceFootballFlagClone26041")){error="Exact260 own flag clone differs";return false;}}
+ try{FusionAssetInputStream f(Path(k,v));nlohmann::json j;f>>j;if(DrownModelHash41(Path(k,v))!=hashes[v&3]||j.at("sourcePrefab")!="Resources/zombies/_prefab/FootballBoss.prefab"||j.at("nodes").size()!=3||j.at("sprites").size()!=2||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty()||!j.contains("sourceFootballFlagClone26041")){error="Exact260 own flag clone differs";return false;}}
  catch(const std::exception&e){error=e.what();return false;}
 }if(k==FusionSourceObstacle313Kind::BigSnowBall228){
- try{std::ifstream f(Path(k,v));nlohmann::json j;f>>j;if(v||DrownModelHash41(Path(k,v))!="0c83b126c6d1bf52ed54d120f0da4853dc1347f221f0d0c00e6bcede06cc97b2"||j.at("sourcePrefab")!="Resources/zombies/ultimatesnowzombie/BigSnowBall.prefab"||j.at("nodes").size()!=2||j.at("sprites").size()!=1||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty()){error="Actual BigSnowBall228 prefab/model differs";return false;}}
+ try{FusionAssetInputStream f(Path(k,v));nlohmann::json j;f>>j;if(v||DrownModelHash41(Path(k,v))!="0c83b126c6d1bf52ed54d120f0da4853dc1347f221f0d0c00e6bcede06cc97b2"||j.at("sourcePrefab")!="Resources/zombies/ultimatesnowzombie/BigSnowBall.prefab"||j.at("nodes").size()!=2||j.at("sprites").size()!=1||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty()){error="Actual BigSnowBall228 prefab/model differs";return false;}}
  catch(const std::exception&e){error=e.what();return false;}
 }if(k==FusionSourceObstacle313Kind::SwordQi){
- try{std::ifstream f(Path(k,v));nlohmann::json j;f>>j;
+ try{FusionAssetInputStream f(Path(k,v));nlohmann::json j;f>>j;
   if(v>1||DrownModelHash41(Path(k,v))!="499fb7a7bdd26f1af978be2c1d094fedc8b11479800b0f5756d6eb11e6b9b080"||j.at("sourcePrefab")!="Resources/zombies/horsezombie/superhorsezombie/horseboss/Qi.prefab"||j.at("nodes").size()!=2||!j.at("sprites").empty()||!j.at("ignoredBindings").empty()||j.at("deferredComponents")!=nlohmann::json::array({198,199})||!j.contains("sourceGeometryOnly41")){error="Exact SwordQi geometry-only source scope differs";return false;}
  }catch(const std::exception&e){error=e.what();return false;}
 }if(k==FusionSourceObstacle313Kind::DrownWeapon){
- try{std::ifstream file(Path(k,v,source41));nlohmann::json j;file>>j;
+ try{FusionAssetInputStream file(Path(k,v,source41));nlohmann::json j;file>>j;
   if(source41&&(DrownModelHash41(Path(k,v,source41))!="442d1a2a3b567a34ad72797bce907cf9280ae9d82cd909a682a2bda386c2e096"||j.at("nodes").size()!=2||j.at("sprites").size()!=1||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty())){error="Source4.1 DrownWeapon exact model/root scope differs";return false;}
   if(!j.value("static",false)||j.value("sourcePrefab",std::string{})!=((v&2)?"Resources/zombies/zombie_poseidon/weapon.prefab":"Resources/zombies/zombie_drown/weapon.prefab")||j.at("colliders").size()!=1){error="Drown genuine static prefab/collider contract differs";return false;}
   const auto& box=j.at("colliders").at(0);if(box.value("type",std::string{})!="box"||box.value("node",-1)!=0||!box.value("enabled",false)||!box.value("trigger",false)){error="Drown genuine root BoxCollider2D differs";return false;}
@@ -267,7 +268,7 @@ bool NativeSourceObstacle313Visuals::Ensure(FusionSourceObstacle313Kind k,uint8_
   mImpl->drownBoxes[ObstacleModelKey41(k,v,source41)]=id;
  }catch(const std::exception& ex){error=ex.what();return false;}}
 if(k==FusionSourceObstacle313Kind::SpiderWeapon){
- try{std::ifstream f(Path(k,v));nlohmann::json j;f>>j;const auto&circle=j.at("sourceAirCircle58_41");
+ try{FusionAssetInputStream f(Path(k,v));nlohmann::json j;f>>j;const auto&circle=j.at("sourceAirCircle58_41");
   if(DrownModelHash41(Path(k,v))!="4b43e7fbfd3f4f7629f8371487770218b2b285dce0fcf19c9b5fb8038da56039"||j.at("sourcePrefab")!="Resources/zombies/zombie_machine/ball.prefab"||
      j.at("nodes").size()!=1||j.at("sprites").size()!=1||!j.at("ignoredBindings").empty()||!j.at("deferredComponents").empty()||
      circle.at("sourceFileId")!=58884547391421755LL||circle.at("node")!=0||circle.at("radius").get<float>()!=1.5750003f||!circle.at("enabled").get<bool>()){

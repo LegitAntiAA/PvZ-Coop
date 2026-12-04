@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeExtendedZombie313Bridge.h"
 #include "FusionNativeNightZombie291Bridge.h"
 #include "FusionNativeEmbeddedEffects269.h"
@@ -51,7 +52,7 @@ const char* NativeSourceZombiePartNode313(uint16_t kind,uint8_t part)
 namespace
 {
 using Json=nlohmann::json;
-Json Read(const std::string& path){std::ifstream file(path);if(!file)throw std::runtime_error("missing embedded source particle metadata");return Json::parse(file);}
+Json Read(const std::string& path){FusionAssetInputStream file(path);if(!file)throw std::runtime_error("missing embedded source particle metadata");return Json::parse(file);}
 std::string Digest(const std::string& value)
 {
     HCRYPTPROV provider=0;HCRYPTHASH hash=0;if(!CryptAcquireContextW(&provider,nullptr,nullptr,PROV_RSA_AES,CRYPT_VERIFYCONTEXT))throw std::runtime_error("embedded SHA provider unavailable");
@@ -96,7 +97,7 @@ void ValidateOwnerDestroyedParticle273(uint16_t kind,const Json& entry,const std
     for(const char* field:{"sourceZombieKind","sourcePrefab","sourceParticleFileId","sourceRendererFileId",
         "serializedParticleSha256","serializedRendererSha256","nodePath"})
         if(proof.at(field)!=entry.at(field))throw std::runtime_error("source Doll lifecycle binding differs");
-    std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    FusionAssetInputStream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
     if(!file||Digest(bytes)!=modelHash)throw std::runtime_error("source Doll lifecycle model hierarchy differs");
 }
 std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,const std::string& manifestPath,bool projectile=false,bool zombie=false,bool field=false)
@@ -107,7 +108,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     if(plant==families.end()||plant->at("status")!="Passed")throw std::runtime_error("source embedded particle family remains blocked");
     if(projectile&&kind==3139)
     {
-        std::ifstream exactFile(modelPath,std::ios::binary);const std::string exactBytes((std::istreambuf_iterator<char>(exactFile)),{});
+        FusionAssetInputStream exactFile(modelPath,std::ios::binary);const std::string exactBytes((std::istreambuf_iterator<char>(exactFile)),{});
         if(!exactFile||manifest.at("ownerScope")!="nativeFirstFamily41"||manifest.at("sourceVersion")!="4.1"||
            Digest(exactBytes)!="0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69"||plant->at("sourceModelSha256")!="0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69"||
            model.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_lotusSpruce.prefab"||
@@ -118,7 +119,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     const bool actor41=!field&&!projectile&&!zombie&&NativeActorParticleModelHash41(kind);
     if(actor41)
     {
-        std::ifstream input(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
+        FusionAssetInputStream input(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
         if(!input||Digest(bytes)!=NativeActorParticleModelHash41(kind)||plant->at("sourceModelSha256")!=NativeActorParticleModelHash41(kind)||
             manifest.at("ownerScope")!=NativeActorParticleModelProfile41(kind)->ownerScope||manifest.at("sourceVersion")!="4.1")throw std::runtime_error("source41 ordinary actor exact model/scope differs");
     }
@@ -126,7 +127,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     const auto* npc=zombie?FindNativeNpc41Model(kind):nullptr;
     if(npc)
     {
-        std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        FusionAssetInputStream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!FusionUsesSource41Zombie(kind)||manifest.at("ownerScope")!="nativeSource41Npcs"||manifest.at("sourceVersion")!="4.1"||
             !file||Digest(bytes)!=npc->modelSha||plant->at("sourceModelSha256")!=npc->modelSha||
             model.at("sourcePrefab")!=npc->prefab||plant->at("sourcePrefab")!=npc->prefab)
@@ -135,7 +136,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     if(snow)
     {
         const char* prefab=kind==55?"Resources/zombies/_prefab/SnowConeZombie.prefab":kind==84?"Resources/zombies/_prefab/SnowNormalZombie.prefab":"Resources/zombies/_prefab/SnowBucketZombie.prefab";
-        std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        FusionAssetInputStream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!FusionUsesSource41Zombie(kind)||manifest.at("ownerScope")!="nativeSource41Snow"||manifest.at("sourceVersion")!="4.1"||plant->at("count")!=2||
             !file||Digest(bytes)!=plant->at("sourceModelSha256").get<std::string>()||
             model.at("sourcePrefab").get<std::string>()!=prefab||plant->at("sourcePrefab").get<std::string>()!=prefab)
@@ -148,7 +149,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
             kind==3?"Resources/background/prefab/NightPool.prefab":kind==4?"Resources/background/prefab/Roof.prefab":
             kind==18?"Resources/background/prefab/Snow.prefab":kind==20?"Resources/background/prefab/Snow_6.prefab":kind==40?"Resources/background/prefab/NightSnow.prefab":nullptr;
         const char* background=kind==1?"BACKGROUND_2_NIGHT":kind==2?"BACKGROUND_3_POOL":kind==3?"BACKGROUND_4_FOG":kind==4?"BACKGROUND_5_ROOF":kind==40?"BACKGROUND_2_NIGHT":"BACKGROUND_1_DAY";
-        std::ifstream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        FusionAssetInputStream file(modelPath,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!prefab||manifest.at("ownerScope")!=(field41?"nativeBoardField41":"nativeBoardField277")||plant->at("nativeBackground").get<std::string>()!=background||
             model.at("sourcePrefab").get<std::string>()!=prefab||plant->at("sourcePrefab").get<std::string>()!=prefab||!file||Digest(bytes)!=plant->at("sourceModelSha256").get<std::string>())
             throw std::runtime_error("source field model identity differs");
@@ -201,7 +202,7 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
         const auto resource=std::find_if(manifest.at("resources").begin(),manifest.at("resources").end(),[&](const Json& r){return r.at("resourceKind")==id;});
         if(resource==manifest.at("resources").end()||resource->at("status")!="Passed")throw std::runtime_error("missing compiled source particle resource");
         const auto relative=std::filesystem::path(resource->at("package").get<std::string>());if(relative.is_absolute()||relative.lexically_normal().string().find("..")!=std::string::npos)throw std::runtime_error("invalid embedded particle resource path");
-        binding.package=(std::filesystem::path(manifestPath).parent_path()/relative).string();std::ifstream file(binding.package,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+        binding.package=(std::filesystem::path(manifestPath).parent_path()/relative).string();FusionAssetInputStream file(binding.package,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!file||Digest(bytes)!=resource->at("effectSha256").get<std::string>())throw std::runtime_error("compiled source particle resource hash differs");
         if(projectile&&kind==3139)
         {
@@ -342,7 +343,7 @@ bool NativeEmbeddedEffects269::EnsureField277(Board* board,uint16_t scene,const 
             uint16_t actual=0;
             if(!QueryNativeSourceCampaignScene41(board,actual)||actual!=21||board->mBackground!=BACKGROUND_3_POOL||GetNativeFusionRowCount(board)!=6)
                 throw std::runtime_error("source21 actual scene differs");
-            std::ifstream input(model,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
+            FusionAssetInputStream input(model,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(input)),{});
             const auto body=Json::parse(bytes);
             if(!input||Digest(bytes)!=NativeField41ModelHash(21)||body.at("sourcePrefab")!="Resources/background/prefab/ReversalPool.prefab"||
                 body.at("nodes").size()!=22||body.at("sprites").size()!=11||!body.at("ignoredBindings").empty()||body.at("deferredComponents")!=Json::array({198,199}))

@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeCharred311.h"
 #include "FusionNativeSourceAnimated317.h"
 #include "FusionAnimation.h"
@@ -117,7 +118,7 @@ bool NativeSourceCharred311::EnsureVariant(Board* board,uint8_t variant,size_t p
         auto& slot=mImpl->models[variant-1];
         if(!slot.animation)
         {
-            const auto path=ModelPath(variant);std::ifstream input(path);if(!input)throw std::runtime_error("source animated317 model unavailable");
+            const auto path=ModelPath(variant);FusionAssetInputStream input(path);if(!input)throw std::runtime_error("source animated317 model unavailable");
             using Json=nlohmann::json;const Json model=Json::parse(input);const auto root=model.at("root").get<size_t>();
             if(model.at("sourcePrefab")!=spec->prefab||!model.at("ignoredBindings").empty()||!model.at("omittedInactiveNodes").empty()||
                !model.at("deferredComponents").empty()||model.at("nodes").size()!=spec->nodes||model.at("sprites").size()!=spec->sprites||

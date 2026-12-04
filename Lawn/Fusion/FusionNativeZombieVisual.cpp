@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeHeavyZombie313BBridge.h"
 #include "FusionNativePoison.h"
 #include "FusionQuickJackson367Rules.h"
@@ -698,7 +699,7 @@ void AdmitMiasmaRoot41(uint16_t kind,const std::filesystem::path& path,const Jso
     constexpr const char* axes[]={"x","y","z","x","y","z","w","x","y","z"};
     for(std::size_t index=0;index<10;++index)
         if(root.at(components[index]).at(axes[index]).get<float>()!=binding->currentRoot[index])return;
-    std::ifstream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    FusionAssetInputStream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
     if(!file||PoseGolden377::Sha256(bytes)!=binding->modelSha256)return;
     for(const auto& [name,clip]:package.at("clips").items())for(const auto& curve:clip.at("curves"))
     {
@@ -736,7 +737,7 @@ Json LevitationRenderPackage41(uint16_t kind,const Json& source)
 void ValidateNpcPackage41(uint16_t kind,const std::filesystem::path& path,const Json& package)
 {
     const auto* profile=FindNativeNpc41Model(kind);if(!profile)return;
-    std::ifstream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    FusionAssetInputStream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
     if(!Npc41(kind)||!file||PoseGolden377::Sha256(bytes)!=profile->modelSha||package.at("sourcePrefab")!=profile->prefab||
         package.value("sourceUnboundBindings",Json::array()).size()!=profile->unbound)
         throw std::runtime_error("source41 NPC complete source model differs");
@@ -922,7 +923,7 @@ void ValidateSnowPackage41(uint16_t kind,const std::filesystem::path& path,const
 {
     if(!SnowKind41(kind))return;
     const char* expected=kind==55?"900d0b954ca8380e4d8907d7a33da90af604d2f1555755ac625cf335c7621c09":kind==84?"08d830774423ae7c9d4c9e399d5f1a2eb77e7705b2d6d0053b351a787785742a":"3826c4faf26d52aa0d312e902f752263cf206410798b15fcc3c2ea4fad9c3dc3";
-    std::ifstream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
+    FusionAssetInputStream file(path,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
     const auto& audit=package.at("sourceUnboundHierarchyProof").at("startupHierarchyAudit").at("audit");
     if(!FusionUsesSource41Zombie(kind)||!file||PoseGolden377::Sha256(bytes)!=expected||package.at("sourcePrefab")!=SnowPrefab41(kind)||
         audit.at("schema")!=2||audit.at("sourceKind")!=kind||audit.at("sourcePrefab")!=package.at("sourcePrefab")||
@@ -1338,7 +1339,7 @@ std::unique_ptr<ZombieModel> LoadModel(Board* board,uint16_t kind,const std::fil
 {
     ColdStages377 stages377(kind,"model");
     auto* app=board->mApp;
-    std::ifstream input(path);
+    FusionAssetInputStream input(path);
     if (!input) throw std::runtime_error("cannot open source Zombie package");
     const Json package = Json::parse(input);
     stages377.Mark("package-read-json");
@@ -3225,13 +3226,14 @@ bool GetNativeZombiePreviewInputs377(uint16_t kind,std::vector<std::string>& pat
         const char* name=PackageName(kind);
         if(!name)throw std::runtime_error("unsupported source Zombie preview inputs");
         const auto packagePath=PackagePath(name);
-        std::ifstream input(packagePath);
+        FusionAssetInputStream input(packagePath);
         if(!input)throw std::runtime_error("cannot open source Zombie preview inputs");
         const Json package=Json::parse(input);
         std::set<std::string> inputs;
         const auto add=[&](const std::filesystem::path& source)
         {
-            const auto file=std::filesystem::canonical(source);
+            const auto actual=source.extension()==".png" ? ResolveFusionTexturePath(source) : ResolveFusionAssetPath(source);
+            const auto file=std::filesystem::canonical(actual);
             if(!std::filesystem::is_regular_file(file))throw std::runtime_error("source Zombie preview input is not a regular file");
             const auto utf8=file.generic_u8string();
             inputs.emplace(utf8.begin(),utf8.end());
@@ -3254,7 +3256,7 @@ bool NativeZombieVisuals::EnsurePreview(LawnApp* app,uint16_t kind,std::string& 
         const char* name=PackageName(kind);
         if(!app||!name||(mImpl->app&&mImpl->app!=app))throw std::runtime_error("unsupported source Zombie preview");
         if(mImpl->previews.contains(kind)){error.clear();return true;}
-        const auto path=PackagePath(name);std::ifstream input(path);
+        const auto path=PackagePath(name);FusionAssetInputStream input(path);
         if(!input)throw std::runtime_error("cannot open source Zombie preview package");
         const Json package=Json::parse(input);
         if(package.at("schema")!=1||(!package.at("ignoredBindings").empty()&&!NativeSourceNpcBindingsDeferred41(kind))||!package.at("omittedInactiveNodes").empty())

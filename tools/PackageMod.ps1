@@ -7,6 +7,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
+$python = (Get-Command python -ErrorAction Stop).Source
 $repo = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\','/')
 $source = Join-Path $repo 'build/ReleaseGOTY_Win32/bin'
 $assets = Join-Path $repo 'assets'
@@ -34,9 +35,11 @@ foreach ($name in $ownedFiles) {
 foreach ($item in Get-ChildItem -LiteralPath $assets -Force) {
     if ($item.Name -notin $ownedDirectories -and $item.Name -notin $ownedFiles) { throw "Unclassified assets root entry: $($item.Name)" }
 }
-foreach ($relative in @('tools/ApplyUpdate.ps1','tools/MakeUpdateManifest.ps1','Lawn/Net/NetBuildVersion.h','LICENSE.txt','README.md','docs/ONLINE_SETUP_RU.md')) {
+foreach ($relative in @('tools/ApplyUpdate.ps1','tools/MakeUpdateManifest.ps1','tools/PackFusionAssets.py','Lawn/Net/NetBuildVersion.h','LICENSE.txt','README.md','docs/ONLINE_SETUP_RU.md')) {
     if (!(Test-Path -LiteralPath (Join-Path $repo $relative) -PathType Leaf)) { throw "Package input missing: $relative" }
 }
+& $python (Join-Path $repo 'tools/PackFusionAssets.py') --executable (Join-Path $source 'PlantsVsZombies.exe')
+if ($LASTEXITCODE -ne 0) { throw 'The game executable does not support compact resources.' }
 function NoLinkedInput([string]$path) {
     if ((Get-Item -LiteralPath $path -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "Linked package resource: $path" }
 }
@@ -66,7 +69,13 @@ $stage = Join-Path $output ('stage_'+[guid]::NewGuid().ToString('N'))
 [IO.Directory]::CreateDirectory($stage) | Out-Null
 foreach ($relative in @('PlantsVsZombies.exe','Cursor13.bmp','Cursor13.png')) { CopyFile (Join-Path $source $relative) (Join-Path $stage $relative) }
 foreach ($dll in Get-ChildItem -LiteralPath $source -File -Filter '*.dll') { CopyFile $dll.FullName (Join-Path $stage $dll.Name) }
-foreach ($name in $ownedDirectories) { CopyTree (Join-Path $assets $name) (Join-Path $stage $name) }
+foreach ($name in $ownedDirectories) {
+    if ($name -eq 'fusion') {
+        & $python (Join-Path $repo 'tools/PackFusionAssets.py') --source (Join-Path $assets $name) --output (Join-Path $stage $name)
+        if ($LASTEXITCODE -ne 0) { throw 'Compact Fusion asset packaging failed.' }
+    }
+    else { CopyTree (Join-Path $assets $name) (Join-Path $stage $name) }
+}
 foreach ($name in $ownedFiles) { NoLinkedInput (Join-Path $assets $name); CopyFile (Join-Path $assets $name) (Join-Path $stage $name) }
 CopyFile (Join-Path $repo 'tools/ApplyUpdate.ps1') (Join-Path $stage 'tools/ApplyUpdate.ps1')
 CopyTree (Join-Path $repo 'third_party/online-licenses') (Join-Path $stage 'licenses')
@@ -84,6 +93,10 @@ See README.md and ONLINE_SETUP_RU.md for installation and co-op instructions.
 
 The separate English language pack is downloaded in the game and is not included
 here. Game updates preserve original assets, coop.ini, profiles and caches.
+
+Fusion resources use lossless compressed models and shared textures. For a
+manual upgrade, replace the previous fusion directory with this archive's
+fusion directory to reclaim obsolete files; do not merge the two directories.
 '@ | Set-Content -LiteralPath (Join-Path $stage 'INSTALL.txt') -Encoding UTF8
 # Fresh staging, no original game/user state directories are enumerated.
 # ZipFile includes hidden owned files in the same staged inventory.

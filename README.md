@@ -73,6 +73,8 @@ Zen Garden is shared: clients can care for and move plants, use the wheelbarrow,
 3. Build `PlantsVsZombies.sln`, `ReleaseGOTY | Win32`. The post-build step copies `datachannel.dll`, when built, and its license notices beside the game.
 4. Supply your legally owned original `main.pak` and `properties/` files. Original game assets are not included in releases. Local build output is `build/ReleaseGOTY_Win32/bin/PlantsVsZombies.exe`.
 
+For a smaller playable copy, install Python 3.11 or newer and run `powershell -NoProfile -File tools/PackageCompactGame.ps1 -OutputDirectory build/compact/PvZ-Coop` after building. Choose a fresh output directory. This keeps the original build intact and stores identical Fusion textures once, with lossless compression for animation data. Release packaging through `tools/PackageMod.ps1` uses the same compact format. For manual upgrades, replace the previous `fusion/` directory to reclaim obsolete resources instead of merging both versions.
+
 ## Verification and roadmap
 
 Native transport checks passed 30/30 and signaling checks passed 9/9. A two-process game through the public Cloudflare service passed on one PC; connectivity between different external networks remains unverified. Connection errors explain the failed stage and known cause, with possible NAT/firewall restrictions identified as possibilities. [Smoke documentation](tests/CoopSmoke/README.md) describes the test tools.

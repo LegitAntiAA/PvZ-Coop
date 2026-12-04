@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeSourceDamage315.h"
 #include "FusionSourceMine41Geometry.generated.h"
 #include "FusionNativeLaserUmbrella937_41.h"
@@ -344,7 +345,7 @@ std::filesystem::path PackageRoot()
 
 Json ReadPackage(const std::filesystem::path& path)
 {
-    std::ifstream input(path);
+    FusionAssetInputStream input(path);
     if (!input) throw std::runtime_error("cannot open native Fusion visual package: "+path.string());
     return Json::parse(input);
 }

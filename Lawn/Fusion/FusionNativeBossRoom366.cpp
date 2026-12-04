@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeAttributeClock41.h"
 #include "FusionNativePuffSquash1370_41.h"
 #include "FusionNativeSquashRemainder41.h"
@@ -304,7 +305,7 @@ bool NativeBossRoomVisuals366::Ensure(LawnApp* app,std::string& error)
  try{std::wstring exe(32768,L'\0');auto n=GetModuleFileNameW(nullptr,exe.data(),DWORD(exe.size()));if(!n||n>=exe.size())return false;exe.resize(n);
  auto root=std::filesystem::path(exe).parent_path()/"fusion"/"boss366";
  std::unique_ptr<FusionAnimation> models[2];int i=0;
- for(const char* name:{"TrophyPrefab","FakeTrophyPrefab"}){const auto path=root/name/"animation.json";std::ifstream input(path);auto json=nlohmann::json::parse(input);
+ for(const char* name:{"TrophyPrefab","FakeTrophyPrefab"}){const auto path=root/name/"animation.json";FusionAssetInputStream input(path);auto json=nlohmann::json::parse(input);
   if(json.at("sourcePrefab")!=std::string("Resources/Board/Award/")+name+".prefab"||json.at("nodes").size()!=8||json.at("sprites").size()!=3)throw std::runtime_error("Boss source Prize model identity differs");
   std::vector<int64_t> ps;for(const auto& component:json.at("nonRenderingComponents"))if(component.at("typeId")==198||component.at("typeId")==199)ps.push_back(component.at("fileId").get<int64_t>());
   // Explicit temporary adaptation: preserve exactly these four original PS

@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionPortraitCache.h"
 #include "FusionAnimation.h"
 #include "FusionCatalog.h"
@@ -47,9 +48,29 @@ uint32_t PortraitKey(FusionPortraitGroup group, uint16_t id)
 
 Json ReadJson(const fs::path& path)
 {
-    std::ifstream input(path);
+    FusionAssetInputStream input(path);
     if (!input) throw std::runtime_error("cannot open portrait JSON: "+path.string());
     return Json::parse(input);
+}
+
+void RequireNoPortraitReparse377(fs::path path, const fs::path& root)
+{
+    for (;;)
+    {
+        const DWORD attributes = GetFileAttributesW(path.c_str());
+        if (attributes == INVALID_FILE_ATTRIBUTES)
+        {
+            const DWORD error = GetLastError();
+            if (error != ERROR_FILE_NOT_FOUND && error != ERROR_PATH_NOT_FOUND)
+                throw std::runtime_error("cannot inspect portrait asset path");
+        }
+        else if (attributes & FILE_ATTRIBUTE_REPARSE_POINT)
+            throw std::runtime_error("portrait asset path contains a reparse point");
+        if (path == root) return;
+        const auto parent = path.parent_path();
+        if (parent == path || parent.empty()) throw std::runtime_error("invalid portrait asset root");
+        path = parent;
+    }
 }
 
 fs::path ResolveFile(const fs::path& root, const fs::path& base, const std::string& relative)
@@ -57,7 +78,28 @@ fs::path ResolveFile(const fs::path& root, const fs::path& base, const std::stri
     const fs::path path = fs::u8path(relative);
     if (relative.empty() || path.has_root_path())
         throw std::runtime_error("portrait asset path must be relative");
-    const fs::path resolved = fs::canonical(base/path);
+    const fs::path source = fs::absolute(base/path).lexically_normal();
+    const fs::path logicalWithin = source.lexically_relative(root);
+    if (logicalWithin.empty() || logicalWithin.has_root_path() || *logicalWithin.begin() == "..")
+        throw std::runtime_error("portrait asset logical path is outside its manifest directory: "+relative);
+    RequireNoPortraitReparse377(source, root);
+    const fs::path actual = source.extension()==".png" ? ResolveFusionTexturePath(source) : ResolveFusionAssetPath(source);
+    if (actual != source && source.extension() == ".png")
+    {
+        const fs::path fusion = root.parent_path().parent_path();
+        const fs::path shared = fusion/"shared-textures";
+        if (root.filename() != "portraits" || root.parent_path().filename() != "almanac" ||
+            fusion.filename() != "fusion" || source.parent_path() != root/"textures" ||
+            actual.parent_path() != shared)
+            throw std::runtime_error("invalid portrait shared texture alias");
+        RequireNoPortraitReparse377(actual, fusion);
+        const auto resolved = fs::canonical(actual);
+        if (!fs::is_regular_file(resolved) || resolved.parent_path() != fs::canonical(shared))
+            throw std::runtime_error("portrait shared texture escapes its pool");
+        return resolved;
+    }
+    RequireNoPortraitReparse377(actual, root);
+    const fs::path resolved = fs::canonical(actual);
     const fs::path within = resolved.lexically_relative(root);
     if (within.empty() || within.has_root_path() || *within.begin() == ".." || !fs::is_regular_file(resolved))
         throw std::runtime_error("portrait asset is outside its manifest directory: "+relative);
@@ -66,7 +108,7 @@ fs::path ResolveFile(const fs::path& root, const fs::path& base, const std::stri
 
 std::string FileHash377(const fs::path& path)
 {
-    std::ifstream input(path,std::ios::binary);if(!input)throw std::runtime_error("cannot open portrait hash input: "+path.string());
+    FusionAssetInputStream input(path,std::ios::binary);if(!input)throw std::runtime_error("cannot open portrait hash input: "+path.string());
     BCRYPT_ALG_HANDLE algorithm=nullptr;BCRYPT_HASH_HANDLE hash=nullptr;std::vector<unsigned char> object;
     try
     {
@@ -376,7 +418,7 @@ bool FusionPortraitCache::ExportBakedPages377(const std::string& outputDirectory
         {
             const auto canonical=fs::canonical(file),relative=canonical.lexically_relative(fusionRoot);
             if(relative.empty()||relative.has_root_path()||*relative.begin()==".."||!fs::is_regular_file(canonical))throw std::runtime_error("portrait source input is outside Fusion asset root");
-            const auto name=relative.generic_string();if(inputs.insert(name).second)result["sourceInputs"][name]={{"sha256",FileHash377(canonical)},{"bytes",fs::file_size(canonical)}};
+            const auto name=relative.generic_string();if(inputs.insert(name).second)result["sourceInputs"][name]={{"sha256",FileHash377(canonical)},{"bytes",ReadFusionAssetText(canonical).size()}};
         };
         input(mImpl->manifestPath);const auto sourceManifest=ReadJson(mImpl->manifestPath);size_t ready=0,unavailable=0;
         std::set<std::string> verifiedStaticTextures377;

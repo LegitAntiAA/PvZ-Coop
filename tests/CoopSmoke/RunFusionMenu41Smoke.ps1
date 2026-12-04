@@ -1,7 +1,7 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][string]$GameExe,[ValidateSet(800,1066)][int]$WindowWidth=1066,
-    [ValidateRange(120,600)][int]$TimeoutSeconds=300,[ValidateSet('ru','en')][string]$ExpectedLocale='ru',[string]$RepoPath='',[string]$ArtifactsRoot='')
+    [ValidateRange(120,600)][int]$TimeoutSeconds=300,[ValidateSet('ru','en')][string]$ExpectedLocale='ru',[string]$RepoPath='',[string]$ArtifactsRoot='', [switch]$OfflineAdventure)
 $ErrorActionPreference='Stop'
 if(!$RepoPath){$RepoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $RepoPath 'work/fusion/v41/menu41-all'}
@@ -13,12 +13,13 @@ $runId=[Guid]::NewGuid().ToString('N');$run=Join-Path (Get-NormalizedPath $Artif
 $root=Join-Path $run 'host';$logs=Join-Path $root 'logs';$result=Join-Path $root 'result.json'
 $process=$null;$failure='';$frames=@();$environment=@{}
 foreach($item in Get-ChildItem Env: | Where-Object Name -like 'PVZ_COOP_SMOKE_*'){$environment[$item.Name]=$item.Value}
-foreach($key in @('PVZ_COOP_SMOKE_FUSION_MENU41','PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE','PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')){
+foreach($key in @('PVZ_COOP_SMOKE_FUSION_MENU41','PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE','PVZ_COOP_SMOKE_FUSION_SOLO41','PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')){
     if(!$environment.ContainsKey($key)){$environment[$key]=$null}}
 try{
     if(@(Get-CimInstance Win32_Process -Filter "Name='PlantsVsZombies.exe'").Count){throw 'Existing game lease is active; not touched.'}
     foreach($key in $environment.Keys){[Environment]::SetEnvironmentVariable($key,$null,'Process')}
     $env:PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE=$ExpectedLocale;$env:PVZ_COOP_SMOKE_FUSION_MENU41='1';$env:PVZ_COOP_SMOKE_FUSION_NATIVE='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'
+    if($OfflineAdventure){$env:PVZ_COOP_SMOKE_FUSION_SOLO41='1'}
     Ensure-Directory $logs;Ensure-Directory (Join-Path $root 'appdata')
     Write-CoopConfig -Path (Join-Path $root 'coop.ini') -Nickname Menu41 -WindowWidth $WindowWidth -WindowHeight 600
     # The common config explicitly sets unlock_all_minigames=1 inside this private fixture.
@@ -27,7 +28,7 @@ try{
         -SelectedMode fusion_validation -SelectedLevel 1 -SelectedSeed 424242 -SelectedTimeoutMs ($TimeoutSeconds*1000) -RequiredSnapshots 1 -SelectedSkipIntro 0
     $process=Start-SmokeProcess -Executable $GameExe -WorkingDirectory (Split-Path -Parent $GameExe) -ManifestPath (Join-Path $root 'smoke.ini') -Role host -RunId $runId -EnableUnicodeChat $false
     Save-PidLedger -Path (Join-Path $run 'pids.json') -Executable $GameExe -HostProcess $process -ClientProcess $null
-    Wait-ForLogPattern -LogDirectory $logs -Pattern '(?im)host listening port=' -Process $process -Role host -TimeoutSeconds 120
+    Wait-ForLogPattern -LogDirectory $logs -Pattern '(?im)host listening port=' -Process $process -Role host -TimeoutSeconds ([Math]::Max(120,$TimeoutSeconds))
     $deadline=[DateTime]::UtcNow.AddSeconds($TimeoutSeconds)
     $data=$null
     while(!($data=Read-JsonIfComplete -Path $result)){
@@ -39,10 +40,12 @@ try{
     }
     if($data.status-ne'pass' -or $data.role-ne'host' -or $data.mode-ne'fusion_validation'){throw ('Source menu41 result failed: '+($data|ConvertTo-Json -Compress))}
     $marker='SMOKE_FUSION_MENU41_COMPLETE views=7 nativeSDL=1 fixtureUnlockAll=1 sourceActionIDs=1 classicRestore=1 deferredStart=1 validBoard=1 visualReviewPending=1'
+    if($OfflineAdventure){$marker='SMOKE_FUSION_SOLO41_COMPLETE netActive=0 nativeSDL=1 validBoard=1'}
     Wait-ForLogPattern -LogDirectory $logs -Pattern $marker -Process $process -Role host -TimeoutSeconds 15
-    $text=Get-CombinedLogText $logs;if($text-notmatch ('SMOKE_FUSION_MENU41_COMPLETE [^\r\n]*locale='+$ExpectedLocale+'\b')){throw 'Missing actual installed-locale proof.'};if($text-match'SMOKE_FAIL|Access Violation|seq-gap'){throw 'Source menu41 native failure.'}
+    $text=Get-CombinedLogText $logs;if(!$OfflineAdventure -and $text-notmatch ('SMOKE_FUSION_MENU41_COMPLETE [^\r\n]*locale='+$ExpectedLocale+'\b')){throw 'Missing actual installed-locale proof.'};if($text-match'SMOKE_FAIL|Access Violation|seq-gap'){throw 'Source menu41 native failure.'}
     Add-Type -AssemblyName System.Drawing
-    foreach($tag in @('main','challenge','star_chapter1','star_chapter2','star_challenges','travel','unavailable_notice','native_almanac','hotlevels','nightsnow','nightsnow_scrolled','classic_restored','started_board')){
+    $tags=if($OfflineAdventure){@('solo_main','solo_board')}else{@('main','challenge','star_chapter1','star_chapter2','star_challenges','travel','unavailable_notice','native_almanac','hotlevels','nightsnow','nightsnow_scrolled','classic_restored','started_board')}
+    foreach($tag in $tags){
         $file=Join-Path $root ('presentation377_menu41_'+$tag+'.bmp')
         if(!(Test-Path -LiteralPath $file -PathType Leaf)){throw ('Missing Source menu41 actual frame: '+$tag)}
         $image=[Drawing.Bitmap]::new($file)
@@ -63,7 +66,7 @@ finally{
 }
 Ensure-Directory $run
 @{task='Source menu41 seven views';status=$(if($failure){'Failed'}else{'Passed'});error=$failure;executable_sha256=$hash;frames=$frames;
-  owned_cleanup=[bool]$stopped;locale=$ExpectedLocale;visualReview='Pending actual frame inspection; does not establish all campaigns or gameplay parity';fixture='Private profile/unlock_all_minigames=1; no user progress claims'}|
+  owned_cleanup=[bool]$stopped;locale=$ExpectedLocale;offlineAdventure=[bool]$OfflineAdventure;visualReview='Pending actual frame inspection; does not establish all campaigns or gameplay parity';fixture='Private profile/unlock_all_minigames=1; no user progress claims'}|
   ConvertTo-Json -Depth 6|Set-Content -LiteralPath (Join-Path $run 'summary.json') -Encoding UTF8
 if($failure){throw ('Source menu41 failed: '+$failure+'; '+$run)}
 Write-SmokeStatus ('Source menu41 seven-view native flow Passed; visual review pending: '+$run)

@@ -836,6 +836,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeBasePlants.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionShooterTiming.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeShooterTiming.cpp" />
+    <ClCompile Include="..\Lawn\Fusion\FusionAssetIO.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionAnimation.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionRecipe.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionSimulation.cpp" />
@@ -1978,6 +1979,7 @@ EXIT /B 0</Command>
     <ClCompile Include="..\Lawn\Fusion\FusionNativeBossBall366.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeBossBungee366.cpp" />
     <ClCompile Include="..\Lawn\Fusion\FusionNativeBossRoom366.cpp" />
+    <ClInclude Include="..\Lawn\Fusion\FusionAssetIO.h" />
     <ClInclude Include="..\Lawn\Fusion\FusionAnimation.h" />
     <ClInclude Include="..\Lawn\Fusion\FusionExtendedZombie313Rules.h" />
     <ClInclude Include="..\Lawn\Fusion\FusionHeavyZombie313BRules.h" />
@@ -2036,6 +2038,11 @@ EXIT /B 0</Command>
     <ClInclude Include="..\Lawn\Fusion\FusionTravelBuff360Rules.h" />
     <ClInclude Include="..\Lawn\Fusion\FusionTravelBuff369Rules.h" />
   </ItemGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='ReleaseGOTY'">
+    <Link>
+      <ProgramDatabaseFile>$(IntDir)$(TargetName).pdb</ProgramDatabaseFile>
+    </Link>
+  </ItemDefinitionGroup>
   <Target Name="CopyUpdateRuntime377" AfterTargets="Build">
     <MakeDir Directories="$(TargetDir)tools" />
     <Copy SourceFiles="$(ProjectDir)..\tools\ApplyUpdate.ps1" DestinationFolder="$(TargetDir)tools" SkipUnchangedFiles="true" />

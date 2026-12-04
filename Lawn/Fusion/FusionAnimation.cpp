@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionAnimation.h"
 #include "FusionPerf377.h"
 #include "../Net/NetCommon.h"
@@ -760,7 +761,7 @@ bool FusionAnimation::Load(LawnApp* app, const std::string& path, std::string& e
 {
     try
     {
-        std::ifstream file(path);
+        FusionAssetInputStream file(path);
         if (!file) throw std::runtime_error("cannot open animation package: "+path);
         const Json data = Json::parse(file);
         return LoadParsed(app,path,data,error,validatedParticleComponents);
@@ -854,7 +855,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
         bool nativeTunnel313=false;
         if(std::any_of(declaredFeatures.begin(),declaredFeatures.end(),[](const Json& f){return f=="nativeTunnelClip313";}))
         {
-            std::ifstream original(path,std::ios::binary);
+            FusionAssetInputStream original(path,std::ios::binary);
             const std::vector<unsigned char> bytes((std::istreambuf_iterator<char>(original)),std::istreambuf_iterator<char>());
             Sha256 hash;
             const auto prefab=data.value("sourcePrefab",std::string());const auto digest=hash.Digest(bytes);
@@ -939,7 +940,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
         {
             const Json& item = it.value();
             Variant variant;
-            const auto texture = folder/item.at("texture").get<std::string>();
+            const auto texture = ResolveFusionTexturePath(folder/item.at("texture").get<std::string>());
             if (!std::filesystem::is_regular_file(texture)) throw std::runtime_error("missing texture: "+texture.string());
             if (app)
             {
@@ -1207,7 +1208,7 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
         bool initialRest347=false;
         if(data.value("sourcePrefab",std::string())=="Resources/zombies/_prefab/UltimateFootballDrown.prefab")
         {
-            std::ifstream original(path,std::ios::binary);
+            FusionAssetInputStream original(path,std::ios::binary);
             const std::vector<unsigned char> bytes((std::istreambuf_iterator<char>(original)),std::istreambuf_iterator<char>());
             Sha256 hash;
             initialRest347=original&&hash.Digest(bytes)=="300175ec9d1d311aacaee4caa4c9911696b24990147f3c816b0de86256cf5d04";

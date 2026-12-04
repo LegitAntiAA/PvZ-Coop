@@ -104,7 +104,7 @@ void Run(LawnApp* app,uint16_t kind,ZombieModel& model,const std::filesystem::pa
     if(!root.is_absolute())throw std::runtime_error("Pose377 golden directory must be absolute");
     const auto target=root/(app->NetIsClient()?"client":"host")/("kind-"+std::to_string(kind)+".json");
     if(capture&&std::filesystem::exists(target))throw std::runtime_error("Pose377 will not overwrite existing legacy golden");
-    std::ifstream stream(path,std::ios::binary);if(!stream)throw std::runtime_error("Pose377 cannot read loaded package");
+    FusionAssetInputStream stream(path,std::ios::binary);if(!stream)throw std::runtime_error("Pose377 cannot read loaded package");
     const std::string bytes((std::istreambuf_iterator<char>(stream)),{});const auto package=Json::parse(bytes);
     std::map<std::string,int> pathCounts;
     for(const auto& node:package.at("nodes"))++pathCounts[node.at("path").get<std::string>()];

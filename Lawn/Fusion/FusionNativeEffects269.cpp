@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionNativeEffects269.h"
 #include "FusionSourceGlobalParticles41.h"
 #include "FusionSourceNpc41Visual.h"
@@ -153,7 +154,7 @@ bool NativeSourceEffects269::EnsureSpriteOverlay75(Board* board,std::string& err
   if(definition.at("sourceKind")!=75||definition.at("emitters").size()!=8||overlay.at("model")!="overlay/animation.json"||overlay.at("sourceRendererFileID")!=212371939378208658LL||overlay.at("fixedStepSeconds")!=.02||overlay.at("alphaDecrementPerStep")!=.04)
    throw std::runtime_error("source75 original mixed Sprite/particle controller differs");
   const auto path=root/"overlay"/"animation.json";const auto hash=overlay.at("modelSha256").get<std::string>();if(Sha256(path)!=hash)throw std::runtime_error("source75 overlay model hash differs");
-  std::ifstream modelFile(path);const Json model=Json::parse(modelFile);
+  FusionAssetInputStream modelFile(path);const Json model=Json::parse(modelFile);
   if(model.at("sourcePrefab")!="Resources/particle/prefabs/BossExplosion.prefab"||!model.at("static").get<bool>()||model.at("sprites").size()!=1||model.at("nodes").size()!=9||!model.at("clips").empty()||!model.at("ignoredBindings").empty()||!model.at("omittedInactiveNodes").empty())
    throw std::runtime_error("source75 complete static source hierarchy differs");
   const auto& proof=model.at("sourceBuiltinSpriteProof366");if(proof.at("builtinFileID")!=10905||proof.at("name")!="UISprite"||proof.at("spritePathID")!=7170)

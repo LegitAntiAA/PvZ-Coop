@@ -1,3 +1,4 @@
+#include "FusionAssetIO.h"
 #include "FusionPresentation.h"
 #include "FusionAnimation.h"
 #include "../../LawnApp.h"
@@ -34,7 +35,7 @@ std::unique_ptr<Profile> LoadProfile(LawnApp* app, const std::filesystem::path& 
     auto result = std::make_unique<Profile>();
     std::string error;
     if (!result->animation.Load(app, path.string(), error)) throw std::runtime_error(std::string(name)+": "+error);
-    std::ifstream file(path);
+    FusionAssetInputStream file(path);
     const Json data = Json::parse(file);
     const auto rootIndex = data.at("root").get<size_t>();
     result->rootScale = data.at("nodes").at(rootIndex).at("scale").at("x").get<float>();
@@ -124,7 +125,7 @@ bool FusionPresentation::Load(LawnApp* app, const std::string& packageRoot, std:
         const std::filesystem::path root(packageRoot);
         auto result = std::make_unique<Impl>();
         result->background = LoadProfile(app, root, "background1", false, false);
-        std::ifstream backgroundFile(root/"background1/animation.json");
+        FusionAssetInputStream backgroundFile(root/"background1/animation.json");
         const Json backgroundData = Json::parse(backgroundFile);
         const auto& position = backgroundData.at("nodes").at(backgroundData.at("root").get<size_t>()).at("position");
         result->backgroundX = position.at("x").get<float>(); result->backgroundY = position.at("y").get<float>();
