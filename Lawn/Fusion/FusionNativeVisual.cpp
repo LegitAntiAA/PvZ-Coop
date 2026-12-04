@@ -137,6 +137,8 @@
 #include "FusionChomper268Rules.h"
 #include "FusionExtras268Rules.h"
 #include "FusionAnimation.h"
+#include "FusionNativeRigMesh41.h"
+#include "FusionNativeHypnoCattail993_41.h"
 #include "FusionNativeZombieVisual.h"
 #include "FusionCampaign342Rules.h"
 #include "FusionRecipe.h"
@@ -403,6 +405,8 @@ FusionAnimationDrawOptions CompanionOptions(const Projectile* p)
 struct PlantPackage { uint16_t kind; const char* name; const char* portrait; bool cosmeticParticlesDeferred=false; };
 const PlantPackage plantPackages[] = {
 PlantPackage{944,"plant-source41-944","portrait-source41-944",true},
+PlantPackage{993,"plant-source41-993","portrait-source41-993"},
+PlantPackage{994,"plant-source41-994","portrait-source41-994"},
 PlantPackage{217,"plant-source41-217","portrait-source41-217"},
 PlantPackage{221,"plant-source41-221","portrait-source41-221"},
 PlantPackage{961,"plant-source41-961","portrait-source41-961"},
@@ -1198,7 +1202,7 @@ ProjectilePackage{131,"projectile-source41-131","idle",0.0f},
 ProjectilePackage{130,"projectile-source41-130","idle",0.0f},
 ProjectilePackage{229,"source-bullet41-229","idle",0.0f},
 ProjectilePackage{143,"source-bullet41-143","idle",0.0f},
-ProjectilePackage{228,"projectile-source41-228","idle",0.0f,true},
+ProjectilePackage{228,"projectile-source41-228","idle",0.0f},
 ProjectilePackage{180,"projectile-source41-180","idle",0.0f},
 ProjectilePackage{257,"projectile-source41-257","idle",0.0f},
 ProjectilePackage{207,"projectile-source41-207","idle",0.0f},
@@ -1564,6 +1568,8 @@ struct NativeVisuals::Impl
     struct PlantVisual
     {
         FusionAnimation animation;
+        std::unique_ptr<NativeSourceRigMesh41>rig993;
+        std::map<std::string,std::string>rigBoneNodes993;
         float shadowX = 0, shadowY = 0;
         FusionAnimationDrawOptions options;
         FusionAnimationDrawOptions damageOptions[3];
@@ -1584,6 +1590,8 @@ struct NativeVisuals::Impl
         FusionAnimationDrawOptions options;
     };
     bool BuildPlantPose(Plant* plant,const PlantVisual& visual,PlantPose& out);
+    bool BuildHypnoRigInput993_41(Plant*,const PlantVisual&,SourceRigInput41&);
+    bool BuildFrozenHypnoRigInput993_41(const PlantVisual&,const FrozenSourcePose314&,SourceRigInput41&);
     struct ProjectileVisual
     {
         FusionAnimation animation;
@@ -1785,6 +1793,15 @@ std::unique_ptr<NativeVisuals::Impl::PlantVisual> NativeVisuals::Impl::LoadPlant
             throw std::runtime_error("source particle binding/resource preflight rejected: "+error);
     }
     LoadAnimation(visual->animation, app, plantPath,particleProof,&plant);
+    if(FusionUsesSource41Plant(package.kind)&&SourceHypnoCattail993Kind41(package.kind)){
+        const auto&binding=plant.at("sourceRigMesh41");
+        const auto expected=package.kind==993?"862894229224f818e149d9827ddaab6c4451a3d60111b51fd8b76fba5847d782":"d3e0852a5430f8f1d3829b72fe3c56f63bb16ee6d70a1ba1fff2eb6b3f2811ab";
+        if(binding.at("schema")!="nativeSourceRigMesh41"||binding.at("kind")!=package.kind||binding.at("sourcePrefabSha256")!=expected||binding.at("sourceScale")!=.01||binding.at("tintBlack")!=false||binding.at("pmaVertexColors")!=true||binding.at("straightAlphaInput")!=true||binding.at("rigManifest")!="../../spine41/hypno-cattail993994/manifest.json"||plant.at("nodes").size()!=332||!plant.at("ignoredBindings").empty()||!plant.at("deferredComponents").empty())throw std::runtime_error("source993/994 rig binding differs");
+        visual->rig993=std::make_unique<NativeSourceRigMesh41>();std::string error;
+        if(!visual->rig993->Load(app,(plantPath.parent_path()/binding.at("rigManifest").get<std::string>()).string(),error))throw std::runtime_error(error);
+        for(const auto&node:binding.at("boneNodes"))if(node.at("mode")!=0||!visual->rigBoneNodes993.emplace(node.at("path").get<std::string>(),node.at("bone").get<std::string>()).second)throw std::runtime_error("source993/994 bone binding differs");
+        if(visual->rigBoneNodes993.size()!=327)throw std::runtime_error("source993/994 utility hierarchy incomplete");
+    }
     for(const auto& animator:plant.value("sourceAnimators",Json::array()))
         if(!animator.value("primary",false)&&animator.value("enabled",false))visual->independentAnimators314.push_back(animator.at("path").get<std::string>());
     for(const auto& sprite:plant.at("sprites"))visual->capturedSpritePaths314.push_back(plant.at("nodes").at(sprite.at("node").get<int>()).at("path").get<std::string>());
@@ -3790,6 +3807,9 @@ bool NativeVisuals::Impl::BuildPlantPose(Plant* plant,const PlantVisual& visual,
         out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_1",stage==37});
         out.options.nodeActivityOverrides.push_back({"WinterMelon_melon/3_2",stage==37});
     }
+    if(IsNativeSourceHypnoCattail993_41(plant)){
+        out.baseState=visual.baseState.c_str();out.baseSeconds=0;out.actionState=nullptr;out.actionSeconds=-1;out.options.baseBlend.reset();
+    }
     if(data->sourceAttack41.policy==SourcePlantAttack41Policy::Thrower){
         SourceAttackTimelinePose41 phase;float potSpeed=1,fireSeconds=0;
         if(!GetNativeSourceThrower8_41Pose(plant,phase,potSpeed,fireSeconds))return false;
@@ -4708,6 +4728,11 @@ bool NativeVisuals::GetPlantNodeTransform(const Plant* source,const char* path,s
     const auto found=mImpl->plants.find(data->kind);
     if(found==mImpl->plants.end())return false;
     const auto& visual=*found->second;
+    if(visual.rig993){const auto bone=visual.rigBoneNodes993.find(path);if(bone!=visual.rigBoneNodes993.end()){
+        SourceRigInput41 input;std::array<double,6>matrix;std::string error;
+        if(!mImpl->BuildHypnoRigInput993_41(plant,visual,input)||!visual.rig993->BoneTransform(bone->second.c_str(),input,data->sourceHypnoCattailRig993_41,matrix,error))return false;
+        const double k=kNativePixelsPerWorldUnit;out={float(matrix[0]*k/.01),float(-matrix[1]*k/.01),float(matrix[2]*k/.01),float(-matrix[3]*k/.01),float(matrix[4]*k),float(-matrix[5]*k)};return true;
+    }}
     Impl::PlantPose pose;
     if(!mImpl->BuildPlantPose(plant,visual,pose))return false;
     std::array<float,6> sourceTransform;
@@ -4939,6 +4964,15 @@ bool NativeVisuals::DrawPlant(Sexy::Graphics* graphics, Plant* plant) const
         groundY+visual.shadowY*kNativePixelsPerWorldUnit,
         kNativePixelsPerWorldUnit/100.0f, pose.baseState, pose.baseSeconds,
         pose.actionState, pose.actionSeconds, data->animationSpeed, &pose.options);
+    if(visual.rig993){
+        SourceRigInput41 input;NativeRigFrame41 rigFrame;std::string error;
+        if(mImpl->BuildHypnoRigInput993_41(plant,visual,input)&&visual.rig993->Evaluate(input,data->sourceHypnoCattailRig993_41,rigFrame,error)){
+            Sexy::Graphics rigGraphics(*graphics);const auto&rgba=pose.options.colorMultiplierRGBA;const auto old=graphics->mColorizeImages?graphics->mColor:Sexy::Color::White;
+            rigGraphics.SetColorizeImages(true);rigGraphics.SetColor(Sexy::Color(old.mRed*rgba[0]/255,old.mGreen*rgba[1]/255,old.mBlue*rgba[2]/255,old.mAlpha*rgba[3]/255));
+            (void)visual.rig993->Draw(&rigGraphics,rigFrame,{kNativePixelsPerWorldUnit,0,0,-kNativePixelsPerWorldUnit,-double(plant->mX),-double(plant->mY)},1,error);
+        }
+        if(!error.empty())LawnNet::NetTrace("Source993/994 rig draw refused kind=%u error=%s",data->kind,error.c_str());
+    }
     DrawSourceVisualPlantPairImages41(graphics,plant);
     return true;
 }
@@ -5709,6 +5743,12 @@ bool NativeVisuals::CapturePlant314(Plant* p,FrozenSourcePose314& out,uint16_t& 
  FrozenSourcePose314 next;next.baseState=pose.baseState?pose.baseState:"";next.actionState=pose.actionState?pose.actionState:"";
  next.baseSeconds=pose.baseSeconds;next.actionSeconds=pose.actionSeconds;next.speed=data->animationSpeed;
  next.options=OwnCapturedSourceOptions314(pose.options);
+ if(visual.rig993){
+    SourceRigInput41 input;if(!mImpl->BuildHypnoRigInput993_41(p,visual,input)){error="source rig capture input unavailable";return false;}
+    SourceFrozenRigPose41 rig;rig.kind=modelKind;rig.brightness=input.brightness;rig.effectsOverride=input.effectsOverride;rig.history=data->sourceHypnoCattailRig993_41;
+    for(size_t i=0;i<3;++i){const auto&source=data->sourceHypnoCattail993_41.tracks[i];auto&target=rig.tracks[i];target.animation=uint8_t(source.animation);target.previous=uint8_t(source.previous);target.time=source.time;target.previousTime=source.previousTime;target.mix=input.tracks[i].mix;}
+    if(!SourceFrozenRigPoseValid41(rig)){error="source rig capture history invalid";return false;}next.rig=std::move(rig);
+ }
  // Source AnimCatch overwrites every retained child Renderer order with26.
  for(const auto& path:visual.capturedSpritePaths314)next.options.spriteSortingOverrides.push_back({path,0,26});
  world={kNativePixelsPerWorldUnit,0,0,-kNativePixelsPerWorldUnit,
@@ -5723,17 +5763,33 @@ void NativeVisuals::PinCapturedPlant314(uint16_t kind,bool pin)
 bool NativeVisuals::DrawCapturedPlant314(Sexy::Graphics* g,uint16_t kind,const FrozenSourcePose314& pose,const CapturedMatrix314& matrix) const
 {
  if(!mImpl||!g||!CapturedMatrix314Valid(matrix))return false;const auto found=mImpl->plants.find(kind);if(found==mImpl->plants.end())return false;
+ if(bool(found->second->rig993)!=pose.rig.has_value()||pose.rig&&(pose.rig->kind!=kind||!SourceFrozenRigPoseValid41(*pose.rig)))return false;
  auto options=DrawCapturedSourceOptions314(pose.options);options.useBoardBasis=true;options.boardBasis={matrix[0],matrix[1],matrix[2],matrix[3]};
  if(mImpl->frameBoard&&mImpl->frameDestination==g->mDestImage)
  {options.useWorldMaskScope=true;options.maskScope=mImpl->frameScope;options.worldMasks=mImpl->frameMaskViews;}
  found->second->animation.DrawPose(g,matrix[4],matrix[5],1,pose.baseState.empty()?nullptr:pose.baseState.c_str(),pose.baseSeconds,
-  pose.actionState.empty()?nullptr:pose.actionState.c_str(),pose.actionSeconds,pose.speed,&options);return true;
+  pose.actionState.empty()?nullptr:pose.actionState.c_str(),pose.actionSeconds,pose.speed,&options);
+ if(found->second->rig993){SourceRigInput41 input;NativeRigFrame41 frame;std::string error;
+    if(!mImpl->BuildFrozenHypnoRigInput993_41(*found->second,pose,input)||!found->second->rig993->Evaluate(input,pose.rig->history,frame,error))return false;
+    Sexy::Graphics rigGraphics(*g);const auto&rgba=pose.options.colorMultiplierRGBA;const auto old=g->mColorizeImages?g->mColor:Sexy::Color::White;
+    rigGraphics.SetColorizeImages(true);rigGraphics.SetColor(Sexy::Color(old.mRed*rgba[0]/255,old.mGreen*rgba[1]/255,old.mBlue*rgba[2]/255,old.mAlpha*rgba[3]/255));
+    return found->second->rig993->Draw(&rigGraphics,frame,{matrix[0],matrix[1],matrix[2],matrix[3],matrix[4],matrix[5]},1,error);
+ }
+ return true;
 }
 bool NativeVisuals::CapturedPlantNode314(uint16_t kind,const FrozenSourcePose314& pose,const CapturedMatrix314& matrix,const char* path,float& x,float& y,bool& active) const
 {
  if(!mImpl||!path||!CapturedMatrix314Valid(matrix))return false;const auto found=mImpl->plants.find(kind);if(found==mImpl->plants.end())return false;
  const auto options=DrawCapturedSourceOptions314(pose.options);float sx=0,sy=0;bool enabled=false;
  const auto* base=pose.baseState.empty()?nullptr:pose.baseState.c_str();const auto* action=pose.actionState.empty()?nullptr:pose.actionState.c_str();
+ if(found->second->rig993){
+    if(!pose.rig||pose.rig->kind!=kind||!SourceFrozenRigPoseValid41(*pose.rig))return false;
+    const auto bone=found->second->rigBoneNodes993.find(path);if(bone!=found->second->rigBoneNodes993.end()){
+        SourceRigInput41 input;std::array<double,6>sample;std::string error;
+        if(!mImpl->BuildFrozenHypnoRigInput993_41(*found->second,pose,input)||!found->second->rig993->BoneTransform(bone->second.c_str(),input,pose.rig->history,sample,error)||!found->second->animation.TryGetNodeActivity(path,enabled,base,pose.baseSeconds,action,pose.actionSeconds,pose.speed,&options))return false;
+        const double px=matrix[0]*sample[4]+matrix[2]*sample[5]+matrix[4],py=matrix[1]*sample[4]+matrix[3]*sample[5]+matrix[5];if(!std::isfinite(px)||!std::isfinite(py))return false;x=float(px);y=float(py);active=enabled;return true;
+    }
+ }else if(pose.rig)return false;
  if(!found->second->animation.TryGetNodeOffset(path,sx,sy,base,pose.baseSeconds,action,pose.actionSeconds,pose.speed,&options)||
   !found->second->animation.TryGetNodeActivity(path,enabled,base,pose.baseSeconds,action,pose.actionSeconds,pose.speed,&options))return false;
  const float px=matrix[0]*sx+matrix[2]*sy+matrix[4],py=matrix[1]*sx+matrix[3]*sy+matrix[5];
@@ -5749,4 +5805,53 @@ bool NativeVisuals::CollectCapturedPlantMasks314(Sexy::Graphics* g,uint16_t kind
 #include "FusionNativeGraveItemVisual41.inc"
 #include "FusionNativeGoldScaryPot220Visual41.inc"
 #include "FusionSourceNuclearPresentation41.inc"
+}
+
+namespace LawnFusion {
+bool NativeVisuals::Impl::BuildHypnoRigInput993_41(Plant*p,const PlantVisual&v,SourceRigInput41&input)
+{
+ const auto*d=GetNativePlantData(p);if(!d||!v.rig993||!IsNativeSourceHypnoCattail993_41(p))return false;
+ PlantPose pose;float gx=0,gy=0;std::array<float,6>m;
+ if(!BuildPlantPose(p,v,pose)||!SourcePlantVisualGround377(p,gx,gy)||!v.animation.TryGetNodeTransform("",m,pose.baseState,pose.baseSeconds,pose.actionState,pose.actionSeconds,d->animationSpeed,&pose.options))return false;
+ const double k=kNativePixelsPerWorldUnit;
+ input={};input.root={m[0]*.01,m[1]*.01,m[2]*.01,m[3]*.01,(gx+p->mShakeOffsetX)/k-v.shadowX+m[4],-(gy+p->mShakeOffsetY)/k+v.shadowY+m[5]};
+ const auto&s=d->sourceHypnoCattail993_41;
+ for(size_t i=0;i<3;++i){const auto&t=s.tracks[i];auto&out=input.tracks[i];out.animation=SourceHypnoCattailAnimationName41(t.animation);out.previous=SourceHypnoCattailAnimationName41(t.previous);out.time=t.time;out.previousTime=t.previousTime;out.mix=t.previous==SourceHypnoCattailAnimation41::None?1:std::clamp(t.mixTime/.05f,0.f,1.f);out.loop=t.animation==SourceHypnoCattailAnimation41::Idle;out.previousLoop=t.previous==SourceHypnoCattailAnimation41::Idle;}
+ input.effectsOverride=s.skillBoneOverride;input.effectsLocal={d->sourceHypnoCattailRig993_41.effectsLocalX,d->sourceHypnoCattailRig993_41.effectsLocalY};input.effectsLocalScale=1.5f;input.brightness=s.brightness*pose.options.brightnessGain;input.tintBlack=false;return true;
+}
+bool NativeVisuals::AdvanceHypnoCattailRig993_41(Plant*p,float delta,std::string&error)
+{
+ const auto*d=GetNativePlantData(p);if(!mImpl||!d||!IsNativeSourceHypnoCattail993_41(p)||!p->mApp||p->mApp->mBoard!=p->mBoard||p->mApp->NetIsClient()||p->mNetGhost||p->mDead)return false;
+ const auto found=mImpl->plants.find(d->kind);if(found==mImpl->plants.end()||!found->second->rig993)return false;
+ SourceRigInput41 input;if(!mImpl->BuildHypnoRigInput993_41(p,*found->second,input))return false;
+ return found->second->rig993->Advance(input,delta,GetNativePlantData(p)->sourceHypnoCattailRig993_41,error);
+}
+bool NativeVisuals::QueryHypnoCattailRigSkillLocal993_41(const Plant*source,float x,float y,float&lx,float&ly)const
+{
+ auto*p=const_cast<Plant*>(source);const auto*d=GetNativePlantData(p);if(!mImpl||!d||!IsNativeSourceHypnoCattail993_41(p)||!std::isfinite(x)||!std::isfinite(y))return false;
+ const auto found=mImpl->plants.find(d->kind);if(found==mImpl->plants.end()||!found->second->rig993)return false;
+ SourceRigInput41 input;if(!mImpl->BuildHypnoRigInput993_41(p,*found->second,input))return false;
+ // Actual effects.parent=root has no animated translation/rotation/scale.
+ // Input root already includes prefab.35 and SkeletonData.scale.01.
+ const auto&m=input.root;const double determinant=m[0]*m[3]-m[1]*m[2];if(std::abs(determinant)<1.e-14)return false;
+ const double dx=x/kNativePixelsPerWorldUnit-.1-m[4],dy=-y/kNativePixelsPerWorldUnit-.1-m[5];
+ const double localX=(m[3]*dx-m[2]*dy)/determinant,localY=(-m[1]*dx+m[0]*dy)/determinant;
+ if(!std::isfinite(localX)||!std::isfinite(localY)||std::abs(localX)>double((std::numeric_limits<float>::max)())||std::abs(localY)>double((std::numeric_limits<float>::max)()))return false;lx=float(localX);ly=float(localY);return true;
+}
+bool AdvanceNativeSourceHypnoCattailRig993_41(Plant*p,float delta)
+{auto*c=GetNativeContext(p?p->mBoard:nullptr);std::string error;const bool okay=c&&c->visuals&&c->visuals->AdvanceHypnoCattailRig993_41(p,delta,error);if(!okay&&!error.empty())LawnNet::NetTrace("Source993/994 rig step refused error=%s",error.c_str());return okay;}
+bool QueryNativeSourceHypnoCattailRigSkillLocal993_41(const Plant*p,float x,float y,float&lx,float&ly)
+{const auto*c=GetNativeContext(p?p->mBoard:nullptr);return c&&c->visuals&&c->visuals->QueryHypnoCattailRigSkillLocal993_41(p,x,y,lx,ly);}
+}
+
+namespace LawnFusion {
+bool NativeVisuals::Impl::BuildFrozenHypnoRigInput993_41(const PlantVisual&v,const FrozenSourcePose314&pose,SourceRigInput41&input)
+{
+ if(!v.rig993||!pose.rig||!SourceFrozenRigPoseValid41(*pose.rig))return false;const auto&s=*pose.rig;
+ const auto options=DrawCapturedSourceOptions314(pose.options);std::array<float,6>m;
+ if(!v.animation.TryGetNodeTransform("",m,pose.baseState.empty()?nullptr:pose.baseState.c_str(),pose.baseSeconds,pose.actionState.empty()?nullptr:pose.actionState.c_str(),pose.actionSeconds,pose.speed,&options))return false;
+ input={};input.root={m[0]*.01,m[1]*.01,m[2]*.01,m[3]*.01,m[4],m[5]};
+ for(size_t i=0;i<3;++i){const auto&source=s.tracks[i];auto&target=input.tracks[i];target.animation=SourceHypnoCattailAnimationName41(SourceHypnoCattailAnimation41(source.animation));target.previous=SourceHypnoCattailAnimationName41(SourceHypnoCattailAnimation41(source.previous));target.time=source.time;target.previousTime=source.previousTime;target.mix=source.mix;target.loop=source.animation==uint8_t(SourceHypnoCattailAnimation41::Idle);target.previousLoop=source.previous==uint8_t(SourceHypnoCattailAnimation41::Idle);}
+ input.effectsOverride=s.effectsOverride;input.effectsLocal={s.history.effectsLocalX,s.history.effectsLocalY};input.effectsLocalScale=1.5f;input.brightness=s.brightness;input.tintBlack=false;return true;
+}
 }

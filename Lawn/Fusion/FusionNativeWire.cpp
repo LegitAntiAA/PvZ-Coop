@@ -174,6 +174,14 @@ template <typename IO> void FieldsSourcePumpinerDictionary41(IO&io,SourcePumpine
  if constexpr(std::is_same_v<IO,Reader>){if(size_t(freeCount)>io.b.Remaining()/2){io.valid=false;return;}d.freeSlots.resize(freeCount);}
  for(auto&i:d.freeSlots)io.U16(i);if(!SourcePumpinerDictionaryValid41(d))io.valid=false;
 }
+template<class IO>void HypnoCattailRigFields993_41(IO&io,SourceRigHistory41&s)
+{
+ io.Bool(s.ready);io.F32(s.remainder);io.F32(s.effectsLocalX);io.F32(s.effectsLocalY);
+ if constexpr(std::is_same_v<IO,Writer>)if(s.angular.size()>65535){io.valid=false;return;}
+ uint16_t count=uint16_t(s.angular.size());io.U16(count);if(!io.valid)return;
+ if(count!=0&&count!=185){io.valid=false;return;}if constexpr(std::is_same_v<IO,Reader>)s.angular.resize(count);
+ for(auto&v:s.angular){io.F32(v.previousTipX);io.F32(v.previousTipY);io.F32(v.offset);io.F32(v.velocity);}
+}
 template<class IO>void HypnoCattailFields993_41(IO&io,SourceHypnoCattail993State41&s)
 {
  io.Bool(s.ready);io.Bool(s.canExplode);io.Bool(s.skillPending);io.Bool(s.skillBoneOverride);io.U8(s.status);io.U8(s.targetRow);
@@ -194,7 +202,7 @@ template <typename IO> void Fields(IO& io, NativePlantData& v)
     auto& doom=v.sourceDoomShooter41;io.Bool(doom.ready);io.F32(doom.countdown);io.F32(doom.interval);io.F32(doom.extraCountdown);io.F32(doom.parent.dreamTime);io.I32(doom.parent.onShootTimes);io.F32(doom.parent.fastShootTimer);io.Bool(doom.parent.fastShoot);if(!SourceDoomShooter41StateValid(doom))io.valid=false;
     io.Bool(v.sourceScaredyNutNear41);io.F32(v.sourceScaredyNutTime41);io.F32(v.sourceScaredyNutCooldown41);io.F32(v.sourceScaredyNutAction41);
     io.F32(v.sourceDoomScaredyCooldown41);io.F32(v.sourceBloverPulse41.countdown);io.U8(v.sourceBloverPulse41.pulses);io.Bool(v.sourceBloverPulse41.begun);if(v.kind==998)io.Bool(v.sourceHurricaneBlowed99841);else if(v.sourceHurricaneBlowed99841)io.valid=false;
-if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind))HypnoCattailFields993_41(io,v.sourceHypnoCattail993_41);else if(!SourceHypnoCattail993Fresh41(v.sourceHypnoCattail993_41))io.valid=false;
+if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind)){HypnoCattailFields993_41(io,v.sourceHypnoCattail993_41);HypnoCattailRigFields993_41(io,v.sourceHypnoCattailRig993_41);}else if(!SourceHypnoCattail993Fresh41(v.sourceHypnoCattail993_41)||!SourceRigHistoryFresh41(v.sourceHypnoCattailRig993_41))io.valid=false;
 if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceCherryBlover1244_41.targetToken);io.F32(v.sourceCherryBlover1244_41.headLocalX);io.F32(v.sourceCherryBlover1244_41.headLocalY);}
     auto& pot=v.sourceScaredyPot41;io.Bool(pot.ready);io.F32(pot.effect);io.F32(pot.timer);
     if(pot.recipients.size()>65535){io.valid=false;return;}uint16_t potRefs=uint16_t(pot.recipients.size());io.U16(potRefs);if(!io.valid)return;
@@ -1647,7 +1655,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceBloverFamily3Kind41(v.kind)){
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.shootSeconds!=-1||
                (v.batchMode!=0&&v.batchMode!=25)||!SourceBloverFamily3Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount))return false;continue;}
-        if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind)){if(!v.sourceHypnoCattail993_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind)){if(!v.sourceHypnoCattail993_41.ready||!v.sourceHypnoCattailRig993_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1244){if(v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!SourceCherryBlover1244Attack41Valid(v.sourceAttack41))return false;continue;}
         if(const auto* star=FindFusionStar269Profile(v.kind))
         {

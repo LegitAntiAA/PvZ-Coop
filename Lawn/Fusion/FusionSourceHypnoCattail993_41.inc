@@ -5,6 +5,7 @@ using Animation=SourceHypnoCattailAnimation41;
 bool Owned(const Plant*p){const auto*d=GetNativePlantData(p);return d&&SourceHypnoCattail993Kind41(d->kind)&&FusionUsesSource41Plant(d->kind);}
 bool Playing(const Plant*p){return p&&p->mApp&&p->mApp->mBoard==p->mBoard&&p->mBoard&&!p->mApp->NetIsClient()&&!p->mNetGhost&&!p->mDead&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING&&NativeSourcePlantDamage41WorldSupported(p->mBoard);}
 bool Noop(const NativePlant41Key&){return true;}
+struct RigStepScope993_41 {NativePlant41Key key;~RigStepScope993_41(){if(auto*p=ResolveNativeAttributePlant41(key))(void)AdvanceNativeSourceHypnoCattailRig993_41(p,.01f);}};
 bool World(const NativePlant41Key&k){if(!k.app||k.app->mBoard!=k.board||GetNativeContextLifetimeSerial41(k.board)!=k.lifetimeSerial)return false;const auto*c=GetNativeContext(k.board);return c&&c->epoch==k.epoch&&!c->adventureTeardown;}
 void Track(SourceHypnoCattailTrack41&t,Animation next,bool idle=false,float carry=0)
 {t.previous=t.animation;t.previousTime=t.time;t.mixTime=carry;t.animation=next;t.time=carry;t.queuedIdle=idle;if(t.previous==Animation::None)t.mixTime=0;}
@@ -57,7 +58,7 @@ bool InitializeNativeSourceHypnoCattail993_41(Plant*p)
  auto*d=GetNativePlantData(p);const float speed=RandRangeFloat(.9f,1.1f);(void)RandRangeFloat(.9f,1.1f);SourcePlantAttack41State attack;if(!TryInitializeSourcePlantAttack41(SourcePlantAttack41Policy::Shooter,300,1.5f,1.5f*RandRangeFloat(.2f,.8f),attack))return false;d->sourceAttack41=std::move(attack);
  auto&s=d->sourceHypnoCattail993_41;s={};s.ready=true;s.status=43;s.tracks[0].animation=Animation::Henshin;s.tracks[0].queuedIdle=true;
  d->animationSpeed=speed;d->sourceAttribute41={true,3,-1,0,false,0};d->sourceAttributeCount41=0;d->sourceFurnace41={};d->idleSeconds=0;d->shootSeconds=-1;d->batchMode=d->damageStage=d->batchShotCount=d->batchBagCount=d->batchRageTicks=d->productionTicks=d->pendingProductionTicks=0;
- p->mState=STATE_READY;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return NativePlantSourceAttack41Valid(*d)&&NativePlantSourceAttribute41Valid(*d);
+ p->mState=STATE_READY;p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;p->SetSleeping(false);p->mWakeUpCounter=0;return NativePlantSourceAttack41Valid(*d)&&NativePlantSourceAttribute41Valid(*d)&&AdvanceNativeSourceHypnoCattailRig993_41(p,0);
 }
 bool InvokeNativeSourceHypnoCattail993_41(Plant*p,bool animShoot,Projectile*&returned)
 {
@@ -75,8 +76,8 @@ bool CanAimNativeSourceHypnoCattail993_41(const Plant*p)
 bool AimNativeSourceHypnoCattail993_41(Plant*p,int col,int row)
 {
  using namespace HypnoCattail993Native41;if(!CanAimNativeSourceHypnoCattail993_41(p)||!Playing(p)||!p->mBoard->IsValidGridCell(col,row))return false;NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!LawnNet::NetSourceSound284Ready(key.app,154))return false;
- auto&s=GetNativePlantData(p)->sourceHypnoCattail993_41;float delay=0;if(!Delay(1300,s.spineSpeed,delay))return false;const float cooldown=HasNativeTravelAdvanced369(key.board,40)?25.f:50.f;auto*c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(!c||!TryAssignSourceAttributeCountdown41(*c,cooldown,next))return false;*c=next;
- s.targetRow=uint8_t(row);s.targetX=key.board->GetCellCenterX(col,row);s.targetY=NativeSourceLobberShadowY41(key.board,s.targetX,row);s.skillBoneOverride=true;s.skillPending=true;s.skillRemaining=delay;s.canExplode=false;Track(s.tracks[1],Animation::Skill);LawnNet::NetPlaySourceSound284(key.app,154,.5f,1);return true;
+ auto&s=GetNativePlantData(p)->sourceHypnoCattail993_41;float localX=0,localY=0;const float targetX=key.board->GetCellCenterX(col,row),targetY=NativeSourceLobberShadowY41(key.board,targetX,row);if(!QueryNativeSourceHypnoCattailRigSkillLocal993_41(p,targetX,targetY,localX,localY))return false;float delay=0;if(!Delay(1300,s.spineSpeed,delay))return false;const float cooldown=HasNativeTravelAdvanced369(key.board,40)?25.f:50.f;auto*c=EditNativeAttributeClock41(p);SourceAttributeClock41 next;if(!c||!TryAssignSourceAttributeCountdown41(*c,cooldown,next))return false;*c=next;
+ GetNativePlantData(p)->sourceHypnoCattailRig993_41.effectsLocalX=localX;GetNativePlantData(p)->sourceHypnoCattailRig993_41.effectsLocalY=localY;s.targetRow=uint8_t(row);s.targetX=targetX;s.targetY=targetY;s.skillBoneOverride=true;s.skillPending=true;s.skillRemaining=delay;s.canExplode=false;Track(s.tracks[1],Animation::Skill);LawnNet::NetPlaySourceSound284(key.app,154,.5f,1);return true;
 }
 bool SetNativeSourceHypnoCattailBrightness993_41(Plant*p,float value)
 {if(!IsNativeSourceHypnoCattail993_41(p)||!HypnoCattail993Native41::Playing(p)||!std::isfinite(value))return false;GetNativePlantData(p)->sourceHypnoCattail993_41.brightness=value;return true;}
@@ -84,7 +85,7 @@ bool UpdateNativeSourceHypnoCattail993_41(Plant*p)
 {
  using namespace HypnoCattail993Native41;if(!Owned(p))return false;if(!Playing(p))return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!StepNativeSourceAttack41(p,.01f,1,false))return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;
  if(!(key.board->mMainCounter&1))GetNativePlantData(p)->sourceHypnoCattail993_41.spineSpeed=GetNativePlantData(p)->animationSpeed;
- Tracks(GetNativePlantData(p)->sourceHypnoCattail993_41,.01f);if(!PendingShots(key)||!Skill(key))return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;
+ RigStepScope993_41 rigStep{key};Tracks(GetNativePlantData(p)->sourceHypnoCattail993_41,.01f);if(!PendingShots(key)||!Skill(key))return true;p=ResolveNativeAttributePlant41(key);if(!p)return true;
  const bool active=NativeSourcePlantActiveOrdinary41(p)&&!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE;if(!active)return true;auto*d=GetNativePlantData(p);
  if(!(key.board->mMainCounter&1)){auto parent=d->sourceAttack41.parent;bool direct=false;if(!TryBeginSourceShooterFixed41(parent,.02f,true,direct))return true;d->sourceAttack41.parent=parent;if(direct){Projectile*q=nullptr;(void)InvokeNativeSourceHypnoCattail993_41(p,true,q);}p=ResolveNativeAttributePlant41(key);if(!p)return true;d=GetNativePlantData(p);if(!TryFinishSourceShooterFixed41(d->sourceAttack41.parent,.02f,true))return true;}
  auto&s=d->sourceHypnoCattail993_41;auto&attack=d->sourceAttack41;attack.countdown-=.01f*GetNativeSourceAttackSpeedFactor41(p);

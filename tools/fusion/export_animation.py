@@ -405,7 +405,7 @@ def validate_animated_flips(nodes, skins, clips, states=(), layers=()):
 def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, allow_unused_sprite_bones=False, extra_sprites=(),
            guid_lookup=None, sprite_renderer_file_id=None, source_features=(), particle_binding_proof=None,
            portrait_game_object_file_id=None, source_hierarchy_proof=None, guid_lookup_complete=False,
-           runtime_activation_paths=()):
+           runtime_activation_paths=(), source_rig_mesh_proof=None):
     features=set(source_features)
     if features-{"spriteMaskV1","spriteSkinV1"}:raise ValueError("unsupported source renderer feature")
     masks_enabled="spriteMaskV1" in features
@@ -440,6 +440,17 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
         used.add(pathlib.Path(str(guids[guid]) + ".meta"))
         return guids[guid]
     docs = documents(read(prefab))
+    rig_proof = source_rig_mesh_proof
+    if rig_proof is not None:
+        if rig_proof.get('sourcePrefabSha256') != hashlib.sha256(prefab.read_bytes()).hexdigest():
+            raise ValueError('source rig prefab hash differs')
+        expected = {(row['typeId'],row['fileId']) for row in rig_proof['consumedMeshComponents']}
+        actual = {(kind,ident) for kind,ident,_ in docs if kind in (23,33)}
+        if actual != expected or len(actual) != 2 or rig_proof.get('schema') != 'nativeSourceRigMesh41':
+            raise ValueError('source rig must consume its one actual MeshRenderer/MeshFilter pair')
+        matches = [text for kind,ident,text in docs if kind == 114 and ident == rig_proof['skeletonAnimationFileId']]
+        if len(matches) != 1 or 'fileID: 354902358, guid: ebe353a9e51fc6708625f16edcb81e06' not in matches[0] or 'guid: 4dd7245d9df2d234ba0087947bd7b9eb' not in matches[0]:
+            raise ValueError('source rig SkeletonAnimation/SkeletonData identity differs')
     portrait_extraction = None
     if portrait_game_object_file_id is not None:
         if sprite_renderer_file_id is not None:raise ValueError('portrait source selections are mutually exclusive')
@@ -551,6 +562,9 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
             sprite_docs.append((ident, text))
         elif kind == 95:
             animator_docs.append((ident,text))
+        elif kind in (23,33) and rig_proof is not None:
+            nonrendering.append({'typeId':kind,'fileId':ident,'serializedComponent':text,
+                                 'nativeRenderer':'NativeSourceRigMesh41; source weighted JSON/atlas, never the setup MeshFilter snapshot'})
         elif kind in (50, 58, 60, 61, 82, 114, 198, 199, 210, 331):
             nonrendering.append({"typeId": kind, "fileId": ident, "serializedComponent": text})
         else:
@@ -916,7 +930,13 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
             vx, vy = vertex["x"]*(-1 if sprite["flipX"] else 1), vertex["y"]*(-1 if sprite["flipY"] else 1)
             bounds_points.append((a*vx+c*vy+x, b*vx+d*vy+y))
     if not bounds_points:
-        raise ValueError("no visible source mesh for package bounds")
+        if rig_proof is None:
+            raise ValueError("no visible source mesh for package bounds")
+        bound = rig_proof['sourceSkeletonBounds']
+        a,b,c,d,x,y = world_matrix(next(i for i,node in enumerate(nodes) if node['parent'] < 0))
+        for sx,sy in ((bound['x'],bound['y']),(bound['x']+bound['width'],bound['y']),(bound['x'],bound['y']+bound['height']),(bound['x']+bound['width'],bound['y']+bound['height'])):
+            sx *= rig_proof['sourceScale']; sy *= rig_proof['sourceScale']
+            bounds_points.append((a*sx+c*sy+x,b*sx+d*sy+y))
     visual_bounds = {"minX": min(x for x,y in bounds_points), "maxX": max(x for x,y in bounds_points),
                      "minY": min(y for x,y in bounds_points), "maxY": max(y for x,y in bounds_points)}
     output.mkdir(parents=True, exist_ok=True)
@@ -939,6 +959,9 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
                "sources": [{"path": path.relative_to(assets).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()} for path in sorted(used)],
                "deferredComponents": sorted({kind for kind, _, _ in docs if kind in ((198,199) if masks_enabled else (198,199,331))}),
                "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps."}
+    if rig_proof is not None:
+        package['sourceRigMesh41'] = rig_proof
+        package['validation'] = 'Actual prefab hierarchy/Animator/Collider anchors. Body MeshRenderer is consumed by independent NativeSourceRigMesh41; this package alone is not body admission.'
     if simple_size_bindings:
         package["sourceInertSpriteSizeBindings"] = simple_size_bindings
     if colliders:package["physicsFeatures"]=["boxY303"]

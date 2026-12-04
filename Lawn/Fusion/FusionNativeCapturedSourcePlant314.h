@@ -1,6 +1,7 @@
 #pragma once
 #include <windows.h>
 #include "FusionAnimation.h"
+#include "FusionSourceFrozenRig41.h"
 #include "../Net/NetCommon.h"
 #include <map>
 #include <string>
@@ -33,6 +34,7 @@ struct FrozenSourcePose314
 {
  std::string baseState,actionState;float baseSeconds=0,actionSeconds=-1,speed=1;
  CapturedSourceOptions314 options;
+ std::optional<SourceFrozenRigPose41>rig;
 };
 struct CapturedNativeTrack314
 {

@@ -5,7 +5,7 @@
   "atlasScale": 0.35,
   "pma": true,
   "mixSeconds": 0.05,
-  "implementation": "HELD: independent native evaluator not yet present; no official runtime copied or used",
+  "implementation": "Independent native JSON/atlas reader, FK/IK/transform/angular physics and textured mesh; no official runtime",
   "features": {
     "bones": 327,
     "slots": 183,
@@ -40,5 +40,7 @@
       "path": "skeleton.json",
       "sha256": "5bc981e6f5f23954026d6009d294b1c4d5c668071832f5b87167499898cfa705"
     }
-  ]
+  ],
+  "straightAlphaInput": true,
+  "tintBlack": false
 }

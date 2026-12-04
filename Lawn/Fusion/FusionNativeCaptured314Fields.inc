@@ -47,8 +47,18 @@ template<class IO>void Fields(IO& io,CapturedSourceOptions314& v)
     CapturedList314(io,v.nodeRotations);CapturedList314(io,v.nodeWorldPositions);
     CapturedList314(io,v.extraStates,128);CapturedList314(io,v.spriteReplacements);CapturedOptional314(io,v.baseBlend);CapturedList314(io,v.nodeWorldTransforms41);
 }
-template<class IO>void Fields(IO& io,FrozenSourcePose314& v)
+// The live renderer owns the single history IO definition later in this TU.
+template<class IO>void HypnoCattailRigFields993_41(IO&,SourceRigHistory41&);
+template<class IO>void FrozenPoseCore314(IO& io,FrozenSourcePose314& v)
 {Fields(io,v.baseState);Fields(io,v.actionState);io.F32(v.baseSeconds);io.F32(v.actionSeconds);io.F32(v.speed);Fields(io,v.options);}
+template<class IO>void Fields(IO& io,FrozenSourcePose314& v)
+{FrozenPoseCore314(io,v);if(v.rig)io.valid=false;} // Non-plant frozen layers cannot carry this body.
+template<class IO>void FrozenRigPoseFields41(IO&io,SourceFrozenRigPose41&v)
+{
+ io.U16(v.kind);for(auto&t:v.tracks){io.U8(t.animation);io.U8(t.previous);io.F32(t.time);io.F32(t.previousTime);io.F32(t.mix);}
+ io.F32(v.brightness);io.Bool(v.effectsOverride);HypnoCattailRigFields993_41(io,v.history);
+ if(!SourceFrozenRigPoseValid41(v))io.valid=false;
+}
 template<class IO>void Fields(IO& io,CapturedNativeTrack314& v)
 {
     Fields(io,v.name);io.I32(v.imageResource);io.I32(v.renderGroup);io.I32(v.blendCounter);io.I32(v.blendTime);
@@ -68,7 +78,10 @@ template<class IO>void Fields(IO& io,CapturedSourcePlant314View& v)
 {
     io.U32(v.epoch);io.U32(v.captureToken);io.U32(v.ownerToken);io.U32(v.plantToken);
     io.U16(v.ownerId);io.U16(v.plantId);io.U16(v.kind);io.U16(v.modelKind);io.Bool(v.nativeArtwork);io.Bool(v.retainedActor);
-    for(auto& x:v.localPlacement)io.F32(x);Fields(io,v.pose);
+    for(auto& x:v.localPlacement)io.F32(x);FrozenPoseCore314(io,v.pose);
+    if(v.modelKind==993||v.modelKind==994){bool present=v.pose.rig.has_value();io.Bool(present);if(!io.valid)return;
+        if(present){if(!v.pose.rig)v.pose.rig.emplace();FrozenRigPoseFields41(io,*v.pose.rig);}else v.pose.rig.reset();}
+    else if(v.pose.rig)io.valid=false;
     for(auto& x:v.roles){uint16_t role=uint16_t(x);io.U16(role);x=role==65535?-1:role<=32767?int16_t(role):-2;}
     CapturedList314(io,v.reanimations,128);CapturedList314(io,v.edges);
 }

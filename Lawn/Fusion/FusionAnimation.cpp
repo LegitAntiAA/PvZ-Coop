@@ -1932,3 +1932,5 @@ void FusionAnimation::DrawPose(Sexy::Graphics* graphics, float x, float y, float
     }
 }
 }
+
+#include "FusionSourceRigMesh41.inc"

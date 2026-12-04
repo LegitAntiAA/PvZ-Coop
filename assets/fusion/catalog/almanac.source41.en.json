@@ -1669,6 +1669,22 @@
       "sourceFieldsSha256": "9c2c5f96186dcdff032a9a216c1d87d40ea1acdeff038848ef6a3eee69e404ab"
     },
     {
+      "id": 993,
+      "name": "Mesmer Cattail (Aquatic)",
+      "introduce": "<align=left><color=black>Many plants ask how does she get her beautiful colours. What many do not know is that she is actually stuck in her magical girl transformation.</color>",
+      "info": "Fires globally tracking magic projectiles and can use radiant magic to charm enemies.\n\n<color=blue>Plant Girls vs Zombies Collab Plant</color>\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×2/1.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Global targeting, prioritizes flying enemies.\n<color=black>•</color> Manual activation: select a tile in its row to hypnotize all zombies within 1-tile radius; can target flying units. After use, enters 50s cooldown. Each regular shot additionally reduces cooldown by 1s.\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Ability CD Halved, Ability radius +0.5 tiles\n2. Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Hypno-shroom > Cattail Girl</color>\n",
+      "sourceFieldsSha256": "51ffc429e4a48355d6de239a2f17d5137446bd0ccef25accccdd6648ede398df"
+    },
+    {
+      "id": 994,
+      "name": "Mesmer Cattail (Land)",
+      "introduce": "<align=left><color=black>Many plants ask how does she get her beautiful colours. What many do not know is that she is actually stuck in her magical girl transformation.</color>",
+      "info": "Fires globally tracking magic projectiles and can use radiant magic to charm enemies.\n\n<color=blue>Plant Girls vs Zombies Collab Plant</color>\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×2/1.5s</color>\n<color=black>Special: <color=#8B0000>\n<color=black>•</color> Subspecies of Mesmer Cattail (aquatic).\n<color=black>•</color> Global targeting, prioritizes flying enemies.\n<color=black>•</color> Manual activation: select a tile in its row to hypnotize all zombies within 1-tile radius; can target flying units. After use, enters 50s cooldown. Each regular shot additionally reduces cooldown by 1s.\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Ability CD Halved, Ability radius +0.5 tiles\n2. Hypnotized zombies spawned by her ability deal an additional 30% true damage that ignores damage reduction when biting</color>",
+      "cost": "Conversion Recipe: <color=#8B0000>Shovel <-> Shovel</color>\n",
+      "sourceFieldsSha256": "c059f99e4233f44a9b5e13529738de58b22d197bb8554551c5a7f21ad47570b1"
+    },
+    {
       "id": 995,
       "name": "Oblivion-shroom",
       "introduce": "<align=left><color=black>No one knows where the Oblivion-shroom came from. He does not like conversation, hates Elephants, and has a poor relationship with the Fungularity. He simply pours out the cold within his body in silence. From the murky frost, one can smell the radioactive, snow-like ash that filled the air after the world's destruction.</color>",

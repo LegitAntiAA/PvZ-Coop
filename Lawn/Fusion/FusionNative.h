@@ -1,6 +1,7 @@
 #include "FusionSourceUltimatePortalNut945_41State.h"
 #include "FusionSourceMagnetNut1279_41State.h"
 #include "FusionSourceHypnoCattail993_41Rules.h"
+#include "FusionSourceRigMesh41.h"
 #include "FusionSourceDeathChomper956_41Rules.h"
 #include "FusionSourceUltimateMagnet944_41Rules.h"
 #include "FusionSourceUltimateCattail958_41Rules.h"
@@ -436,6 +437,7 @@ struct NativePlantData
     bool sourceHurricaneBlowed99841=false;
     SourceCherryBlover1244_41State sourceCherryBlover1244_41;
     SourceHypnoCattail993State41 sourceHypnoCattail993_41;
+    SourceRigHistory41 sourceHypnoCattailRig993_41;
     std::vector<SourceFumeRain41State> sourceFumeRain41;
     int32_t sourceManualDisableCount41=0; // Actual TryBeDisable(timer0) leases; no timer alias.
     uint8_t sourcePuffPlace41=0; // Actual Plant.puffPlace(+134), source Puff domain only; native mX/mY own the offset.
@@ -566,6 +568,7 @@ inline bool NativePlantSourceAttack41Valid(const NativePlantData& d)
        ((d.kind!=1310||!FusionUsesSource41Plant(1310))&&(d.sourceScaredyNutNear41||d.sourceScaredyNutTime41||d.sourceScaredyNutCooldown41||d.sourceScaredyNutAction41!=-1)))return false;
     if(!SourceFumeRain41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceFumeRain41))return false;
     if(d.sourceHurricaneBlowed99841&&(!FusionUsesSource41Plant(d.kind)||d.kind!=998))return false;
+    if(!SourceHypnoCattailRigHistoryValid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHypnoCattailRig993_41)||(!d.sourceHypnoCattail993_41.skillBoneOverride&&(d.sourceHypnoCattailRig993_41.effectsLocalX||d.sourceHypnoCattailRig993_41.effectsLocalY)))return false;
     if(!SourceHypnoCattail993Valid41(d.kind,FusionUsesSource41Plant(d.kind),d.sourceHypnoCattail993_41))return false;
     if(!SourceCherryBlover1244_41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceCherryBlover1244_41))return false;
     if(!SourceBloverPulse41StateValid(d.kind,FusionUsesSource41Plant(d.kind),d.sourceBloverPulse41))return false;

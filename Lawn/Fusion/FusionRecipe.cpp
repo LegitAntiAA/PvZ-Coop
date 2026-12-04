@@ -241,6 +241,7 @@ const FusionRecipe kRecipes[] =
     {8, 29, 1230}, // Fusion4.1 source acquisition
     {8, 31, 1449}, // Fusion4.1 source acquisition
     {8, 32, 1286}, // Fusion4.1 source acquisition
+    {8, 252, 994}, // Fusion4.1 source acquisition
     {8, 1025, 1026}, // HypnoShroom + ScaredFume -> SuperHypno
     {8, 1030, 1268}, // Fusion4.1 source acquisition
     {8, 1032, 1270}, // Fusion4.1 source acquisition
@@ -742,6 +743,7 @@ const FusionRecipe kRecipes[] =
     {44, 43, 1477}, // Fusion4.1 source acquisition
     {222, 1179, 979}, // Fusion4.1 source acquisition
     {248, 1067, 926}, // Squalour + CattailPlant -> CattailLour
+    {252, 8, 993}, // Fusion4.1 source acquisition
     {302, 20, 955}, // Fusion4.1 source acquisition
     {900, 2, 917}, // HypnoEmperor + CherryBomb -> HypnoQueen
     {901, 22, 939}, // Fusion4.1 source acquisition

@@ -101,6 +101,8 @@ public:
     bool GetPlantNodePoint(const Plant* plant,const char* path,float& x,float& y) const;
     bool GetPlantNodeActivity(const Plant*,const char* path,bool& active) const;
     bool GetPlantNodeTransform(const Plant* plant,const char* path,std::array<float,6>& out) const;
+    bool AdvanceHypnoCattailRig993_41(Plant*,float,std::string&);
+    bool QueryHypnoCattailRigSkillLocal993_41(const Plant*,float,float,float&,float&)const;
     bool DrawPumpkinBack(Sexy::Graphics* graphics, Plant* pumpkin) const;
     bool DrawProjectile(Sexy::Graphics* graphics, Projectile* projectile) const;
     bool BuildProjectilePose41(Projectile*,SourceFrozenBulletVisual41&,float&centerX,float&centerY) const;
@@ -172,6 +174,8 @@ bool GetNativeSourcePlantNodeActivity(const Plant*,const char* path,bool& active
 // Board=(a*x+c*y+tx,b*x+d*y+ty), input is parent-local source units.
 bool GetNativeSourcePlantNodeTransform(const Plant* plant,const char* path,std::array<float,6>& out);
 float GetNativeSourcePixelsPerWorldUnit();
+bool AdvanceNativeSourceHypnoCattailRig993_41(Plant*,float);
+bool QueryNativeSourceHypnoCattailRigSkillLocal993_41(const Plant*,float,float,float&,float&);
 bool DrawNativeFusionEquipment(Sexy::Graphics* graphics,Coin* coin);
 bool EnsureNativeCompanion269Visual(Board*,FusionCompanion269Family,bool smallVariant,std::string* error=nullptr);
 bool DrawNativeCompanion269(Sexy::Graphics*,Projectile*);
