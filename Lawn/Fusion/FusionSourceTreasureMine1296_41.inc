@@ -51,7 +51,7 @@ bool InitializeNativeSourceTreasureMine1296_41(Plant*p){if(!Treasure1296Native41
 }
 bool UpdateNativeSourceTreasureMine1296_41(Plant*p){if(!Treasure1296Native41::Owned(p))return false;if(p->mDead||p->mNetGhost||!p->mApp||p->mApp->NetIsClient()||p->mBoard->mPaused||p->mApp->mGameScene!=SCENE_PLAYING)return true;
  if(NativeSourcePlantAnimatorStopped36341(p))return true;NativePlant41Key key;if(!TryBindNativePlant41(p,key))return true;auto*d=GetNativePlantData(p);
- const bool active=!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE&&GetNativeSourceAttackSpeedFactor41(p)>0;
+ const bool active=!p->mSquished&&p->mOnBungeeState==PlantOnBungeeState::NOT_ON_BUNGEE&&NativeSourcePlantActiveOrdinary41(p);
  if(active){auto&s=d->sourceTreasureMine1296_41;s.timer-=.01f;if(NativeSourceTreasureCell1296_41(key.board,p->mPlantCol,p->mRow))s.timer-=.005f;
   if(s.timer<=0){s.timer=float(d->sourceAttributeCount41);d->sourceAttack41.timeline.shootQueued=true;LawnNet::NetPlaySourceSound284(key.app,48,.5f,1.f);}
   s.flashTimer-=.01f;if(s.flashTimer<=0){s.flashTimer=s.timer/3.f;s.flash.shootQueued=true;}}
