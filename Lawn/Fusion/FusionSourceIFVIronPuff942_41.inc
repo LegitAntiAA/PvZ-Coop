@@ -40,7 +40,7 @@ void SniperSearch(Plant*p)
 {auto*z=Search(p,false);GetNativePlantData(p)->sourceIFVIronPuff942_41.sniper=Capture(z);p->mTargetZombieID=z?p->mBoard->ZombieGetID(z):ZOMBIEID_NULL;}
 bool Bindings(Plant*p)
 {
- if(!Owned(p)||!Playing(p)||!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return false;float x=0,y=0;
+ if(!Owned(p)||!Host(p)||p->mDead||!p->mIsOnBoard||!NativeSourcePlantDamage41WorldSupported(p->mBoard)||!NativeSourcePlantShootEvent5Bindings41(p->mBoard))return false;float x=0,y=0;
  for(auto path:{"Shadow","Shoot","Puff2/gun_lower /SniperShoot","Puff3/Pult/Shoot_1","Puff3/Pult","heart"})if(!GetNativeSourcePlantNodePoint(p,path,x,y))return false;
  return EnsureNativeProjectileVisuals(p->mBoard,90)&&EnsureNativeProjectileVisuals(p->mBoard,116)&&EnsureNativeSourceEffect269(p->mBoard,18)&&
   LawnNet::NetSourceSound284Ready(p->mApp,3)&&LawnNet::NetSourceSound284Ready(p->mApp,4)&&LawnNet::NetSourceSound284Ready(p->mApp,40);
@@ -99,7 +99,7 @@ void PultUpdate(Plant*p,float delta)
 bool IsNativeSourceIFVIronPuff942_41(const Plant*p){return IFVIronPuff942Native41::Owned(p);}
 Projectile* CreateNativeSourceIFVIronPuff942Pea90_41(Plant*p,float x,float y,int raw)
 {
- if(!IFVIronPuff942Native41::Owned(p)||!IFVIronPuff942Native41::Playing(p)||!std::isfinite(x)||!std::isfinite(y)||raw<0)return nullptr;
+ if(!IFVIronPuff942Native41::Owned(p)||!Host(p)||p->mDead||!p->mIsOnBoard||!NativeSourcePlantDamage41WorldSupported(p->mBoard)||!std::isfinite(x)||!std::isfinite(y)||raw<0)return nullptr;
  auto*b=p->mBoard;if(b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;NativeProjectileData shot;shot.kind=90;shot.damage=raw;
  if(!PrepareNativeProjectileSource41(shot,942,0)||!NativeProjectileMetadataValid(shot,PROJECTILE_PEA,MOTION_STRAIGHT)||!EnsureNativeProjectileVisuals(b,90))return nullptr;
  auto*q=b->AddProjectile(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,p->mRow,0),p->mRow,PROJECTILE_PEA);if(!q)return nullptr;

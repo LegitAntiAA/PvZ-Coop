@@ -1,3 +1,5 @@
+#include "../../ConstEnums.h"
+#include "FusionNativeLunarEssence247_41.h"
 #pragma once
 #include <cstdint>
 #include "FusionSourceBulletHitLand41Rules.h"
@@ -7,10 +9,12 @@
 #include "FusionNativeSpruce41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeCannon268.h"
-class Projectile;class Zombie;class Plant;
+class Board;class Projectile;class Zombie;class Plant;
 namespace LawnFusion {
 struct FusionWorld269Reference;
 struct NativeProjectileData;
+// Host Source allocation: no legacy presentation/RNG, real nonzero network ID.
+Projectile* AllocateNativeSourceBulletCarrier41(Board*,int x,int y,int order,int row,ProjectileType actualType);
 // Actual Bullet.cannonPos+B8, in source coordinates. Independent of current way,
 // native shadow and native integer Cob target. Data overload is for pre-Attach.
 bool GetNativeSourceCannonPos41(const Projectile*,float& x,float& y);

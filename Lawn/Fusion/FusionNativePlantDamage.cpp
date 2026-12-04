@@ -1,3 +1,4 @@
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeOrdinaryCurse3500_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeApple223_41.h"
@@ -75,7 +76,7 @@ bool NativeSourcePlantDamage41WorldSupported(const Board* board)
     return NativeSourceDamage41WorldSupported(board);
 }
 bool NativeSourcePlantHasGetDamageOverride41(uint16_t kind)
-{return (kind==1048||kind==931||kind==1349||kind==1470||kind==945)&&FusionUsesSource41Plant(kind);}
+{return (kind==937||kind==1048||kind==931||kind==1349||kind==1470||kind==945)&&FusionUsesSource41Plant(kind);}
 namespace
 {
 bool BoundPlantDamage41(const Plant* p)
@@ -132,6 +133,7 @@ bool FinishPlantDamage41(Plant* p,int& damage)
     int resolved=0;size_t used=0;
     bool skipBase=false;(void)GetNativeSourceSea960DamageInput41(p,damage,skipBase);
     if(skipBase)resolved=damage;else if(!TrySourcePlantGetDamage41(damage,facts,{},resolved,used))return false;
+    if(IsNativeSourceLaserUmbrella937_41(p)){NativePlant41Key key;if(!TryBindNativePlant41(p,key)||!ApplyNativeSourceLaser937GetDamage41(p,resolved))return true;NativePlant41Facts current;if(!TryReadNativePlant41(key,current))return true;p=key.board->mPlants.DataArrayTryToGet(key.fullUid);data=GetNativePlantData(p);state=data->sourceDamage41;}
     // Overflow-indefinite is represented by the pure arithmetic contract;
     // an invalid negative shield is never committed to native metadata.
     if(resolved<1){SaveNativeSourceMelonNutDamage41(p,0);return true;}
@@ -283,10 +285,10 @@ bool GrantNativeSourceIronCurtain41(Plant*p,float seconds)
 {if(!BoundPlantDamage41(p)||!std::isfinite(seconds)||seconds<0)return false;auto&timer=GetNativePlantData(p)->sourceDamage41.timers[3];timer=(std::max)(timer,seconds);return true;}
 
 bool CanSetNativeSourcePlantTimer41(const Plant* p,uint8_t slot)
-{return (slot<2||slot==7)&&BoundPlantDamage41(p);}
+{return (slot<2||slot==3||slot==7)&&BoundPlantDamage41(p);}
 bool SetNativeSourcePlantTimer41(Plant* p,uint8_t slot,float seconds)
 {
-    if((slot>=2&&slot!=7)||!std::isfinite(seconds)||seconds<0||!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
+    if((slot>=2&&slot!=3&&slot!=7)||!std::isfinite(seconds)||seconds<0||!p||!p->mApp||!p->mBoard||p->mApp->mBoard!=p->mBoard||
        p->mApp->NetIsClient()||p->mNetGhost||p->mDead||!p->mIsOnBoard||!IsNativeFusionBoard(p->mBoard))return false;
     auto* d=GetNativePlantData(p);
     if(!d||d->instanceToken!=p->mBoard->mPlants.DataArrayGetID(p)||!d->sourceDamage41.ready||!NativePlantSourceDamage41Valid(*d))return false;

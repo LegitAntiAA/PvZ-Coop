@@ -23,7 +23,7 @@ inline bool NativeSnapshotPlantSourceAttack41Valid(const NativePlantData& data)
 {
     // The real initializer may temporarily own an unready timeline. A wire
     // record must already support client adoption before the raw body changes.
-    return NativePlantSourceAttack41Valid(data)&&!(FusionUsesSource41Plant(data.kind)&&data.kind==942&&(!data.sourceIFVIronPuff942_41.ready||!data.sourceAttack41.timeline.ready))&&!(FusionUsesSource41Plant(data.kind)&&SourceHypnoCattail993Kind41(data.kind)&&(!data.sourceHypnoCattail993_41.ready||!data.sourceHypnoCattailRig993_41.ready||data.sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter))&&
+    return NativePlantSourceAttack41Valid(data)&&!(FusionUsesSource41Plant(data.kind)&&data.kind==937&&(!data.sourceLaserUmbrella937_41.ready||!data.sourceAttack41.timeline.ready))&&!(FusionUsesSource41Plant(data.kind)&&data.kind==942&&(!data.sourceIFVIronPuff942_41.ready||!data.sourceAttack41.timeline.ready))&&!(FusionUsesSource41Plant(data.kind)&&SourceHypnoCattail993Kind41(data.kind)&&(!data.sourceHypnoCattail993_41.ready||!data.sourceHypnoCattailRig993_41.ready||data.sourceAttack41.policy!=SourcePlantAttack41Policy::Shooter))&&
         !(FusionUsesSource41Plant(data.kind)&&data.kind==952&&data.sourceAttack41.policy==SourcePlantAttack41Policy::Shooter&&data.sourceAttack41.interval==3.f)&&
         (data.sourceAttack41.policy==SourcePlantAttack41Policy::Unbound||
             ((data.sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly||(FusionUsesSource41Plant(data.kind)&&SourceHypnoCattail993Kind41(data.kind)&&data.sourceHypnoCattail993_41.ready&&SourceHypnoCattail993AttackValid41(data.sourceAttack41))||
@@ -112,6 +112,8 @@ struct NativeSnapshotFrame
     uint64_t sourceTreasureCells1296_41=0;
     SourcePumpinerDictionary41 sourceEndChestDictionary41;
     SourcePumpinerChestOpen41 sourcePumpinerChestOpen41;
+    SourcePaintingOpen210_41 sourcePaintingOpen210_41;
+    SourceLaserBall937Registry41 sourceLaserBalls937_41;
     std::vector<SourceCorner219GridCell41> sourceCornerGrid219_41;
     float sourceSolarCountDown41=30.f;
     bool sourceMagicSnowUpgrade41=false;

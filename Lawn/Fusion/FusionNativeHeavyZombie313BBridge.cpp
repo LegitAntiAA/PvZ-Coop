@@ -1,3 +1,4 @@
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativePlantDisable363.h"
@@ -159,7 +160,7 @@ bool Umbrella(Plant* p,Zombie* z)
  }
  auto* d=GetNativePlantData(p);
  if(!d||!IsNativeUmbrellaBatch(p)||p->mDead||!p->mIsOnBoard||!std::isfinite(d->animationSpeed)||d->animationSpeed==0)return false;
- if(IsNativeSourceCornUmbrella41(p)&&NativePlantDisabled363(p))return false;
+ if((IsNativeSourceCornUmbrella41(p)||IsNativeSourceLaserUmbrella937_41(p))&&NativePlantDisabled363(p))return false;
  // Source checks the UmbrellaLeaf component and actual Animator.speed!=0.
  // Exact source umbrella family: ordinary and its source derived hybrids.
  auto* c=GetNativeContext(p->mBoard);auto* state=EditNativeHeavyZombie313B(z);if(!state||!c)return false;
@@ -167,7 +168,8 @@ bool Umbrella(Plant* p,Zombie* z)
  if(first&&FusionUsesSource41Zombie(Kind(z))&&!LawnNet::NetSourceSound284Ready(z->mApp,106))return false;
  if(first){if(FusionUsesSource41Zombie(Kind(z)))LawnNet::NetPlaySourceSound284(z->mApp,106,.5f);
   pose.plantGeneration=p->mBoard->mPlants.DataArrayGetID(p);pose.blocking=true;
-  if(IsNativeSourceCornUmbrella41(p))TriggerNativeSourceCornUmbrellaBlock41(p);
+  if(IsNativeSourceLaserUmbrella937_41(p))TriggerNativeSourceLaser937Block41(p);
+  else if(IsNativeSourceCornUmbrella41(p))TriggerNativeSourceCornUmbrellaBlock41(p);
   else {d->batchMode=0;d->shootSeconds=0;if(!ApplyNativeUmbrellaPoseEvent(p,pose,FusionUmbrellaPoseEvent::BlockStart))return false;}}
  state->status=state->bungee.status=24;if(Kind(z)==63)state->bungeeBlocked41=true;return true;
 }

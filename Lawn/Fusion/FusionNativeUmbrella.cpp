@@ -1,3 +1,4 @@
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionNativeBloverUmbrella1204_41.h"
 #include "FusionNativeUmbrella.h"
@@ -46,7 +47,7 @@ bool Live(const Plant* plant)
 bool Umbrella(const Plant* plant)
 {
     const auto* data = GetNativePlantData(plant);
-    return Live(plant) && data && (IsNativeSourceUmbrellaSquash1495_41(plant)||IsNativeSourceBloverUmbrella1204_41(plant)||IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
+    return Live(plant) && data && (IsNativeSourceLaserUmbrella937_41(plant)||IsNativeSourceUmbrellaSquash1495_41(plant)||IsNativeSourceBloverUmbrella1204_41(plant)||IsFusionUmbrellaBatchKind(data->kind)||(IsNativeSourceCornUmbrella41(plant)&&data->kind!=1301));
 }
 bool KnownAxis(NativeUmbrellaVerticalAxis axis)
 { return axis == NativeUmbrellaVerticalAxis::PlanarY || axis == NativeUmbrellaVerticalAxis::LobZ; }

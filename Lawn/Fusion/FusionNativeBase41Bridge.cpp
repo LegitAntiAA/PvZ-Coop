@@ -8,6 +8,7 @@
 #include "FusionNativeLantern41.h"
 #include "FusionNativeDefender.h"
 #include "FusionNativeBase41Bridge.h"
+#include "FusionNativeBlackHoleTorch313_41.h"
 #include "FusionNativePlantDisable363.h"
 #include "FusionNativeCornUmbrella41.h"
 #include "FusionNativeLobber.h"
@@ -147,6 +148,7 @@ void NativeSourcePlantGridMoved41(Plant*p,int originalColumn,int originalRow)
  NativeSourcePuffChomper1459Moved41(p);
  NativeSourceSeaNut1293Moved41(p);
  NativeSourceSuperFurnace1234Moved41(p);
+ NativeSourceBlackHoleTorch313Moved41(p);
  NativeSourceHypnoPumpkinMoved41(p); // Own OnMove clears the real captured Zombie reference.
  if(d->kind==990)d->batchMode=1; // Actual OnMove -> one PlayerLoop yield -> UpdateShield.
 }

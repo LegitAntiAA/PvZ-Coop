@@ -3,6 +3,7 @@
 
 #include "FusionSimulation.h"
 #include "FusionSeedBank.h"
+#include <array>
 
 namespace LawnNet { class NetBuffer; }
 
@@ -39,7 +40,7 @@ enum class FusionCommandKind : uint8_t
     Choose = 1, Unchoose, Mystery, Ready, Plant, Shovel, CollectSun,
     GlovePickup, GlovePlace, GloveCancel, ActivatePlant, MoneyPlant,
     EquipmentPickup, EquipmentUse, EquipmentCancel, CannonAim,
-    DroppedCardPickup,DroppedCardPutDown,DroppedCardPlant,AdventureRewardCollect,BossHammer366,BossTrophy366,TowerUpgradeBasic41,TowerUpgradeBranchA41,TowerUpgradeBranchB41,TowerShoot41,SourceMissionSubmit41,SourceNpcCard22_41,SourceHammerHit19_41,SourceHammerType19_41,SourceNextWave45_41,SourceIFVAim961_41,SourceChestOpen41,SourceChestTake41,SourceChestClose41
+    DroppedCardPickup,DroppedCardPutDown,DroppedCardPlant,AdventureRewardCollect,BossHammer366,BossTrophy366,TowerUpgradeBasic41,TowerUpgradeBranchA41,TowerUpgradeBranchB41,TowerShoot41,SourceMissionSubmit41,SourceNpcCard22_41,SourceHammerHit19_41,SourceHammerType19_41,SourceNextWave45_41,SourceIFVAim961_41,SourceChestOpen41,SourceChestTake41,SourceChestClose41,SourcePaintSelect210_41,SourcePaintSubmit210_41,SourcePaintClose210_41
 };
 
 // The connection supplies the sender. Prices, ownership and RNG results are
@@ -62,6 +63,8 @@ struct FusionCommand
     uint32_t targetToken = 0;
     int16_t boardTargetX = 0;
     int16_t boardTargetY = 0;
+    uint32_t paintOpeningSequence210_41=0;
+    std::array<uint8_t,32>paintImage210_41{};
 };
 
 bool ValidateFusionDescriptor(const FusionStartDescriptor& descriptor);

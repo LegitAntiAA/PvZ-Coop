@@ -1,3 +1,4 @@
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeLaserConnections269.h"
 #include "FusionNativeWorldActors269.h"
 #include "FusionNative.h"
@@ -33,8 +34,10 @@ bool RebuildNativeLaserConnections269Column(Board* b,int column)
     if(!Host(b)||column<0||!b->IsValidGridCell(column,0))return false;
     const int rows=GetNativeFusionRowCount(b);std::vector<Plant*> columnPlants;
     Plant* p=nullptr;while(b->IteratePlants(p))if(LiveLaser(p)&&p->mPlantCol==column)columnPlants.push_back(p);
-    // Keep the native Board list order within a cell. Source SameLower takes
-    // the first same-type entry in BoxInfo.plants, not a viewer-relative ID.
+    // Source SameLower takes BoxInfo.plants insertion order. Classic keeps
+    // its original native Board iteration order.
+    if(FusionUsesSource41Plant(937)){const auto&order=GetNativeContext(b)->sourceGridPlantOrder41;
+        std::stable_sort(columnPlants.begin(),columnPlants.end(),[&](const Plant*a,const Plant*c){if(a->mRow!=c->mRow)return a->mRow<c->mRow;return std::find(order.begin(),order.end(),b->mPlants.DataArrayGetID(const_cast<Plant*>(a)))<std::find(order.begin(),order.end(),b->mPlants.DataArrayGetID(const_cast<Plant*>(c)));});}
     for(auto* member:columnPlants)
         if(GetNativeWorld269PlantState(member)->connected)DisconnectNativeLaser269(member);
     bool complete=true;
@@ -59,6 +62,7 @@ void NativeLaserConnections269PlantMoved(Plant* p,int previousColumn)
 }
 bool GetNativeLaserConnections269BallPoint(const Plant* p,float& x,float& y,int& sortingRow)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return GetNativeSourceLaser937BallPoint41(p,x,y,sortingRow);
     if(!LiveLaser(p)||!IsNativeFusionBoard(p->mBoard))return false;
     const auto* state=GetNativeWorld269PlantState(p);if(!state->connected)return false;
     auto* other=Resolve(p->mBoard,state->connectedPlant);if(!other)return false;

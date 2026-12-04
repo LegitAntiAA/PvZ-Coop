@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativePainting210_41.h"
 #include "NetManager.h"
 #include "../Fusion/FusionPerf377.h"
 #include "NetBuildVersion.h"
@@ -623,7 +624,7 @@ void NetManager::Update()
 				{
 					NetSession& aSession = mSessions[aFreeSlot];
 					aSession.mSlot = (uint8_t)aFreeSlot;
-					aSession.mAssigned = true;
+					aSession.mAssigned = true;aSession.mPaintingEpoch21041=0;aSession.mPaintingKnown21041.clear();aSession.mPaintingSent21041.clear();aSession.mPaintingIncoming21041.Clear();aSession.mPaintingHeldSnapshot21041.Clear();aSession.mPaintingHeldBootstrap21041.Clear();aSession.mPaintingHeldRefs21041.clear();
 					aSession.mConn.Adopt(aSock);
 					aSession.mConn.SetMessageHandler([this, aFreeSlot](uint8_t aType, NetBuffer& aPayload)
 					{
@@ -827,6 +828,7 @@ void NetManager::HandleMessage(NetSession* theSession, uint8_t theMsgType, NetBu
 	case NETMSG_KICK_ACK:
 		if (mKicked[theSession->mSlot] && thePayload.Remaining() == 0) mDeferredDrop[theSession->mSlot] = true;
 		break;
+	case NETMSG_FUSION_PAINT_IMAGE:ReceivePaintingImage21041(theSession,thePayload);break;
 	case NETMSG_FUSION_COMMAND:
 		ReceiveFusionCommand(theSession, thePayload);
 		break;
@@ -1600,6 +1602,7 @@ void NetManager::HandleMessageClient(uint8_t theMsgType, NetBuffer& thePayload)
 		NetTrace("RX client type=%s(%u) bytes=%zu", NetMessageName(theMsgType), theMsgType, thePayload.Size());
 	switch (theMsgType)
 	{
+	case NETMSG_FUSION_PAINT_IMAGE:ReceivePaintingImage21041(nullptr,thePayload);break;
 	case NETMSG_FUSION_START:
 	{
 		std::string error;
@@ -3046,7 +3049,10 @@ void NetManager::SendBoardEvent(const NetBuffer& thePayload, uint8_t theEventTyp
 void NetManager::SendSnapshot(const NetBuffer& thePayload)
 {
 	if (thePayload.Size() == 0) return;
-	BroadcastMessage(NETMSG_SNAPSHOT, thePayload);
+    if(mApp&&LawnFusion::IsNativeFusionBoard(mApp->mBoard)){
+      std::vector<LawnFusion::SourcePaintingHash210_41>refs;if(!LawnFusion::CaptureNativeSourcePaintingImageRefs210_41(mApp->mBoard,refs))return;
+      for(int i=1;i<NET_MAX_PLAYERS;++i)if(mSessions[i].mAssigned&&mPlayers[i].mActive)(void)SendPaintingSnapshot21041(&mSessions[i],thePayload,refs);
+    }else BroadcastMessage(NETMSG_SNAPSHOT, thePayload);
 	if (mApp && mApp->CoopSmokeActive())
 		mApp->CoopSmokeOnSnapshotTx(NetFnv1a32(thePayload.Data(), thePayload.Size()),
 			thePayload.Size());
@@ -3079,3 +3085,7 @@ uint64_t NetManager::GetBytesRecv() const
 }
 
 } // namespace LawnNet
+
+namespace LawnNet {
+#include "NetPainting210_41.inc"
+}

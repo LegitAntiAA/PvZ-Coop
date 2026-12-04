@@ -1,11 +1,12 @@
 #pragma once
 #include "FusionSourceCornUmbrella41Rules.h"
-class Plant;class Board;class Projectile;
+class Plant;class Board;class Projectile;class Zombie;
 namespace LawnFusion {
 struct SourceAttackTimelinePose41;struct SourceDelayedAction41;struct FusionLobberLaunch;
 Projectile* EmitNativeSourceDoomThrow152_41(Board*,int row,const FusionLobberLaunch&,int raw,int report,const Plant* actualEmitter=nullptr);
 struct SourceCornUmbrellaHost41;
 bool IsNativeSourceCornUmbrella41(const Plant*);
+bool ScanNativeSourceCornUmbrellaParentContact41(Plant*,bool(*effect)(Plant*,Zombie*),void(*trigger)(Plant*));
 bool InitializeNativeSourceCornUmbrella41(Plant*);
 bool UpdateNativeSourceCornUmbrella41(Plant*);
 bool GetNativeSourceCornUmbrellaPose41(const Plant*,SourceAttackTimelinePose41&,bool secondary=false);

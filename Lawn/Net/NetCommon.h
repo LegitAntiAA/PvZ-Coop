@@ -141,7 +141,8 @@ enum NetMsgType : uint8_t
 	NETMSG_CHAT_BROADCAST = 72,	// h->c: u8 sender slot, UTF-8 string
 	NETMSG_FUSION_COMMAND = 80,
 	NETMSG_FUSION_ROOM = 81,
-	NETMSG_FUSION_START = 82
+	NETMSG_FUSION_START = 82,
+	NETMSG_FUSION_PAINT_IMAGE = 83 // Source210 lossless runtime-image data/ACK; independent of snapshots.
 };
 
 // An input epoch is a host-issued lifetime token for one UI/gameplay phase.

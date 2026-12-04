@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativePainting210_41.h"
 #include "Fusion/FusionNativeVector219_41.h"
 #include "Board.h"
 #include "Cutscene.h"
@@ -359,6 +360,7 @@ bool CursorObject::DrawContent(Graphics* g, CursorType theCursorType,
 
     case CursorType::CURSOR_TYPE_COBCANNON_TARGET:
     {
+        if(auto*p=mBoard->mPlants.DataArrayTryToGet(mCobCannonPlantID);LawnFusion::IsNativeSourcePainting210_41(p)){aDrewCursor=LawnFusion::DrawNativeSourcePaintCursor210_41(mBoard,g);break;}
         if(auto*p=mBoard->mPlants.DataArrayTryToGet(mCobCannonPlantID);LawnFusion::IsNativeSourceVector219_41(p)){
             auto*c=LawnFusion::GetNativeContext(mBoard);aDrewCursor=c&&c->visuals&&c->visuals->DrawSourceCornerTip21941(g);break;
         }

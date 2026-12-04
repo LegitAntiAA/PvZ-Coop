@@ -11,8 +11,7 @@ Projectile* CreateSourceDefaultHeavyWay8_41(Board*b,int row,float x,float y,int 
  if(!PrepareNativeProjectileSource41(d,-1,8))return nullptr;
  d.sourceCapturedAttack41=true; // Actual newBullet.SetDamage(oldBullet.Damage), not a catalog damage alias.
  if(!NativeProjectileMetadataValid(d,type,MOTION_LOBBED)||!EnsureNativeProjectileVisuals(b,kind))return nullptr;
- auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
- p->ProjectileInitialize(int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,type);
+ auto*p=AllocateNativeSourceBulletCarrier41(b,int(x-20),int(y-20),Board::MakeRenderOrder(RENDER_LAYER_PROJECTILE,row,0),row,type);if(!p)return nullptr;
  p->mMotionType=MOTION_LOBBED;if(!AttachNativeProjectile(b,p,d)){p->Die();return nullptr;}
  p->mPosX=x-20;p->mPosY=y-20;p->mPosZ=0;p->mVelX=p->mVelY=p->mVelZ=p->mAccZ=0;
  p->mProjectileAge=p->mNumPierced=0;p->mRotation=p->mRotationSpeed=0;p->mShadowY=y;

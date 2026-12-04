@@ -199,9 +199,26 @@ template<class IO>void IFVIronPuff942Fields41(IO&io,SourceIFVIronPuff942State41&
   io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.shootQueued);io.Bool(t.blending);io.U8(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.events[i]);
   if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(previous);}}
 }
+template<class IO>void LaserBallRegistry937Fields41(IO&io,SourceLaserBall937Registry41&s)
+{
+ io.U32(s.nextToken);if constexpr(std::is_same_v<IO,Writer>)if(s.objects.size()>UINT32_MAX){io.valid=false;return;}
+ uint32_t count=uint32_t(s.objects.size());io.U32(count);if(!io.valid)return;
+ if constexpr(std::is_same_v<IO,Reader>){if(count>io.b.Remaining()/9){io.valid=false;return;}s.objects.resize(count);}
+ for(auto&v:s.objects){io.U32(v.key.id);io.U32(v.key.token);io.Bool(v.alive);if(v.alive){io.U8(v.row);io.F32(v.position[0]);io.F32(v.position[1]);for(auto&e:v.legEnd){io.F32(e[0]);io.F32(e[1]);}}else if constexpr(std::is_same_v<IO,Reader>){v.row=0;v.position={};v.legEnd={};}}
+}
+template<class IO>void LaserUmbrella937Fields41(IO&io,SourceLaserUmbrella937State41&s)
+{
+ io.Bool(s.ready);io.Bool(s.started);io.Bool(s.registered);io.Bool(s.shooting);io.U32(s.ball.id);io.U32(s.ball.token);io.F32(s.channelStart[0]);io.F32(s.channelStart[1]);for(auto&row:s.channelRows)io.U8(row);
+ io.F32(s.recoverRemaining);io.F32(s.healRemaining);io.F32(s.explodeRemaining);
+ auto&t=s.secondary;uint8_t phase=uint8_t(t.phase),previous=uint8_t(t.outgoing);
+ io.Bool(t.ready);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.shootQueued);io.Bool(t.blending);io.U8(previous);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);io.U32(s.secondaryEvents);
+ if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(previous);}
+ io.U8(s.activeChannels);for(auto&e:s.end){io.F32(e[0]);io.F32(e[1]);}
+}
 template <typename IO> void Fields(IO& io, NativePlantData& v)
 {
     io.U16(v.kind);
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==937)LaserUmbrella937Fields41(io,v.sourceLaserUmbrella937_41);else if(!SourceLaserUmbrella937Fresh41(v.sourceLaserUmbrella937_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==942)IFVIronPuff942Fields41(io,v.sourceIFVIronPuff942_41);else if(!SourceIFVIronPuff942Fresh41(v.sourceIFVIronPuff942_41))io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==1487)for(auto&s:v.sourceBigSpikes1487_41){io.U16(s.target.id);io.U32(s.target.token);io.F32(s.x);io.F32(s.y);io.F32(s.localX);io.F32(s.localY);io.F32(s.recover);io.F32(s.elapsed);io.U8(s.row);io.Bool(s.created);io.Bool(s.attacking);io.Bool(s.hit);}
     if(FusionUsesSource41Plant(v.kind)&&v.kind==926)io.I32(v.sourceCattailLourCount926_41);else if(v.sourceCattailLourCount926_41)io.valid=false;if(FusionUsesSource41Plant(v.kind))io.I32(v.sourceShootingLevel41);else if(v.sourceShootingLevel41)io.valid=false; io.U16(v.firstParent); io.U16(v.secondParent); io.U16(v.packetId);
@@ -424,6 +441,11 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
     if(v.kind==357)io.I32(v.sourceTowerPrismStage41);
     if(v.kind==368){io.F32(v.sourceTowerThreeTimer41);io.F32(v.sourceTowerThreeCooldown41);io.F32(v.sourceTowerThreeFade41);}
     if(!NativeSnapshotPlantSourceAttack41Valid(v))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)){
+      auto&a=v.sourceAbstract210_41;io.Bool(a.present);if(a.present){io.Bool(a.applied);io.I32(a.revision);for(auto&c:a.image)io.U8(c);for(auto&f:a.local)io.F32(f);}else if constexpr(std::is_same_v<IO,Reader>)a={};
+      if(v.kind==210){auto side=[&](SourceAttackTimeline41&t){io.Bool(t.ready);uint8_t phase=uint8_t(t.phase),outgoing=uint8_t(t.outgoing);io.U8(phase);io.U32(t.loops);io.F32(t.seconds);io.Bool(t.shootQueued);io.Bool(t.blending);io.U8(outgoing);io.U32(t.outgoingLoops);io.F32(t.outgoingSeconds);io.F32(t.fadeElapsed);io.F32(t.fadeDuration);if constexpr(std::is_same_v<IO,Reader>){t.phase=SourceAttackPhase41(phase);t.outgoing=SourceAttackPhase41(outgoing);}};side(v.sourcePaintingLayers210_41.face);side(v.sourcePaintingLayers210_41.pen);}
+    }
+    if(!SourceAbstractPlantFields210_41(FusionUsesSource41Plant(v.kind),v.sourceAbstract210_41)||!SourcePaintingLayersFields210_41(v.kind,FusionUsesSource41Plant(v.kind),v.sourcePaintingLayers210_41))io.valid=false;
     auto& producer=v.sourceProducer41;io.Bool(producer.ready);io.F32(producer.remaining);io.F32(producer.interval);io.F32(producer.pending);io.F32(producer.changeRemaining);io.U8(producer.stage);
     if(producer.repairJobs.size()>65535){io.valid=false;return;}
     uint16_t repairJobs=uint16_t(producer.repairJobs.size());io.U16(repairJobs);if(!io.valid)return;
@@ -444,6 +466,7 @@ if(v.kind==1244){io.U16(v.sourceCherryBlover1244_41.targetId);io.U32(v.sourceChe
     io.F32(group.parent.dreamTime);io.I32(group.parent.onShootTimes);io.F32(group.parent.fastShootTimer);io.Bool(group.parent.fastShoot);
     if(group.delayedFumes.size()>65535){io.valid=false;return;}uint16_t fumes=uint16_t(group.delayedFumes.size());io.U16(fumes);if constexpr(std::is_same_v<IO,Reader>){if(size_t(fumes)>io.b.Remaining()/4){io.valid=false;return;}group.delayedFumes.resize(fumes);}for(auto&wait:group.delayedFumes)io.F32(wait);
     if(!SourceShooterGroup41StateValid(v.kind,FusionUsesSource41Plant(v.kind),group))io.valid=false;
+    if(FusionUsesSource41Plant(v.kind)&&v.kind==313){auto&s=v.sourceBlackHoleTorch313_41;io.Bool(s.startPending);io.I32(s.lastFrame);io.I32(s.count);}else if(!SourceBlackHoleTorch313Fresh41(v.sourceBlackHoleTorch313_41))io.valid=false;
     if(SourceOrdinaryCurse3500Kind41(v.kind)&&FusionUsesSource41Plant(v.kind))io.Bool(v.sourceCurseStartPending3500_41);else if(v.sourceCurseStartPending3500_41)io.valid=false;
     if(FusionUsesSource41Plant(v.kind)&&v.kind==956)io.Bool(v.sourceDeathChomperStartPending956_41);else if(v.sourceDeathChomperStartPending956_41)io.valid=false;
     auto& ultimate=v.sourceUltimateGatling41;io.Bool(ultimate.ready);
@@ -1069,6 +1092,8 @@ bool ValidNativeAncestry(const NativePlantData& data,bool magicUpgrade)
 
 bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::vector<FusionBankEligibleCard>& eligible)
 {
+    if(!SourcePaintingOpenShape210_41(frame.sourcePaintingOpen210_41)||(frame.sourcePaintingOpen210_41.target.id&&!(frame.selection.activeMask&(1u<<frame.sourcePaintingOpen210_41.drawer))))return false;
+    if(frame.sourcePaintingOpen210_41.target.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==frame.sourcePaintingOpen210_41.target.id&&p.data.instanceToken==frame.sourcePaintingOpen210_41.target.token&&FusionUsesSource41Plant(p.data.kind);}))return false;
     if(!SourcePumpinerDictionaryValid41(frame.sourceEndChestDictionary41)||!SourcePumpinerOpenValid41(frame.sourcePumpinerChestOpen41)||(!FusionUsesSource41Plant(5002)&&!SourcePumpinerDictionaryFresh41(frame.sourceEndChestDictionary41)))return false;
     if(frame.sourcePumpinerChestOpen41.owner.id&&std::none_of(frame.plants.begin(),frame.plants.end(),[&](const auto&p){return p.id==frame.sourcePumpinerChestOpen41.owner.id&&p.data.instanceToken==frame.sourcePumpinerChestOpen41.owner.token&&FusionUsesSource41Plant(p.data.kind)&&SourcePumpinerChest41Kind(p.data.kind);}))return false;
 
@@ -1091,6 +1116,7 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         !UniqueIds(frame.worldRemainder269Aux,1024)||!UniqueIds(frame.worldRemainder269Shots,1024)||!UniqueIds(frame.wheatPlants269,1024)||
         !UniqueIds(frame.dayZombies273,1024)||!UniqueIds(frame.nightZombies281,1024)||!UniqueIds(frame.jackboxZombies300,1024)||!NativeWorldRemainder269BoardStateValid(frame.worldRemainder269Board)||
         !FusionTravelBuff360LedgerValid(frame.travelBuff369)||!std::isfinite(frame.travelBuffCooldown369)||frame.travelBuffCooldown369<0||frame.travelBuffCooldown369>60||
+        !SourceLaserBall937RegistryValid41(frame.sourceLaserBalls937_41,NativeFusionRowsForBackground(frame.background))||(!FusionUsesSource41Plant(937)&&(frame.sourceLaserBalls937_41.nextToken!=1||!frame.sourceLaserBalls937_41.objects.empty()))||
         !std::isfinite(frame.sourceTimeAnchor41)||frame.sourceTimeAnchor41<0||frame.sourceTimeStartNativeTick41>uint32_t((std::numeric_limits<int>::max)())||
         !std::isfinite(frame.sourceSolarCountDown41)||frame.sourceSolarCountDown41<0||frame.sourceSolarCountDown41>30||frame.sourceSwordTools24441>7||!std::isfinite(frame.sourceIceDoomFreezeTime41)||frame.sourceIceDoomFreezeTime41<0||frame.sourceIceDoomFreezeTime41>10||
         !FusionAdventureSessionValid273(frame.adventure)||frame.money < 0 || frame.money > 99999||
@@ -1669,6 +1695,9 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
         if(FusionUsesSource41Plant(v.kind)&&SourceBloverFamily3Kind41(v.kind)){
             if(v.productionTicks||v.pendingProductionTicks||v.batchRageTicks||v.batchBagCount||v.shootSeconds!=-1||
                (v.batchMode!=0&&v.batchMode!=25)||!SourceBloverFamily3Attack41Valid(v.kind,v.sourceAttack41,v.batchShotCount))return false;continue;}
+        if(FusionUsesSource41Plant(v.kind)&&v.kind==937){if(!v.sourceLaserUmbrella937_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;
+            const auto key=v.sourceLaserUmbrella937_41.ball;if(key.id&&std::none_of(frame.sourceLaserBalls937_41.objects.begin(),frame.sourceLaserBalls937_41.objects.end(),[&](const auto&object){return object.key==key;}))return false;
+            for(auto row:v.sourceLaserUmbrella937_41.channelRows)if(row>=NativeFusionRowsForBackground(frame.background))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==942){if(!v.sourceIFVIronPuff942_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&SourceHypnoCattail993Kind41(v.kind)){if(!v.sourceHypnoCattail993_41.ready||!v.sourceHypnoCattailRig993_41.ready||!NativePlantSourceAttack41Valid(v)||!NativePlantSourceAttribute41Valid(v))return false;continue;}
         if(FusionUsesSource41Plant(v.kind)&&v.kind==1244){if(v.batchMode||v.batchShotCount||v.batchBagCount||v.batchRageTicks||v.productionTicks||v.pendingProductionTicks||v.shootSeconds!=-1||!SourceCherryBlover1244Attack41Valid(v.sourceAttack41))return false;continue;}
@@ -1974,9 +2003,10 @@ bool ValidateNativeSnapshotFrame(const NativeSnapshotFrame& frame, const std::ve
             for(const auto&chain:record.data.pinkChains973_41)if(chain.targetRow>=NativeFusionRowsForBackground(frame.background))return false;
         }
         const auto validPlant=[&](FusionWorld269Reference ref){return !ref.id||std::any_of(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==ref.id&&p.data.instanceToken==ref.token;});};
-        for(auto ref:record.data.plants)if(!validPlant(ref))return false;
-        const bool weakPrism=((plant->data.kind==34&&FusionUsesSource41Plant(34))||(plant->data.kind==973&&FusionUsesSource41Plant(973)));
-        if((!weakPrism&&!validPlant(record.data.receiver))||!validPlant(record.data.connectedPlant))return false;
+        const bool weakLaser=plant->data.kind==937&&FusionUsesSource41Plant(937);
+        if(!weakLaser)for(auto ref:record.data.plants)if(!validPlant(ref))return false;
+        const bool weakPrism=weakLaser||((plant->data.kind==34&&FusionUsesSource41Plant(34))||(plant->data.kind==973&&FusionUsesSource41Plant(973)));
+        if((!weakPrism&&!validPlant(record.data.receiver))||(!weakLaser&&!validPlant(record.data.connectedPlant)))return false;
         if(!weakPrism)for(auto ref:record.data.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))return false;
     }
     for(const auto& record:frame.worldBeams269)
@@ -2101,6 +2131,7 @@ void ProjectNativeStar269LiveTargets(NativeSnapshotFrame& frame)
     {
         auto& state=record.data;
         const auto owner=std::find_if(frame.plants.begin(),frame.plants.end(),[&](const auto& p){return p.id==record.id;});
+        if(owner!=frame.plants.end()&&owner->data.kind==937&&FusionUsesSource41Plant(937))continue; // Actual channel weak fields survive until their own UpdateLight/Heal pass.
         if(owner!=frame.plants.end()&&((owner->data.kind==34&&FusionUsesSource41Plant(34))||(owner->data.kind==973&&FusionUsesSource41Plant(973))))continue; // Actual Unity weak references expire at AnimShoot.
         for(auto& ref:state.zombies)if(ref.id&&std::none_of(frame.zombieIdentities.begin(),frame.zombieIdentities.end(),[&](const auto& z){return z.id==ref.id&&z.data==ref.token;}))ref={};
         for(auto& ref:state.plants)if(!plantAlive(ref))ref={};
@@ -2132,8 +2163,8 @@ bool EncodeNativeSnapshot(const NativeSnapshotFrame& frame, const std::vector<Fu
     Fields(writer, copy.selection); Vector(writer, copy.selection.packets);
     Vector(writer, copy.packets); Vector(writer, copy.plants); Vector(writer, copy.projectiles); Vector(writer, copy.coldZombies); Vector(writer, copy.butterZombies); Vector(writer, copy.zombieActions); Vector(writer, copy.coins);
     GloveFields(writer, copy);
-    writer.I32(copy.money);
-    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(writer,copy.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(writer,copy.sourceEndChestDictionary41);writer.U16(copy.sourcePumpinerChestOpen41.owner.id);writer.U32(copy.sourcePumpinerChestOpen41.owner.token);writer.U8(copy.sourcePumpinerChestOpen41.slot);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
+    writer.I32(copy.money);LaserBallRegistry937Fields41(writer,copy.sourceLaserBalls937_41);
+    writer.U16(copy.temporaryLightLevel);writer.F32(copy.sourceIceDoomFreezeTime41);writer.U8(copy.sourceSwordTools24441);writer.Bool(copy.sourceMagicSnowUpgrade41);writer.Bool(copy.sourceLuckyBlover22941);writer.F32(copy.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(writer,copy.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(writer,copy.sourceEndChestDictionary41);writer.U16(copy.sourcePumpinerChestOpen41.owner.id);writer.U32(copy.sourcePumpinerChestOpen41.owner.token);writer.U8(copy.sourcePumpinerChestOpen41.slot);writer.U16(copy.sourcePaintingOpen210_41.target.id);writer.U32(copy.sourcePaintingOpen210_41.target.token);writer.U8(copy.sourcePaintingOpen210_41.drawer);writer.U32(copy.sourcePaintingOpen210_41.openingSequence);writer.Bool(copy.sourcePaintingOpen210_41.previousPause);writer.U32(uint32_t(copy.sourceTreasureCells1296_41));writer.U32(uint32_t(copy.sourceTreasureCells1296_41>>32));writer.U32(copy.sourceTimeStartNativeTick41);writer.F32(copy.sourceTimeAnchor41);
     if(!EncodeFusionAdventureSession273(copy.adventure,metadata))return false;
     Vector(writer, copy.garlicZombies);
     Vector(writer, copy.sourceZombies);
@@ -2213,8 +2244,8 @@ bool DecodeNativeSnapshot(LawnNet::NetBuffer& wire, const std::vector<FusionBank
     Fields(reader, decoded.selection); Vector(reader, decoded.selection.packets, kFusionBankCapacity);
     Vector(reader, decoded.packets, 32); Vector(reader, decoded.plants, 1024); Vector(reader, decoded.projectiles, 1024); Vector(reader, decoded.coldZombies, 1024); Vector(reader, decoded.butterZombies, 1024); Vector(reader, decoded.zombieActions, 1024); Vector(reader, decoded.coins, 1024);
     GloveFields(reader, decoded);
-    reader.I32(decoded.money);
-    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(reader,decoded.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(reader,decoded.sourceEndChestDictionary41);reader.U16(decoded.sourcePumpinerChestOpen41.owner.id);reader.U32(decoded.sourcePumpinerChestOpen41.owner.token);reader.U8(decoded.sourcePumpinerChestOpen41.slot);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
+    reader.I32(decoded.money);LaserBallRegistry937Fields41(reader,decoded.sourceLaserBalls937_41);
+    reader.U16(decoded.temporaryLightLevel);reader.F32(decoded.sourceIceDoomFreezeTime41);reader.U8(decoded.sourceSwordTools24441);reader.Bool(decoded.sourceMagicSnowUpgrade41);reader.Bool(decoded.sourceLuckyBlover22941);reader.F32(decoded.sourceSolarCountDown41);FieldsSourceCornerGrid219_41(reader,decoded.sourceCornerGrid219_41);FieldsSourcePumpinerDictionary41(reader,decoded.sourceEndChestDictionary41);reader.U16(decoded.sourcePumpinerChestOpen41.owner.id);reader.U32(decoded.sourcePumpinerChestOpen41.owner.token);reader.U8(decoded.sourcePumpinerChestOpen41.slot);reader.U16(decoded.sourcePaintingOpen210_41.target.id);reader.U32(decoded.sourcePaintingOpen210_41.target.token);reader.U8(decoded.sourcePaintingOpen210_41.drawer);reader.U32(decoded.sourcePaintingOpen210_41.openingSequence);reader.Bool(decoded.sourcePaintingOpen210_41.previousPause);uint32_t treasureLow1296=0,treasureHigh1296=0;reader.U32(treasureLow1296);reader.U32(treasureHigh1296);decoded.sourceTreasureCells1296_41=uint64_t(treasureLow1296)|(uint64_t(treasureHigh1296)<<32);reader.U32(decoded.sourceTimeStartNativeTick41);reader.F32(decoded.sourceTimeAnchor41);
     if(reader.valid)reader.valid=DecodeFusionAdventureSession273(metadata,decoded.adventure);
     Vector(reader, decoded.garlicZombies, 1024);
     Vector(reader, decoded.sourceZombies, 1024);

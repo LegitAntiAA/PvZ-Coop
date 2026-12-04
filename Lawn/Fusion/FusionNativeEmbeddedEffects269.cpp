@@ -105,6 +105,16 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
     const auto& families=manifest.at(field?"fields":zombie?"zombies":projectile?"projectiles":"plants");const char* key=field?"sourceSceneType":projectile?"modelKey":"kind";
     const auto plant=std::find_if(families.begin(),families.end(),[=](const Json& p){return p.at(key)==kind;});
     if(plant==families.end()||plant->at("status")!="Passed")throw std::runtime_error("source embedded particle family remains blocked");
+    if(projectile&&kind==3139)
+    {
+        std::ifstream exactFile(modelPath,std::ios::binary);const std::string exactBytes((std::istreambuf_iterator<char>(exactFile)),{});
+        if(!exactFile||manifest.at("ownerScope")!="nativeFirstFamily41"||manifest.at("sourceVersion")!="4.1"||
+           Digest(exactBytes)!="0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69"||plant->at("sourceModelSha256")!="0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69"||
+           model.at("sourcePrefab")!="Resources/bullet/prefabs/Bullet_lotusSpruce.prefab"||
+           model.at("nodes").size()!=2||!model.at("sprites").empty()||!model.at("clips").empty()||
+           !model.at("ignoredBindings").empty()||model.at("deferredComponents")!=Json::array({198,199}))
+            throw std::runtime_error("source139 particle-only exact model differs");
+    }
     const bool actor41=!field&&!projectile&&!zombie&&NativeActorParticleModelHash41(kind);
     if(actor41)
     {
@@ -193,6 +203,15 @@ std::vector<Binding> LoadBindings(uint16_t kind,const std::string& modelPath,con
         const auto relative=std::filesystem::path(resource->at("package").get<std::string>());if(relative.is_absolute()||relative.lexically_normal().string().find("..")!=std::string::npos)throw std::runtime_error("invalid embedded particle resource path");
         binding.package=(std::filesystem::path(manifestPath).parent_path()/relative).string();std::ifstream file(binding.package,std::ios::binary);const std::string bytes((std::istreambuf_iterator<char>(file)),{});
         if(!file||Digest(bytes)!=resource->at("effectSha256").get<std::string>())throw std::runtime_error("compiled source particle resource hash differs");
+        if(projectile&&kind==3139)
+        {
+            const Json effect=Json::parse(bytes);const auto& descriptor=effect.at("emitters").at(0).at("shape").at("projectedTorus");
+            if(id!=3139||ps!=198099118695303065LL||renderer!=199243736805655561LL||binding.path!="Particle System"||
+               resource->at("effectSha256")!="7456d524ad9f7d86775a34b52678edc085f62ddb492e9b9b9eaf983ad32877f2"||effect.at("sourceKind")!=3139||effect.at("sourceComponentIds")!=Json::array({198099118695303065LL})||
+               effect.at("sourcePrefab")!=model.at("sourcePrefab")||effect.at("emitters").size()!=1||descriptor.at("sourceModelSha256")!="0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69"||
+               effect.at("sourcePrefabSha256")!="b35991f53cf0319e8cb6c6c0d77e80ba35908ddeec31b4441ddb69155452b8ee")
+                throw std::runtime_error("source139 exact torus/PS/material binding differs");
+        }
         if(actor41)
         {
             const auto* profile=FindNativeActorParticle41(uint16_t(id));const Json effect=Json::parse(bytes);
@@ -611,7 +630,12 @@ void NativeEmbeddedEffects269::Update(Board* board)
             if(!lease.active)
             {
                 if(auto* system=CreateNativeEmbeddedParticle269System(board,binding.resource,binding.definition,x,y,projectile->mRenderOrder+binding.sortingOrder+1,binding.emission))
+                {
+                    // This exact source PS genuinely enables Prewarm. Birth
+                    // runs one native warm phase; reconciliation never repeats it.
+                    if(binding.resource==3139&&!binding.definition->PrewarmSource41(system)){system->ParticleSystemDie();continue;}
                     lease.system=uint32_t(mImpl->app->ParticleGetID(system));
+                }
                 else continue;
                 lease.active=true;
             }

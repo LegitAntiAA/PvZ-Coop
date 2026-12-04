@@ -1,3 +1,4 @@
+#include "Fusion/FusionNativeLaserUmbrella937_41.h"
 #include "Fusion/FusionNativeIFVIronPuff942_41.h"
 #include "Fusion/FusionNativeUltimatePortalNut945_41.h"
 #include "Fusion/FusionNativeHypnoCattail993_41.h"
@@ -65,6 +66,7 @@
 #include "Net/NetCommon.h"
 #include "Fusion/FusionPotatoRules.h"
 #include "Fusion/FusionNative.h"
+#include "Fusion/FusionNativeBlackHoleTorch313_41.h"
 #include "Fusion/FusionNativeHypnoBite41.h"
 #include "Fusion/FusionNativeGarlic.h"
 #include "Fusion/FusionNativePlantDisable363.h"
@@ -3246,12 +3248,14 @@ void Plant::UpdateBowling()
 //0x463150
 void Plant::UpdateAbilities()
 {
+    if(LawnFusion::IsNativeSourceBlackHoleTorch313_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceGoldScaryPot220_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceDiamondImitater227_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourcePresentGift41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateGloom910_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceUltimateMagnet944_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceIFVIronPuff942_41(this)){LawnFusion::UpdateNativePlant(this);return;}
+    if(LawnFusion::IsNativeSourceLaserUmbrella937_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceHypnoCattail993_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceIFVBlover961_41(this)){LawnFusion::UpdateNativePlant(this);return;}
     if(LawnFusion::IsNativeSourceBigChomper951_41(this)){LawnFusion::UpdateNativePlant(this);return;}

@@ -1,3 +1,4 @@
+#include "FusionCatalog.h"
 #include "FusionWorldActors269Rules.h"
 #include "FusionNativeWorldActors269.h"
 #include <algorithm>
@@ -57,6 +58,7 @@ bool NativeWorld269PlantStateValid(uint16_t kind,const NativeWorld269PlantState&
     for(std::size_t i=0;i<s.plants.size();++i)for(std::size_t j=0;j<i;++j)if(s.plants[i].id&&s.plants[i].id==s.plants[j].id)return false;
     if(kind==973)return s.energy==0&&s.maximumEnergy==0&&!s.connected&&!s.connectedPlant.id&&s.contributors>=0&&s.contributors<=1024&&s.explosionDeadline==0&&std::all_of(s.plants.begin(),s.plants.end(),[](auto r){return !r.id;})&&std::all_of(s.zombies.begin()+1,s.zombies.end(),[](auto r){return !r.id;});
     if(kind==34)return s.energy==0&&s.maximumEnergy==0&&!s.connected&&!s.main&&!s.connectedPlant.id&&s.contributors>=0&&s.contributors<=1024&&s.explosionDeadline==0&&std::all_of(s.plants.begin(),s.plants.end(),[](auto r){return !r.id;})&&std::all_of(s.zombies.begin()+1,s.zombies.end(),[](auto r){return !r.id;});
+    if(kind==937&&FusionUsesSource41Plant(937))return !s.receiver.id&&s.contributors==0&&s.maximumEnergy==2000&&s.energy==0&&!s.explosionDeadline&&s.connected==bool(s.connectedPlant.id); // Actual main and weak targets survive DisConnected.
     return !s.receiver.id&&s.contributors==0&&(s.maximumEnergy==2000||s.maximumEnergy==20000)&&s.energy>=0&&s.energy<=s.maximumEnergy&&s.connected==bool(s.connectedPlant.id)&&(!s.main||s.connected)&&(s.connected||(!s.zombies[4].id&&!s.zombies[5].id));
 }
 bool NativeWorld269BeamStateValid(const NativeWorld269BeamState& s)

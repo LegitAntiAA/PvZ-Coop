@@ -84,6 +84,14 @@
       "sourcePrefab": "Resources/bullet/prefabs/Bullet_extremeSnowPea.prefab",
       "sourceModelSha256": "1bba4cf82d83c4057f03d478c9bf2fa1b7d8a542c0c3bfd8fda6e7dd7997a7a4",
       "modelPackage": "projectile-batch-97"
+    },
+    {
+      "modelKey": 3139,
+      "status": "Passed",
+      "count": 1,
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_lotusSpruce.prefab",
+      "sourceModelSha256": "0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69",
+      "modelPackage": "projectile-source41-139"
     }
   ],
   "bindings": [
@@ -240,6 +248,20 @@
       "nodePath": "Particle System",
       "resourceKind": 7010,
       "defaultEmissionEnabled": true
+    },
+    {
+      "modelKey": 3139,
+      "status": "Passed",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_lotusSpruce.prefab",
+      "sourcePrefabSha256": "b35991f53cf0319e8cb6c6c0d77e80ba35908ddeec31b4441ddb69155452b8ee",
+      "sourceModelSha256": "0ebc1df14674fc0eb3948e41be679c3ba1eba06c15e1ccdec15655ede42c0f69",
+      "sourceParticleFileId": 198099118695303065,
+      "sourceRendererFileId": 199243736805655561,
+      "serializedParticleSha256": "b623ef6010371ead11f8f83f8bf5be1874477314b0816dbb2b0f14a1737f0b24",
+      "serializedRendererSha256": "c74f09644a2c87a7febc1945552bb58f73efcfdb2a8d2cad8193a3dfc52a1b17",
+      "nodePath": "Particle System",
+      "resourceKind": 3139,
+      "defaultEmissionEnabled": true
     }
   ],
   "resources": [
@@ -354,6 +376,14 @@
       "effectSha256": "7837212e799d3edb705ee0383bf104748a548a2a62bbaa911c68ae59ba169828",
       "sourcePrefab": "Resources/particle/prefabs/FumeIce.prefab",
       "conversion": "actual Python/source/hash validation only; native visual Not executed"
+    },
+    {
+      "resourceKind": 3139,
+      "status": "Passed",
+      "package": "3139/effect.json",
+      "effectSha256": "7456d524ad9f7d86775a34b52678edc085f62ddb492e9b9b9eaf983ad32877f2",
+      "sourcePrefab": "Resources/bullet/prefabs/Bullet_lotusSpruce.prefab",
+      "conversion": "actual source conversion/hash evidence; native visual Not executed"
     }
   ],
   "validation": {

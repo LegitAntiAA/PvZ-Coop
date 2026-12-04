@@ -1,3 +1,22 @@
+#include "../../SexyAppFramework/DDInterface.h"
+#include "FusionNativeCapturedSourcePlant314.h"
+#include "FusionNativePainting210_41.h"
+#include "FusionSourcePaintCanvas210_41.h"
+#include "FusionNativePresentGift41.h"
+#include "FusionSourceDelayedAction41Rules.h"
+#include "FusionPlantAttack41Timeline.h"
+#include "../Net/NetManager.h"
+#include "../Widget/LawnDialog.h"
+#include "../Widget/GameButton.h"
+#include "../CursorObject.h"
+#include "../MessageWidget.h"
+#include "../../SexyAppFramework/MemoryImage.h"
+#include "../../SexyAppFramework/SexyMatrix.h"
+#include "../../Resources.h"
+#include "../ModText.h"
+#include "../../SexyAppFramework/Graphics.h"
+#include <wincrypt.h>
+#pragma comment(lib,"Advapi32.lib")
 #include "FusionNativeWaterPlants267.h"
 #include "FusionNativePotTail41.h"
 #include "FusionNativeLittleSquash41.h"
@@ -46,6 +65,8 @@
 
 namespace LawnFusion
 {
+#include "FusionSourcePainting210_41.inc"
+#include "FusionSourcePaintingMenu210_41.inc"
 namespace
 {
 NativePlantData* HostData(Plant* plant)
@@ -259,7 +280,8 @@ bool SourceProducerClockEvent41(const NativePlant41Key& key)
         s->stage=key.kind==1446?1:0;
         LawnNet::NetPlaySourceSound284(key.app,56,.5f,1.f);return true;
     }
-    //210/974 have their own nonempty AttributeEvent; do not declare it a no-op.
+    if(key.kind==210)return NativeSourcePaintingAttribute210_41(p);
+    //974 has its own nonempty AttributeEvent.
     return false;
 }
 bool SourceScaredyNear41(Plant* p,bool& hasNearbyZombie)
@@ -421,6 +443,7 @@ bool InitializeNativeSourceProducer41(Plant* p)
     const auto*d=GetNativePlantData(p);if(!d||!FusionUsesSource41Plant(d->kind)||!SourceProducer41Kind(d->kind)||!NativeSourceProducer41WorldSupported(p->mBoard))return false;
     if(p->mNetGhost||p->mApp->NetIsClient())return true;
     auto*s=EditNativeSourceProducer41(p);if(!s)return false;if(s->ready)return true;
+    if(d->kind==210)(void)RandRangeFloat(.9f,1.1f);
     if(!TryInitializeSourceProducer41(d->kind,RandRangeFloat(4,7),*s))return false;
     auto* edit=GetNativePlantData(p);edit->productionTicks=edit->pendingProductionTicks=0;
     p->mLaunchCounter=p->mShootingCounter=p->mStateCountdown=p->mDoSpecialCountdown=0;
@@ -429,7 +452,7 @@ bool InitializeNativeSourceProducer41(Plant* p)
     else if(d->kind==1446)edit->sourceAttribute41={true,120,-1,0,false,0};
     else if(d->kind==1325)edit->sourceAttributeCount41=3;
     else if(d->kind==210)edit->sourceAttribute41={true,5,-1,0,false,0};
-    edit->shootSeconds=-1;return true;
+    edit->shootSeconds=-1;return d->kind!=210||InitializeNativeSourcePainting210_41(p);
 }
 namespace {thread_local uint8_t sourceSunBirthMove41=0;}
 NativeSourceSunBirth41Scope::NativeSourceSunBirth41Scope(uint8_t value):previous(sourceSunBirthMove41){sourceSunBirthMove41=value;}
@@ -678,6 +701,7 @@ bool UpdateNativeSourceProducer41(Plant* p)
        !CanApplyNativeFusionGameplay(p->mBoard)||p->mDead||p->mSquished||!p->mIsOnBoard)return true;
     const ProducerPlant41 key(p);const uint16_t kind=key.kind;
     if(kind==950)return SolarPad950Update41(p);
+    if(kind==210){if(!UpdateNativeSourcePainting210_41(p))return false;if(!(p=key.Resolve()))return true;s=EditNativeSourceProducer41(p);}
     if(kind==974)
     {
         const size_t jobs=s->repairJobs.size();
@@ -689,7 +713,7 @@ bool UpdateNativeSourceProducer41(Plant* p)
         if(!(p->mBoard->mMainCounter&1)){bool hasNearbyZombie=false;if(SourceScaredyNear41(p,hasNearbyZombie)&&hasNearbyZombie)s->interval=25.f;}
         if(s->interval>10.f)s->interval-=.01f*.5f;
     }
-    if(kind==230||kind==231||kind==232||kind==1446)
+    if(kind==230||kind==231||kind==232||kind==1446||kind==210)
     {
         (void)AdvanceNativeAttributeClock41(p,.01f,SourceProducerClockEvent41);
         if(!(p=key.Resolve()))return true;s=EditNativeSourceProducer41(p);
@@ -717,7 +741,7 @@ bool UpdateNativeSourceProducer41(Plant* p)
         }
     }
     bool callback=false,schedule=false;
-    if(!TryStepSourceProducer41(*s,.01f,!NativePlantDisabled363(p),callback,schedule))return true;
+    if(!TryStepSourceProducer41(*s,.01f,kind==210?NativeSourcePlantActiveOrdinary41(p):!NativePlantDisabled363(p),callback,schedule))return true;
     if(schedule){s->remaining=s->interval*RandRangeFloat(.95f,1.05f);s->pending=.5f;p->mEatenFlashCountdown=(std::max)(p->mEatenFlashCountdown,50);}
     if(callback){if(!ApplyNativeSourceProducerCallback41(p))LawnNet::NetTrace("Fusion SourceProducer41 callbackRefused kind=%u uid=%u",kind,key.uid);}
     return true;

@@ -5,7 +5,7 @@ namespace LawnFusion {
 // treated as base RET. Source-native callbacks cover current admitted overrides; inactive bodies remain explicit.
 inline bool SourceExistingOnMove41Supported(uint16_t kind)
 {
- constexpr uint16_t deferred[]={302,313,934,937,940,943,951,955,1234,1496,1499,4001,5004};
+ constexpr uint16_t deferred[]={302,313,934,940,943,951,955,1234,1496,1499,4001,5004};
  for(auto held:deferred)if(kind==held)return false;return true;
 }
 }

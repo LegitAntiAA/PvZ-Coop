@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativePainting210_41.h"
 #include "NetManager.h"
 #include "../ModText.h"
 #include "../../LawnApp.h"
@@ -269,11 +270,12 @@ void NetManager::SendLateJoinState(NetSession* theSession)
 	// INTRO; only then cross the playing barrier. Existing peers never restart.
 	NetBuffer snapshot;
 	board->NetEncodeSnapshot(snapshot);
-	theSession->mConn.SendMessage(NETMSG_SNAPSHOT, snapshot);
+    const bool nativePainting=LawnFusion::IsNativeFusionBoard(board);
+    if(nativePainting){std::vector<LawnFusion::SourcePaintingHash210_41>refs;if(!LawnFusion::CaptureNativeSourcePaintingImageRefs210_41(board,refs))return;(void)SendPaintingSnapshot21041(theSession,snapshot,refs);}else theSession->mConn.SendMessage(NETMSG_SNAPSHOT,snapshot);
 	NetBuffer camera;
 	camera.WriteU8((uint8_t)mApp->mGameScene);
 	board->NetEncodeCameraBootstrap(camera);
-	theSession->mConn.SendMessage(NETMSG_SPECTATOR_START, camera);
+    if(nativePainting)SendPaintingBootstrap21041(theSession,camera);else theSession->mConn.SendMessage(NETMSG_SPECTATOR_START,camera);
 	NetTrace("late join state sent slot=%u scene=%d readonly=1", theSession->mSlot, (int)mApp->mGameScene);
 }
 

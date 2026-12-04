@@ -1,4 +1,15 @@
 #include "FusionNativeCattailLour926_41.h"
+Projectile*AllocateNativeSourceBulletCarrier41(Board*b,int x,int y,int order,int row,ProjectileType actualType)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||row<0||row>=GetNativeFusionRowCount(b)||
+  !b->mProjectiles.mBlock||b->mProjectiles.mSize>=b->mProjectiles.mMaxSize)return nullptr;
+ auto*p=b->mProjectiles.DataArrayAlloc();if(!p)return nullptr;
+ // Only internal C++ base initialization uses PEA to avoid native Snow/Fire PS.
+ // The actual carrier type is installed before Source class data/callbacks.
+ p->ProjectileInitializeNetGhost(x,y,order,row,PROJECTILE_PEA);
+ p->mProjectileType=actualType;p->mNetGhost=false;p->mNetId=b->NetAllocId();
+ if(!p->mNetId){p->Die();return nullptr;}return p;
+}
 bool NativeSourceCurrentMovementCanHit41(const Projectile*p,Zombie*z)
 {
  if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&GetNativeStar269ProjectileState(p))return CanNativeSourceStarHitZombie41(p,z);
@@ -152,6 +163,7 @@ bool TryReadNativeSourceBulletTeam41(const Projectile*p,int&actualTeam)
 bool ApplyNativeSourceRuntimePhysicalImpact41(Projectile*p,Zombie*z)
 {
  const auto*d=GetNativeProjectileData(p);if(!d||!NativeSourceProjectilePhysicalMode41(*d))return false;
+ if(d->kind==247)return ImpactNativeSourceLunarEssence247_41(p,z);
  if(d->kind==0||d->kind==15)return ApplyNativeSourceDayPea41Impact(p,z);
  if(d->kind==1)return ApplyNativeSourceNpcCherry1Hit41(p,z);
  if(d->kind==11)return z?ApplyNativeSourceIronPea11Hit41(p,z):false;
@@ -228,6 +240,8 @@ bool RedirectNativeSourceBulletByPudding41(Projectile*p,int actualRow,uint16_t t
 bool NativeSourceProjectileUsesRuntimePhysical41(const Projectile*p)
 {
  const auto*d=GetNativeProjectileData(p);if(!p||!d||!d->sourceRevision41||!SourceActualBulletClass41(d->kind))return false;
+ if(d->kind==247&&(d->sourceMovingWay41==0||d->sourceMovingWay41==2||d->sourceMovingWay41==5||d->sourceMovingWay41==6))return true;
+ if(d->lastTorchId&&d->lastTorchToken&&d->sourceMovingWay41==2)return true;
  if(d->goldAttracted||d->sourceBlackHole41.id||d->sourceMovingWay41==5)return true;
  // Free is an actual current manager, including unowned natural Star5.
  // MoveNativeSourceRuntimePhysical41 runs the real class Update first; its

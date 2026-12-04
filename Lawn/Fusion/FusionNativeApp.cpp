@@ -1,3 +1,5 @@
+#include "FusionNativeBlackHoleTorch313_41.h"
+#include "FusionNativePainting210_41.h"
 #include "FusionNativeGlove.h"
 #include "../Net/NetPresentation.h"
 #include "FusionNativeTower41.h"
@@ -129,6 +131,7 @@ bool LawnApp::NativeFusionPointerDown(int button, int x, int y)
         GetDialogCount() || !mBoard->mCursorObject) return false;
     x -= mBoard->mX + mDDInterface->mWideScreenOffsetX;
     y -= mBoard->mY + mDDInterface->mWideScreenOffsetY;
+    if(LawnFusion::HandleNativeSourcePaintingPointer210_41(mBoard,button,x,y))return true;
     if(LawnFusion::HandleNativeSourcePumpinerChestPointer41(mBoard,button,x,y))return true;
     if (LawnFusion::HandleNativeTools268Pointer(mBoard,button,x,y)) return true;
     if (LawnFusion::HandleNativeSourceAdventurePointer273(mBoard,button,x,y)) return true;
@@ -159,6 +162,8 @@ void LawnApp::NativeFusionTickNetwork()
 {
     if (!LawnFusion::IsNativeFusionBoard(mBoard)) return;
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NativeNetworkTick);
+    LawnFusion::UpdateNativeSourcePaintingUI210_41(mBoard);
+    LawnFusion::AdvanceNativeSourceBlackHoleTorch313Yields41(mBoard);
     LawnFusion::ReconcileNativeSourcePumpinerChestMenu41(mBoard);
     LawnFusion::UpdateNativeFieldButton(mBoard);
     LawnFusion::UpdateNativeTower41Menu(mBoard);

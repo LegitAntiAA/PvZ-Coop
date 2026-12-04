@@ -1,3 +1,4 @@
+#include "../Fusion/FusionNativeLaserUmbrella937_41.h"
 #include "../Fusion/FusionNativePuffChomper1459_41.h"
 #include "../Fusion/FusionNativePeaPult41.h"
 #include "../Fusion/FusionNativeWater268.h"
@@ -254,6 +255,7 @@ void NetPruneNativeFusionBridgeMetadata(Board* board,LawnFusion::NativeContext& 
     prune(context.equipmentCoins,board->mCoins);prune(context.equipmentPlants,board->mPlants);prune(context.zombieInstanceTokens,board->mZombies);
     prune(context.star269Plants,board->mPlants);prune(context.star269Projectiles,board->mProjectiles);prune(context.doom269Plants,board->mPlants);
     prune(context.companions269,board->mProjectiles);prune(context.companionPlants269,board->mPlants);
+    LawnFusion::PruneNativeSourceLaserBall937Managed41(board);
     prune(context.worldPlants269,board->mPlants);prune(context.worldBeams269,board->mProjectiles);
     prune(context.worldMiasmas41,board->mProjectiles);
     prune(context.worldRemainder269Aux,board->mProjectiles);prune(context.worldRemainder269Shots,board->mProjectiles);
@@ -494,7 +496,7 @@ bool NetCaptureNativeFusionFrame(Board* board, LawnFusion::NativeSnapshotFrame& 
 	frame.adventure = context->adventure;
     frame.sourceIceDoomFreezeTime41=context->sourceIceDoomFreezeTime41;frame.sourceSwordTools24441=context->sourceSwordTools24441;
     frame.sourceLuckyBlover22941=LawnFusion::GetNativeSourceLuckyBlover229_41(board);
-    frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;frame.sourceSolarCountDown41=context->sourceSolarCountDown41;frame.sourceCornerGrid219_41=context->sourceCornerGrid219_41;frame.sourceEndChestDictionary41=context->sourceEndChestDictionary41;frame.sourcePumpinerChestOpen41=context->sourcePumpinerChestOpen41;frame.sourceTreasureCells1296_41=context->sourceTreasureCells1296_41;
+    frame.sourceLaserBalls937_41=context->sourceLaserBalls937_41;frame.sourceMagicSnowUpgrade41=context->sourceMagicSnowUpgrade41;frame.sourceSolarCountDown41=context->sourceSolarCountDown41;frame.sourceCornerGrid219_41=context->sourceCornerGrid219_41;frame.sourceEndChestDictionary41=context->sourceEndChestDictionary41;frame.sourcePumpinerChestOpen41=context->sourcePumpinerChestOpen41;frame.sourcePaintingOpen210_41=context->sourcePaintingOpen210_41;frame.sourceTreasureCells1296_41=context->sourceTreasureCells1296_41;
     frame.sourceTimeStartNativeTick41=context->sourceTimeStartNativeTick41;frame.sourceTimeAnchor41=context->sourceTimeAnchor41;
 	frame.temporaryLightLevel = context->temporaryLightLevel;
     LawnFusion::ProjectNativeStar269LiveTargets(frame);
@@ -1183,7 +1185,7 @@ bool NetBindNativeFusionFrame(Board* board, const LawnFusion::NativeSnapshotFram
 	context->adventure = frame.adventure;
     context->sourceIceDoomFreezeTime41=frame.sourceIceDoomFreezeTime41;context->sourceSwordTools24441=frame.sourceSwordTools24441;
     context->sourceLuckyBlover22941=frame.sourceLuckyBlover22941;
-    context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;context->sourceSolarCountDown41=frame.sourceSolarCountDown41;context->sourceCornerGrid219_41=frame.sourceCornerGrid219_41;context->sourceEndChestDictionary41=frame.sourceEndChestDictionary41;context->sourcePumpinerChestOpen41=frame.sourcePumpinerChestOpen41;context->sourceTreasureCells1296_41=frame.sourceTreasureCells1296_41;
+    context->sourceLaserBalls937_41=frame.sourceLaserBalls937_41;context->sourceMagicSnowUpgrade41=frame.sourceMagicSnowUpgrade41;context->sourceSolarCountDown41=frame.sourceSolarCountDown41;context->sourceCornerGrid219_41=frame.sourceCornerGrid219_41;context->sourceEndChestDictionary41=frame.sourceEndChestDictionary41;context->sourcePumpinerChestOpen41=frame.sourcePumpinerChestOpen41;context->sourcePaintingOpen210_41=frame.sourcePaintingOpen210_41;context->sourceTreasureCells1296_41=frame.sourceTreasureCells1296_41;
     context->sourceTimeStartNativeTick41=frame.sourceTimeStartNativeTick41;context->sourceTimeAnchor41=frame.sourceTimeAnchor41;
 	context->temporaryLightLevel = frame.temporaryLightLevel;
 	context->selection = selection;

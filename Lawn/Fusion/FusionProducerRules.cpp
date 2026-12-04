@@ -219,7 +219,7 @@ bool SourceProducerAttribute41FieldsValid(uint16_t kind,const SourceAttributeClo
     {
         const float maximum=kind==210?90.f:120.f;
         if(!c.ready||c.remaining<0||c.remaining>maximum||c.last<0||c.last>maximum||c.maximum!=-1||c.completionPending||c.revision)return false;
-        return kind==230||kind==231||kind==232?count>=0:count==0;
+        return kind==210||((kind==230||kind==231||kind==232)?count>=0:count==0);
     }
     if(c.ready||c.remaining||c.last||c.maximum!=-1||c.completionPending||c.revision)return false;
     if(kind==1325)return count>=0&&count<=3;

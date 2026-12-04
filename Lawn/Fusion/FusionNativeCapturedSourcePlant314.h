@@ -1,3 +1,4 @@
+#include "FusionSourcePainting210_41Rules.h"
 #pragma once
 #include <windows.h>
 #include "FusionAnimation.h"
@@ -34,6 +35,7 @@ struct FrozenSourcePose314
 {
  std::string baseState,actionState;float baseSeconds=0,actionSeconds=-1,speed=1;
  CapturedSourceOptions314 options;
+ SourceAbstractPlant210_41 sourceAbstract210_41;
  std::optional<SourceFrozenRigPose41>rig;
 };
 struct CapturedNativeTrack314

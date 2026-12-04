@@ -101,7 +101,7 @@ bool SourceSpecialBulletLandKind41(uint16_t kind)
  case 65:case 68:case 69:case 73:case 83:case 84:case 166:case 187:case 192:
  case 24:case 80:case 230:case 231:case 14:case 139:case 184:
  case 3:case 145:case 167:case 180:case 233:case 89:case 116:
- case 101:case 224:case 172:case 173:case 152:case 207:return true;
+ case 101:case 224:case 172:case 173:case 152:case 207:case 247:return true;
  default:return false;
  }
 }
@@ -123,6 +123,7 @@ bool SourceSpecialBulletLandCan41(const Projectile*p)
  case 101:case 224:case 172:case 173:return CanInvokeNativeSourceMelonClassLand41(p);
  case 152:return !d->hitLatched&&LawnNet::NetSourceSound284Ready(p->mApp,70);
  case 207:return LawnNet::NetSourceSound284Ready(p->mApp,70);
+ case 247:return CanInvokeNativeSourceLunarEssence247Land41(p);
  default:return false;
  }
 }
@@ -143,6 +144,7 @@ bool SourceSpecialBulletLand41(Projectile*p)
  case 116:return ApplyNativeSourceIronPeaAir116Impact41(p,nullptr);
  case 101:case 224:case 172:case 173:return InvokeNativeSourceMelonClassLand41(p);
  case 152:return ApplyNativeSourceUmbrellaDoom152Impact41(p);
+ case 247:return InvokeNativeSourceLunarEssence247Land41(p);
  case 207:{SourcePhysicalBulletKey41 key(p);Shooter33ProjectileKey41 source(p);(void)GraphLeafPoison207Area41(source,p->mRow);
   if(!key.P())return true; // Actual Particle143 has no gameplay component.
   LawnNet::NetPlaySourceSound284(key.app,70,.5f,1.f);if((p=key.P()))p->Die();return true;}

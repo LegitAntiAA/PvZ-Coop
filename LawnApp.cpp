@@ -1,3 +1,4 @@
+#include "Lawn/Fusion/FusionNativePainting210_41.h"
 #include "Lawn/Net/NetFusionCampaign356Smoke.h"
 #include "Lawn/Net/NetFusionMystery377Smoke.h"
 #include "Lawn/Net/NetFusionDoom377Smoke.h"
@@ -639,6 +640,7 @@ bool LawnApp::UpdateAppStep(bool* updated)
 
 						// co-op client: during play all board clicks go to the host
 						if (LawnFusion::HandleNativeFieldPointer(mBoard, true, buttonTrans(event.button.button), x, y)) break;
+						if (LawnFusion::HandleNativeSourcePaintingAppPointer210_41(mBoard,LawnNet::NETINPUT_MOUSE_DOWN,buttonTrans(event.button.button),x,y)) break;
 						if (NetHandlePointerInput(LawnNet::NETINPUT_MOUSE_DOWN, buttonTrans(event.button.button), x, y)) break;
 						if (NativeFusionPointerDown(buttonTrans(event.button.button), x, y)) break;
 							if (NetIsClient() && !mFusionRuntime && mBoard && mGameScene == GameScenes::SCENE_PLAYING && GetDialogCount() == 0)
@@ -667,6 +669,7 @@ bool LawnApp::UpdateAppStep(bool* updated)
 
 						// co-op client: during play all board clicks go to the host
 						if (LawnFusion::HandleNativeFieldPointer(mBoard, false, buttonTrans(event.button.button), x, y)) break;
+						if (LawnFusion::HandleNativeSourcePaintingAppPointer210_41(mBoard,LawnNet::NETINPUT_MOUSE_UP,buttonTrans(event.button.button),x,y)) break;
 						if (NetHandlePointerInput(LawnNet::NETINPUT_MOUSE_UP, buttonTrans(event.button.button), x, y)) break;
 							if (NetIsClient() && !mFusionRuntime && mBoard && mGameScene == GameScenes::SCENE_PLAYING && GetDialogCount() == 0)
 							mNetManager->SendInput(false, buttonTrans(event.button.button), x, y);
@@ -682,6 +685,7 @@ bool LawnApp::UpdateAppStep(bool* updated)
 						mWidgetManager->RemapMouse(x, y);
 						mLastUserInputTick = mLastTimerTime;
 						mWidgetManager->MouseMove(x, y);
+						if (LawnFusion::HandleNativeSourcePaintingAppPointer210_41(mBoard,LawnNet::NETINPUT_MOUSE_MOVE,(event.motion.state&SDL_BUTTON_LMASK?1:0),x,y)) break;
 						if (NetHandlePointerInput(LawnNet::NETINPUT_MOUSE_MOVE, 0, x, y)) break;
 							if (NetIsClient() && !mFusionRuntime && mBoard && mGameScene == GameScenes::SCENE_PLAYING && GetDialogCount() == 0)
 						{

@@ -6,6 +6,8 @@
 #include "NetOnline.h"
 #include "NetCursorTarget.h"
 #include "../Fusion/FusionWire.h"
+#include "../Fusion/FusionPaintingImageWire210_41.h"
+#include <set>
 
 #ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN
@@ -39,6 +41,11 @@ struct NetSession
 	NetConnection mConn;
 	uint8_t mSlot;
 	bool mAssigned;
+	uint32_t mPaintingEpoch21041=0;
+	std::set<LawnFusion::SourcePaintingHash210_41>mPaintingKnown21041,mPaintingSent21041;
+	NetBuffer mPaintingHeldSnapshot21041,mPaintingHeldBootstrap21041;
+	std::vector<LawnFusion::SourcePaintingHash210_41>mPaintingHeldRefs21041;
+	SourcePaintImageAssembly210_41 mPaintingIncoming21041;
 	NetSession() : mSlot(0), mAssigned(false) {}
 };
 
@@ -185,6 +192,11 @@ public:
 	void SendPauseState(bool thePaused);		// host
 	void SendBoardEvent(const NetBuffer& thePayload, uint8_t theEventType);
 	void SendSnapshot(const NetBuffer& thePayload);
+    std::shared_ptr<LawnFusion::SourcePaintingRegistry210_41> AcquirePaintingRegistry21041(uint32_t epoch);
+    bool UploadPaintingImage21041(uint32_t openingSequence,uint16_t target,uint32_t token,const LawnFusion::SourcePaintingHash210_41&,const std::vector<uint8_t>&,std::string&);
+    bool SendPaintingSnapshot21041(NetSession*,const NetBuffer&,const std::vector<LawnFusion::SourcePaintingHash210_41>&);
+    void SendPaintingBootstrap21041(NetSession*,const NetBuffer&);
+
 	void BroadcastSceneCmd(uint8_t theCmd, int theParam);
 	uint32_t BroadcastAdventureStartFx();
 	void ClearPendingBoardMessages(const char* theReason);
@@ -233,6 +245,10 @@ private:
 	void HandleMessage(NetSession* theSession, uint8_t theMsgType, NetBuffer& thePayload);
 	void HandleMessageClient(uint8_t theMsgType, NetBuffer& thePayload);
 	void ReceiveFusionCommand(NetSession* theSession, NetBuffer& thePayload);
+    void ReceivePaintingImage21041(NetSession*,NetBuffer&);
+    void FlushPaintingSnapshot21041(NetSession*);
+    bool SendPaintingImage21041(NetConnection&,const SourcePaintImagePacket210_41&,const std::vector<uint8_t>&);
+
 	bool QueueFusionCommand(uint8_t theSlot, const LawnFusion::FusionCommand& theCommand);
 
 	// host-side message handlers
@@ -339,6 +355,8 @@ private:
 	std::atomic<bool> mConnecting;
 	std::atomic<bool> mClientConnected;
 	NetConnection* mHostConn;
+	std::shared_ptr<LawnFusion::SourcePaintingRegistry210_41>mPaintingRegistry21041;
+	SourcePaintImageAssembly210_41 mPaintingIncoming21041;
 	char mConnectStatus[128];
 	std::string mDisconnectReason;
 	bool mContentModeNegotiated = false;

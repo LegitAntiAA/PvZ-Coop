@@ -1,4 +1,10 @@
+#include "FusionNativeSourceFreshBulletClass41.h"
+#include "FusionStarMission41Rules.h"
 #include "FusionNativeIFVIronPuff942_41.h"
+#include "FusionNativeLunarEssence247_41.h"
+#include "FusionSourceCaltrop41Rules.h"
+#include "FusionNativeAdventure273.h"
+#include "FusionNativePlantDamage.h"
 #include "FusionNativeUltimateGatling927_41.h"
 #include "FusionNativeUltimateCattail958_41.h"
 #include "FusionNativeUltimateFume904_41.h"
@@ -1153,10 +1159,13 @@ void Source41StarBurst(Projectile* parent)
         float angle=0;TryGetFusionSource41StarBurstAngle(ray,angle);
         // Source Free5 has the same free planar velocity contract as native
         // canonical Free2; preserve that explicit semantic mapping locally.
-        auto data=inherited;data.kind=39;data.specialType=2;
-        if(inherited.sourceRevision41)data.sourceShootByZombie41=false; // Fresh SetBullet: only damage/fromType are copied by source423E30.
+        auto data=inherited;
+        if(inherited.sourceRevision41){data={};data.damage=inherited.damage;}
+        data.kind=39;data.specialType=2;
+        // Actual423E30 creates a fresh Star and copies only damage/fromType.
+        // In particular a parent227's newly assigned313 torch must not leak.
         if(inherited.sourceRevision41&&!PrepareNativeProjectileSource41(data,inherited.sourceFromType41,5)){complete=false;break;}
-        data.sourceCapturedAttack41=inherited.sourceCapturedAttack41;data.sourceBlackHole41={};data.goldAttracted=false;
+        data.sourceCapturedAttack41=inherited.sourceRevision41||inherited.sourceCapturedAttack41;data.sourceBlackHole41={};data.goldAttracted=false;
         auto* child=b->AddProjectile(int(x-20),int(y-20),parent->mRenderOrder,parent->mRow,PROJECTILE_PEA);
         if(!child){complete=false;break;}
         staged.push_back(child);child->mProjectileType=PROJECTILE_STAR;child->mMotionType=MOTION_STAR;
@@ -1230,6 +1239,8 @@ void RemoveNativeSourceScaredyPot41(Plant*p){RemoveSourceScaredyPot41(p);}
 #include "FusionSourcePeaMineGatling41.inc"
 #include "FusionSourceIronPeaAir116_41.inc"
 #include "FusionSourceProjectileMotion41.inc"
+#include "FusionSourceLunarEssence247_41.inc"
+#include "FusionSourceFreshBulletClass41.inc"
 #include "FusionSourceGloomGatling41.inc"
 #include "FusionSourceSPThree41.inc"
 #include "FusionSourceGatlingLeaves41.inc"
@@ -1800,6 +1811,7 @@ bool LaunchNativePotatoPuff(Plant* p,int damage)
 }
 bool IsNativeShooterBatchProjectile(const Projectile* p)
 {
+    if(IsNativeSourceLunarEssence247_41(p))return true;
     if(IsNativeSourceIronPeaAir116_41(p))return true;
     if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&SourceCactus4ProjectileOrigin41(d->sourceFromType41,d->kind))return false;
     if(Hamburger243Projectile41(p))return true;
@@ -1898,6 +1910,7 @@ bool NativeShooterBatchProjectileExpired(const Projectile* p)
 }
 bool MoveNativeShooterBatchProjectile(Projectile* p)
 {
+    if(MoveNativeSourceLunarEssence247_41(p))return true;
     if(MoveNativeSourceIronPeaAir116_41(p))return true;
     if(MoveNativeSourceIFVIronPea90_41(p))return true;
     if(MoveHamburger243Projectile41(p))return true;
@@ -1971,6 +1984,7 @@ bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
 float GetNativeSourceBulletLandY41(Board*b,float x,int row){return Shooter33LandY41(b,x,row);}
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
+    if(ImpactNativeSourceLunarEssence247_41(p,z))return true;
     if(ApplyNativeSourceIronPeaAir116Impact41(p,z))return true;
  if(NativeSourceCabbageFume1369HitBlocked41(p,z))return true;
  NativeSourceThrowHit1369Scope41 cabbageFumeScope41(p,z);
@@ -2227,6 +2241,7 @@ bool ApplyNativeSuperCherryProjectileImpact(Projectile* p,Plant* attacked,bool p
 
 bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
 {
+    if(IsNativeSourceLunarEssence247_41(p))return true; // Its source mover already owns contacts.
     if(CollideNativeSourceIronPeaAir116_41(p))return true;
     if(CollideNativeSourceIFVIronPea90_41(p))return true;
     if(CollideHamburger243Projectile41(p))return true;

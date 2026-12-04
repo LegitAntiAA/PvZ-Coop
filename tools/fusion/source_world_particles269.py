@@ -454,7 +454,9 @@ def source41_material_profile(profile_path,assets,prefab,source_id,scope_ids,mat
  if profile.get('schema')!=1 or len(matches)!=1:raise ValueError('source41 material resource/prefab/PS profile differs')
  row=matches[0];shaderhash=hashlib.sha256(shaderpath.read_bytes()).hexdigest();materialhash=hashlib.sha256(mat.read_bytes()).hexdigest()
  if row['sourcePrefabSha256']!=hashlib.sha256((assets/prefab).read_bytes()).hexdigest() or row['shaderGuid']!=shader or row['shaderSha256']!=shaderhash or row['materialSource']!=mat.relative_to(assets).as_posix() or row['materialSha256']!=materialhash or row['normalizedMaterialSha256']!=hashlib.sha256(mt.replace(shader,row['oldShaderGuid']).encode()).hexdigest():raise ValueError('source41 material/shader hash differs')
- if row.get('ownerDomain')=='nativeSource41Stars':
+ if row.get('ownerDomain')=='nativeSource41Projectile139':
+  if source_id!=3139 or prefab!='Resources/bullet/prefabs/Bullet_lotusSpruce.prefab' or scope_ids!=[198099118695303065] or row['sourcePrefabSha256']!='b35991f53cf0319e8cb6c6c0d77e80ba35908ddeec31b4441ddb69155452b8ee' or row.get('cacheResourceKind')!=3139:raise ValueError('source139 exact material owner differs')
+ elif row.get('ownerDomain')=='nativeSource41Stars':
   if source_id!=41 or prefab!='Resources/particle/prefabs/BombKirov.prefab' or scope_ids is not None or row['sourcePrefabSha256']!='2267c0ff086829a1f71ce05320e9c2aa11040f5081a7977c8961f6a1648d2557' or row.get('cacheResourceKind')!=9041 or not factory_pose or factory_pose.get('sourceKind')!=41:raise ValueError('source41 Star41 exact material/factory owner differs')
  elif row.get('ownerDomain')=='nativeSource41Zombies':
   npc_scopes={(38, 'Resources/zombies/_prefab/IronGargantuar.prefab', (198533803739292891,)): ('cf81f1ba80d98e6ff3431ff38a7bd737249a28b16c48fb01add5ec078a762b94', 8120), (39, 'Resources/zombies/_prefab/IronRedGargantuar.prefab', (198533803739292891,)): ('2c2d8bc4ed04a6034a696a6e112d43b0cfb1b011d6477d5b4b585c11b919d757', 8121), (21, 'Resources/zombies/_prefab/DollDiamond.prefab', (198571718729274231,)): ('67d24ffb3949061d48ecaa6563c291d82044824599c508e39639f698b4835691', 8114), (22, 'Resources/zombies/_prefab/DollGold.prefab', (198571718729274231,)): ('6c3e641f888613bfb3fc6709a0e68c3adcc967f5d19ee151c2880c0f6e56bbe9', 8116), (23, 'Resources/zombies/_prefab/DollSilver.prefab', (198571718729274231,)): ('32c5f533e16d10a4504f7433facdf6d7a9e95625d13e065909eb8e2c56812ed5', 8118), (48, 'Resources/zombies/_prefab/NewYearZombie.prefab', (198215879266689626,)): ('d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a', 8122), (48, 'Resources/zombies/_prefab/NewYearZombie.prefab', (198743393880019028,)): ('d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a', 8123), (48, 'Resources/zombies/_prefab/NewYearZombie.prefab', (198572839542275309,)): ('d380867dbfd6f02ae52d7dcfb3465a1ee127cd66044c0ff3ae17cc65b993b97a', 8124), (103, 'Resources/zombies/_prefab/WallNutZombie.prefab', (198000955326284023,)): ('153c5bdb96f4ef2722b0c7711af772611c67b3c536cab054609a72b7df02bf07', 8147), (106, 'Resources/zombies/_prefab/BucketNutZombie.prefab', (198632746491512912,)): ('a2a212973b9a6b6c498ec81ecf1061e60b66d310ce578fca643fed6a0e6e38ff', 8148), (107, 'Resources/zombies/_prefab/CherryNutZombie.prefab', (198689364072382846,)): ('af63daed5f790e1dc006fb605dd33a7d4992657eb5d3495faff4791cd8d0c2bc', 8149)}
@@ -567,6 +569,24 @@ def projected_circle(assets,prefab,trans,objects,tid,shape,pose_model):
  if records[-1]['scale']!={'x':1.,'y':1.,'z':1.}or e.vector(shape,'m_Scale')!={'x':1.,'y':1.,'z':1.}:raise ValueError('moving circle finite unit local/shape scale differs')
  return {'policy':'sourceCircleDiskXY269','scalingMode':1,'ancestorTrs':records,'ancestorPaths':paths,'staticAncestorRotations':True,'staticParticleScale':True,'sourceModelSha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),'sourcePrefabSha256':source_hash,'radialDistribution':'sqrtUniformArea','velocityDirection':'sameRadialAngle','RNG':'native particle samples, statistical geometry; Unity internal RNG stream not reproduced'}
 
+def projected_torus(assets,prefab,trans,objects,tid,shape,pose_model):
+ if pose_model is None:raise ValueError('torus projection requires source model pose proof')
+ model_path=pathlib.Path(pose_model);model=json.loads(model_path.read_text(encoding='utf-8-sig'));source_hash=hashlib.sha256((assets/prefab).read_bytes()).hexdigest()
+ if model['sourcePrefab']!=prefab or not any(x['path']==prefab and x['sha256']==source_hash for x in model['sources']):raise ValueError('torus model source hash differs')
+ chain=[];cursor=tid
+ while cursor:chain.append((cursor,trans[cursor]));cursor=e.reference(trans[cursor],'m_Father')
+ chain.reverse();paths=[];records=[]
+ for index,(_,t) in enumerate(chain):
+  path='' if index==0 else '/'.join(e.required(objects[e.reference(v,'m_GameObject')],'m_Name')for _,v in chain[1:index+1]);paths.append(path)
+  records.append({'position':e.vector(t,'m_LocalPosition'),'rotation':e.vector(t,'m_LocalRotation'),'scale':e.vector(t,'m_LocalScale')})
+ for clip in model['clips'].values():
+  for curve in clip['curves']:
+   if curve['path'] in paths and curve['kind'] in ('euler','rotation','quaternion'):raise ValueError('animated torus ancestor rotation requires live basis')
+   if curve['path']==paths[-1] and curve['kind']=='scale':raise ValueError('animated torus PS local scale requires live basis')
+ radius=float(e.required(block(shape,'radius'),'value'));tube=float(e.required(shape,'donutRadius'));arc=block(shape,'arc')
+ if not 0<tube<radius<=20 or float(e.required(shape,'radiusThickness'))!=1 or float(e.required(arc,'value'))!=360 or int(e.required(arc,'mode'))!=0 or float(e.required(arc,'spread'))!=0 or e.required(shape,'alignToDirection')!='0' or e.reference(shape,'m_Texture')!=0:raise ValueError('torus requires full untextured random volume, 0<tube<major radius, without aligned spin')
+ return {'policy':'sourceDonut17VolumeXY269','scalingMode':1,'ancestorTrs':records,'ancestorPaths':paths,'staticAncestorRotations':True,'staticParticleScale':True,'sourceModelSha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),'sourcePrefabSha256':source_hash,'ringPlane':'XY','ringAxis':[0,0,1],'volumeDistribution':'uniformTorusVolume','velocityDirection':'outwardFromCentralRing','RNG':'native three uniform samples; Unity internal RNG stream is not reproduced'}
+
 def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lookup=None,factory_identity_root=False,source_material_profile=None,source_factory_pose_proof=None,guid_lookup_complete=False):
  assets=pathlib.Path(assets);output=pathlib.Path(output);output.mkdir(parents=True,exist_ok=True)
  used=set();guids=dict(guid_lookup)if guid_lookup is not None else{}
@@ -664,13 +684,15 @@ def export(assets,prefab,output,source_id,scope_ids=None,pose_model=None,guid_lo
   if 'ShapeModule' in enabled:
    ty=int(e.required(shape,'type'))
    random=float(e.required(shape,'randomDirectionAmount'));compat=ty==4 and random==1
-   if ty not in (0,4,5,10,18,12) or not compat and(e.vector(shape,'m_Position')!={'x':0.,'y':0.,'z':0.} or e.vector(shape,'m_Rotation')!={'x':0.,'y':0.,'z':0.}):raise ValueError('unsupported shape type/offset')
+   if ty not in (0,4,5,10,18,12,17) or not compat and(e.vector(shape,'m_Position')!={'x':0.,'y':0.,'z':0.} or e.vector(shape,'m_Rotation')!={'x':0.,'y':0.,'z':0.}):raise ValueError('unsupported shape type/offset')
    for k in ['randomDirectionAmount','sphericalDirectionAmount','randomPositionAmount']:
     if float(e.required(shape,k))!=0 and not(compat and k=='randomDirectionAmount'):raise ValueError('unsupported shape '+k)
    record['shape']={'type':ty,'radius':float(e.required(block(shape,'radius'),'value')),'scale':e.vector(shape,'m_Scale'),'angle':float(e.required(shape,'angle'))}
    if compat:
     record['shape'].update(position=e.vector(shape,'m_Position'),rotation=e.vector(shape,'m_Rotation'),randomDirectionAmount=1,
      nativeCompatibility='source Cone4 with fully randomized direction -> native2D CIRCLE radial/angular projection; source 3D cone/random coupling and projected ellipse differ, actual offset/rotation/scale retained')
+   if ty==17:
+    record['shape'].update(donutRadius=float(e.required(shape,'donutRadius')),radiusThickness=1,arc=360,projectedTorus=projected_torus(assets,prefab,trans,objects,tid,shape,pose_model))
    if ty==12:
     if not trail and (source_id,prefab,tuple(scope_ids or [])) not in {(40, 'Resources/background/prefab/NightSnow.prefab', (198060945828524476,)), (40, 'Resources/background/prefab/NightSnow.prefab', (198217368724061974,)), (18, 'Resources/background/prefab/Snow.prefab', (198291844617409189,)), (18, 'Resources/background/prefab/Snow.prefab', (198833703512093738,)), (20, 'Resources/background/prefab/Snow_6.prefab', (198726790013014859,)), (20, 'Resources/background/prefab/Snow_6.prefab', (198107629493147155,))}:raise ValueError('SingleSidedEdge owner is not a proven trail/field')
     record['shape']['projectedEdge']=projected_edge(assets,prefab,trans,objects,tid,shape,pathlib.Path(pose_model) if pose_model else None,e.reference,e.required,e.vector)

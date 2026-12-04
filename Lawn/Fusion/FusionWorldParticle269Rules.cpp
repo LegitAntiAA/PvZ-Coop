@@ -104,4 +104,26 @@ bool SampleFusionWorldParticle269Circle(const FusionWorldParticle269Circle& c,fl
     for(float f:{p[0],p[1],v[0],v[1]})if(!std::isfinite(f))return false;
     position=p;velocity=v;return true;
 }
+
+bool SampleFusionWorldParticle269Donut(const FusionWorldParticle269Donut& d,float ringAngle,float radialUniform,float tubeUniform,float speedPerTick,
+    std::array<float,2>& position,std::array<float,2>& velocity)
+{
+    if(!std::isfinite(d.radius)||!std::isfinite(d.tubeRadius)||d.tubeRadius<=0||d.tubeRadius>=d.radius||d.radius>20||
+       !std::isfinite(ringAngle)||!std::isfinite(radialUniform)||radialUniform<0||radialUniform>1||
+       !std::isfinite(tubeUniform)||tubeUniform<0||tubeUniform>1||!std::isfinite(speedPerTick))return false;
+    for(float f:d.xy)if(!std::isfinite(f)||std::abs(f)>10000000)return false;
+    constexpr double tau=6.2831853071795864769;
+    const double rho=d.tubeRadius*std::sqrt(double(radialUniform)),epsilon=rho/d.radius,target=tau*tubeUniform;
+    // At fixed tube radius the volume Jacobian is R+rho*cos(phi). Invert its
+    // monotone CDF; a uniform tube angle would bias the inner half of the torus.
+    double lo=0,hi=tau;
+    for(int i=0;i<24;++i){const double mid=(lo+hi)*.5;if(mid+epsilon*std::sin(mid)<target)lo=mid;else hi=mid;}
+    const double phi=(lo+hi)*.5,c=std::cos(ringAngle),s=std::sin(ringAngle),a=std::cos(phi),b=std::sin(phi);
+    const double p[3]={(d.radius+rho*a)*c,(d.radius+rho*a)*s,rho*b},v[3]={a*c,a*s,b};
+    std::array<float,2> resultPosition={},resultVelocity={};
+    for(int row=0;row<2;++row)for(int col=0;col<3;++col)
+    {resultPosition[row]+=float(d.xy[row*3+col]*p[col]);resultVelocity[row]+=float(d.xy[row*3+col]*v[col]*speedPerTick);}
+    for(float f:{resultPosition[0],resultPosition[1],resultVelocity[0],resultVelocity[1]})if(!std::isfinite(f))return false;
+    position=resultPosition;velocity=resultVelocity;return true;
+}
 }

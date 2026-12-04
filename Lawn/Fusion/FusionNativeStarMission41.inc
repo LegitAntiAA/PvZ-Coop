@@ -182,12 +182,18 @@ void AddNativeSourceStarMissionCount41(Board*b,int level,int32_t value)
  auto&m=GetNativeContext(b)->adventure.sourceStarMission41;
  m.count=std::bit_cast<int32_t>(uint32_t(m.count)+uint32_t(value)); // Actual unchecked I32 counter.
 }
+void ReportNativeSourceDamageReporter41(Board*b,int report,int64_t damage)
+{
+ if(!b||!b->mApp||b->mApp->mBoard!=b||b->mApp->NetIsClient()||!NativeSourceDamage41WorldSupported(b)||report<0||report>65535)return;
+ auto*c=GetNativeContext(b);if(!c||!c->epoch||c->adventureTeardown)return;
+ auto&total=c->sourceStarDamageTotals41[uint16_t(report)];total=std::bit_cast<int64_t>(uint64_t(total)+uint64_t(damage));
+ // Ordinary profile has no Travel9/1004/2005 or talent44..46 writers.
+}
 void ReportNativeSourceStarMissionDamage41(Board*b,int report,int64_t damage,int type)
 {
  if(!StarMissionWorld41(b)||b->mApp->NetIsClient()||report<0)return;
  const auto*profile=FindSourceSetPlantProfile41(uint16_t(report));if(!profile||(profile->categories&(1u<<25)))return;
- auto&total=GetNativeContext(b)->sourceStarDamageTotals41[uint16_t(report)];
- total=std::bit_cast<int64_t>(uint64_t(total)+uint64_t(type==14?5000:damage));
+ ReportNativeSourceDamageReporter41(b,report,type==14?5000:damage);
 }
 bool GetNativeSourceStarMissionResult41(const Board*b,int level,uint8_t result)
 {

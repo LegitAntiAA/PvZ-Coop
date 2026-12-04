@@ -135,9 +135,9 @@ struct SourceStarCall41 {
 };
 bool SourceStarImpact41(Projectile*p,Zombie*z)
 {
-    if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&call.kind!=146&&!call.Ready())return true;
+    if(!SourceStarProjectile41(p))return false;if(!Playing(p)||p->mDead)return true;SourceStarCall41 call(p,z);if(call.kind!=104&&call.kind!=146&&call.kind!=191&&!call.Ready())return true;
     if(z&&!StarCanHit41(p,z))return true;
-    if(call.kind==104||call.kind==146){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(call.kind,call.way,call.backward));}
+    if(call.kind==104||call.kind==146||call.kind==191){if(z){p->mRow=z->mRow;(void)ApplyNativeSourceFireZombieDamage41(p,z,true,SourceStar41HitType(call.kind,call.way,call.backward));}
         else{LawnNet::NetPlaySourceSound284(call.app,uint16_t(59+Sexy::Rand(2)),.5f,1);/* Actual Particle33 Fire presentation is explicitly deferred. */}
         if(auto*q=call.P())q->Die();return true;}
     if(call.kind==243){
@@ -634,14 +634,14 @@ bool CanInvokeNativeSourceStarLand41(const Projectile*source)
   return true;
  }
  if(!SourceStarProjectile41(p))return false;
- if(kind==104||kind==146)return LawnNet::NetSourceSound284Ready(p->mApp,59)&&LawnNet::NetSourceSound284Ready(p->mApp,60);
+ if(kind==104||kind==146||kind==191)return LawnNet::NetSourceSound284Ready(p->mApp,59)&&LawnNet::NetSourceSound284Ready(p->mApp,60);
  SourceStarCall41 call(p,nullptr);return call.Ready();
 }
 bool InvokeNativeSourceStarLand41(Projectile*p)
 {
  if(!CanInvokeNativeSourceStarLand41(p))return false;SourceStarCall41 call(p,nullptr);
- if(UltimateStar41Native::Kind(p)||call.kind==104||call.kind==146){
-  const bool fire=call.kind==104||call.kind==146||call.kind==144||call.kind==254||call.kind==255||UltimateStar41Native::Torch(p);
+ if(UltimateStar41Native::Kind(p)||call.kind==104||call.kind==146||call.kind==191){
+  const bool fire=call.kind==104||call.kind==146||call.kind==191||call.kind==144||call.kind==254||call.kind==255||UltimateStar41Native::Torch(p);
   if(fire){
    // Actual fire branch: sound59/60 BEFORE Particle33, then base Die.
    LawnNet::NetPlaySourceSound284(call.app,uint16_t(RandRangeInt(59,60)),.5f,1.f);

@@ -20,6 +20,8 @@ void DrawNativeSourceStarMission41(Board*,Sexy::Graphics*);
 void RecordNativeSourceSunConsumed41(Board*,int32_t);
 void AddNativeSourceStarMissionCount41(Board*,int level,int32_t value=1);
 void ReportNativeSourceStarMissionDamage41(Board*,int report,int64_t damage,int sourceDamageType);
+// Literal DamageReporter.Report (no TakeDamage/Pot policy or damage event).
+void ReportNativeSourceDamageReporter41(Board*,int report,int64_t damage);
 bool GetNativeSourceStarMissionResult41(const Board*,int level,uint8_t result);
 void ApplyNativeSourceCampaignSunMultiplier41(Board*,int&);
 bool NativeSourceCampaignFastGlove41(const Board*);

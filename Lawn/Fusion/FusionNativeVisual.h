@@ -20,6 +20,7 @@ namespace LawnFusion
 {
 enum class FusionCompanion269Family:uint8_t;
 enum class NativeWorldRemainder269Family:uint8_t;
+struct SourceLaserBall937Key41;
 struct FrozenSourcePose314;
 struct SourceFrozenBulletVisual41;
 struct FusionAnimationMask;
@@ -75,6 +76,7 @@ public:
     bool EnsureBigSpike1487(std::string& error);
     bool DrawBigSpikes1487(Sexy::Graphics*,Plant*,int row) const;
     bool EnsureLaser269(std::string& error);
+    bool DrawLaser937BallGO41(Sexy::Graphics*,Board*,SourceLaserBall937Key41) const;
     bool DrawLaser269(Sexy::Graphics*,Plant*,int sortingRow=-1) const;
     bool GetLaser269NodePoint(const Plant*,const char*,float&,float&) const;
     bool GetLaser269NodeActivity(const Plant*,const char*,bool&) const;
@@ -90,6 +92,8 @@ public:
     void ConfirmPlantOverlayQueued(Plant*);
     bool DrawPlantOverlay(Sexy::Graphics*,Plant*) const;
     bool DrawPlant(Sexy::Graphics* graphics, Plant* plant) const;
+    bool GetPlantSourceAxis41(const Plant*,float&,float&)const;
+    bool DrawPaintingPen210_41(Sexy::Graphics*,const FrozenSourcePose314&,const std::array<float,6>&) const;
     bool CapturePlant314(Plant*,FrozenSourcePose314&,uint16_t& modelKind,bool& nativeArtwork,CapturedMatrix314& world,std::string&);
     void PinCapturedPlant314(uint16_t kind,bool pin);
     bool DrawCapturedPlant314(Sexy::Graphics*,uint16_t,const FrozenSourcePose314&,const CapturedMatrix314&) const;
@@ -110,6 +114,8 @@ public:
     bool DrawFrozenProjectileVisual41(Sexy::Graphics*,const SourceFrozenBulletVisual41&,float x,float y,float sx,float sy,float alpha,float radians=0) const;
     bool SnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&) const;
+    bool SourceProjectilePlantOverlap41(const Projectile*,const Plant*,bool&) const;
+    bool SourceProjectileBoxOverlap41(const Projectile*,const FusionAnimationBoxCollider303&,bool&) const;
     bool SourceProjectileUniformRootScale41(const Projectile*,float&) const;
     bool SourceProjectileBoxById41(const Projectile*,int64_t,FusionAnimationBoxCollider303&) const;
     bool SourceProjectileCircle41(const Projectile*,float x,float y,float sourceRadius,bool&hit) const;
@@ -143,6 +149,11 @@ bool InitializeNativeSource41ProjectileAnimation(Projectile*,uint16_t kind);
 bool GetNativeSource41ProjectileRect(const Projectile*,Sexy::Rect&);
 bool GetNativeSnowBall363Box(const Projectile*,FusionAnimationBoxCollider303&);
 bool GetNativeSourceProjectileBox41(const Projectile*,FusionAnimationBoxCollider303&);
+bool QueryNativeSourceProjectilePlantOverlap41(const Projectile*,const Plant*,bool&);
+// Target corners are BOARD PIXELS; actual collider enabled/nodeActive are authoritative.
+bool QueryNativeSourceProjectileBoxOverlap41(const Projectile*,const FusionAnimationBoxCollider303&,bool&);
+// Runtime disable writers only; callers still query actual geometry/activity.
+bool NativeSourceProjectileColliderRuntimeEnabled41(const Projectile*);
 bool GetNativeSourceProjectileUniformRootScale41(const Projectile*,float&);
 bool EnsureNativePortraitVisuals(Board* board, uint16_t kind, std::string* error = nullptr);
 // Main resource thread, once per rendered frame, outside Draw/snapshot mutation.

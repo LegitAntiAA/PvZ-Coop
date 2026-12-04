@@ -365,6 +365,14 @@
       "sourceFieldsSha256": "712067771ce227fa4ce46cb1abbe173bddf896e9da9edbfe8a859afe9bd160d3"
     },
     {
+      "id": 210,
+      "name": "Artist Sunflower",
+      "introduce": "<align=left><color=black>Artist Sunflower graduated from the Art Department of Sun University. She is famous throughout abstract art for her signature negative space painting. \"Blank space represents infinite possibilities,\" Artist Sunflower said in an interview. \"Even if the essence in the painter's eyes never changes, in the eyes of a thousand plants there are a thousand buds and vines.\"</color>",
+      "info": "Produces sun and paints portraits of plants, while occasionally attracting visiting client plants looking for commissions.\n\n<color=black>Sun Output: </color><color=#8B0000>25×2/20s</color>\n<color=black>Special: ① </color><color=#8B0000>Click to pick up/put down the paintbrush; when held, click another plant to paint its portrait.</color>\n<color=black>② </color><color=#8B0000>5 seconds after appearing, invites an unidentified plant<sup>[1]</sup> at random<sup>[2]</sup> one tile ahead. If no portrait is painted within 30 seconds, it will be recalled. Inviting has a 90s cooldown.</color>\n<color=black>[1]: </color><color=#8B0000>Displays normal portrait in [Cricket Arena] and [Custom Levels].</color>\n<color=black>[2]: </color><color=#8B0000>Plants obtainable from Surprise Boxes.</color>",
+      "cost": "Cost: <color=#8B0000>150</color>\nRecharge: <color=#8B0000>7.5s</color>\n",
+      "sourceFieldsSha256": "6785e7d3335c7f40baa167608c612dd4fab9cbcc7edd1c886d5dbf4c6ca69951"
+    },
+    {
       "id": 211,
       "name": "Coffee Bean",
       "introduce": "<align=left><color=black>\"Hey, guys, hey!\" says Coffee Bean. \"Hey! What's up? Who's that? Hey! Didja see that thing? What thing? Whoa! Lions!\" Yep, Coffee Bean sure does get excited.</color>",
@@ -437,6 +445,14 @@
       "sourceFieldsSha256": "d86c671f0b8c59ddef21a608ddb2986b4a3471ae0d616d3fc02dd94f451d80c9"
     },
     {
+      "id": 220,
+      "name": "Golden Recycling Vase",
+      "introduce": "<align=left><color=black>Golden Recycling is the largest barter platform among plants. As the founder, Golden Recycling Vase helps plants trade unused secondhand items, and also offers those looking for a random trip a chance, and a way, to get there.</color>",
+      "info": "Golden Recycling Vase can recycle unwanted plants and turn them into surprises!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> When charge is below 3, you can use the Glove to move plants inside and for it to gain charge. Base plants/simple fusions/advanced fusions grant 1/2/3 charges respectively\n<color=black>•</color> Tap to break the pot. Drops a plant seed packet based on stored charge:\n-1 charge: Base plant\n-2 charge: Simple fusion\n-3 or more: Advanced fusion\n\n<color=black>•</color> If an Odyssey plant was ever stored, it will always drop an Odyssey plant.</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>30s</color>\n",
+      "sourceFieldsSha256": "6b490eaf00bc986f9227020fdaa0d32968492c1e873d816deb90adf8f48c582a"
+    },
+    {
       "id": 221,
       "name": "Fusion Animation",
       "introduce": "<align=left><color=black></color>",
@@ -485,12 +501,28 @@
       "sourceFieldsSha256": "4bfc110b542e3acb1581cddd83d253d9c03e2eda0075cd3c5ce9883dd665beae"
     },
     {
+      "id": 227,
+      "name": "Diamond Imitater",
+      "introduce": "<align=left><color=black>He is a merchant, the most stereotypical one. No stance, no loyalty, driven only by profit. He freely changes sides between plants and zombies, smuggling goods. What he brings you might be the key to a comeback… or complete trash… or even a powerful enemy. But what happens to you ultimately has nothing to do with him. After all, you knew exactly what you were buying.</color>",
+      "info": "I'm shipping it out! - Wait, no, I've caused trouble again!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Only usable in Odyssey Gacha levels.\n<color=black>•</color> 1.5s after appearing, generates a random plant, zombie, or event.\n<color=black>•</color> Chances: Odyssey plants (10%); Plants obtainable from Giftboxes (50%); Odyssey zombies (10%); Bosses, Mini-bosses, or Odyssey zombies (10%); Common zombies (15%); Random events (5%). Generated zombies have random 0.8×/1×/1.2× health.\n<color=black>•</color> List of Events: \n<color=black>-</color> 1. Gain 200 Sun.\n<color=black>-</color> 2. Acquire an Odyssey Modifier.\n<color=black>-</color> 3. Instantly kill all zombies within 1.5-tiles' range.\n<color=black>-</color> 4. Deal 4000 damage to plants in a 3×3 area.\n<color=black>-</color> 5. Create a column of Fireballs rolling right, inflicting Enflamed and leaving a 40-damage fire trail.</color>",
+      "cost": "Cost: <color=#8B0000>25</color>\nRecharge: <color=#8B0000>15s</color>\n",
+      "sourceFieldsSha256": "a5713e3d95f1d5c751bd7f5b0b9487482f0a8e04ff71d5b47be1ab0ca116ca40"
+    },
+    {
       "id": 228,
       "name": "Necroflame",
       "introduce": "<align=left><color=black>\"I'm done with all the pretentious rules of the garden. Plants should grow as they please,\" Necroflame once told her companions, but the other plants didn't care. Maybe it's time to let go of all worries and live freely like a wild weed, she thought. \"I'm not a plant, nor a zombie, nor some means of production. I am simply myself.\"</color>",
       "info": "An exhausted Endoflame that has lost her vitality, summoning zombotanies against you and as hard to remove as a weed.\n\n<color=black>Toughness: </color><color=#8B0000>300</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Cannot be shoveled or moved with gloves. Ignored by Zombies. Damage to it cannot be absorbed by other plants.\n<color=black>•</color> Absorbs plant-side projectiles that pass through it, taking 30 damage each time.\n<color=black>•</color> 10s after appearance, summons a random Zombotany; summons another every 15s thereafter, and once more upon death.\n<color=black>•</color> When fertilized, drops a Plant Giftbox and disappears.\n<color=black>•</color> On death, drops Zombie Fertilizer. Check the mechanics almanac for Zombie Fertilizer mechanics.</color>",
       "cost": "Cost: <color=#8B0000>-125</color>\nRecharge: <color=#8B0000>50s</color>\n",
       "sourceFieldsSha256": "0550573ab48ce7a1fe7848bb229661a2e483b03bed3b59d5479c8e41f2639988"
+    },
+    {
+      "id": 229,
+      "name": "Lucky Blover",
+      "introduce": "<align=left><color=black>Lucky Blover never believed the number four was unlucky. She's convinced that with her cute looks and good fortune, she can help plants see the number four in a better light. Still, what plants really wonder is: what kind of wind could possibly change the inside of a tightly sealed box?</color>",
+      "info": "Changes the winds of fate for you~\n\n<color=black>Special: </color><color=#8B0000>Forces your next Plant Giftbox to generate a guaranteed Advanced/Titan fusion. In Odyssey Gacha Mode, it will instead guarantee an Odyssey plant.</color>",
+      "cost": "Cost: <color=#8B0000>200</color>\nRecharge: <color=#8B0000>50s</color>\n",
+      "sourceFieldsSha256": "b00b2078f10b491d2d0175f11ca201165dd35c21ce0f6d7c816efcf06862679c"
     },
     {
       "id": 230,
@@ -685,6 +717,14 @@
       "sourceFieldsSha256": "2bb0aaf1023c7362adda8dd0f89a5bcec5cfb04df3a2eb8d2e910204fb5c8128"
     },
     {
+      "id": 256,
+      "name": "Plant Giftbox",
+      "introduce": "<align=left><color=black>No one quite understands why the Plant Giftbox fights alongside the plants against the zombies. He doesn't look like a plant at all, yet he seems to know every plant's abilities inside and out. \"Actually, I'm just a college student who loves video games,\" he admits with a grin. \"The professor mentioned extra credit, so here I am.\"</color>",
+      "info": "The Plant Giftbox can be planted to produce random plants or fusions.\n\n<color=black>Special: </color><color=#8B0000>When placed on soil or on a Lily Pad, produces a random plant. Placing it on top of an eligible plant can produce a random fusion.</color>",
+      "cost": "Cost: <color=#8B0000>100</color>\nRecharge: <color=#8B0000>15s</color>\n",
+      "sourceFieldsSha256": "2d5397429d41363537abdfc40e9785a03067315a7c018f3630b116370514e0e9"
+    },
+    {
       "id": 300,
       "name": "Swordsage Starfruit",
       "introduce": "<align=left><color=black>\"The flowers in the hall intoxicate three thousand guests, and the sword frosts fourteen states.\" \"I won't board the ship when the emperor calls me, and I say I am a fairy in wine.\" Swordsage Starfruit likes to recite poems and practice his signature sword skills when he is drunk. The plants marveled at his power to defeat the zombies, but he said that he was aiming his flying sword at the bright moon in the sky, but when he put the sword away, it would fall back to the earth. </color>",
@@ -787,6 +827,14 @@
       "info": "Scattered bullets gather dragon souls; in the awakened state, spits piercing Dragon Flame projectiles.\n\n<color=black>Requirement: </color><color=#8B0000>Harvest Mode</color>\n<color=black>Damage: </color><color=#8B0000>300×10/0.33s\n1500×5/0.66s (Dragon Flame)</color>\n<color=black>Special: </color><color=#8B0000>Click to switch attack modes. Projectiles spread within ±15°.</color>\n<color=black>Spread Mode: </color><color=#8B0000>Gain 1 energy per round.</color>\n<color=black>Dragon Flame Mode: </color><color=#8B0000>Consumes 3 energy per round. Projectiles have infinite piercing and fly up to 5 tiles.</color>",
       "cost": "",
       "sourceFieldsSha256": "9715624a05db15f21691e9ebc296b1efb2e3d64819b3a9823d5f64a441a99143"
+    },
+    {
+      "id": 313,
+      "name": "Parallel Torchwood",
+      "introduce": "<align=left><color=black>Parallel Torchwood is proud of his tree hollow. His hollow already houses a miniature parallel universe and can hold even more things: books, gourmet food, plushies, and so on. Because this miniature universe merely overlaps his current universe in other dimensions, he has been choosing his position very carefully to keep this parallel universe intact.</color>",
+      "info": "Manipulates parallel spacetime, projecting passing projectiles across every lane.\n\n<color=black>Requirement: </color><color=#8B0000>Harvest Mode</color>\n<color=black>Special: ① </color><color=#8B0000>Splits passing plant projectiles into one for each lane.</color>\n<color=black>② </color><color=#8B0000>Only one can be planted per lane, and all Parallel Torchwoods must be planted in the same column.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "e3e284299bd0570822485d78e05e200197874e9cb655571db7fa92a006ed32ec"
     },
     {
       "id": 350,
@@ -1235,6 +1283,14 @@
       "info": "Radiant Pot generates lots of Coins and Sun, especially if you're running low!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Special:</color><color=#8B0000>\n<color=black>•</color> Produces 50 Sun and 300 Coins every n=(Current Sun/1000) Seconds, where 3 ≤ n ≤ 15.\n<color=black>•</color> Inherits Golden Pot's Ultimate-syncing ability.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Upgrade costs from Silver Pots to Golden Pots will not exceed 8000\n2. Coins exceeding the maximum amount will be converted into Sun at a rate of 2:1</color>",
       "cost": "Fusion Recipe: <color=#8B0000>Sunflower > Golden Pot</color>\n",
       "sourceFieldsSha256": "1c163d58c2ab1497abd450332f7416066fe110726b24a161a64ac21e2f11e51c"
+    },
+    {
+      "id": 937,
+      "name": "Pharos Umbrella",
+      "introduce": "<align=left><color=black>Once the beloved director of the Plant Orphanage, she was more than just a caretaker—she was family. Her broad leaves were the perfect playground for young sprouts, offering shade, comfort, and joy. Though those days have passed, her kindness remains. \"Oh? Would you like to try this marshmallow, my boy?\" she asks, her warmth as enduring as ever.</color>",
+      "info": "Pharos Umbrella shoots lasers to attack zombies and heal plants, can link with on of her own to further improve her abilities!\n\n<color=#4A2900>Usage Condition: Odyssey Mode</color>\n<color=black>Toughness: </color><color=#8B0000>1000</color>\n<color=black>Damage: </color><color=#8B0000>300</color>\n<color=black>Energy Limit: </color><color=#8B0000>2000</color>\n<color=black>Search Range: </color><color=#8B0000>(2×Lumos Level+1) Rows</color>\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> It has all the traits of Lumos Umbrella.\n<color=black>•</color> Fires lasers to attack zombies, dealing 100% damage every second. Prioritizes air zombies, and deals ×3 damage to air targets. Can attack up to 4 zombies at a time.\n<color=black>•</color> Every 2s, consumes up to 10% max energy to heal up to 2 injured plants in a 3×3 area for 5% max HP (max 500). Healing increases by 100% per Lumos Level beyond 1.\n<color=black>•</color> When two Pharos Umbrellas are positioned one above and one below, they will link together, and their detection range will expand to cover the entire screen. In this state, the two Pharos Umbrellas can simultaneously attack up to 6 zombies, and their damage is doubled. Additionally, if exactly 6 zombies are being attacked, a 3×3 explosion will occur at the location of a random zombie every 6s, dealing 300% of the attack power as damage.</color>\n<color=black>Odyssey Modifiers:</color>\n<color=#8B0000>1. Energy Limit ×10, Recovery Speed ×20, Healing Speed ×2 | Boreas Umbrella Subspecies Unlocked\n2. Normal Attack Damage ×3, Explosion Damage ×10, Attack Interval → 2s</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Lumos Cactus + Lumos Umbrella</color>\n",
+      "sourceFieldsSha256": "d199a9e59a7c22389cc48e220c7af6bcf767bee33a188b1b4f7b642af967c245"
     },
     {
       "id": 938,
@@ -4101,6 +4157,14 @@
       "sourceFieldsSha256": "7bb9add28c4bbe01302432ac582cbaad0d5a9d6832b2c8267f419d7796dd51d6"
     },
     {
+      "id": 1296,
+      "name": "Marigold Mine",
+      "introduce": "<align=left><color=black>Beneath the ground lie treasures… and zombies? \"So my treasure-hunting garden is actually a graveyard?!\" Marigold Mine only wants to dig for treasures, but Dave buried zombies to make the hunt more exciting, which complicates things.</color>",
+      "info": "Marigold Mine can dig up treasures in the ground, it can dig up plants, sun, and even zombies!\n\n<color=black>Special: </color><color=#8B0000>\n<color=black>•</color> Short plant. Digs up a treasure every 30s: 1% chance for a random zombie, 10% for a random seed packet, otherwise produces 25 Sun and 100 Coins.\n<color=black>•</color> On Beach maps, Marigold Mines placed on Treasure Spots gain 50% faster production; seed packet chance rises to 33% while zombie chance drops to 0%.\n<color=black>•</color> Disappears after finding 3 seed packets.\n<color=black>•</color> On death or disappearance, triggers a Potato Mine explosion with 1800 damage.</color>",
+      "cost": "Fusion Recipe: <color=#8B0000>Marigold + Potato Mine</color>\n",
+      "sourceFieldsSha256": "b1ac72204fee70464fd6be055933dd892b18651591dfcf55ff18a6ad046f6793"
+    },
+    {
       "id": 1297,
       "name": "Swell-shroom",
       "info": "Swell-shroom inflates after consuming Sea-shrooms, emitting cold air around himself.\n\n<color=black>Special: </color><color=#8B0000>Short plant (evades straight-firing projectiles). Loses the ability to attack. Using a Sea-shroom seed packet on him makes him swell up and freeze all zombies in a 3×3 area, applying chill and dealing 20 damage.</color>",
@@ -5763,6 +5827,30 @@
       "info": "Information about this plant will be revealed in a future update.",
       "cost": "",
       "sourceFieldsSha256": "9005292fcf85f4fcc0108e9d31be0fe0946e7d72cfff351d1404f0e92b43db0b"
+    },
+    {
+      "id": 3500,
+      "name": "<color=red>Evil Peashooter</color>",
+      "introduce": "<align=left><color=black>He has never stopped firing. He no longer remembers when he began, nor how long his original gardener has been gone. The lawn has changed, the seasons have passed, and still he waits for the next target. Perhaps he has forgotten what he was supposed to protect. Perhaps the only thing left of his original purpose is the need to keep firing. The long years of waiting and firing have draped him in red, a color he now knows as \"curse.\"</color>",
+      "info": "Evil Peashooter fires projectiles that greatly empower zombies.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Damage: </color><color=#8B0000>0/9s</color>\n<color=black>Special: </color><color=#8B0000>Projectiles bounce back and forth along the lane and pierce Empowered zombies until they hit a target or are absorbed. On hit, grants the zombie the Empowered buff. Upon revival, immediately fires one projectile.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "478e86f63113ccabad67aa305c300325fb2025f7d573a30e0b4307d542f993f8"
+    },
+    {
+      "id": 3501,
+      "name": "<color=red>Evil Sunflower</color>",
+      "introduce": "<align=left><color=black>No one remembers when Evil Sunflower first appeared on the lawn. She doesn't remember either. She was planted in the front line, where her bright smile were quickly replaced by horror. But over time, that fear began to fade. The sight of another Sunflower being torn apart became something she could watch without feeling anything at all. Somewhere along the way, that numbness became the first seed of her corruption.</color>",
+      "info": "Evil Sunflower demands Sun without end. Fail to keep it satisfied, and disaster follows.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Absorbs and stores Sun produced within a 5×5 area. All Evil Sunflowers share the same storage pool, and each one consumes 5 Sun every second starting after being on the lawn for 25s. If the storage is insufficient for the cost, summons an Empowered Giga Gargantuar. This summon has a 6s cooldown. Upon revival, immediately summons one.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "89352a0f8204965fe51842f67daa3aa80407c68e8c886195436ccd8078dd5414"
+    },
+    {
+      "id": 3502,
+      "name": "<color=red>Evil Pumpkin</color>",
+      "introduce": "<align=left><color=black>He stood in the front yard, using his own body to shield plants from the zombies. Zombie bites, zombie crushing attacks, zombie ladders. He has lost count of how many ladders have been propped against him. The stench of rot they carried wore away his skin and ate away at his mind, until nothing remained but an empty shell.</color>",
+      "info": "Evil Pumpkin spreads a cursed plague across the entire field, unless another plant is planted in it to contain the plague.\n\n<color=#4A2900>Usage Condition: Survival Mode (Endless)</color>\n<color=black>Special: </color><color=#8B0000>Does not block damage for plants inside its shell. Every 7.5s, distributes a total of 1000 Curse stacks evenly among all plants on the field matching the primary plant type inside itself. If there is no plant inside, distributes them evenly among all primary plants on the field. Upon revival, immediately applies the Curse stacks once to all primary plants on the field.</color>",
+      "cost": "",
+      "sourceFieldsSha256": "936c2a8ef9c232f29c646c7a77833cae04d43ced54bbf137b9997ced46e96265"
     },
     {
       "id": 4000,

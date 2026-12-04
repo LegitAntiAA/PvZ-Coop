@@ -39,5 +39,11 @@ struct FusionWorldParticle269Circle
 {std::array<float,4> xy={0,0,0,0};float radius=0;};
 bool SampleFusionWorldParticle269Circle(const FusionWorldParticle269Circle&,float angle,float radialUniform,float speedPerTick,
     std::array<float,2>& position,std::array<float,2>& velocity);
+// Donut17 is a torus, not the native circle emitter distribution. The six
+// coefficients project source XYZ into Board XY after source Local1 scaling.
+struct FusionWorldParticle269Donut
+{std::array<float,6> xy={};float radius=0,tubeRadius=0;};
+bool SampleFusionWorldParticle269Donut(const FusionWorldParticle269Donut&,float ringAngle,float radialUniform,float tubeUniform,float speedPerTick,
+    std::array<float,2>& position,std::array<float,2>& velocity);
 }
 #endif

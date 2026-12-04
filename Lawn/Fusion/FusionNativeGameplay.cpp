@@ -1,3 +1,4 @@
+#include "FusionNativePainting210_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeDeathChomper956_41.h"
 #include "FusionNativeSuperMachineNut1151_41.h"
@@ -1101,6 +1102,8 @@ bool HandleNativeFusionCommand(Board* board, int slot, const FusionCommand& comm
     NativeContext* context = GetNativeContext(board);
     if (!context || !Host(board) || command.epoch != context->epoch ||
         !Active(context->selection.State(), slot)) return false;
+    if(command.action==FusionCommandKind::SourcePaintSelect210_41||command.action==FusionCommandKind::SourcePaintSubmit210_41||command.action==FusionCommandKind::SourcePaintClose210_41)return HandleNativeSourcePaintingCommand210_41(board,slot,command);
+    if(context->sourcePaintingOpen210_41.target.id)return false;
     if(command.action==FusionCommandKind::SourceChestOpen41||command.action==FusionCommandKind::SourceChestTake41||command.action==FusionCommandKind::SourceChestClose41)return HandleNativeSourcePumpinerChestCommand41(board,slot,command);
     if(context->sourcePumpinerChestOpen41.owner.id)return false; // Actual modal pause rejects unrelated gameplay input.
     if(command.action==FusionCommandKind::BossHammer366||command.action==FusionCommandKind::BossTrophy366)return HandleNativeBossRoom366Command(board,slot,command);

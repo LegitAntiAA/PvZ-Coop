@@ -135,7 +135,8 @@ bool QueryNativeSourceTerrainLight41(const Board* b,int col,int row,int& out)
  while(const_cast<Board*>(b)->IteratePlants(p)){
   const auto*d=GetNativePlantData(p);if(!d)continue;
   int radius=0,weight=0;
-  if(FusionUsesSource41Plant(d->kind)&&SourceLantern41Kind(d->kind)){
+  if(FusionUsesSource41Plant(d->kind)&&d->kind==937&&d->sourceLaserUmbrella937_41.registered){radius=1;weight=1;}
+  else if(FusionUsesSource41Plant(d->kind)&&SourceLantern41Kind(d->kind)){
    if(!(d->batchMode&2))continue;radius=d->kind==1195?0:d->kind==982||d->kind==1078&&(d->batchMode&1)?2:1;weight=d->kind==1379||d->kind==982?3:1;
   }else if(!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0){
    if(d->kind==20){radius=1;weight=1;}

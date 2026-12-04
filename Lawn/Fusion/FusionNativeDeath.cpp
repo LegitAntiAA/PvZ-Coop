@@ -1,3 +1,5 @@
+﻿#include "FusionNativePainting210_41.h"
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeVector219_41.h"
 #include "FusionNativeMagnetNut1279_41.h"
@@ -33,6 +35,7 @@
 #include "FusionNative.h"
 #include "FusionNativeAbyssSword300_41.h"
 #include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativeBlackHoleTorch313_41.h"
 #include "FusionNativePudding218_41.h"
 #include "FusionNativeUltimateTorch41.h"
 #include "FusionNativeLastPlants269.h"
@@ -203,6 +206,7 @@ void NativePlantHealthChangedForDeath(Plant* plant)
 
 void NativePlantRemoving(Plant* plant, int sourceReason)
 {
+    RemoveNativeSourcePaintingTarget210_41(plant);
     RetainNativeSourcePortalNut945Owner41(plant);
     RemoveNativeSourceVector219_41(plant); // Vector.DieEventMustExecute, every removal reason.
     RetainNativeSourceAbyssSword300Damage41(plant);
@@ -210,6 +214,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeSourceFlyingThree962Removing41(plant,sourceReason);
     RemoveNativeSourceUltimateTorch41(plant);
     RemoveNativeSourcePudding218_41(plant);
+    RemoveNativeSourceBlackHoleTorch313_41(plant);
     RemoveNativeSourceGoldTorch932_41(plant);
     RemoveNativeSourceSquashRemainder41(plant);
     RemoveNativeSourceMagnetNut1279_41(plant);
@@ -263,6 +268,7 @@ void NativePlantRemoving(Plant* plant, int sourceReason)
     NativeRemaining269PlantRemoving(plant,sourceReason);
     NativeFertilize269PlantRemoving(plant);
     NativeCompanions269PlantRemoving(plant,sourceReason);
+    NativeSourceLaser937Removing41(plant);
     DisconnectNativeLaser269(plant);
     NativeLaserConnections269PlantRemoving(plant);
     NativeStar269PlantRemoving(plant,FusionDeathReasonHasEffects(sourceReason)?sourceReason:255);

@@ -895,10 +895,29 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
             if(seen.size()!=3)throw std::runtime_error("source HolyStar311 trail component missing");
             holyStar311Trails=true;
         }
+        bool sword244Trail=false;
+        if(data.contains("sourceSword244Trail96"))
+        {
+            const auto&proof=data.at("sourceSword244Trail96");
+            constexpr const char*prefab="Resources/bullet/prefabs/Bullet_sword_ulti.prefab";
+            constexpr const char*prefabSha="08e5339bb3374cd2433294f8ceb2885644e6df82fe3bdb1f4809c29021d99963";
+            constexpr const char*trailSha="892280da86c4f4aeb65d19436cfce943e1f9942014fa7879877d189ac56b1177";
+            constexpr int64_t trailId=96587765826080250LL;
+            bool pinned=false;for(const auto&source:data.at("sources"))if(source.at("path")==prefab&&source.at("sha256")==prefabSha)pinned=true;
+            if(!pinned||data.at("sourcePrefab")!=prefab||proof.at("sourcePrefab")!=prefab||proof.at("sourcePrefabSha256")!=prefabSha||proof.at("typeId")!=96||
+               data.at("nodes").size()!=3||data.at("sprites").size()!=1||!data.at("clips").empty()||!data.at("ignoredBindings").empty()||data.at("deferredComponents")!=Json::array({96})||proof.at("components").size()!=1)
+                throw std::runtime_error("source sword244 trail scope differs");
+            unsigned count=0;for(const auto&component:data.at("nonRenderingComponents"))if(component.at("typeId")==96){
+                const auto raw=component.at("serializedComponent").get<std::string>();const std::vector<unsigned char>bytes(raw.begin(),raw.end());Sha256 hash;
+                if(component.at("fileId")!=trailId||hash.Digest(bytes)!=trailSha)throw std::runtime_error("source sword244 raw trail differs");++count;}
+            if(count!=1||proof.at("components").at(0).at("fileId")!=trailId||proof.at("components").at(0).at("serializedSha256")!=trailSha)
+                throw std::runtime_error("source sword244 trail proof missing");
+            sword244Trail=true;
+        }
         for(const auto& deferred:data.value("deferredComponents",Json::array()))
         {
             if(deferred==331&&(legacyUnmaskedBackground||nativeMasks||nativeTunnel313))continue;
-            if(deferred==96&&holyStar311Trails)continue;
+            if(deferred==96&&(holyStar311Trails||sword244Trail))continue;
             if((deferred!=198&&deferred!=199)||sourceParticles.empty())throw std::runtime_error("unsupported deferred source renderer component");
         }
         bool skinFeature=false,maskFeature=false;

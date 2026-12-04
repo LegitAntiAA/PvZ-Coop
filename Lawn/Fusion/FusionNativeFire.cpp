@@ -8,6 +8,8 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNativeFire.h"
 #include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativeBlackHoleTorch313_41.h"
+#include "FusionNativeSourceFreshBulletClass41.h"
 #include "FusionNativePudding218_41.h"
 #include "FusionNativeUltimateTorch41.h"
 #include "FusionNativeThrowLandEvent17_41.h"
@@ -412,6 +414,7 @@ void UpdateNativeSourceDoomTorchCharge41(Plant*p)
         (void)AdvanceNativeAttributeClock41(p,.01f,SourceDoomTorchExpired41);
 }
 #include "FusionSourceGoldTorch932_41.inc"
+#include "FusionSourceBlackHoleTorch313_41.inc"
 #include "FusionSourcePudding218_41.inc"
 #include "FusionSourceUltimateTorchConverted41.inc"
 #include "FusionSourceUltimateTorch41.inc"

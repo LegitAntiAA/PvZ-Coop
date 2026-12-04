@@ -8,6 +8,8 @@ namespace LawnFusion
 {
 // Finite immutable registry; an unregistered definition consumes no new RNG.
 bool ProjectNativeSourceCircleBirth269(const TodEmitterDefinition*,float angle,float radialUniform,float speedPerTick,float& x,float& y,float& vx,float& vy);
+bool HasNativeSourceDonutBirth269(const TodEmitterDefinition*);
+bool ProjectNativeSourceDonutBirth269(const TodEmitterDefinition*,float ringAngle,float radialUniform,float tubeUniform,float speedPerTick,float& x,float& y,float& vx,float& vy);
 // Resource only. The existing Tod holder owns actual systems/particles/clocks.
 // Root's NativeSourceEffects269 cache retains this beside its source52 data.
 class NativeWorldParticle269Definition

@@ -257,7 +257,7 @@ struct LobberOps41 {
  void HalfBounce(){if(auto* p=P();p&&p->mVelZ>0&&(kind==70||prior<3)){p->mVelX*=.5f;p->mVelZ*= -.5f;}}
  void Bounce(){if(auto* p=P())TryGeneratedLobber41NativeBounce(prior,p->mVelX,p->mVelZ);}
  void ExtendForPoison()
- {if(P()&&GetNativePoisonLevel(Z(true))>0){auto& limit=GetNativeContext(board)->lobberPierceLimits[uid];if(limit<(std::numeric_limits<int>::max)())++limit;}}
+ {if(P()&&GetNativePoisonLevel(Z(true))>0){auto& limit=GetNativeContext(board)->lobberPierceLimits[uid];if(limit<(std::numeric_limits<int>::max)())++limit;if(auto*d=GetNativeProjectileData(P());d&&d->sourceRevision41&&d->sourcePierceMaxHits41)d->sourcePierceMaxHits41=limit;}}
  void Hypno(Ref41 ref)
  {
   if(!Playing())return;auto*z=Z(ref,true);const auto*d=GetNativeSourceZombieData(z);if(!z||!d)return;

@@ -1,3 +1,5 @@
+#include "Fusion/FusionNativeLaserUmbrella937_41.h"
+#include "Fusion/FusionNativePainting210_41.h"
 #include "Fusion/FusionNativeVector219_41.h"
 #include "Fusion/FusionNativePuffPlace41.h"
 #include "Fusion/FusionNativeElementWallNut41.h"
@@ -4433,6 +4435,7 @@ void Board::MouseMove(int x, int y)
 //0x40E760
 void Board::MouseDrag(int x, int y)
 {
+    if(LawnFusion::HandleNativeSourcePaintingDrag210_41(this,x,y,false))return;
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->OnMouseMove(x + mX, y + mY); return; }
 	Widget::MouseDrag(x, y);
 	mChallenge->MouseMove(x, y);
@@ -6250,6 +6253,7 @@ bool Board::CanInteractWithBoardButtons()
 //0x412540
 void Board::MouseUp(int x, int y, int theClickCount)
 {
+    if(LawnFusion::HandleNativeSourcePaintingDrag210_41(this,x,y,true))return;
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->OnMouseUp(x + mX, y + mY, theClickCount); return; }
 	Widget::MouseUp(x, y, theClickCount);
 	if (mIgnoreMouseUp)
@@ -8763,7 +8767,9 @@ void Board::DrawGameObjects(Graphics* g)
     } nativeFusionDrawScope{this}; // Retire frame-only masks on every draw exit.
 	TodHesitationTrace("creating render list");
 
-	RenderItem aRenderList[MAX_RENDER_ITEMS];
+	const auto sourceBallKeys937=LawnFusion::CaptureNativeSourceLaserBall937RenderKeys41(this);
+    RenderItem nativeRenderStack[MAX_RENDER_ITEMS];RenderItem*aRenderList=nativeRenderStack;std::vector<RenderItem>sourceBallRenderStorage937;
+    if(!sourceBallKeys937.empty()){sourceBallRenderStorage937.resize(MAX_RENDER_ITEMS+sourceBallKeys937.size());aRenderList=sourceBallRenderStorage937.data();}
 	int aRenderItemCount = 0;
 
 	{
@@ -9006,6 +9012,10 @@ void Board::DrawGameObjects(Graphics* g)
         LawnFusion::ConfirmNativeFusionPlantOverlayQueued(sourceOverlayPlant);
     }
 
+    for(size_t index=0;index<sourceBallKeys937.size();++index){std::array<float,2>position;std::array<std::array<float,2>,2>ends;int row=0;
+        if(!LawnFusion::QueryNativeSourceLaserBall937Pose41(this,sourceBallKeys937[index],position,ends,row))continue;
+        RenderItem&item=aRenderList[aRenderItemCount++];item.mRenderObjectType=RenderObjectType::RENDER_ITEM_SOURCE_LASER937_BALL;item.mZPos=MakeRenderOrder(RENDER_LAYER_PLANT,row,0);item.mGameObject=nullptr;item.mSourceRow=int(index);
+    }
 	TodHesitationTrace("start sort");
 	std::sort(aRenderList, aRenderList + aRenderItemCount, RenderItemSortFunc);
 
@@ -9205,6 +9215,9 @@ void Board::DrawGameObjects(Graphics* g)
 			DrawForeGround(g);
 			break;
 
+        case RenderObjectType::RENDER_ITEM_SOURCE_LASER937_BALL:
+            if(aRenderItem.mSourceRow>=0&&size_t(aRenderItem.mSourceRow)<sourceBallKeys937.size())LawnFusion::DrawNativeSourceLaserBall937_41(g,this,sourceBallKeys937[size_t(aRenderItem.mSourceRow)]);
+            break;
 		case RenderObjectType::RENDER_ITEM_STORM:
 			mChallenge->DrawWeather(g);
 			break;
@@ -10698,6 +10711,7 @@ void Board::DrawUITop(Graphics* g)
     LawnFusion::DrawNativeBossTools366(this,g);
     LawnFusion::DrawNativeTower41Menu(this,g);
     LawnFusion::DrawNativeSourceStarMission41(this,g);
+    LawnFusion::DrawNativeSourcePaintingUI210_41(this,g);
     LawnFusion::DrawNativeSourcePumpinerChest41(this,g);
 	/*{
 		__m256i value = _mm256_set1_epi32(0xFF000000);
@@ -11561,6 +11575,7 @@ bool Board::HandleHotbarKey(KeyCode theKey, bool theRepeat)
 //0x41B820
 void Board::KeyDown(KeyCode theKey)
 {
+    if(const auto*c=LawnFusion::GetNativeContext(this);c&&c->sourcePaintingOpen210_41.target.id){if(theKey==KEYCODE_ESCAPE)(void)LawnFusion::CloseNativeSourcePaintingFromKey210_41(this);return;}
     if(const auto*c=LawnFusion::GetNativeContext(this);c&&c->sourcePumpinerChestOpen41.owner.id){if(theKey==KEYCODE_ESCAPE)(void)LawnFusion::CloseNativeSourcePumpinerChestFromKey41(this);return;}
     if(theKey==KEYCODE_ESCAPE&&LawnFusion::CloseNativeTower41MenuFromKey(this))return;
 	if (mApp->mFusionRuntime) { mApp->mFusionRuntime->OnKeyDown(theKey); return; }

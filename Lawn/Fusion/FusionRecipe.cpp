@@ -146,6 +146,7 @@ const FusionRecipe kRecipes[] =
     {4, 18, 1421}, // Fusion4.1 source acquisition
     {4, 19, 1339}, // Fusion4.1 source acquisition
     {4, 22, 1426}, // Fusion4.1 source acquisition
+    {4, 31, 1296}, // Fusion4.1 source acquisition
     {4, 1168, 1432}, // Fusion4.1 source acquisition
     {5, 0, 1011}, // Chomper + Peashooter -> PeaChomper
     {5, 1, 1014}, // Chomper + SunFlower -> SunChomper
@@ -655,6 +656,7 @@ const FusionRecipe kRecipes[] =
     {30, 1146, 1148}, // Umbrellaleaf + GoldGarlic -> SuperUmbrella
     {31, 1, 1187}, // Marigold + SunFlower -> SilverSunflower
     {31, 3, 1284}, // Reviewed Fusion4.1 defender acquisition
+    {31, 4, 1296}, // Fusion4.1 source acquisition
     {31, 7, 1447}, // Fusion4.1 source acquisition
     {31, 8, 1449}, // Fusion4.1 source acquisition
     {31, 10, 1367}, // Fusion4.1 source acquisition
@@ -817,6 +819,7 @@ const FusionRecipe kRecipes[] =
     {972, 0, 971}, // Fusion4.1 source acquisition
     {973, 1067, 926}, // Fusion4.1 source acquisition
     {974, 2, 944}, // Fusion4.1 source acquisition
+    {975, 20, 937}, // Fusion4.1 source acquisition
     {980, 36, 947}, // Fusion4.1 source acquisition
     {981, 32, 957}, // Fusion4.1 source acquisition
     {982, 18, 932}, // Fusion4.1 source acquisition

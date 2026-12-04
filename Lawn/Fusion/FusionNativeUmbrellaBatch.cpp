@@ -1,3 +1,4 @@
+#include "FusionNativeLaserUmbrella937_41.h"
 #include "FusionNativeSquashRemainder41.h"
 #include "FusionSourceCabbageFume1369_41.h"
 #include "FusionNativeBatchActions.h"
@@ -76,7 +77,7 @@ bool Host(const GameObject* p)
 {return Current(p)&&!p->mNetGhost&&!p->mApp->NetIsClient()&&!p->mBoard->mPaused&&p->mApp->mGameScene==SCENE_PLAYING;}
 bool Live(const Plant* p){return Current(p)&&!p->mDead&&p->mIsOnBoard&&p->mPlantHealth>0;}
 bool Awake(const Plant* p,float& speed)
-{const auto* d=GetNativePlantData(p);speed=d?d->animationSpeed:0;return Live(p)&&!p->mIsAsleep&&!p->mSquished&&speed>0&&(!IsNativeSourceCornUmbrella41(p)||!NativePlantDisabled363(p));}
+{const auto* d=GetNativePlantData(p);speed=d?d->animationSpeed:0;return Live(p)&&!p->mIsAsleep&&!p->mSquished&&speed>0&&(!(IsNativeSourceCornUmbrella41(p)||IsNativeSourceLaserUmbrella937_41(p))||!NativePlantDisabled363(p));}
 uint32_t Generation(Plant* p){return p->mBoard->mPlants.DataArrayGetID(p);}
 uint32_t Generation(Projectile* p){return p->mBoard->mProjectiles.DataArrayGetID(p);}
 bool Pot(Plant* p){return GetNativeDefenderPotKind(p)==1133;}
@@ -229,10 +230,11 @@ void ConversionSkill(Plant* p)
 #include "FusionSourceCornUmbrella41.inc"
 #include "FusionSourceBloverUmbrella1204_41.inc"
 bool IsNativeUmbrellaBatch(const Plant* p)
-{const auto* d=GetNativePlantData(p);return Current(p)&&d&&(IsNativeSourceBloverUmbrella1204_41(p)||IsFusionUmbrellaBatchKind(d->kind)||(IsNativeSourceCornUmbrella41(p)&&d->kind!=1301));}
+{const auto* d=GetNativePlantData(p);return Current(p)&&d&&(IsNativeSourceLaserUmbrella937_41(p)||IsNativeSourceBloverUmbrella1204_41(p)||IsFusionUmbrellaBatchKind(d->kind)||(IsNativeSourceCornUmbrella41(p)&&d->kind!=1301));}
 bool InitializeNativeUmbrellaBatch(Plant* p)
 {
     if(IsNativeSourceBloverUmbrella1204_41(p))return InitializeNativeSourceBloverUmbrella1204_41(p);
+    if(IsNativeSourceLaserUmbrella937_41(p))return InitializeNativeSourceLaserUmbrella937_41(p);
     if(IsNativeSourceCornUmbrella41(p))return InitializeNativeSourceCornUmbrella41(p);
     if(!Host(p)||!IsNativeUmbrellaBatch(p))return false;auto* d=GetNativePlantData(p);const auto* definition=FusionFindPlant(d->kind);
     if(!definition||!definition->hasStats)return false;
@@ -246,6 +248,7 @@ bool InitializeNativeUmbrellaBatch(Plant* p)
 bool UpdateNativeUmbrellaBatch(Plant* p)
 {
     if(IsNativeSourceBloverUmbrella1204_41(p))return UpdateNativeSourceBloverUmbrella1204_41(p);
+    if(IsNativeSourceLaserUmbrella937_41(p))return UpdateNativeSourceLaserUmbrella937_41(p);
     if(IsNativeSourceCornUmbrella41(p))return UpdateNativeSourceCornUmbrella41(p);
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p)||!Live(p))return true;auto* d=GetNativePlantData(p);float speed=0;
     if(SourceUmbrella41(p)&&d->kind==1206)d->damageStage=SourceUmbrella41NutStage(p->mPlantHealth,p->mPlantMaxHealth,d->damageStage);
@@ -286,7 +289,7 @@ bool UpdateNativeUmbrellaBatch(Plant* p)
 }
 bool UpdateNativeUmbrellaBatchPhase(Plant* p)
 {
-    if(IsNativeSourceBloverUmbrella1204_41(p)||IsNativeSourceCornUmbrella41(p))return true;
+    if(IsNativeSourceLaserUmbrella937_41(p)||IsNativeSourceBloverUmbrella1204_41(p)||IsNativeSourceCornUmbrella41(p))return true;
     if(!IsNativeUmbrellaBatch(p))return false;if(!Host(p))return true;auto* d=GetNativePlantData(p);d->idleSeconds+=.01f;
     if(d->shootSeconds<0)return true;d->shootSeconds+=.01f;
     const bool alternate=(d->batchMode&4)!=0;
@@ -307,7 +310,7 @@ bool UpdateNativeUmbrellaBatchPhase(Plant* p)
 bool ApplyNativeUmbrellaBatchSpecial(Plant* p)
 {if(!Host(p)||!IsNativeUmbrellaBatch(p)||!FusionUmbrellaBatchMoneySkillFee(GetNativePlantData(p)->kind)||(GetNativePlantData(p)->batchMode&4)==0)return false;if(Converting(GetNativePlantData(p)->kind))ConversionSkill(p);else BlockZombies(p,true);return true;}
 bool GetNativeUmbrellaBatchVisualPose(const Plant* p,const char*& state,float& elapsed)
-{if(IsNativeSourceBloverUmbrella1204_41(p)||!IsNativeUmbrellaBatch(p))return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds<0?"idle":SourceUmbrella41(p)&&d->kind==916&&d->batchMode==7?"blockbullet":d->batchMode&4?(FusionUmbrellaBatchMoneySkillFee(d->kind)>0?"super":"block2"):"block";elapsed=d->shootSeconds<0?d->idleSeconds:d->shootSeconds;return true;}
+{if(IsNativeSourceLaserUmbrella937_41(p)||IsNativeSourceBloverUmbrella1204_41(p)||!IsNativeUmbrellaBatch(p))return false;const auto* d=GetNativePlantData(p);state=d->shootSeconds<0?"idle":SourceUmbrella41(p)&&d->kind==916&&d->batchMode==7?"blockbullet":d->batchMode&4?(FusionUmbrellaBatchMoneySkillFee(d->kind)>0?"super":"block2"):"block";elapsed=d->shootSeconds<0?d->idleSeconds:d->shootSeconds;return true;}
 bool CanActivateNativeUmbrellaBatchSkill(const Plant* p)
 {return IsNativeUmbrellaBatch(p)&&Live(p)&&FusionUmbrellaBatchMoneySkillFee(GetNativePlantData(p)->kind)>0&&
     (p->mNetGhost||p->mApp->NetIsClient()?GetNativePlantData(p)->batchRageTicks==0:!p->mTargetX);}
@@ -332,8 +335,8 @@ static bool TryInterceptNativeUmbrellaBody41(Projectile* projectile,Plant* attac
     auto& block=context->umbrellaBlocks[view.generation];auto& pose=context->umbrellaPoses[Generation(umbrella)];bool start=false;
     if(!TryNativeUmbrellaIntercept(projectile,attacked,umbrella,&view,Awake,block,pose,start))return false;
     const auto sourceBlockKind=GetNativePlantData(umbrella)->kind;
-    if(SourceUmbrella41(umbrella)||(IsNativeSourceCornUmbrella41(umbrella)&&(sourceBlockKind==975||sourceBlockKind==1453||sourceBlockKind==1455)))AddNativeSourceStarMissionCount41(umbrella->mBoard,53);
-    d->hitLatched=true;if(IsNativeSourceCornUmbrella41(umbrella)){NativeSourceCornUmbrellaBlock41(umbrella,projectile,start);return true;}
+    if(IsNativeSourceLaserUmbrella937_41(umbrella)||SourceUmbrella41(umbrella)||(IsNativeSourceCornUmbrella41(umbrella)&&(sourceBlockKind==975||sourceBlockKind==1453||sourceBlockKind==1455)))AddNativeSourceStarMissionCount41(umbrella->mBoard,53);
+    d->hitLatched=true;if(IsNativeSourceLaserUmbrella937_41(umbrella)){NativeSourceLaser937BlockBullet41(umbrella,projectile,start);return true;}if(IsNativeSourceCornUmbrella41(umbrella)){NativeSourceCornUmbrellaBlock41(umbrella,projectile,start);return true;}
     if(start){Pose(umbrella,3);ApplyNativeUmbrellaPoseEvent(umbrella,pose,FusionUmbrellaPoseEvent::BlockStart);}
     const auto kind=GetNativePlantData(umbrella)->kind;
     if(kind==1131||kind==923)

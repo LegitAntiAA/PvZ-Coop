@@ -266,6 +266,31 @@ bool Event(Plant*p,FusionSourceGraph313Event event,int32_t)
  return true;
 }
 }
+bool ScanNativeSourceCornUmbrellaParentContact41(Plant*p,bool(*effect)(Plant*,Zombie*),void(*trigger)(Plant*))
+{
+ using namespace SourceCornUmbrellaNative41;NativePlant41Key owner;
+ if(!effect||!trigger||!TryBindNativePlant41(p,owner))return false;
+ if(p->mBoard->mMainCounter&1)return true; // Actual OnTriggerStay2D physics50Hz.
+ if(NativeSourcePlantAnimatorStopped36341(p)||GetNativePlantData(p)->sourceAttribute41.remaining>0)return true;
+ std::vector<FusionAnimationBoxCollider303>boxes;if(!GetNativeSourcePlantRootBoxes41(p,boxes))return false;
+ std::vector<uint32_t>order;if(!GetNativeSourceZombieBirthOrder313(owner.board,order))return false;bool touched=false;
+ for(auto uid:order){auto*z=owner.board->mZombies.DataArrayTryToGet(uid);const auto*d=GetNativeSourceZombieData(z);
+  if(!z||z->mDead||!d||d->beforeDying||z->mRow!=p->mRow||!FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,false)||FusionSourceZombieIsDriver313(d->kind))continue;
+  std::array<MiasmaPoint41,8>poly{};uint8_t n=0;bool enabled=false;if(!QueryNativeSourceRawRootCollider41(z,poly,n,enabled))return false;if(!enabled||n<3)continue;
+  for(const auto&b:boxes){if(!b.enabled||!b.nodeActive)continue;std::array<MiasmaPoint41,4>box;for(unsigned i=0;i<4;++i)box[i]={b.corners[i][0],b.corners[i][1]};if(SourceUmbrella41PolygonsTouch(box,{poly.data(),n})){touched=true;break;}}
+  if(touched)break;
+ }
+ if(!touched)return true;trigger(p);SourceAttributeClock41 next;
+ if(!TryAssignSourceAttributeCountdown41(GetNativePlantData(p)->sourceAttribute41,1.f,next))return false;GetNativePlantData(p)->sourceAttribute41=next;
+ LawnNet::NetPlaySourceSound284(p->mApp,106,.5f,1.f);(void)SetNativeSourcePlantFlashCountDown41(p,.2f);
+ const auto targets=Targets(p);int count=0;
+ for(const auto&key:targets){p=Allocated(owner);if(!p)return true;auto*z=ResolveNativePoisonRecipient41(key);
+  if(!z||z->mDead||z->mRow!=p->mRow||!FusionPlantSearchUniqueZombieAllowed(GetNativeFusionZombieStatus(z),z->mMindControlled,false)||FusionSourceZombieIsDriver313(key.kind))continue;
+  if(!effect(p,z))return false;++count;p=Allocated(owner);if(!p)return true;z=ResolveNativePoisonRecipient41(key);
+  if(z&&(key.kind==32||key.kind==34||key.kind==209))(void)NativeHeavyZombie313BActorLoseObject(z,0);
+ }
+ if(count&&(p=Allocated(owner)))ApplyNativeSourcePlantDamage(p,count==1?100:count<5?150:250,0);return true;
+}
 bool IsNativeSourceCornUmbrella41(const Plant*p)
 {const auto*d=GetNativePlantData(p);return d&&FusionUsesSource41Plant(d->kind)&&SourceCornUmbrella41Kind(d->kind);}
 bool ReadNativeSourceCornUmbrellaSide41(const Plant*p,SourceAttackTimeline41&t,uint32_t&events)

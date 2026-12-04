@@ -391,7 +391,9 @@ TodParticle* TodParticleEmitter::SpawnParticle(int theIndex, int theSpawnCount)
 		// ★ 以竖直向下的方向为 0 角度
 		aPosX = sin(aLaunchAngle) * aRadius;
 		aPosY = cos(aLaunchAngle) * aRadius;
-        aSourceCircle=LawnFusion::ProjectNativeSourceCircleBirth269(mEmitterDef,aLaunchAngle,aEmitterRadiusInterp,aLaunchSpeed,aPosX,aPosY,aSourceCircleVelocityX,aSourceCircleVelocityY);
+        if(LawnFusion::HasNativeSourceDonutBirth269(mEmitterDef))
+            aSourceCircle=LawnFusion::ProjectNativeSourceDonutBirth269(mEmitterDef,aLaunchAngle,aEmitterRadiusInterp,Sexy::Rand(1.0f),aLaunchSpeed,aPosX,aPosY,aSourceCircleVelocityX,aSourceCircleVelocityY);
+        else aSourceCircle=LawnFusion::ProjectNativeSourceCircleBirth269(mEmitterDef,aLaunchAngle,aEmitterRadiusInterp,aLaunchSpeed,aPosX,aPosY,aSourceCircleVelocityX,aSourceCircleVelocityY);
 		break;
 	}
 	case EmitterType::EMITTER_BOX:

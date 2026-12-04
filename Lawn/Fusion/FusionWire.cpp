@@ -227,6 +227,9 @@ namespace
 bool ValidCommand(const FusionCommand& command)
 {
     if (!command.epoch || !command.inputEpoch || !command.sequence) return false;
+    const bool painting=command.action==FusionCommandKind::SourcePaintSelect210_41||command.action==FusionCommandKind::SourcePaintSubmit210_41||command.action==FusionCommandKind::SourcePaintClose210_41;
+    if(!painting&&(command.paintOpeningSequence210_41||std::any_of(command.paintImage210_41.begin(),command.paintImage210_41.end(),[](auto b){return b!=0;})))return false;
+
     if(command.action!=FusionCommandKind::CannonAim&&command.action!=FusionCommandKind::BossHammer366&&command.action!=FusionCommandKind::SourceHammerHit19_41&&(command.boardTargetX||command.boardTargetY))return false;
     const bool newTool=command.action==FusionCommandKind::EquipmentPickup||command.action==FusionCommandKind::EquipmentUse||
         command.action==FusionCommandKind::EquipmentCancel||command.action==FusionCommandKind::CannonAim||
@@ -269,6 +272,10 @@ bool ValidCommand(const FusionCommand& command)
     case FusionCommandKind::SourceMissionSubmit41:return !command.sourceId&&!command.sourceToken;
     case FusionCommandKind::BossTrophy366:return command.sourceId&&command.sourceToken;
     case FusionCommandKind::BossHammer366:return !command.sourceId&&!command.sourceToken&&command.boardTargetX>=0&&command.boardTargetX<=4095&&command.boardTargetY>=0&&command.boardTargetY<=4095;
+    case FusionCommandKind::SourcePaintSelect210_41:case FusionCommandKind::SourcePaintSubmit210_41:case FusionCommandKind::SourcePaintClose210_41:
+        return command.kind==kFusionNoPlant&&command.sourceId&&command.sourceToken&&!command.enabled&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&!command.column&&!command.row&&!command.boardTargetX&&!command.boardTargetY&&
+          (command.action==FusionCommandKind::SourcePaintSelect210_41?!command.paintOpeningSequence210_41:command.paintOpeningSequence210_41!=0)&&
+          (command.action==FusionCommandKind::SourcePaintSubmit210_41?std::any_of(command.paintImage210_41.begin(),command.paintImage210_41.end(),[](auto b){return b!=0;}):std::all_of(command.paintImage210_41.begin(),command.paintImage210_41.end(),[](auto b){return b==0;}));
     case FusionCommandKind::SourceChestOpen41:case FusionCommandKind::SourceChestClose41:return command.kind==kFusionNoPlant&&command.sourceId&&command.sourceToken&&!command.enabled&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&!command.column&&!command.row&&!command.boardTargetX&&!command.boardTargetY;
     case FusionCommandKind::SourceChestTake41:return command.kind!=kFusionNoPlant&&FusionFindPlant(command.kind)&&command.sourceId&&command.sourceToken&&!command.enabled&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&!command.column&&!command.row&&!command.boardTargetX&&!command.boardTargetY;
     case FusionCommandKind::SourceIFVAim961_41:return command.kind==kFusionNoPlant&&!command.isExtra&&!command.packetId&&!command.targetId&&!command.targetToken&&command.sourceId&&command.sourceToken&&command.column<10&&command.row<6;
@@ -309,6 +316,8 @@ template <typename IO> void CommandFields(IO& io, FusionCommand& command)
     case FusionCommandKind::SourceMissionSubmit41:break;
     case FusionCommandKind::BossTrophy366:io.U16(command.sourceId);io.U32(command.sourceToken);break;
     case FusionCommandKind::BossHammer366:io.I16(command.boardTargetX);io.I16(command.boardTargetY);break;
+    case FusionCommandKind::SourcePaintSelect210_41:case FusionCommandKind::SourcePaintSubmit210_41:case FusionCommandKind::SourcePaintClose210_41:
+        io.U16(command.sourceId);io.U32(command.sourceToken);if(command.action!=FusionCommandKind::SourcePaintSelect210_41)io.U32(command.paintOpeningSequence210_41);if(command.action==FusionCommandKind::SourcePaintSubmit210_41)for(auto&b:command.paintImage210_41)io.U8(b);break;
     case FusionCommandKind::SourceChestOpen41:case FusionCommandKind::SourceChestClose41:io.U16(command.sourceId);io.U32(command.sourceToken);break;
     case FusionCommandKind::SourceChestTake41:io.U16(command.sourceId);io.U32(command.sourceToken);io.U16(command.kind);break;
     case FusionCommandKind::SourceIFVAim961_41:io.U16(command.sourceId);io.U32(command.sourceToken);io.U8(command.column);io.U8(command.row);io.Bool(command.enabled);break;

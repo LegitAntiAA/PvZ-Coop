@@ -50,9 +50,10 @@ template<class IO>void Fields(IO& io,CapturedSourceOptions314& v)
 // The live renderer owns the single history IO definition later in this TU.
 template<class IO>void HypnoCattailRigFields993_41(IO&,SourceRigHistory41&);
 template<class IO>void FrozenPoseCore314(IO& io,FrozenSourcePose314& v)
-{Fields(io,v.baseState);Fields(io,v.actionState);io.F32(v.baseSeconds);io.F32(v.actionSeconds);io.F32(v.speed);Fields(io,v.options);}
+{Fields(io,v.baseState);Fields(io,v.actionState);io.F32(v.baseSeconds);io.F32(v.actionSeconds);io.F32(v.speed);Fields(io,v.options);
+ auto&a=v.sourceAbstract210_41;io.Bool(a.present);if(a.present){io.Bool(a.applied);io.I32(a.revision);for(auto&c:a.image)io.U8(c);for(auto&f:a.local)io.F32(f);}else if constexpr(std::is_same_v<IO,Reader>)a={};if(!SourceAbstractPlantShape210_41(a))io.valid=false;}
 template<class IO>void Fields(IO& io,FrozenSourcePose314& v)
-{FrozenPoseCore314(io,v);if(v.rig)io.valid=false;} // Non-plant frozen layers cannot carry this body.
+{FrozenPoseCore314(io,v);if(v.rig||v.sourceAbstract210_41.present)io.valid=false;} // Non-plant frozen layers cannot carry this body.
 template<class IO>void FrozenRigPoseFields41(IO&io,SourceFrozenRigPose41&v)
 {
  io.U16(v.kind);for(auto&t:v.tracks){io.U8(t.animation);io.U8(t.previous);io.F32(t.time);io.F32(t.previousTime);io.F32(t.mix);}

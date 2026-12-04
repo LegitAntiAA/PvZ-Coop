@@ -1,4 +1,5 @@
-﻿#include "FusionNativeOrdinaryCurse3500_41.h"
+#include "FusionNativeLaserUmbrella937_41.h"
+#include "FusionNativeOrdinaryCurse3500_41.h"
 #include "FusionNativeIFVIronPuff942_41.h"
 #include "FusionNativeUltimatePortalNut945_41.h"
 #include "FusionNativeMagnetNut1279_41.h"
@@ -56,6 +57,7 @@
 #include "FusionNativeProjectileBuff369.h"
 #include "FusionNative.h"
 #include "FusionNativeGoldTorch932_41.h"
+#include "FusionNativeBlackHoleTorch313_41.h"
 #include "FusionNativePudding218_41.h"
 #include "FusionNativeCampaignRewards41.h"
 #include "FusionNativeShooterTiming.h"
@@ -157,9 +159,11 @@ void NativePlantInitializedController41(Plant* plant)
     if(IsNativeSourceUltimateGloom910_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateGloom910_41(plant))plant->Die(255);return;}
     if(IsNativeSourceUltimateMagnet944_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceUltimateMagnet944_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVIronPuff942_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVIronPuff942_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceLaserUmbrella937_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceLaserUmbrella937_41(plant))plant->Die(255);return;}
     if(IsNativeSourceHypnoCattail993_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceHypnoCattail993_41(plant))plant->Die(255);return;}
     if(IsNativeSourceIFVBlover961_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceIFVBlover961_41(plant))plant->Die(255);return;}
     if(IsNativeSourceSuperFurnace1234_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceSuperFurnace1234_41(plant))plant->Die(255);return;}
+    if(IsNativeSourceBlackHoleTorch313_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceBlackHoleTorch313_41(plant))plant->Die(255);return;}
     if(IsNativeSourceGoldTorch932_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceGoldTorch932_41(plant))plant->Die(255);return;}
     if(IsNativeSourcePotatoPuff1170_41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourcePotatoPuff1170_41(plant))plant->Die(255);return;}
     if(IsNativeSourceElementWallNut41(plant)){if(!plant->mNetGhost&&!plant->mApp->NetIsClient()&&!InitializeNativeSourceElementWallNut41(plant))plant->Die(255);return;}
@@ -417,6 +421,8 @@ void NativePlantHealthChanged(Plant* plant,int sourceEventValue41,bool recovery4
 
 void UpdateNativePlant(Plant* plant)
 {
+    if(!StartNativeSourceLaserUmbrella937_41(plant))return;
+    if(!StartNativeSourceBlackHoleTorch313_41(plant))return;
     if(!StartNativeSourceOrdinaryCurse3500_41(plant))return;
     if(!StartNativeSourceDeathChomper956_41(plant))return;
     if(!StartNativeSourceUltimateGatling927_41(plant))return;
@@ -441,9 +447,11 @@ void UpdateNativePlant(Plant* plant)
     // Their derived animation/attack callbacks never spend the same delta again.
     if(const auto*d=GetNativePlantData(plant);d&&FusionUsesSource41Plant(d->kind)&&d->sourceAttack41.policy==SourcePlantAttack41Policy::DamageOnly&&!SourceSniper41Kind(d->kind)&&!SourceDoomShooter41MainKind(d->kind))
         (void)StepNativeSourceAttack41(plant,.01f,1.f,false);
+    if(UpdateNativeSourceBlackHoleTorch313_41(plant))return;
     if(UpdateNativeSourceDeathChomper956_41(plant))return;
     if(UpdateNativeSourceUltimateMagnet944_41(plant))return;
     if(UpdateNativeSourceIFVIronPuff942_41(plant))return;
+    if(UpdateNativeSourceLaserUmbrella937_41(plant))return;
     if(UpdateNativeSourceHypnoCattail993_41(plant))return;
     if(UpdateNativeSourceUltimateGloom910_41(plant))return;
     if(UpdateNativeSourceBigChomper951_41(plant))return;

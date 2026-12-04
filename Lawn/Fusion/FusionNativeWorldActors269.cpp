@@ -1,3 +1,11 @@
+#include <bit>
+#include "FusionNativeLaserUmbrella937_41.h"
+#include "FusionNativeDefender.h"
+#include "FusionNativeCornUmbrella41.h"
+#include "FusionNativeSourceProjectileMotion41.h"
+#include "FusionNativeUmbrella.h"
+#include "FusionNativePlantDamage.h"
+#include "FusionNativeExtendedZombie347.h"
 #include "FusionNativePinkOnion973_41.h"
 #include "FusionNativeCattailLour926_41.h"
 #include "FusionNativeLastPlants269.h"
@@ -147,12 +155,14 @@ void AcquirePrism(Plant* p,NativeWorld269PlantState& s)
 // Source4.1 shares the existing world-plant references and beam carrier.
 #include "FusionSourcePrism34_41.inc"
 #include "FusionSourcePinkOnion973_41.inc"
+#include "FusionSourceLaserUmbrella937_41.inc"
 bool IsNativeWorld269Plant(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&(d->kind==34||d->kind==937||(d->kind==973&&FusionUsesSource41Plant(973)))&&IsNativeFusionBoard(p->mBoard);}
 const FusionShooterTimingProfile* GetNativeWorld269Timing(const Plant* p)
 {const auto* d=GetNativePlantData(p);return d&&d->kind==34?&PrismTiming():nullptr;}
 bool InitializeNativeWorld269Plant(Plant* p)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return InitializeNativeSourceLaserUmbrella937_41(p);
     if(IsNativeSourcePinkOnion973_41(p))return InitializeNativeSourcePinkOnion973_41(p);
     if(IsNativeSourcePrism34_41(p))return InitializeNativeSourcePrism34_41(p);
     if(!IsNativeWorld269Plant(p))return false;if(!Host(p))return true;if(!CanCreateNativeWorld269Effects(p,false))return false;auto* s=EditNativeWorld269PlantState(p,true);if(!s)return false;*s={};auto* d=GetNativePlantData(p);
@@ -163,6 +173,7 @@ bool InitializeNativeWorld269Plant(Plant* p)
 }
 bool UpdateNativeWorld269Plant(Plant* p)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return UpdateNativeSourceLaserUmbrella937_41(p);
     if(IsNativeSourcePinkOnion973_41(p))return UpdateNativeSourcePinkOnion973_41(p);
     if(IsNativeSourcePrism34_41(p))return UpdateNativeSourcePrism34_41(p);
     if(!IsNativeWorld269Plant(p))return false;if(!Playing(p)||p->mDead)return true;auto* s=EditNativeWorld269PlantState(p);if(!s)return true;
@@ -188,7 +199,7 @@ bool UpdateNativeWorld269Plant(Plant* p)
     return true;
 }
 void UpdateNativeWorld269PlantPhase(Plant* p)
-{if(IsNativeSourcePrism34_41(p)||IsNativeSourcePinkOnion973_41(p))return;if(IsNativeWorld269Plant(p)&&Playing(p)){if(GetNativePlantData(p)->kind==34)UpdateNativeShooterPhase(p,PrismTiming());else GetNativePlantData(p)->idleSeconds+=.01f;}}
+{if(IsNativeSourceLaserUmbrella937_41(p)||IsNativeSourcePrism34_41(p)||IsNativeSourcePinkOnion973_41(p))return;if(IsNativeWorld269Plant(p)&&Playing(p)){if(GetNativePlantData(p)->kind==34)UpdateNativeShooterPhase(p,PrismTiming());else GetNativePlantData(p)->idleSeconds+=.01f;}}
 bool DispatchNativeWorld269Shot(Plant* p)
 {
     if(IsNativeSourcePrism34_41(p)||IsNativeSourcePinkOnion973_41(p))return true;
@@ -205,6 +216,7 @@ bool DispatchNativeWorld269Shot(Plant* p)
 }
 bool ConnectNativeLaser269(Plant* p,Plant* other)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return ConnectNativeSourceLaser937_41(p,other);
     // Structural pairing also runs when an owned glove is cancelled while
     // paused. Its host-only refs do not apply damage or advance gameplay.
     if(!Host(p)||p->mDead||!p->mIsOnBoard||!IsNativeWorld269Plant(p)||!IsNativeWorld269Plant(other)||other->mDead||!other->mIsOnBoard||p==other||GetNativePlantData(p)->kind!=937||GetNativePlantData(other)->kind!=937||p->mBoard!=other->mBoard||!CanCreateNativeWorld269Effects(p,true))return false;
@@ -213,12 +225,14 @@ bool ConnectNativeLaser269(Plant* p,Plant* other)
 }
 void DisconnectNativeLaser269(Plant* p)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p)){DisconnectNativeSourceLaser937_41(p);return;}
     auto* s=EditNativeWorld269PlantState(p);if(!s)return;auto* other=ResolvePlant(p->mBoard,s->connectedPlant);
     RemoveNativeLaser269Connection(p);s->connectedAttackBonus369=false;s->connected=s->main=false;s->connectedPlant={};s->explosionDeadline=0;s->zombies[4]=s->zombies[5]={};
     if(other)if(auto* peer=EditNativeWorld269PlantState(other)){peer->connectedAttackBonus369=false;peer->connected=peer->main=false;peer->connectedPlant={};peer->explosionDeadline=0;peer->zombies[4]=peer->zombies[5]={};}
 }
 bool AdjustNativeLaser269Damage(Plant* p,int& damage)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return false; // Actual GetDamage runs AFTER Plant.GetDamage in FinishPlantDamage41.
     if(!Host(p)||!IsNativeWorld269Plant(p)||GetNativePlantData(p)->kind!=937||damage<0)return false;auto* s=EditNativeWorld269PlantState(p);if(!s)return false;
     const int before=s->energy;const int64_t spent=int64_t(damage)*5;Energy(p,*s,int(std::min<int64_t>(spent,(std::numeric_limits<int>::max)())));damage=(std::max)(0,damage-before/5);
     TryFusionTravelConnectedDamage369(damage,s->connected&&HasNativeTravelAdvanced369(p->mBoard,33),damage);return true;
@@ -227,6 +241,7 @@ bool GetNativeWorld269VisualPose(const Plant* p,const char*& state,float& second
 {if(IsNativeSourcePinkOnion973_41(p)){SourceAttackTimelinePose41 phase;if(!GetNativeSourcePinkOnion973Pose41(p,phase))return false;state=phase.state;seconds=phase.seconds;return true;}if(IsNativeSourcePrism34_41(p)){SourceAttackTimelinePose41 phase;if(!GetNativeSourcePrism34Pose41(p,phase))return false;state=phase.state;seconds=phase.seconds;return true;}if(!IsNativeWorld269Plant(p))return false;const auto* d=GetNativePlantData(p);const auto* s=GetNativeWorld269PlantState(p);if(d->kind==34){state=d->shootSeconds>=0?"shoot":"idle";seconds=d->shootSeconds>=0?d->shootSeconds:d->idleSeconds;}else{state=s&&s->connected?"connect":s&&std::any_of(s->zombies.begin(),s->zombies.end(),[](auto r){return r.id!=0;})?"shoot":"idle";seconds=d->idleSeconds;}return true;}
 bool GetNativeLaser269Segment(const Plant* p,unsigned index,float& x,float& y,float& tx,float& ty,int& row)
 {
+    if(IsNativeSourceLaserUmbrella937_41(p))return GetNativeSourceLaser937Segment41(p,index,x,y,tx,ty,row);
     const auto* d=GetNativePlantData(p);const auto* s=GetNativeWorld269PlantState(p);if(!d||d->kind!=937||!s||index>=8||(s->connected&&!s->main))return false;
     int originRow=0;if(s->connected){if(!GetNativeLaserConnections269BallPoint(p,x,y,originRow))return false;}else if(!Muzzle(p,x,y))return false;
     row=p->mRow;if(index<6){auto* z=ResolveZombie(p->mBoard,s->zombies[index]);if(!z)return false;const auto r=z->GetZombieRect();tx=r.mX+r.mWidth*.5f;ty=r.mY+r.mHeight*.5f;row=(std::max)(row,z->mRow);return true;}

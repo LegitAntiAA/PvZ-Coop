@@ -17,6 +17,7 @@ bool CapturedMatrix314Valid(const CapturedMatrix314& m)
 bool FrozenSourcePose314Valid(const FrozenSourcePose314&pose,std::string*error)
 {
  const auto reject=[&](const char*s){if(error)*error=s;return false;};if(error)error->clear();
+ if(!SourceAbstractPlantShape210_41(pose.sourceAbstract210_41))return reject("captured drawing reference");
  if(pose.rig&&!SourceFrozenRigPoseValid41(*pose.rig))return reject("captured rig pose");
  const auto& p=pose;const auto text=[](const std::string& s){return s.size()<=512&&s.find('\0')==std::string::npos;};
  if(!text(p.baseState)||!text(p.actionState)||!std::isfinite(p.baseSeconds)||p.baseSeconds<0||!std::isfinite(p.actionSeconds)||p.actionSeconds< -1||!std::isfinite(p.speed)||p.speed<=0||p.speed>100||!RGBAValid(p.options.colorMultiplierRGBA)||!std::isfinite(p.options.attackSpeed)||p.options.attackSpeed<=0||!std::isfinite(p.options.rootScaleMultiplier)||p.options.rootScaleMultiplier<=0||p.options.rootScaleMultiplier>100)return reject("captured source pose");
@@ -35,6 +36,7 @@ bool FrozenSourcePose314Valid(const FrozenSourcePose314&pose,std::string*error)
 bool CapturedSourcePlant314ViewValid(const CapturedSourcePlant314View& v,std::string* error)
 {
  const auto reject=[&](const char* s){if(error)*error=s;return false;};if(error)error->clear();
+ if(!FusionUsesSource41Plant(v.kind)&&!SourceAbstractPlantFresh210_41(v.pose.sourceAbstract210_41))return reject("foreign drawing");
  const bool rigModel=FusionUsesSource41Plant(v.kind)&&(v.modelKind==993||v.modelKind==994)&&v.kind==v.modelKind&&!v.nativeArtwork;
  if((v.modelKind==993||v.modelKind==994)&&!rigModel)return reject("foreign rig model");
  if(rigModel?(!v.pose.rig||v.pose.rig->kind!=v.modelKind):v.pose.rig.has_value())return reject("foreign or absent captured rig");
