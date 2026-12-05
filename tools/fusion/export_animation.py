@@ -16,6 +16,29 @@ import subprocess
 import zlib
 
 
+def sprite_packed_uv(u, v, width, height, rect, settings_raw):
+    """Apply authored packing to fallback UV; real vertex-data UV is final."""
+    if not 0 <= settings_raw <= 0xffffffff:
+        raise ValueError("Sprite settingsRaw is not UInt32")
+    rotation = (settings_raw >> 2) & 15 if settings_raw & 1 else 0
+    if rotation > 4:
+        raise ValueError("unsupported authored Sprite packing rotation: " + str(rotation))
+    if not rotation:
+        return u, v
+    center_u = (rect["x"] + rect["width"] * .5) / width
+    center_v = (height - rect["y"] - rect["height"] * .5) / height
+    dx, dy = (u - center_u) * width, (v - center_v) * height
+    if rotation == 1:
+        dx = -dx
+    elif rotation == 2:
+        dy = -dy
+    elif rotation == 3:
+        dx, dy = -dx, -dy
+    elif rotation == 4:
+        dx, dy = -dy, dx
+    return center_u + dx / width, center_v + dy / height
+
+
 def yaml_string(value):
     # Unity YAML quotes are serialization syntax, not Transform-name bytes.
     # Keep spaces inside quotes; a doubled apostrophe denotes one apostrophe.
@@ -660,16 +683,21 @@ def export(assets, prefab_path, output, active_only=False, sprite_prefix=None, a
             stream, offset, _, _ = channels[4]
             raw_uvs = [struct.unpack_from("<ff", payload, stream_offsets[stream]+strides[stream]*index+offset) for index in range(vertex_count)]
         use_raw_uvs = bool(raw_uvs and any(u != 0 or v != 0 for u, v in raw_uvs))
+        settings_raw = int(required(sprite_text, "settingsRaw"))
         mesh_vertices = []
         for index in range(vertex_count):
             vx, vy, vz = struct.unpack_from("<fff", payload, stream_offsets[pos_stream]+strides[pos_stream]*index+pos_offset)
             u, v = raw_uvs[index] if use_raw_uvs else ((vx*uv_transform["x"]+uv_transform["y"])/width, (vy*uv_transform["z"]+uv_transform["w"])/height)
-            mesh_vertices.append({"x": vx, "y": vy, "z": vz, "u": u, "v": 1-v})
+            u, v = (u, 1-v) if use_raw_uvs else sprite_packed_uv(u, 1-v, width, height, rect, settings_raw)
+            mesh_vertices.append({"x": vx, "y": vy, "z": vz, "u": u, "v": v})
         index_bytes = bytes.fromhex(required(sprite_text, "m_IndexBuffer"))
         indices = list(struct.unpack("<"+"H"*(len(index_bytes)//2), index_bytes))
         if not indices or len(indices)%3 or max(indices) >= vertex_count:
             raise ValueError("invalid source sprite triangles")
-        mesh = {"vertices": mesh_vertices, "indices": indices, "uvSource": "vertexData" if use_raw_uvs else "serializedUvTransform"}
+        mesh = {"vertices": mesh_vertices, "indices": indices, "uvSource": "vertexData" if use_raw_uvs else "serializedUvTransformPacked"}
+        if not use_raw_uvs:
+            mesh["packingSettingsRaw"] = settings_raw
+            mesh["packingRotationApplied"] = (settings_raw >> 2) & 15 if settings_raw & 1 else 0
         texture_name = hashlib.sha256(png).hexdigest()[:12] + ".png"
         textures[texture_name] = texture_path
         sprite = {"texture": "textures/" + texture_name, "serializedSprite": sprite_text, "hasBoneMetadata": bone_metadata, "mesh": mesh,

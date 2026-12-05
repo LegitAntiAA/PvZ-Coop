@@ -1,5 +1,6 @@
 #include "FusionAssetIO.h"
 #include "FusionAnimation.h"
+#include "FusionSpritePacking.h"
 #include "FusionPerf377.h"
 #include "../Net/NetCommon.h"
 #include "FusionDeform269.h"
@@ -579,7 +580,7 @@ struct FusionAnimation::Impl
     std::vector<Mask> masks;
     std::map<int,Skin> skins;
     mutable std::unique_ptr<Sexy::MemoryImage> maskScratch;
-    bool SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose) const;
+    bool SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose,int firstNode=-1,int secondNode=-1) const;
     void World(const std::vector<Pose>& pose,std::vector<Matrix>& world,std::vector<bool>& active,std::vector<bool>* reusableDone=nullptr) const
     {
         Perf377::Scope perf377(Perf377::Counter::PoseWorld);
@@ -595,6 +596,25 @@ struct FusionAnimation::Impl
             else{world[index]=transform;active[index]=local.active;}done[index]=true;
         };
         for(int i=0;i<int(pose.size());++i)calculate(i);
+    }
+    Matrix WorldForNode(const std::vector<Pose>& pose,int node,bool& active) const
+    {
+        Perf377::Scope perf377(Perf377::Counter::PoseWorld);
+        // Match World's parent-first multiplication exactly. Collider queries
+        // need only one ancestor chain; draw queries still evaluate all nodes.
+        const auto calculate=[&](auto&& self,int index)->Matrix
+        {
+            const auto& local=pose[index];const auto transform=PoseTransform41(local);
+            const int parent=nodes[index].parent;
+            if(parent>=0)
+            {
+                const auto parentWorld=self(self,parent);
+                active=active&&local.active;
+                return Multiply(parentWorld,transform);
+            }
+            active=local.active;return transform;
+        };
+        return calculate(calculate,node);
     }
     std::vector<Node> nodes;
     // Unity sibling names need not be unique. Hierarchy/render identity is the
@@ -640,7 +660,7 @@ struct FusionAnimation::Impl
         return found == layeredStates.end() || !found->second.supported ? nullptr : &found->second;
     }
 
-    void Apply(std::vector<Pose>& pose, const State& state, float elapsed, float speed, bool additive) const
+    void Apply(std::vector<Pose>& pose, const State& state, float elapsed, float speed, bool additive,std::span<const uint8_t> selected={}) const
     {
         const auto found = clips.find(state.clip);
         if (found == clips.end()) return;
@@ -651,6 +671,7 @@ struct FusionAnimation::Impl
         for (const Curve& curve : clip.curves)
         {
             if (curve.node < 0) continue; // Unity ignores bindings absent from this prefab.
+            if(!selected.empty()&&!selected[curve.node])continue;
             Pose& target = pose[curve.node];
             if (curve.kind == CurveKind::Sprite)
             {
@@ -968,6 +989,36 @@ bool FusionAnimation::LoadParsed(LawnApp* app,const std::string& path,const nloh
                     variant.indices.push_back(static_cast<uint16_t>(value));
                 }
                 if (variant.indices.empty() || variant.indices.size()%3) throw std::runtime_error("invalid sprite mesh triangles");
+                const auto& mesh=item.at("mesh");
+                const auto uvSource=mesh.value("uvSource",std::string{});
+                if(uvSource=="serializedUvTransform"||uvSource=="serializedUvTransformPacked")
+                {
+                    uint32_t packing=0;
+                    if(!ReadFusionSpritePacking(item.at("serializedSprite").get<std::string>(),packing))
+                        throw std::runtime_error("unsupported authored sprite packing");
+                    if(uvSource=="serializedUvTransformPacked")
+                    {
+                        if(mesh.at("packingSettingsRaw")!=packing||mesh.at("packingRotationApplied")!=((packing&1u)?((packing>>2)&15u):0u))
+                            throw std::runtime_error("sprite packing reconstruction proof differs");
+                    }
+                    else if((packing&1u)&&((packing>>2)&15u))
+                    {
+                        // Old inspectable packages retain the actual Sprite flags
+                        // but predate packing-aware fallback UV reconstruction.
+                        // Real vertexData UV already includes packing; never alter it.
+                        double width=0,height=0;
+                        if(variant.pixels){width=variant.pixels->mWidth;height=variant.pixels->mHeight;}
+                        else{const auto png=ReadNativePng(texture);width=png.width;height=png.height;}
+                        for(auto& vertex:variant.vertices)
+                        {
+                            double u=vertex.u,v=vertex.v;
+                            if(!ApplyFusionSpritePackingUV(packing,width,height,rect.at("x").get<double>(),rect.at("yTop").get<double>(),
+                                rect.at("width").get<double>(),rect.at("height").get<double>(),u,v))
+                                throw std::runtime_error("invalid packed sprite UV");
+                            vertex.u=float(u);vertex.v=float(v);
+                        }
+                    }
+                }
             }
             if(item.contains("skin"))
             {
@@ -1330,9 +1381,14 @@ void FusionAnimation::Draw(Sexy::Graphics* graphics, float x, float y, float sca
     if (mImpl) DrawPose(graphics, x, y, scale, mImpl->defaultState.c_str(), idleElapsed, "shoot", shootElapsed, speed);
 }
 
-bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose) const
+bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose,int firstNode,int secondNode) const
 {
     Perf377::Scope perf377(Perf377::Counter::PoseSample);
+    // These paths may validate or depend on poses outside the queried ancestry.
+    // Preserve their complete sampling and failure behavior without a pose cache.
+    if(options&&(options->baseBlend||!options->extraStates.empty()||
+        !options->nodeWorldPositions.empty()||!options->nodeWorldTransforms41.empty()))
+        firstNode=secondNode=-1;
     if(!std::isfinite(baseElapsed)||!std::isfinite(actionElapsed)||!std::isfinite(speed)||speed<=0)return false;
     const bool restOnly=options&&options->restPoseOnly;
     const State* base = restOnly?nullptr:FindState(baseName);
@@ -1373,9 +1429,16 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
         if(state.speedParameterName=="PotShootSpeed")return options?options->potShootSpeed:1.0f;
         return state.speedParameterName == "attackSpeed" ? (options ? options->attackSpeed : 1.0f) : speed;
     };
+    std::vector<uint8_t> selected;
+    if(firstNode>=0||secondNode>=0)
+    {
+        selected.assign(nodes.size(),0);
+        for(int index:{firstNode,secondNode})
+            for(;index>=0;index=nodes[index].parent)selected[index]=1;
+    }
     pose.clear(); pose.reserve(nodes.size());
     for (const Node& node : nodes) pose.push_back(node.rest);
-    if (base) Apply(pose, *base, baseElapsed, parameterSpeed(*base), false);
+    if (base) Apply(pose, *base, baseElapsed, parameterSpeed(*base), false,selected);
     if (options && !restOnly && options->baseBlend)
     {
         const auto& blend = *options->baseBlend;
@@ -1395,7 +1458,7 @@ bool FusionAnimation::Impl::SamplePose(const char* baseName,float baseElapsed,co
     {
         if (!action->additive && base && action->layer == base->layer)
             for (size_t i = 0; i < pose.size(); ++i) pose[i] = nodes[i].rest;
-        Apply(pose, *action, actionElapsed, parameterSpeed(*action), action->additive);
+        Apply(pose, *action, actionElapsed, parameterSpeed(*action), action->additive,selected);
     }
     if (options&&!restOnly)
         for (const auto& extra : options->extraStates)
@@ -1536,8 +1599,9 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
         found=std::find_if(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;});
         if(found==mImpl->boxes.end()||std::find_if(std::next(found),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;})!=mImpl->boxes.end())return false;
     }
+    if(fileId&&(found->node<0||found->node>=int(mImpl->nodes.size())))return false;
     std::vector<Pose> pose;
-    if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose))return false;
+    if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose,node,fileId?found->node:-1))return false;
     FusionAnimationPoseQuery377 pendingResult;
     if(path)
     {
@@ -1565,8 +1629,7 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
         if(local.boxSizeYChanged)pending.localSize[1]=local.boxSizeY;
         if(!std::isfinite(pending.localOffset[0])||!std::isfinite(pending.localOffset[1])||
             !std::isfinite(pending.localSize[0])||!std::isfinite(pending.localSize[1])||pending.localSize[0]<=0||pending.localSize[1]<=0)return false;
-        std::vector<Matrix> world;std::vector<bool> active;mImpl->World(pose,world,active);
-        const auto& transform=world[found->node];
+        bool active=false;const auto transform=mImpl->WorldForNode(pose,found->node,active);
         const std::array<std::array<float,2>,4> signs={{{-1,-1},{1,-1},{1,1},{-1,1}}};
         for(size_t i=0;i<4;++i)
         {
@@ -1582,7 +1645,7 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
             else{pending.aabb[0]=(std::min)(pending.aabb[0],px);pending.aabb[1]=(std::min)(pending.aabb[1],py);
                  pending.aabb[2]=(std::max)(pending.aabb[2],px);pending.aabb[3]=(std::max)(pending.aabb[3],py);}
         }
-        pending.enabled=local.boxEnabledChanged?local.boxEnabled:found->enabled;pending.trigger=found->trigger;pending.nodeActive=active[found->node];
+        pending.enabled=local.boxEnabledChanged?local.boxEnabled:found->enabled;pending.trigger=found->trigger;pending.nodeActive=active;
         if(options){if(options->boxColliderEnabled41.size()>2048)return false;std::set<int64_t> seen;
             for(const auto&value:options->boxColliderEnabled41){if(!value.fileId||!seen.insert(value.fileId).second||std::none_of(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto&box){return box.fileId==value.fileId;}))return false;if(value.fileId==found->fileId)pending.enabled=value.enabled;}}
         if(options&&options->boxCollidersDisabled41)pending.enabled=false;
