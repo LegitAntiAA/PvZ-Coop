@@ -114,7 +114,7 @@ struct NativeFusionMenu::Impl
     struct Saved
     {Sexy::Widget* widget;bool visible,mouse;};
     struct Control
-    {std::string menu;int node=-1,hitNode=-1;std::unique_ptr<NewLawnButton> button;bool available=false,allowed=false,completed=false;};
+    {std::string menu;int node=-1,hitNode=-1;std::unique_ptr<NewLawnButton> button;bool available=false,allowed=false,completed=false,held=false;};
     struct Sprite {Sexy::SharedImageRef source,localized;Sexy::Image* image=nullptr;std::array<double,4> border{};double ppu=100;};
     LawnApp* app=nullptr;GameSelector* selector=nullptr;
     std::filesystem::path root;
@@ -166,7 +166,8 @@ struct NativeFusionMenu::Impl
         {
             c.available=true;c.allowed=true;c.completed=false;
             const auto& a=menus.at(c.menu).nodes[c.node].action;const auto kind=a.value("kind",std::string{});
-            if(kind=="held")c.available=c.allowed=false;
+            c.held=kind=="held";
+            if(c.held)c.available=c.allowed=false;
             const int unlock=menus.at(c.menu).nodes[c.node].unlockAfter;
             if(unlock&&!MainUnlocked(unlock))c.allowed=false;
             if(kind=="play")
@@ -263,6 +264,7 @@ struct NativeFusionMenu::Impl
             f.bounds=Project(f.position.x-f.pivot.x*f.size.x*f.scale.x,height-f.position.y-(1-f.pivot.y)*f.size.y*f.scale.y,
               f.size.x*f.scale.x,f.size.y*f.scale.y);
             f.clip=n.clip?p.clip.Intersection(f.bounds):p.clip;
+            if(authoredMain&&(n.name=="info2"||n.name=="info4"))f.active=false;
             if(n.visibleAfter&&!MainUnlocked(n.visibleAfter))f.active=false;
             if(f.owner>=0&&n.name=="Trophy")f.active=p.active&&controls[f.owner].completed;
             if(f.owner>=0&&(n.name=="Lock"||n.name=="Locked"))f.active=p.active&&!controls[f.owner].allowed;
@@ -537,7 +539,7 @@ bool NativeFusionMenu::Draw(Sexy::Graphics* g,GameSelector* selector)const
         for(const auto& graphic:n.graphics)
         {
             if(!graphic.enabled)continue;g->PushState();g->ClipRect(f.clip);
-            const double tint=owner&&!owner->allowed?.48:1.0;const auto& color=graphic.color;
+            const double tint=owner&&!owner->allowed&&!owner->held?.48:1.0;const auto& color=graphic.color;
             g->SetColorizeImages(true);g->SetColor(Sexy::Color(int(color[0]*255*tint),int(color[1]*255*tint),int(color[2]*255*tint),int(color[3]*255)));
             if(graphic.text)
             {
@@ -564,6 +566,15 @@ bool NativeFusionMenu::Draw(Sexy::Graphics* g,GameSelector* selector)const
                         const int width=(std::min)(textBounds.mWidth,menu.frames[n.parent].bounds.mWidth);
                         if(width>0){textBounds.mX+=(textBounds.mWidth-width)/2;textBounds.mWidth=width;}
                     }
+                    if(impl.Russian()&&n.name=="Playername")
+                    {
+                        if(const auto sign=menu.paths.find(impl.Current().menu+"/Nameboard");sign!=menu.paths.end())
+                        {
+                            const auto& board=menu.frames[sign->second].bounds;
+                            textBounds.mY=board.mY+int(std::lround(board.mHeight*110.0/152.0));
+                            textBounds.mHeight=(std::max)(1,int(std::lround(board.mHeight*22.0/152.0)));
+                        }
+                    }
                     auto* raster=impl.TextImage(label);int lines=1;for(auto ch:label)if(ch=='\n')++lines;
                     const double requested=graphic.fontSize*std::abs(f.scale.y)*impl.Scale()*lines;
                     double scale=(std::min)({requested/raster->GetHeight(),double(textBounds.mWidth)/raster->GetWidth(),double(textBounds.mHeight)/raster->GetHeight()});
@@ -575,7 +586,7 @@ bool NativeFusionMenu::Draw(Sexy::Graphics* g,GameSelector* selector)const
             else if(!graphic.image.empty())
             {
                 auto filename=graphic.image;const auto* control=impl.Owner(impl.Current().menu,graphic.control>=0?graphic.control:int(i));
-                if(control&&control->allowed&&control->button->mIsOver&&!graphic.hover.empty())filename=graphic.hover;
+                if(control&&(control->allowed||control->held)&&control->button->mIsOver&&!graphic.hover.empty())filename=graphic.hover;
                 auto& sprite=impl.sprites.at(filename);auto destination=f.bounds;
                 if(graphic.preserve)
                 {

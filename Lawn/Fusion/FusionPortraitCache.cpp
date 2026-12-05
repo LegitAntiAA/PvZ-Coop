@@ -33,7 +33,7 @@ constexpr int kPortraitSize = 160;
 constexpr size_t kCachedPortraits = 96;
 constexpr size_t kAtlasCachePages377 = 3;
 // Increment when native Bake/preview fit or rendering policy changes.
-constexpr unsigned kPortraitBakeRevision377 = 1;
+constexpr unsigned kPortraitBakeRevision377 = 2;
 constexpr uint32_t kNoAtlas377 = 0xffffffffU;
 
 bool ValidGroup(FusionPortraitGroup group)
@@ -245,7 +245,13 @@ struct FusionPortraitCache::Impl
             if (!animation.Load(app, entry.package.string(), error)) throw std::runtime_error(error);
             Sexy::Graphics preview(image.get());
             preview.SetLinearBlend(true);
-            animation.Draw(&preview, x, y, fit/100.0f, 0.0f);
+            FusionAnimationDrawOptions options;
+            // A static single-Sprite icon uses the Sprite image even when its
+            // preview prefab starts with a transparent SpriteRenderer.
+            const auto& sprites=package.at("sprites");
+            if(animation.IsStatic()&&sprites.size()==1&&sprites[0].value("enabled",true)&&sprites[0].at("color").at("a")==0)
+                options.spriteAlphaOverride41=1;
+            animation.DrawPose(&preview,x,y,fit/100.0f,animation.GetDefaultStateName(),0,nullptr,-1,1,&options);
         }
         // No source atlas reference survives the bake. SharedImageRef release
         // schedules zero-ref atlas deletion at the framework's normal cleanup.

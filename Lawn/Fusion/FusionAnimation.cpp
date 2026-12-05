@@ -17,6 +17,9 @@
 #include <wincrypt.h>
 #include <algorithm>
 #include <array>
+#include <atomic>
+#include <unordered_map>
+#include <new>
 #include <charconv>
 #include <cmath>
 #include <cstdint>
@@ -573,6 +576,177 @@ Vector Sample(const Curve& curve, float time)
 }
 }
 
+namespace
+{
+bool SameQueryFloat506(float a,float b)
+{return std::memcmp(&a,&b,sizeof(float))==0;}
+bool SameQueryOptionalFloat506(const std::optional<float>& a,const std::optional<float>& b)
+{return bool(a)==bool(b)&&(!a||SameQueryFloat506(*a,*b));}
+bool SameQueryBlend506(const std::optional<FusionAnimationDrawOptions::BaseBlend>& a,
+    const std::optional<FusionAnimationDrawOptions::BaseBlend>& b)
+{return bool(a)==bool(b)&&(!a||(a->outgoingState==b->outgoingState&&SameQueryFloat506(a->outgoingElapsedSeconds,b->outgoingElapsedSeconds)&&SameQueryFloat506(a->incomingWeight,b->incomingWeight)));}
+template<class T,class Equal> bool SameQueryVector506(const std::vector<T>& a,const std::vector<T>& b,Equal equal)
+{return a.size()==b.size()&&std::equal(a.begin(),a.end(),b.begin(),equal);}
+
+uint32_t QueryOptionsBypass507(const FusionAnimationDrawOptions* o)
+{
+    if(!o)return 0;
+    uint32_t mask=0;
+    if(o->useWorldMaskScope||!o->worldMasks.empty())mask|=1u<<0;
+    if(!o->nodeWorldPositions.empty())mask|=1u<<1;
+    if(!o->nodeWorldTransforms41.empty())mask|=1u<<2;
+    if(!o->nodeLocalRotations.empty())mask|=1u<<3;
+    if(!o->nodeLocalScales.empty())mask|=1u<<4;
+    if(!o->spriteReplacements.empty())mask|=1u<<5;
+    if(!o->spriteEnabledOverrides.empty())mask|=1u<<6;
+    if(!o->spriteColorOverrides.empty())mask|=1u<<7;
+    if(!o->spriteSortingOverrides.empty())mask|=1u<<8;
+    if(!o->sortingGroupOverrides.empty())mask|=1u<<9;
+    if(!o->maskSortingOverrides.empty())mask|=1u<<10;
+    if(o->hiddenNodePaths.size()>64||o->nodeActivityOverrides.size()>64||o->nodeRotations.size()>64||
+        o->boxColliderEnabled41.size()>64||o->extraStates.size()>32)return mask|(1u<<11);
+    size_t chars=o->spritePathPrefix.size();
+    const auto blendChars=[&](const auto& b){return b?b->outgoingState.size():size_t(0);};
+    chars+=blendChars(o->baseBlend);
+    for(const auto& v:o->hiddenNodePaths)chars+=v.size();
+    for(const auto& v:o->nodeActivityOverrides)chars+=v.nodePath.size();
+    for(const auto& v:o->nodeRotations)chars+=v.nodePath.size();
+    for(const auto& v:o->extraStates)chars+=v.stateName.size()+blendChars(v.baseBlend);
+    if(chars>4096)mask|=1u<<11;
+    return mask;
+}
+
+bool SameQueryOptions506(const FusionAnimationDrawOptions& a,const FusionAnimationDrawOptions& b)
+{
+    // Review together with every DrawOptions field change. All current fields
+    // are either compared here or required empty/false by eligibility above.
+    const std::array<float,6> af{a.rootScaleMultiplier,a.brightnessGain,a.shootSpeed,a.potShootSpeed,a.rollSpeed,a.attackSpeed};
+    const std::array<float,6> bf{b.rootScaleMultiplier,b.brightnessGain,b.shootSpeed,b.potShootSpeed,b.rollSpeed,b.attackSpeed};
+    if(std::memcmp(af.data(),bf.data(),sizeof(af))||std::memcmp(a.boardBasis.data(),b.boardBasis.data(),sizeof(a.boardBasis))||
+        a.rootFlipX!=b.rootFlipX||a.boxCollidersDisabled41!=b.boxCollidersDisabled41||a.restPoseOnly!=b.restPoseOnly||
+        a.colorMultiplierRGBA!=b.colorMultiplierRGBA||a.useBoardBasis!=b.useBoardBasis||a.useWorldMaskScope!=b.useWorldMaskScope||
+        a.maskScope!=b.maskScope||a.spriteMaskInteraction41!=b.spriteMaskInteraction41||a.spritePathPrefix!=b.spritePathPrefix||
+        !SameQueryOptionalFloat506(a.spriteAlphaOverride41,b.spriteAlphaOverride41)||
+        !SameQueryOptionalFloat506(a.nativeMaskClipBottom,b.nativeMaskClipBottom)||!SameQueryBlend506(a.baseBlend,b.baseBlend)||
+        a.hiddenNodePaths!=b.hiddenNodePaths)return false;
+    return SameQueryVector506(a.nodeRotations,b.nodeRotations,[](const auto& x,const auto& y){return x.nodePath==y.nodePath&&SameQueryFloat506(x.radiansZ,y.radiansZ)&&x.replace==y.replace;})&&
+        SameQueryVector506(a.nodeActivityOverrides,b.nodeActivityOverrides,[](const auto& x,const auto& y){return x.nodePath==y.nodePath&&x.active==y.active;})&&
+        SameQueryVector506(a.boxColliderEnabled41,b.boxColliderEnabled41,[](const auto& x,const auto& y){return x.fileId==y.fileId&&x.enabled==y.enabled;})&&
+        SameQueryVector506(a.extraStates,b.extraStates,[](const auto& x,const auto& y){return x.stateName==y.stateName&&x.layer==y.layer&&
+            SameQueryFloat506(x.elapsedSeconds,y.elapsedSeconds)&&SameQueryFloat506(x.weight,y.weight)&&SameQueryBlend506(x.baseBlend,y.baseBlend);});
+}
+struct PoseQueryCache506
+{
+    bool valid=false,hasOptions=false;int node=-1;int64_t fileId=0;
+    float baseElapsed=0,actionElapsed=0,speed=1;
+    std::optional<std::string> baseName,actionName;
+    FusionAnimationDrawOptions options;
+    FusionAnimationPoseQuery377 result;
+    bool Matches(int n,int64_t file,const char* base,float bt,const char* action,float at,float s,const FusionAnimationDrawOptions* o)const
+    {
+        const auto name=[](const auto& saved,const char* value){return value?saved&&*saved==value:!saved;};
+        return valid&&node==n&&fileId==file&&name(baseName,base)&&name(actionName,action)&&
+            SameQueryFloat506(baseElapsed,bt)&&SameQueryFloat506(actionElapsed,at)&&SameQueryFloat506(speed,s)&&
+            hasOptions==bool(o)&&(!o||SameQueryOptions506(options,*o));
+    }
+    void Store(int n,int64_t file,const char* base,float bt,const char* action,float at,float s,const FusionAnimationDrawOptions* o,const FusionAnimationPoseQuery377& value)
+    {
+        valid=false;node=n;fileId=file;baseElapsed=bt;actionElapsed=at;speed=s;hasOptions=o!=nullptr;
+        baseName=base?std::optional<std::string>(base):std::nullopt;actionName=action?std::optional<std::string>(action):std::nullopt;
+        if(o){options=*o;options.worldMasks={};}else options={};
+        result=value;valid=true;
+    }
+};
+
+struct PoseQueryKey507
+{
+    int node=-1;int64_t fileId=0;std::array<uint32_t,3> clockBits{};
+    bool operator==(const PoseQueryKey507&)const=default;
+};
+PoseQueryKey507 MakeQueryKey507(int node,int64_t file,float base,float action,float speed)
+{
+    PoseQueryKey507 key;key.node=node;key.fileId=file;
+    const std::array<float,3> values{base,action,speed};
+    static_assert(sizeof(values)==sizeof(key.clockBits));
+    std::memcpy(key.clockBits.data(),values.data(),sizeof(values));return key;
+}
+struct PoseQueryHash507
+{
+    size_t operator()(const PoseQueryKey507& key)const noexcept
+    {
+        uint64_t hash=0x9e3779b97f4a7c15ULL;
+        const auto mix=[&](uint64_t value)
+        {value^=value>>30;value*=0xbf58476d1ce4e5b9ULL;value^=value>>27;value*=0x94d049bb133111ebULL;hash^=value^(value>>31);hash=(hash<<13)|(hash>>51);};
+        mix(static_cast<uint32_t>(key.node));mix(static_cast<uint64_t>(key.fileId));
+        for(uint32_t bits:key.clockBits)mix(bits);
+        return static_cast<size_t>(hash^(hash>>32));
+    }
+};
+constexpr size_t kQueryCacheGlobalLimit507=4096,kQueryCacheModelLimit507=2048;
+std::atomic<size_t> queryCacheResident507{0};
+struct PoseQuerySlot507
+{
+    PoseQueryKey507 key;PoseQueryCache506 value;bool indexed=false;
+    PoseQuerySlot507(const PoseQuerySlot507&)=delete;
+    PoseQuerySlot507& operator=(const PoseQuerySlot507&)=delete;
+    ~PoseQuerySlot507(){queryCacheResident507.fetch_sub(1,std::memory_order_relaxed);}
+    static std::unique_ptr<PoseQuerySlot507> Create()
+    {
+        size_t used=queryCacheResident507.load(std::memory_order_relaxed);
+        while(used<kQueryCacheGlobalLimit507)
+            if(queryCacheResident507.compare_exchange_weak(used,used+1,std::memory_order_relaxed))
+            {
+                try{return std::unique_ptr<PoseQuerySlot507>(new PoseQuerySlot507);}
+                catch(...){queryCacheResident507.fetch_sub(1,std::memory_order_relaxed);throw;}
+            }
+        return {};
+    }
+private:
+    PoseQuerySlot507()=default;
+};
+struct PoseQueryIndex507
+{
+    std::vector<std::unique_ptr<PoseQuerySlot507>> slots;
+    std::unordered_map<PoseQueryKey507,size_t,PoseQueryHash507> index;
+    size_t next=0;
+    size_t Size()const{return slots.size();}
+    const PoseQueryCache506* Find(const PoseQueryKey507& key)const
+    {const auto found=index.find(key);return found==index.end()?nullptr:&slots[found->second]->value;}
+    void Store(const PoseQueryKey507& key,int node,int64_t file,const char* base,float bt,const char* action,float at,float speed,
+        const FusionAnimationDrawOptions* options,const FusionAnimationPoseQuery377& value)
+    {
+        // A cache allocation failure must not invalidate a successfully computed query.
+        try
+        {
+            if(const auto found=index.find(key);found!=index.end())
+            {slots[found->second]->value.Store(node,file,base,bt,action,at,speed,options,value);return;}
+            if(slots.size()<kQueryCacheModelLimit507)
+                if(auto slot=PoseQuerySlot507::Create())
+                {
+                    slot->key=key;slot->value.Store(node,file,base,bt,action,at,speed,options,value);
+                    const size_t position=slots.size();slots.push_back(std::move(slot));
+                    try{index.emplace(key,position);slots.back()->indexed=true;}
+                    catch(...){slots.pop_back();throw;}
+                    return;
+                }
+            if(slots.empty())return; // Other models own the global quota.
+            const size_t position=next;next=(next+1)%slots.size();auto& slot=*slots[position];
+            // Reuse key/snapshot capacity and the hash node; no growing slot array.
+            // Store marks the value invalid before any potentially throwing copy.
+            slot.value.Store(node,file,base,bt,action,at,speed,options,value);
+            if(slot.indexed)
+            {
+                auto handle=index.extract(slot.key);slot.indexed=false;
+                handle.key()=key;handle.mapped()=position;index.insert(std::move(handle));
+            }
+            else index.emplace(key,position);
+            slot.key=key;slot.indexed=true;
+        }
+        catch(const std::bad_alloc&){} // Retain original query behavior under memory pressure.
+    }
+};
+}
+
 struct FusionAnimation::Impl
 {
     struct Skin { int node=-1,root=-1;bool enabled=false;std::vector<int> bones; };
@@ -580,6 +754,29 @@ struct FusionAnimation::Impl
     std::vector<Mask> masks;
     std::map<int,Skin> skins;
     mutable std::unique_ptr<Sexy::MemoryImage> maskScratch;
+    mutable PoseQueryIndex507 queryCache506;
+    const DWORD queryCacheThread506=GetCurrentThreadId();
+    mutable std::array<uint64_t,3> queryCacheCounts506{};
+    mutable DWORD queryCacheReportAt506=0;
+    mutable unsigned queryCacheDiagnosticId506=0;
+    mutable uint32_t queryCacheBypassMask507=0;
+    void RecordQueryCache506(size_t outcome,uint32_t reason=0) const
+    {
+        if(!Perf377::Enabled()||GetCurrentThreadId()!=queryCacheThread506)return;
+        ++queryCacheCounts506[outcome];queryCacheBypassMask507|=reason;
+        const DWORD now=GetTickCount();
+        if(!queryCacheReportAt506){queryCacheReportAt506=now;return;}
+        const DWORD window=now-queryCacheReportAt506;
+        if(window<1000)return;
+        static std::atomic<unsigned> nextId{1};
+        if(!queryCacheDiagnosticId506)queryCacheDiagnosticId506=nextId.fetch_add(1,std::memory_order_relaxed);
+        LawnNet::NetTrace("FUSION_QUERY_CACHE377 model=%u nodes=%zu boxes=%zu slots=%zu globalSlots=%zu windowMs=%lu hits=%llu misses=%llu bypass=%llu bypassMask=0x%x",
+            queryCacheDiagnosticId506,nodes.size(),boxes.size(),queryCache506.Size(),queryCacheResident507.load(std::memory_order_relaxed),window,
+            static_cast<unsigned long long>(queryCacheCounts506[0]),static_cast<unsigned long long>(queryCacheCounts506[1]),
+            static_cast<unsigned long long>(queryCacheCounts506[2]),queryCacheBypassMask507);
+        queryCacheCounts506={};queryCacheBypassMask507=0;queryCacheReportAt506=now;
+    }
+
     bool SamplePose(const char* baseName,float baseElapsed,const char* actionName,float actionElapsed,float speed,const FusionAnimationDrawOptions* options,std::vector<Pose>& pose,int firstNode=-1,int secondNode=-1) const;
     void World(const std::vector<Pose>& pose,std::vector<Matrix>& world,std::vector<bool>& active,std::vector<bool>* reusableDone=nullptr) const
     {
@@ -1600,6 +1797,19 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
         if(found==mImpl->boxes.end()||std::find_if(std::next(found),mImpl->boxes.end(),[&](const auto& box){return box.fileId==fileId;})!=mImpl->boxes.end())return false;
     }
     if(fileId&&(found->node<0||found->node>=int(mImpl->nodes.size())))return false;
+    uint32_t bypass507=QueryOptionsBypass507(options);
+    if(GetCurrentThreadId()!=mImpl->queryCacheThread506)bypass507|=1u<<12;
+    if((baseName&&std::strlen(baseName)>256)||(actionName&&std::strlen(actionName)>256))bypass507|=1u<<13;
+    const bool memo506=bypass507==0;
+    const auto key507=MakeQueryKey507(node,fileId,baseElapsed,actionElapsed,speed);
+    if(memo506)
+    {
+        const auto* cached=mImpl->queryCache506.Find(key507);
+        if(cached&&cached->Matches(node,fileId,baseName,baseElapsed,actionName,actionElapsed,speed,options))
+        {result=cached->result;mImpl->RecordQueryCache506(0);return true;}
+        mImpl->RecordQueryCache506(1);
+    }
+    else mImpl->RecordQueryCache506(2,bypass507);
     std::vector<Pose> pose;
     if(!mImpl->SamplePose(baseName,baseElapsed,actionName,actionElapsed,speed,options,pose,node,fileId?found->node:-1))return false;
     FusionAnimationPoseQuery377 pendingResult;
@@ -1650,6 +1860,10 @@ bool FusionAnimation::TryGetPoseQuery377(const char* path,int64_t fileId,FusionA
             for(const auto&value:options->boxColliderEnabled41){if(!value.fileId||!seen.insert(value.fileId).second||std::none_of(mImpl->boxes.begin(),mImpl->boxes.end(),[&](const auto&box){return box.fileId==value.fileId;}))return false;if(value.fileId==found->fileId)pending.enabled=value.enabled;}}
         if(options&&options->boxCollidersDisabled41)pending.enabled=false;
         pendingResult.collider=pending;
+    }
+    if(memo506)
+    {
+        mImpl->queryCache506.Store(key507,node,fileId,baseName,baseElapsed,actionName,actionElapsed,speed,options,pendingResult);
     }
     result=pendingResult;return true;
 }

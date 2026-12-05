@@ -1948,41 +1948,54 @@ bool MoveNativeShooterBatchProjectile(Projectile* p)
     if(GetNativeProjectileData(p)->kind==40)TrackLanternStar(p);
     p->mPosX+=p->mVelX;p->mPosY+=p->mVelY;p->mShadowY+=p->mVelY;return true;
 }
-bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
+namespace
 {
-    if(Hamburger243Projectile41(p))return Hamburger243ProjectileTarget41(p,z);
-    if(Jala312Projectile41(p))return Jala312Target41(p,z);
-    if(Watercan16441(p))return Watercan164Target41(p,z);
-    if(SourceFlat8_10_50_41(p))return SourceFlat8_10_50Target41(p,z);
-    if(SeaMelee5Projectile41(p))return SeaMelee5ProjectileTarget41(p,z);
-    if(DirectTail8Pea41(p))return DirectTail8PeaTarget41(p,z);
-    if(ShooterGrowth3Projectile41(p))return ShooterGrowth3ProjectileTarget41(p,z);
-    if(GraphLeafProjectile41(p))return GraphLeafProjectileTarget41(p,z);
-    if(FlatSourceCherry3_41(p))return FlatSourceCherry3Target41(p,z);
-    if(PotatoPea7_41(p))return PotatoPea7Target41(p,z);
-    if(GreenPuff25741(p))return GreenPuff257Target41(p,z);
-    if(ThreeSpikeProjectile41(p))return ThreeSpikeTarget41(p,z);
-    if(ColdSplit3Projectile41(p))return ColdSplit3Target41(p,z);
-    if(SourceHelmetPea204_41(p))return SourceHelmetPea204Target41(p,z);
-    if(Shadow210Projectile41(p))return Shadow210Target41(p,z);
-    if(SniperChomper240_41(p))return SniperChomper240Target41(p,z);
-    if(Shooter33Projectile41(p))return Shooter33Target41(p,z);
-    if(ShooterGroup41Projectile(p))return ShooterGroup41ProjectileTarget(p,z);
-    if(SourceGatlingRage41Projectile(p))return SourceGatlingRage41Target(p,z);
-    if(SourceBigGatling41Projectile(p))return SourceBigGatling41Target(p,z);
-    if(SourceFloatingSpore41(p))return SourceFloatingSpore41Target(p,z);
-    if(SourceBloverSun41Projectile(p))return SourceBloverSun41Target(p,z);
-    if(IsNativeShooter267Projectile(p))return NativeShooter267ProjectileCanHit(p,z);
-    if(const auto* data=GetNativeProjectileData(p);data&&FusionSource41SharedProjectile(data->kind))
-        return z&&!NativeWater268ZombieCaptured(z)&&NativeTimedPeaProjectileCanHit(p,z);
-    if(SourcePuffShooter41Projectile(p))return SourcePuffShooter41Target(p,z);
-    if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&d->kind==3&&!d->isZombieBullet){const auto*s=GetNativeSourceZombieData(z);return IsNativeShooterBatchProjectile(p)&&z&&!z->mDead&&s&&!s->beforeDying&&GetNativeFusionZombieHealth(z)>0&&!z->mMindControlled&&z->mRow==p->mRow&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
+using ProjectileTargetPredicate377=bool(*)(const Projectile*,Zombie*);
+template<auto Predicate> bool ProjectileTargetAdapter377(const Projectile* p,Zombie* z){return Predicate(p,z);}
+bool SharedProjectileTarget377(const Projectile* p,Zombie* z){return z&&NativeTimedPeaProjectileCanHit(p,z)&&!NativeWater268ZombieCaptured(z);}
+bool KernelProjectileTarget377(const Projectile* p,Zombie* z){const auto*s=GetNativeSourceZombieData(z);return IsNativeShooterBatchProjectile(p)&&z&&!z->mDead&&s&&!s->beforeDying&&GetNativeFusionZombieHealth(z)>0&&!z->mMindControlled&&z->mRow==p->mRow&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(z));}
+bool DefaultProjectileTarget377(const Projectile* p,Zombie* z)
+{
     if(!IsNativeShooterBatchProjectile(p)||!Normal(z)||p->mBoard!=z->mBoard)return false;
     const auto* d=GetNativeProjectileData(p);
     if((d->kind==100||d->kind==102)&&d->specialType==18)return true;
     if(d->kind==40 && p->mProjectileAge>30 && (!p->mTargetZombieID || p->mCobTargetRow==p->mBoard->mMainCounter))return false;
     return d->kind==46||d->kind==40||d->kind==39?d->specialType!=9||z->mRow==p->mRow:d->specialType==8?false:z->mRow==p->mRow;
 }
+ProjectileTargetPredicate377 SelectProjectileTarget377(const Projectile* p)
+{
+    if(Hamburger243Projectile41(p))return ProjectileTargetAdapter377<Hamburger243ProjectileTarget41>;
+    if(Jala312Projectile41(p))return ProjectileTargetAdapter377<Jala312Target41>;
+    if(Watercan16441(p))return ProjectileTargetAdapter377<Watercan164Target41>;
+    if(SourceFlat8_10_50_41(p))return ProjectileTargetAdapter377<SourceFlat8_10_50Target41>;
+    if(SeaMelee5Projectile41(p))return ProjectileTargetAdapter377<SeaMelee5ProjectileTarget41>;
+    if(DirectTail8Pea41(p))return ProjectileTargetAdapter377<DirectTail8PeaTarget41>;
+    if(ShooterGrowth3Projectile41(p))return ProjectileTargetAdapter377<ShooterGrowth3ProjectileTarget41>;
+    if(GraphLeafProjectile41(p))return ProjectileTargetAdapter377<GraphLeafProjectileTarget41>;
+    if(FlatSourceCherry3_41(p))return ProjectileTargetAdapter377<FlatSourceCherry3Target41>;
+    if(PotatoPea7_41(p))return ProjectileTargetAdapter377<PotatoPea7Target41>;
+    if(GreenPuff25741(p))return ProjectileTargetAdapter377<GreenPuff257Target41>;
+    if(ThreeSpikeProjectile41(p))return ProjectileTargetAdapter377<ThreeSpikeTarget41>;
+    if(ColdSplit3Projectile41(p))return ProjectileTargetAdapter377<ColdSplit3Target41>;
+    if(SourceHelmetPea204_41(p))return ProjectileTargetAdapter377<SourceHelmetPea204Target41>;
+    if(Shadow210Projectile41(p))return ProjectileTargetAdapter377<Shadow210Target41>;
+    if(SniperChomper240_41(p))return ProjectileTargetAdapter377<SniperChomper240Target41>;
+    if(Shooter33Projectile41(p))return ProjectileTargetAdapter377<Shooter33Target41>;
+    if(ShooterGroup41Projectile(p))return ProjectileTargetAdapter377<ShooterGroup41ProjectileTarget>;
+    if(SourceGatlingRage41Projectile(p))return ProjectileTargetAdapter377<SourceGatlingRage41Target>;
+    if(SourceBigGatling41Projectile(p))return ProjectileTargetAdapter377<SourceBigGatling41Target>;
+    if(SourceFloatingSpore41(p))return ProjectileTargetAdapter377<SourceFloatingSpore41Target>;
+    if(SourceBloverSun41Projectile(p))return ProjectileTargetAdapter377<SourceBloverSun41Target>;
+    if(IsNativeShooter267Projectile(p))return ProjectileTargetAdapter377<NativeShooter267ProjectileCanHit>;
+    if(const auto* data=GetNativeProjectileData(p);data&&FusionSource41SharedProjectile(data->kind))return SharedProjectileTarget377;
+    if(SourcePuffShooter41Projectile(p))return ProjectileTargetAdapter377<SourcePuffShooter41Target>;
+    if(const auto*d=GetNativeProjectileData(p);d&&d->sourceRevision41&&d->kind==3&&!d->isZombieBullet)return KernelProjectileTarget377;
+    return DefaultProjectileTarget377;
+}
+}
+bool NativeShooterBatchProjectileCanHit(const Projectile* p,Zombie* z)
+{return SelectProjectileTarget377(p)(p,z);}
+
 float GetNativeSourceBulletLandY41(Board*b,float x,int row){return Shooter33LandY41(b,x,row);}
 bool ApplyNativeShooterBatchProjectileImpact(Projectile* p,Zombie* z)
 {
@@ -2272,7 +2285,9 @@ bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
     if(!IsNativeShooterBatchProjectile(p))return false;if(!Host(p)||p->mDead)return true;
     if(NativeShooterBatchProjectileExpired(p)){Retire(p);return true;}
     Sexy::Rect r;if(!GetNativeShooterBatchProjectileRect(p,r))return true;
-    Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))if(NativeShooterBatchProjectileCanHit(p,z))
+    // Projectile classification is invariant until an impact changes its metadata.
+    auto canHit=SelectProjectileTarget377(p);
+    Zombie* z=nullptr;while(p->mBoard->IterateZombies(z))if(canHit(p,z))
     {
         const auto target=z->GetZombieRect();
         if(r.mX>target.mX+target.mWidth||r.mX+r.mWidth<target.mX||r.mY>target.mY+target.mHeight||r.mY+r.mHeight<target.mY)continue;
@@ -2283,7 +2298,7 @@ bool HandleNativeShooterBatchProjectileCollision(Projectile* p)
             if(!FusionShooterBatchRotatedProjectileTouchesRect(data->kind==39?46:data->kind,p->mPosX+20,p->mPosY+p->mPosZ+20,angle,
                 {double(target.mX),double(target.mY),double(target.mWidth),double(target.mHeight)}))continue;
         }
-        {ApplyNativeShooterBatchProjectileImpact(p,z);if(p->mDead)break;}
+        {ApplyNativeShooterBatchProjectileImpact(p,z);if(p->mDead)break;canHit=SelectProjectileTarget377(p);}
     }
     return true;
 }

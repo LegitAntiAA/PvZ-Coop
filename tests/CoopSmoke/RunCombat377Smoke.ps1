@@ -11,6 +11,7 @@ param(
     [switch]$MeshReference,
     [switch]$MeshVerify,
     [switch]$FriendlyParity,
+    [switch]$PeaSunflower,
     [ValidateRange(90,600)][int]$TimeoutSeconds=300,
     [uint32]$Seed=424242
 )
@@ -44,6 +45,7 @@ foreach($name in @('PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_COMBAT377','PV
     if(!$environment.ContainsKey($name)){$environment[$name]=$null}
 }
 foreach($name in @('PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377','PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')){if(!$environment.ContainsKey($name)){$environment[$name]=$null}}
+if(!$environment.ContainsKey('PVZ_COOP_SMOKE_COMBAT377_PEA_SUNFLOWER')){$environment['PVZ_COOP_SMOKE_COMBAT377_PEA_SUNFLOWER']=$null}
 if(!$environment.ContainsKey('PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377')){$environment['PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377']=$null}
 try{
     if(@(Get-CimInstance Win32_Process -Filter "Name='PlantsVsZombies.exe'").Count){throw 'An existing game is running; this runner will not touch it.'}
@@ -53,6 +55,7 @@ try{
     if($MeshReference){$env:PVZ_COOP_SMOKE_FUSION_MESH_REFERENCE377='1'}
     if($MeshVerify){$env:PVZ_COOP_SMOKE_FUSION_MESH_VERIFY377='1'}
     if($FriendlyParity){$env:PVZ_COOP_SMOKE_FUSION_FRIENDLY_PARITY377='1'}
+    if($PeaSunflower){if($Case-ne'Crowd'){throw 'PeaSunflower visual extension requires the bounded Crowd fixture.'};$env:PVZ_COOP_SMOKE_COMBAT377_PEA_SUNFLOWER='1'}
     $env:PVZ_COOP_SMOKE_COMBAT377='1';$env:PVZ_COOP_SMOKE_COMBAT377_CASE=$Case;$env:PVZ_COOP_SMOKE_HIDE_CONTROL_CHAT='1'
     if($Case -eq 'Crowd'){$env:PVZ_COOP_SMOKE_COMBAT377_CROWD_COUNT=[string]$CrowdCount;$env:PVZ_COOP_SMOKE_FUSION_PERF377='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'}
     if($Case -ne 'Classic'){$env:PVZ_COOP_SMOKE_FUSION_NATIVE='1'}

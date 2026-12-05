@@ -162,15 +162,28 @@ void LawnApp::NativeFusionTickNetwork()
 {
     if (!LawnFusion::IsNativeFusionBoard(mBoard)) return;
     LawnFusion::Perf377::Scope perf377(LawnFusion::Perf377::Counter::NativeNetworkTick);
-    LawnFusion::UpdateNativeSourcePaintingUI210_41(mBoard);
-    LawnFusion::AdvanceNativeSourceBlackHoleTorch313Yields41(mBoard);
-    LawnFusion::ReconcileNativeSourcePumpinerChestMenu41(mBoard);
-    LawnFusion::UpdateNativeFieldButton(mBoard);
-    LawnFusion::UpdateNativeTower41Menu(mBoard);
-    LawnFusion::UpdateNativeTower41Menu(mBoard);
-    LawnFusion::SyncNativeGloveCursors(mBoard);
-    LawnFusion::SyncNativeTools268Cursors(mBoard);
-    LawnFusion::UpdateNativeVisualPrewarm(mBoard);
+    const auto step=[&](size_t index,const char* name,auto function)
+    {
+        if(!LawnFusion::Perf377::Enabled()){function(mBoard);return;}
+        const auto started=std::chrono::steady_clock::now();function(mBoard);
+        const double ms=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-started).count();
+        static std::array<uint32_t,9> reported{};
+        const uint32_t now=GetTickCount();
+        if(ms>=8&&(!reported[index]||now-reported[index]>=1000))
+        {
+            reported[index]=now;
+            LawnNet::NetTrace("FUSION_TICK_SLOW step=%s ms=%.3f tick=%d paused=%d",name,ms,mBoard?mBoard->mMainCounter:-1,mBoard?int(mBoard->mPaused):0);
+        }
+    };
+    step(0,"painting",LawnFusion::UpdateNativeSourcePaintingUI210_41);
+    step(1,"torchYields",LawnFusion::AdvanceNativeSourceBlackHoleTorch313Yields41);
+    step(2,"chest",LawnFusion::ReconcileNativeSourcePumpinerChestMenu41);
+    step(3,"fieldButton",LawnFusion::UpdateNativeFieldButton);
+    step(4,"towerA",LawnFusion::UpdateNativeTower41Menu);
+    step(5,"towerB",LawnFusion::UpdateNativeTower41Menu);
+    step(6,"glove",LawnFusion::SyncNativeGloveCursors);
+    step(7,"tools",LawnFusion::SyncNativeTools268Cursors);
+    step(8,"visualPrewarm",LawnFusion::UpdateNativeVisualPrewarm);
     if(LawnFusion::Perf377::Enabled())
     {
         static DWORD reportedAt377=0;

@@ -1,0 +1,556 @@
+{
+  "anchors": {},
+  "applyRootMotion": false,
+  "clips": {},
+  "colliders": [],
+  "controller": {
+    "layers": [],
+    "serializedController": "",
+    "states": []
+  },
+  "deferredComponents": [],
+  "extraSpriteGuids": {},
+  "ignoredBindings": [],
+  "nodes": [
+    {
+      "active": true,
+      "name": "IceSeaShroomPreview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.5,
+        "y": 0.5,
+        "z": 0.5
+      },
+      "tag": "Preview"
+    }
+  ],
+  "nonRenderingComponents": [],
+  "omittedInactiveNodes": [],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "root": 0,
+  "schema": 1,
+  "sourceHierarchy": null,
+  "sourceMasks": [],
+  "sourcePrefab": "Resources/Plants/SeaShroom/IceSeaShroom/IceSeaShroompreview.prefab",
+  "sourceSkins": [],
+  "sources": [
+    {
+      "path": "Resources/plants/seashroom/iceseashroom/IceSeaShroom.asset",
+      "sha256": "2a31f5d5f6126f4002735b086f6768d5d76ef7b4d2c2eed87d787f8d29e4f0e4"
+    },
+    {
+      "path": "Resources/plants/seashroom/iceseashroom/IceSeaShroom.asset.meta",
+      "sha256": "cdf400d0b427e068aef11a67a0467db2b7365d3063d2106301edd2acea928066"
+    },
+    {
+      "path": "Resources/plants/seashroom/iceseashroom/IceSeaShroom_0.png",
+      "sha256": "cab5765a9dc9cdb0a6fa2d98348801ffff4cc6931333ce06dbacc720292df0a5"
+    },
+    {
+      "path": "Resources/plants/seashroom/iceseashroom/IceSeaShroom_0.png.meta",
+      "sha256": "b57f38939ab838e1f8ce61d6c75cfbe0dc35f29c2c1a4d6ea9d7ada28d1d785b"
+    },
+    {
+      "path": "Resources/Plants/SeaShroom/IceSeaShroom/IceSeaShroompreview.prefab",
+      "sha256": "2eb7f4cd4adaf2da95c3081cea2bb954ceb1a8d08d13690abf4971df87d87532"
+    }
+  ],
+  "spritePrefix": null,
+  "spriteVariants": {
+    "b426a74b8253bc643b6d83d2b0c7ffdf": {
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 244.0,
+        "width": 296.0
+      },
+      "mesh": {
+        "indices": [
+          19,
+          18,
+          17,
+          13,
+          17,
+          18,
+          16,
+          17,
+          13,
+          15,
+          16,
+          13,
+          14,
+          15,
+          13,
+          9,
+          14,
+          13,
+          12,
+          9,
+          13,
+          11,
+          9,
+          12,
+          10,
+          9,
+          11,
+          8,
+          9,
+          10,
+          7,
+          9,
+          8,
+          6,
+          7,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 1.0000000064437453,
+            "v": 0.30737704966889057,
+            "x": 1.4800000190734863,
+            "y": 0.4699999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.9527027139792571,
+            "v": 0.6680327854195579,
+            "x": 1.340000033378601,
+            "y": -0.4099999964237213,
+            "z": 0.0
+          },
+          {
+            "u": 1.0000000064437453,
+            "v": 0.47950819641595976,
+            "x": 1.4800000190734863,
+            "y": 0.05000000074505806,
+            "z": 0.0
+          },
+          {
+            "u": 0.875000004832809,
+            "v": 0.13114755075485984,
+            "x": 1.1100000143051147,
+            "y": 0.8999999761581421,
+            "z": 0.0
+          },
+          {
+            "u": 0.8716216296763033,
+            "v": 0.8155737626748008,
+            "x": 1.100000023841858,
+            "y": -0.7699999809265137,
+            "z": 0.0
+          },
+          {
+            "u": 0.8513513384638606,
+            "v": 0.14344262099656901,
+            "x": 1.0399999618530273,
+            "y": 0.8700000047683716,
+            "z": 0.0
+          },
+          {
+            "u": 0.7770270246106226,
+            "v": 0.19672130756690853,
+            "x": 0.8199999928474426,
+            "y": 0.7400000095367432,
+            "z": 0.0
+          },
+          {
+            "u": 0.6655405437624132,
+            "v": 0.934426206057189,
+            "x": 0.49000000953674316,
+            "y": -1.059999942779541,
+            "z": 0.0
+          },
+          {
+            "u": 0.5810810792687777,
+            "v": -1.1725503901161005e-08,
+            "x": 0.23999999463558197,
+            "y": 1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.5033783783028657,
+            "v": 1.000000011725504,
+            "x": 0.009999999776482582,
+            "y": -1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.422297295887728,
+            "v": -1.1725503901161005e-08,
+            "x": -0.23000000417232513,
+            "y": 1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.31756756031835404,
+            "v": 0.07377050743728386,
+            "x": -0.5400000214576721,
+            "y": 1.0399999618530273,
+            "z": 0.0
+          },
+          {
+            "u": 0.21621622507636612,
+            "v": 0.11065574259054467,
+            "x": -0.8399999737739563,
+            "y": 0.949999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.1520270366926451,
+            "v": 0.3852459011507816,
+            "x": -1.0299999713897705,
+            "y": 0.2800000011920929,
+            "z": 0.0
+          },
+          {
+            "u": 0.1148648696976739,
+            "v": 1.000000011725504,
+            "x": -1.1399999856948853,
+            "y": -1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.09121620332872546,
+            "v": 0.9959016549782674,
+            "x": -1.2100000381469727,
+            "y": -1.2100000381469727,
+            "z": 0.0
+          },
+          {
+            "u": 0.043918910864237194,
+            "v": 0.7254098409512004,
+            "x": -1.350000023841858,
+            "y": -0.550000011920929,
+            "z": 0.0
+          },
+          {
+            "u": 0.037162160551225815,
+            "v": 0.7049180327868853,
+            "x": -1.3700000047683716,
+            "y": -0.5,
+            "z": 0.0
+          },
+          {
+            "u": -6.443745381123311e-09,
+            "v": 0.4180327856638393,
+            "x": -1.4800000190734863,
+            "y": 0.20000000298023224,
+            "z": 0.0
+          },
+          {
+            "u": -6.443745381123311e-09,
+            "v": 0.5860655710833972,
+            "x": -1.4800000190734863,
+            "y": -0.20999999344348907,
+            "z": 0.0
+          }
+        ]
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: IceSeaShroom\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 296\n    height: 244\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    3573f5182b70c814f84cc555b8173952: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: f4042318d7e81f94088afea98be03a34, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 54\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 20\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 1300120011000d0011001200100011000d000f0010000d000e000f000d0009000e000d000c0009000d000b0009000c000a0009000b00080009000a00070009000800060007000800040007000600050004000600030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 20\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 400\n      _typelessdata: a470bd3fd7a3f03e000000001f85ab3f85ebd1be00000000a470bd3fcdcc4c3d000000007b148e3f6666663f00000000cdcc8c3fb81e45bf00000000b81e853f52b85e3f0000000085eb513fa4703d3f0000000048e1fa3e14ae87bf000000008fc2753ef6289c3f000000000ad7233cf6289cbf000000001f856bbef6289c3f00000000713d0abfb81e853f000000003d0a57bf3333733f000000000ad783bf295c8f3e0000000085eb91bff6289cbf0000000048e19abf48e19abf00000000cdccacbfcdcc0cbf00000000295cafbf000000bf00000000a470bdbfcdcc4c3e00000000a470bdbf3d0a57be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 296\n      height: 244\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 148, z: 100, w: 122}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.39999998, y: -0.98999995}\n    - {x: 0.64, y: -0.9}\n    - {x: 0.82, y: -0.81}\n    - {x: 0.91999996, y: -0.81}\n    - {x: 1.02, y: -0.72999996}\n    - {x: 1.03, y: -0.51}\n    - {x: 1.11, y: -0.48999998}\n    - {x: 1.26, y: -0.39}\n    - {x: 1.25, y: -0.25}\n    - {x: 1.3199999, y: -0.19}\n    - {x: 1.29, y: -0.099999994}\n    - {x: 1.3, y: -0.03}\n    - {x: 1.4499999, y: 0.22999999}\n    - {x: 1.4499999, y: 0.29999998}\n    - {x: 1.38, y: 0.34}\n    - {x: 1.14, y: 0.26999998}\n    - {x: 1.14, y: 0.32999998}\n    - {x: 1.05, y: 0.39}\n    - {x: 1.13, y: 0.72999996}\n    - {x: 1.0799999, y: 0.84}\n    - {x: 1.03, y: 0.83}\n    - {x: 0.7, y: 0.61}\n    - {x: 0.63, y: 0.71}\n    - {x: 0.39999998, y: 0.65999997}\n    - {x: 0.35999998, y: 0.81}\n    - {x: 0.32, y: 0.9}\n    - {x: 0.25, y: 0.96}\n    - {x: 0.17, y: 0.9}\n    - {x: 0.12, y: 0.91999996}\n    - {x: -0.01, y: 1.16}\n    - {x: -0.049999997, y: 1.1899999}\n    - {x: -0.099999994, y: 1.1899999}\n    - {x: -0.16, y: 1.09}\n    - {x: -0.34, y: 0.71999997}\n    - {x: -0.39999998, y: 0.62}\n    - {x: -0.53, y: 0.75}\n    - {x: -0.65999997, y: 0.87}\n    - {x: -0.69, y: 0.88}\n    - {x: -0.72999996, y: 0.82}\n    - {x: -0.7, y: 0.53}\n    - {x: -0.84, y: 0.53}\n    - {x: -0.9, y: 0.5}\n    - {x: -0.90999997, y: 0.32}\n    - {x: -0.97999996, y: 0.14}\n    - {x: -1.27, y: 0.17}\n    - {x: -1.43, y: 0.13}\n    - {x: -1.4599999, y: 0.07}\n    - {x: -1.4599999, y: 0}\n    - {x: -1.27, y: -0.19}\n    - {x: -1.1, y: -0.28}\n    - {x: -1.31, y: -0.38}\n    - {x: -1.36, y: -0.5}\n    - {x: -1.27, y: -0.56}\n    - {x: -1.02, y: -0.62}\n    - {x: -1.04, y: -0.74}\n    - {x: -1.01, y: -0.77}\n    - {x: -0.83, y: -0.83}\n    - {x: -0.75, y: -0.87}\n    - {x: -0.97999996, y: -0.98999995}\n    - {x: -1.06, y: -1.1}\n    - {x: -1.01, y: -1.14}\n    - {x: -0.82, y: -1.13}\n    - {x: -0.58, y: -1.09}\n    - {x: -0.48, y: -1.1899999}\n    - {x: -0.42, y: -1.1899999}\n    - {x: -0.34, y: -1.0699999}\n    - {x: -0.13, y: -1.01}\n    - {x: 0.19999999, y: -1.01}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sourceSprite": "Resources/plants/seashroom/iceseashroom/IceSeaShroom.asset",
+      "texture": "../../textures/cab5765a9dc9cdb0a6fa2d98348801ffff4cc6931333ce06dbacc720292df0a5.png",
+      "textureRect": {
+        "height": 244.0,
+        "width": 296.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yTop": 0.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "sprites": [
+    {
+      "color": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "enabled": true,
+      "flipX": false,
+      "flipY": false,
+      "guid": "b426a74b8253bc643b6d83d2b0c7ffdf",
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 244.0,
+        "width": 296.0
+      },
+      "maskInteraction": 0,
+      "mesh": {
+        "indices": [
+          19,
+          18,
+          17,
+          13,
+          17,
+          18,
+          16,
+          17,
+          13,
+          15,
+          16,
+          13,
+          14,
+          15,
+          13,
+          9,
+          14,
+          13,
+          12,
+          9,
+          13,
+          11,
+          9,
+          12,
+          10,
+          9,
+          11,
+          8,
+          9,
+          10,
+          7,
+          9,
+          8,
+          6,
+          7,
+          8,
+          4,
+          7,
+          6,
+          5,
+          4,
+          6,
+          3,
+          4,
+          5,
+          1,
+          4,
+          3,
+          0,
+          1,
+          3,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 1.0000000064437453,
+            "v": 0.30737704966889057,
+            "x": 1.4800000190734863,
+            "y": 0.4699999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.9527027139792571,
+            "v": 0.6680327854195579,
+            "x": 1.340000033378601,
+            "y": -0.4099999964237213,
+            "z": 0.0
+          },
+          {
+            "u": 1.0000000064437453,
+            "v": 0.47950819641595976,
+            "x": 1.4800000190734863,
+            "y": 0.05000000074505806,
+            "z": 0.0
+          },
+          {
+            "u": 0.875000004832809,
+            "v": 0.13114755075485984,
+            "x": 1.1100000143051147,
+            "y": 0.8999999761581421,
+            "z": 0.0
+          },
+          {
+            "u": 0.8716216296763033,
+            "v": 0.8155737626748008,
+            "x": 1.100000023841858,
+            "y": -0.7699999809265137,
+            "z": 0.0
+          },
+          {
+            "u": 0.8513513384638606,
+            "v": 0.14344262099656901,
+            "x": 1.0399999618530273,
+            "y": 0.8700000047683716,
+            "z": 0.0
+          },
+          {
+            "u": 0.7770270246106226,
+            "v": 0.19672130756690853,
+            "x": 0.8199999928474426,
+            "y": 0.7400000095367432,
+            "z": 0.0
+          },
+          {
+            "u": 0.6655405437624132,
+            "v": 0.934426206057189,
+            "x": 0.49000000953674316,
+            "y": -1.059999942779541,
+            "z": 0.0
+          },
+          {
+            "u": 0.5810810792687777,
+            "v": -1.1725503901161005e-08,
+            "x": 0.23999999463558197,
+            "y": 1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.5033783783028657,
+            "v": 1.000000011725504,
+            "x": 0.009999999776482582,
+            "y": -1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.422297295887728,
+            "v": -1.1725503901161005e-08,
+            "x": -0.23000000417232513,
+            "y": 1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.31756756031835404,
+            "v": 0.07377050743728386,
+            "x": -0.5400000214576721,
+            "y": 1.0399999618530273,
+            "z": 0.0
+          },
+          {
+            "u": 0.21621622507636612,
+            "v": 0.11065574259054467,
+            "x": -0.8399999737739563,
+            "y": 0.949999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.1520270366926451,
+            "v": 0.3852459011507816,
+            "x": -1.0299999713897705,
+            "y": 0.2800000011920929,
+            "z": 0.0
+          },
+          {
+            "u": 0.1148648696976739,
+            "v": 1.000000011725504,
+            "x": -1.1399999856948853,
+            "y": -1.2200000286102295,
+            "z": 0.0
+          },
+          {
+            "u": 0.09121620332872546,
+            "v": 0.9959016549782674,
+            "x": -1.2100000381469727,
+            "y": -1.2100000381469727,
+            "z": 0.0
+          },
+          {
+            "u": 0.043918910864237194,
+            "v": 0.7254098409512004,
+            "x": -1.350000023841858,
+            "y": -0.550000011920929,
+            "z": 0.0
+          },
+          {
+            "u": 0.037162160551225815,
+            "v": 0.7049180327868853,
+            "x": -1.3700000047683716,
+            "y": -0.5,
+            "z": 0.0
+          },
+          {
+            "u": -6.443745381123311e-09,
+            "v": 0.4180327856638393,
+            "x": -1.4800000190734863,
+            "y": 0.20000000298023224,
+            "z": 0.0
+          },
+          {
+            "u": -6.443745381123311e-09,
+            "v": 0.5860655710833972,
+            "x": -1.4800000190734863,
+            "y": -0.20999999344348907,
+            "z": 0.0
+          }
+        ]
+      },
+      "node": 0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: IceSeaShroom\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 296\n    height: 244\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    3573f5182b70c814f84cc555b8173952: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: f4042318d7e81f94088afea98be03a34, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 54\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 20\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 1300120011000d0011001200100011000d000f0010000d000e000f000d0009000e000d000c0009000d000b0009000c000a0009000b00080009000a00070009000800060007000800040007000600050004000600030004000500010004000300000001000300020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 20\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 400\n      _typelessdata: a470bd3fd7a3f03e000000001f85ab3f85ebd1be00000000a470bd3fcdcc4c3d000000007b148e3f6666663f00000000cdcc8c3fb81e45bf00000000b81e853f52b85e3f0000000085eb513fa4703d3f0000000048e1fa3e14ae87bf000000008fc2753ef6289c3f000000000ad7233cf6289cbf000000001f856bbef6289c3f00000000713d0abfb81e853f000000003d0a57bf3333733f000000000ad783bf295c8f3e0000000085eb91bff6289cbf0000000048e19abf48e19abf00000000cdccacbfcdcc0cbf00000000295cafbf000000bf00000000a470bdbfcdcc4c3e00000000a470bdbf3d0a57be0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 296\n      height: 244\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 64\n    uvTransform: {x: 100, y: 148, z: 100, w: 122}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.39999998, y: -0.98999995}\n    - {x: 0.64, y: -0.9}\n    - {x: 0.82, y: -0.81}\n    - {x: 0.91999996, y: -0.81}\n    - {x: 1.02, y: -0.72999996}\n    - {x: 1.03, y: -0.51}\n    - {x: 1.11, y: -0.48999998}\n    - {x: 1.26, y: -0.39}\n    - {x: 1.25, y: -0.25}\n    - {x: 1.3199999, y: -0.19}\n    - {x: 1.29, y: -0.099999994}\n    - {x: 1.3, y: -0.03}\n    - {x: 1.4499999, y: 0.22999999}\n    - {x: 1.4499999, y: 0.29999998}\n    - {x: 1.38, y: 0.34}\n    - {x: 1.14, y: 0.26999998}\n    - {x: 1.14, y: 0.32999998}\n    - {x: 1.05, y: 0.39}\n    - {x: 1.13, y: 0.72999996}\n    - {x: 1.0799999, y: 0.84}\n    - {x: 1.03, y: 0.83}\n    - {x: 0.7, y: 0.61}\n    - {x: 0.63, y: 0.71}\n    - {x: 0.39999998, y: 0.65999997}\n    - {x: 0.35999998, y: 0.81}\n    - {x: 0.32, y: 0.9}\n    - {x: 0.25, y: 0.96}\n    - {x: 0.17, y: 0.9}\n    - {x: 0.12, y: 0.91999996}\n    - {x: -0.01, y: 1.16}\n    - {x: -0.049999997, y: 1.1899999}\n    - {x: -0.099999994, y: 1.1899999}\n    - {x: -0.16, y: 1.09}\n    - {x: -0.34, y: 0.71999997}\n    - {x: -0.39999998, y: 0.62}\n    - {x: -0.53, y: 0.75}\n    - {x: -0.65999997, y: 0.87}\n    - {x: -0.69, y: 0.88}\n    - {x: -0.72999996, y: 0.82}\n    - {x: -0.7, y: 0.53}\n    - {x: -0.84, y: 0.53}\n    - {x: -0.9, y: 0.5}\n    - {x: -0.90999997, y: 0.32}\n    - {x: -0.97999996, y: 0.14}\n    - {x: -1.27, y: 0.17}\n    - {x: -1.43, y: 0.13}\n    - {x: -1.4599999, y: 0.07}\n    - {x: -1.4599999, y: 0}\n    - {x: -1.27, y: -0.19}\n    - {x: -1.1, y: -0.28}\n    - {x: -1.31, y: -0.38}\n    - {x: -1.36, y: -0.5}\n    - {x: -1.27, y: -0.56}\n    - {x: -1.02, y: -0.62}\n    - {x: -1.04, y: -0.74}\n    - {x: -1.01, y: -0.77}\n    - {x: -0.83, y: -0.83}\n    - {x: -0.75, y: -0.87}\n    - {x: -0.97999996, y: -0.98999995}\n    - {x: -1.06, y: -1.1}\n    - {x: -1.01, y: -1.14}\n    - {x: -0.82, y: -1.13}\n    - {x: -0.58, y: -1.09}\n    - {x: -0.48, y: -1.1899999}\n    - {x: -0.42, y: -1.1899999}\n    - {x: -0.34, y: -1.0699999}\n    - {x: -0.13, y: -1.01}\n    - {x: 0.19999999, y: -1.01}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sortingLayerId": 0,
+      "sortingOrder": 0,
+      "sourceSprite": "Resources/plants/seashroom/iceseashroom/IceSeaShroom.asset",
+      "texture": "../../textures/cab5765a9dc9cdb0a6fa2d98348801ffff4cc6931333ce06dbacc720292df0a5.png",
+      "textureRect": {
+        "height": 244.0,
+        "width": 296.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yTop": 0.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  ],
+  "static": true,
+  "unitsPerNativePixel": 0.01,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "visualBounds": {
+    "maxX": 0.7400000095367432,
+    "maxY": 0.6100000143051147,
+    "minX": -0.7400000095367432,
+    "minY": -0.6100000143051147
+  }
+}

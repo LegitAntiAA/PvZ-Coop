@@ -1,0 +1,396 @@
+{
+  "anchors": {},
+  "applyRootMotion": false,
+  "clips": {},
+  "colliders": [],
+  "controller": {
+    "layers": [],
+    "serializedController": "",
+    "states": []
+  },
+  "deferredComponents": [],
+  "extraSpriteGuids": {},
+  "ignoredBindings": [],
+  "nodes": [
+    {
+      "active": true,
+      "name": "HelmetPlantPreview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": -0.088,
+        "y": 0.966,
+        "z": 0.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": -0.0,
+        "y": -0.0,
+        "z": -0.0
+      },
+      "scale": {
+        "x": 1.5000001,
+        "y": 1.5000001,
+        "z": 1.5000001
+      },
+      "tag": "Preview"
+    }
+  ],
+  "nonRenderingComponents": [],
+  "omittedInactiveNodes": [],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "root": 0,
+  "schema": 1,
+  "sourceHierarchy": null,
+  "sourceMasks": [],
+  "sourcePrefab": "Resources/Plants/BucketPlant/HelmetPlantpreview.prefab",
+  "sourceSkins": [],
+  "sources": [
+    {
+      "path": "Resources/Plants/BucketPlant/HelmetPlantpreview.prefab",
+      "sha256": "9f1e73635b70fe856e6b6f9752c94833332314359c6123d2db878c23438f0335"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/football/Zombie_football_helmet_0.asset",
+      "sha256": "8a7459d89901636492f21602cbb3cafaa69a8738faf858263205f6426b96b4b0"
+    },
+    {
+      "path": "Resources/zombies/zombie_football/football/Zombie_football_helmet_0.asset.meta",
+      "sha256": "79686ccd7a0f254641455de2abad0a1721f33b6a6c3bed042ab10b2ccba72b08"
+    },
+    {
+      "path": "Texture2D/sactx-0-1024x1024-DXT5_BC3-New Sprite Atlas-b59825e1.png",
+      "sha256": "dcfbc60a06897deb1efc872292fd4d482e7eb4991fddc2e39abe2779f2b7e147"
+    },
+    {
+      "path": "Texture2D/sactx-0-1024x1024-DXT5_BC3-New Sprite Atlas-b59825e1.png.meta",
+      "sha256": "cea9e95fb98aa50d63d23d583dbbdbeaebd65a78c3da62e899bf6617e378169c"
+    }
+  ],
+  "spritePrefix": null,
+  "spriteVariants": {
+    "4c52d9b8881e3d84fb50f387a56b7a65": {
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 73.0,
+        "width": 66.0
+      },
+      "mesh": {
+        "indices": [
+          11,
+          10,
+          9,
+          1,
+          9,
+          10,
+          8,
+          9,
+          1,
+          2,
+          8,
+          1,
+          7,
+          8,
+          2,
+          5,
+          8,
+          7,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 0.8242187487194315,
+            "v": 0.5605468761641532,
+            "x": -0.33000001311302185,
+            "y": 0.32499998807907104,
+            "z": 0.0
+          },
+          {
+            "u": 0.8281250008149073,
+            "v": 0.5947265625363798,
+            "x": -0.28999999165534973,
+            "y": -0.02500000037252903,
+            "z": 0.0
+          },
+          {
+            "u": 0.8339843745925464,
+            "v": 0.5566406240686774,
+            "x": -0.23000000417232513,
+            "y": 0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.5917968750109139,
+            "x": -0.33000001311302185,
+            "y": 0.004999999888241291,
+            "z": 0.0
+          },
+          {
+            "u": 0.8886718762805685,
+            "v": 0.5693359375582077,
+            "x": 0.33000001311302185,
+            "y": 0.23499999940395355,
+            "z": 0.0
+          },
+          {
+            "u": 0.8837890626164153,
+            "v": 0.6191406255820766,
+            "x": 0.2800000011920929,
+            "y": -0.2750000059604645,
+            "z": 0.0
+          },
+          {
+            "u": 0.8886718762805685,
+            "v": 0.6113281243015081,
+            "x": 0.33000001311302185,
+            "y": -0.19499999284744263,
+            "z": 0.0
+          },
+          {
+            "u": 0.8818359365686774,
+            "v": 0.5566406240686774,
+            "x": 0.25999999046325684,
+            "y": 0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8574218749781721,
+            "v": 0.6279296884313226,
+            "x": 0.009999999776482582,
+            "y": -0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8261718747671694,
+            "v": 0.6279296884313226,
+            "x": -0.3100000023841858,
+            "y": -0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.6015624998835847,
+            "x": -0.33000001311302185,
+            "y": -0.0949999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.6230468747671694,
+            "x": -0.33000001311302185,
+            "y": -0.3149999976158142,
+            "z": 0.0
+          }
+        ]
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_football_helmet\n  m_Rect:\n    serializedVersion: 2\n    x: 844\n    y: 381\n    width: 66\n    height: 73\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    990ae7c7ca2328f49b17cbc752e5ad94: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 83a1b7078909be641ba8cd163f7fbe75, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 30\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 12\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0b000a000900010009000a00080009000100020008000100070008000200050008000700040005000700060005000400030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 12\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 240\n      _typelessdata: c3f5a8be6666a63e00000000e17a94becdccccbc000000001f856bbe48e1ba3e00000000c3f5a8be0ad7a33b00000000c3f5a83ed7a3703e00000000295c8f3ecdcc8cbe00000000c3f5a83e14ae47be00000000b81e853e48e1ba3e000000000ad7233c48e1babe0000000052b89ebe48e1babe00000000c3f5a8be5c8fc2bd00000000c3f5a8beae47a1be00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 844\n      y: 381\n      width: 66\n      height: 73\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 844, y: 381}\n    settingsRaw: 65\n    uvTransform: {x: 100, y: 877, z: 100, w: 417.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.32999998, y: 0.16499999}\n    - {x: 0.29999998, y: 0.235}\n    - {x: 0.17999999, y: 0.36499998}\n    - {x: -0.11, y: 0.36499998}\n    - {x: -0.17, y: 0.33499998}\n    - {x: -0.29999998, y: 0.24499999}\n    - {x: -0.32999998, y: 0.16499999}\n    - {x: -0.32999998, y: 0.015}\n    - {x: -0.29, y: -0.015}\n    - {x: -0.099999994, y: 0.035}\n    - {x: 0.02, y: -0.024999999}\n    - {x: -0.17, y: -0.114999995}\n    - {x: -0.28, y: -0.044999998}\n    - {x: -0.32999998, y: -0.105}\n    - {x: -0.32999998, y: -0.24499999}\n    - {x: -0.29999998, y: -0.36499998}\n    - {x: 0.01, y: -0.36499998}\n    - {x: 0.22999999, y: -0.205}\n    - {x: 0.32, y: -0.095}\n    - {x: 0.32999998, y: -0.024999999}\n  - - {x: -0.16, y: -0.255}\n    - {x: -0.17, y: -0.24499999}\n    - {x: -0.089999996, y: -0.225}\n    - {x: -0.089999996, y: -0.255}\n    - {x: -0.08, y: -0.265}\n    - {x: -0.11, y: -0.275}\n    - {x: -0.16, y: -0.275}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sourceSprite": "Resources/zombies/zombie_football/football/Zombie_football_helmet_0.asset",
+      "texture": "../../textures/dcfbc60a06897deb1efc872292fd4d482e7eb4991fddc2e39abe2779f2b7e147.png",
+      "textureRect": {
+        "height": 73.0,
+        "width": 66.0,
+        "x": 844.0,
+        "y": 381.0,
+        "yTop": 570.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "sprites": [
+    {
+      "color": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "enabled": true,
+      "flipX": false,
+      "flipY": false,
+      "guid": "4c52d9b8881e3d84fb50f387a56b7a65",
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 73.0,
+        "width": 66.0
+      },
+      "maskInteraction": 0,
+      "mesh": {
+        "indices": [
+          11,
+          10,
+          9,
+          1,
+          9,
+          10,
+          8,
+          9,
+          1,
+          2,
+          8,
+          1,
+          7,
+          8,
+          2,
+          5,
+          8,
+          7,
+          4,
+          5,
+          7,
+          6,
+          5,
+          4,
+          3,
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 0.8242187487194315,
+            "v": 0.5605468761641532,
+            "x": -0.33000001311302185,
+            "y": 0.32499998807907104,
+            "z": 0.0
+          },
+          {
+            "u": 0.8281250008149073,
+            "v": 0.5947265625363798,
+            "x": -0.28999999165534973,
+            "y": -0.02500000037252903,
+            "z": 0.0
+          },
+          {
+            "u": 0.8339843745925464,
+            "v": 0.5566406240686774,
+            "x": -0.23000000417232513,
+            "y": 0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.5917968750109139,
+            "x": -0.33000001311302185,
+            "y": 0.004999999888241291,
+            "z": 0.0
+          },
+          {
+            "u": 0.8886718762805685,
+            "v": 0.5693359375582077,
+            "x": 0.33000001311302185,
+            "y": 0.23499999940395355,
+            "z": 0.0
+          },
+          {
+            "u": 0.8837890626164153,
+            "v": 0.6191406255820766,
+            "x": 0.2800000011920929,
+            "y": -0.2750000059604645,
+            "z": 0.0
+          },
+          {
+            "u": 0.8886718762805685,
+            "v": 0.6113281243015081,
+            "x": 0.33000001311302185,
+            "y": -0.19499999284744263,
+            "z": 0.0
+          },
+          {
+            "u": 0.8818359365686774,
+            "v": 0.5566406240686774,
+            "x": 0.25999999046325684,
+            "y": 0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8574218749781721,
+            "v": 0.6279296884313226,
+            "x": 0.009999999776482582,
+            "y": -0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8261718747671694,
+            "v": 0.6279296884313226,
+            "x": -0.3100000023841858,
+            "y": -0.36500000953674316,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.6015624998835847,
+            "x": -0.33000001311302185,
+            "y": -0.0949999988079071,
+            "z": 0.0
+          },
+          {
+            "u": 0.8242187487194315,
+            "v": 0.6230468747671694,
+            "x": -0.33000001311302185,
+            "y": -0.3149999976158142,
+            "z": 0.0
+          }
+        ]
+      },
+      "node": 0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: Zombie_football_helmet\n  m_Rect:\n    serializedVersion: 2\n    x: 844\n    y: 381\n    width: 66\n    height: 73\n  m_Offset: {x: 0, y: 0}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.5}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    990ae7c7ca2328f49b17cbc752e5ad94: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: 83a1b7078909be641ba8cd163f7fbe75, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 30\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 12\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 0b000a000900010009000a00080009000100020008000100070008000200050008000700040005000700060005000400030000000100020001000000\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 12\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 240\n      _typelessdata: c3f5a8be6666a63e00000000e17a94becdccccbc000000001f856bbe48e1ba3e00000000c3f5a8be0ad7a33b00000000c3f5a83ed7a3703e00000000295c8f3ecdcc8cbe00000000c3f5a83e14ae47be00000000b81e853e48e1ba3e000000000ad7233c48e1babe0000000052b89ebe48e1babe00000000c3f5a8be5c8fc2bd00000000c3f5a8beae47a1be00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 844\n      y: 381\n      width: 66\n      height: 73\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 844, y: 381}\n    settingsRaw: 65\n    uvTransform: {x: 100, y: 877, z: 100, w: 417.5}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.32999998, y: 0.16499999}\n    - {x: 0.29999998, y: 0.235}\n    - {x: 0.17999999, y: 0.36499998}\n    - {x: -0.11, y: 0.36499998}\n    - {x: -0.17, y: 0.33499998}\n    - {x: -0.29999998, y: 0.24499999}\n    - {x: -0.32999998, y: 0.16499999}\n    - {x: -0.32999998, y: 0.015}\n    - {x: -0.29, y: -0.015}\n    - {x: -0.099999994, y: 0.035}\n    - {x: 0.02, y: -0.024999999}\n    - {x: -0.17, y: -0.114999995}\n    - {x: -0.28, y: -0.044999998}\n    - {x: -0.32999998, y: -0.105}\n    - {x: -0.32999998, y: -0.24499999}\n    - {x: -0.29999998, y: -0.36499998}\n    - {x: 0.01, y: -0.36499998}\n    - {x: 0.22999999, y: -0.205}\n    - {x: 0.32, y: -0.095}\n    - {x: 0.32999998, y: -0.024999999}\n  - - {x: -0.16, y: -0.255}\n    - {x: -0.17, y: -0.24499999}\n    - {x: -0.089999996, y: -0.225}\n    - {x: -0.089999996, y: -0.255}\n    - {x: -0.08, y: -0.265}\n    - {x: -0.11, y: -0.275}\n    - {x: -0.16, y: -0.275}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sortingLayerId": 0,
+      "sortingOrder": 19,
+      "sourceSprite": "Resources/zombies/zombie_football/football/Zombie_football_helmet_0.asset",
+      "texture": "../../textures/dcfbc60a06897deb1efc872292fd4d482e7eb4991fddc2e39abe2779f2b7e147.png",
+      "textureRect": {
+        "height": 73.0,
+        "width": 66.0,
+        "x": 844.0,
+        "y": 381.0,
+        "yTop": 570.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  ],
+  "static": true,
+  "unitsPerNativePixel": 0.01,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "visualBounds": {
+    "maxX": 0.4950000526695341,
+    "maxY": 0.5475000508051158,
+    "minX": -0.4950000526695341,
+    "minY": -0.5475000508051158
+  }
+}

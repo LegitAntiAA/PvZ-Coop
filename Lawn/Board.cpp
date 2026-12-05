@@ -8698,66 +8698,17 @@ static inline void AddUIRenderItem(RenderItem* theRenderList, int& theCurRenderI
 }
 
 //0x416880
-// Source fields already contain their authored yard. Native bush instances
-// retain the real spawn/rustle clocks and network events; only their active
-// rustle is shown as a small cue rather than an opaque idle foreground hedge.
-static bool DrawSourceFieldBush377(Board* board,Graphics* graphics,Reanimation* bush)
+// Source fields already contain their authored yard. Suppress the native
+// hedge presentation here; its spawn/rustle lifecycle remains shared with
+// Classic and with players who selected the native field artwork.
+static bool DrawSourceFieldBush377(Board* board,Graphics*,Reanimation* bush)
 {
     LawnFusion::NativeFieldView277 field;
     if(!LawnFusion::QueryNativeFusionField277(board,field)||!field.sourceSelected||!field.artReady)return false;
-    int row=-1;
-    for(int i=0;i<MAX_GRID_SIZE_Y;++i)
-        if(board->mApp->ReanimationTryToGet(board->mBushesID[i])==bush){row=i;break;}
-    if(row<0)return false;
-    if(row>=LawnFusion::GetNativeFusionRowCount(board))return true;
-    if(board->mApp->mGameScene!=SCENE_PLAYING||bush->mLoopCount!=0||!std::isfinite(bush->mAnimTime)||bush->mAnimTime<0||bush->mAnimTime>=1)return true;
-    if(!bush->mDefinition||!bush->mTrackInstances)return true;
-    float left=(std::numeric_limits<float>::max)(),top=left,right=-left,bottom=-left;
-    bool visible=false;
-    for(int i=0;i<bush->mDefinition->mTracks.count;++i)
-    {
-        const auto& track=bush->mTrackInstances[i];ReanimatorTransform pose;bush->GetCurrentTransform(i,&pose);
-        if(track.mRenderGroup!=RENDER_GROUP_NORMAL||track.mForceDontRender||pose.mFrame<0||pose.mAlpha<=0)continue;
-        Image* image=pose.mImage;
-        if(bush->mDefinition->mReanimAtlas&&image)
-            if(const auto* atlas=bush->mDefinition->mReanimAtlas->GetEncodedReanimAtlas(image))image=atlas->mOriginalImage;
-        if(!image||reinterpret_cast<uintptr_t>(image)<0x1000)continue;
-        SexyTransform2D matrix;bush->GetTrackMatrix(i,matrix);
-        for(int corner=0;corner<4;++corner)
-        {
-            const SexyVector2 p=matrix*SexyVector2((corner&1?1.f:-1.f)*image->GetCelWidth()*.5f,
-                (corner&2?1.f:-1.f)*image->GetCelHeight()*.5f);
-            left=(std::min)(left,p.x);right=(std::max)(right,p.x);
-            top=(std::min)(top,p.y);bottom=(std::max)(bottom,p.y);visible=true;
-        }
-    }
-    if(!visible||!std::isfinite(left+right+top+bottom)||right<=left||bottom<=top)return true;
-    const int wide=board->mApp->mDDInterface?board->mApp->mDDInterface->mWideScreenOffsetX:0;
-    const int yardLeft=LAWN_XMIN+board->GetColumnCount()*board->GetCellPitchX()+8;
-    const int yardRight=(std::min)(yardLeft+64,board->mApp->mWidth-wide-board->mX-2);
-    if(yardRight<=yardLeft)return true;
-    const int pitch=LawnFusion::GetNativeFusionRowCount(board)==6||board->StageHasRoof()?85:100;
-    const int centerY=board->GridToPixelY(board->GetColumnCount()-1,row)+pitch/2;
-    const Rect yard(yardLeft,centerY-32,yardRight-yardLeft,64);
-    const float scale=(std::min)(yard.mWidth/(right-left),yard.mHeight/(bottom-top));
-    struct Restore
-    {
-        Reanimation& bush;SexyTransform2D matrix;std::vector<bool> clip;
-        explicit Restore(Reanimation& value):bush(value),matrix(value.mOverlayMatrix)
-        {clip.reserve(bush.mDefinition->mTracks.count);for(int i=0;i<bush.mDefinition->mTracks.count;++i){clip.push_back(bush.mTrackInstances[i].mIgnoreClipRect);bush.mTrackInstances[i].mIgnoreClipRect=false;}}
-        ~Restore(){bush.mOverlayMatrix=matrix;for(size_t i=0;i<clip.size();++i)bush.mTrackInstances[i].mIgnoreClipRect=clip[i];}
-    } restore(*bush);
-    bush->mOverlayMatrix.m00*=scale;bush->mOverlayMatrix.m01*=scale;
-    bush->mOverlayMatrix.m10*=scale;bush->mOverlayMatrix.m11*=scale;
-    bush->mOverlayMatrix.m02=yard.mX+yard.mWidth*.5f+(restore.matrix.m02-(left+right)*.5f)*scale;
-    bush->mOverlayMatrix.m12=yard.mY+yard.mHeight+(restore.matrix.m12-bottom)*scale;
-    Graphics clipped(*graphics);clipped.ClipRect(yard);bush->Draw(&clipped);
-    if(board->mApp->CoopSmokeActive()&&bush->mLastFrameTime==0)
-        LawnNet::NetTrace("Fusion source bush rustle drawn row=%d nativeBounds=%.3f,%.3f,%.3f,%.3f yard=%d,%d,%d,%d scale=%.6f animTime=%.6f actualNativeEvent=1 idleHedge=0 clipScoped=1",
-            row,left,top,right,bottom,yard.mX,yard.mY,yard.mWidth,yard.mHeight,scale,bush->mAnimTime);
-    return true;
+    for(int row=0;row<MAX_GRID_SIZE_Y;++row)
+        if(board->mApp->ReanimationTryToGet(board->mBushesID[row])==bush)return true;
+    return false;
 }
-
 void Board::DrawGameObjects(Graphics* g)
 {
     LawnFusion::BeginNativeFusionWorldFrame(g,this);

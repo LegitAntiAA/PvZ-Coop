@@ -1,7 +1,7 @@
 #requires -Version 5.1
 [CmdletBinding()]
 param([Parameter(Mandatory=$true)][string]$GameExe,[ValidateSet(800,1066)][int]$WindowWidth=1066,
-    [ValidateRange(120,600)][int]$TimeoutSeconds=300,[ValidateSet('ru','en')][string]$ExpectedLocale='ru',[string]$RepoPath='',[string]$ArtifactsRoot='', [switch]$OfflineAdventure)
+    [ValidateRange(120,600)][int]$TimeoutSeconds=300,[ValidateSet('ru','en')][string]$ExpectedLocale='ru',[string]$RepoPath='',[string]$ArtifactsRoot='', [switch]$OfflineAdventure,[switch]$PortraitPages)
 $ErrorActionPreference='Stop'
 if(!$RepoPath){$RepoPath=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../..'))}
 if(!$ArtifactsRoot){$ArtifactsRoot=Join-Path $RepoPath 'work/fusion/v41/menu41-all'}
@@ -13,13 +13,14 @@ $runId=[Guid]::NewGuid().ToString('N');$run=Join-Path (Get-NormalizedPath $Artif
 $root=Join-Path $run 'host';$logs=Join-Path $root 'logs';$result=Join-Path $root 'result.json'
 $process=$null;$failure='';$frames=@();$environment=@{}
 foreach($item in Get-ChildItem Env: | Where-Object Name -like 'PVZ_COOP_SMOKE_*'){$environment[$item.Name]=$item.Value}
-foreach($key in @('PVZ_COOP_SMOKE_FUSION_MENU41','PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE','PVZ_COOP_SMOKE_FUSION_SOLO41','PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY')){
+foreach($key in @('PVZ_COOP_SMOKE_FUSION_MENU41','PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE','PVZ_COOP_SMOKE_FUSION_SOLO41','PVZ_COOP_SMOKE_FUSION_NATIVE','PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY','PVZ_COOP_SMOKE_PORTRAIT_PAGES377')){
     if(!$environment.ContainsKey($key)){$environment[$key]=$null}}
 try{
     if(@(Get-CimInstance Win32_Process -Filter "Name='PlantsVsZombies.exe'").Count){throw 'Existing game lease is active; not touched.'}
     foreach($key in $environment.Keys){[Environment]::SetEnvironmentVariable($key,$null,'Process')}
     $env:PVZ_COOP_SMOKE_FUSION_MENU41_LOCALE=$ExpectedLocale;$env:PVZ_COOP_SMOKE_FUSION_MENU41='1';$env:PVZ_COOP_SMOKE_FUSION_NATIVE='1';$env:PVZ_COOP_SMOKE_CAPTURE_REQUESTS_ONLY='1'
     if($OfflineAdventure){$env:PVZ_COOP_SMOKE_FUSION_SOLO41='1'}
+    if($PortraitPages){$env:PVZ_COOP_SMOKE_PORTRAIT_PAGES377='1'}
     Ensure-Directory $logs;Ensure-Directory (Join-Path $root 'appdata')
     Write-CoopConfig -Path (Join-Path $root 'coop.ini') -Nickname Menu41 -WindowWidth $WindowWidth -WindowHeight 600
     # The common config explicitly sets unlock_all_minigames=1 inside this private fixture.
@@ -44,6 +45,27 @@ try{
     Wait-ForLogPattern -LogDirectory $logs -Pattern $marker -Process $process -Role host -TimeoutSeconds 15
     $text=Get-CombinedLogText $logs;if(!$OfflineAdventure -and $text-notmatch ('SMOKE_FUSION_MENU41_COMPLETE [^\r\n]*locale='+$ExpectedLocale+'\b')){throw 'Missing actual installed-locale proof.'};if($text-match'SMOKE_FAIL|Access Violation|seq-gap'){throw 'Source menu41 native failure.'}
     Add-Type -AssemblyName System.Drawing
+    if($PortraitPages){
+        $catalog=Get-Content -LiteralPath (Join-Path (Split-Path -Parent $GameExe) 'fusion/almanac/portraits/manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
+        $proofs=@([regex]::Matches($text,'SMOKE_PORTRAIT_PAGES377_READY group=(plants|zombies) page=(\d+) visit=(\d+) visible=(\d+) ready=(\d+) baked=1 actualDraw=(\d+) freshDraws=(\d+)'))
+        $expected=0
+        foreach($group in @('plants','zombies')){
+            $count=@($catalog.groups.$group.PSObject.Properties).Count
+            $capacity=if($group-eq'plants'){40}else{25}
+            $pages=[int][Math]::Ceiling($count/[double]$capacity)
+            $visits=@(0,1,2,3,0)+@(4..($pages-1));$expected+=$visits.Count
+            for($visit=0;$visit-lt$visits.Count;$visit++){
+                $page=$visits[$visit];$visible=[Math]::Min($capacity,$count-$page*$capacity)
+                $proof=@($proofs|Where-Object{$_.Groups[1].Value-eq$group-and [int]$_.Groups[3].Value-eq$visit})
+                if($proof.Count-ne1-or [int]$proof[0].Groups[2].Value-ne$page-or [int]$proof[0].Groups[4].Value-ne$visible-or [int]$proof[0].Groups[5].Value-ne$visible-or [int]$proof[0].Groups[7].Value-lt2){throw ('Incomplete actual portrait page '+$group+'/'+$page)}
+                $tag='portraits_'+$group+'_page'+$page+$(if($visit-eq4){'_revisit'}else{''})
+                $file=Join-Path $root ('presentation377_'+$tag+'.bmp')
+                if(!(Test-Path -LiteralPath $file -PathType Leaf)){throw ('Missing actual portrait page frame '+$tag)}
+                $frames+=@{tag=$tag;path=$file;sha256=(Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash}
+            }
+        }
+        if($proofs.Count-ne$expected){throw 'Unexpected portrait readiness proof count'}
+    }
     $tags=if($OfflineAdventure){@('solo_main','solo_board')}else{@('main','challenge','star_chapter1','star_chapter2','star_challenges','travel','unavailable_notice','native_almanac','hotlevels','nightsnow','nightsnow_scrolled','classic_restored','started_board')}
     foreach($tag in $tags){
         $file=Join-Path $root ('presentation377_menu41_'+$tag+'.bmp')

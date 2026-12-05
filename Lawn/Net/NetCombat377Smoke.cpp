@@ -86,7 +86,10 @@ struct State
 }s;
 bool Enabled(){const auto* p=std::getenv("PVZ_COOP_SMOKE_COMBAT377");return p&&std::strcmp(p,"1")==0;}
 const char* Case(){return s.caseId==5?"GiftBush":s.caseId==4?"Crowd":s.caseId==3?"Puff":s.caseId==2?"Classic":s.caseId==1?"Night":"Day";}
-const auto& Specs(){return s.caseId==4?crowd:s.caseId==3?puff:s.caseId==1?night:day;}
+const auto& Specs(){
+    static const auto visualCrowd=[](){auto result=crowd;const auto* option=std::getenv("PVZ_COOP_SMOKE_COMBAT377_PEA_SUNFLOWER");if(option&&std::strcmp(option,"1")==0){result.push_back({1000,1,0});result.push_back({1000,1,4});}return result;}();
+    return s.caseId==4?visualCrowd:s.caseId==3?puff:s.caseId==1?night:day;
+}
 int Slot(LawnApp* a){return a->mNetManager->GetMySlot();}
 const char* Role(LawnApp* a){return a->NetIsHost()?"host":"client";}
 uint32_t Samples(LawnApp* a){return a->NetIsHost()?a->mCoopSmokeSnapshotsSent:a->mCoopSmokeSnapshotsApplied;}

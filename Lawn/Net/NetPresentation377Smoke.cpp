@@ -188,7 +188,7 @@ bool AllPortraitPages377(LawnApp* app,AlmanacDialog* book,bool plants)
     const auto group=plants?LawnFusion::FusionPortraitGroup::Plants:LawnFusion::FusionPortraitGroup::Zombies;
     const size_t count=plants?LawnFusion::FusionPlantAlmanacCount():LawnFusion::FusionZombieAlmanacCount();
     const size_t capacity=plants?40:25,pages=(count+capacity-1)/capacity;
-    if(!Require(app,pages==(plants?8U:4U),"all-page QA source cohort page count differs"))return false;
+    if(!Require(app,pages>=4,"all-page QA requires four pages for the LRU revisit"))return false;
     int& step=plants?s.plantPageProbe377:s.zombiePageProbe377;
     const size_t visits=pages+1; // 0,1,2,3,0(revisit),4...N: exceeds the three-page LRU.
     const bool restore=size_t(step)>=visits,revisit=step==4;
@@ -694,6 +694,34 @@ bool SourceMenu41(LawnApp* app)
     if(s.stage==19)
     {
         auto* book=Book(app);if(!book||!ready())return true;
+        if(PortraitPages377())
+        {
+            static int bookStage=0;
+            if(bookStage==0)
+            {
+                if(Capture(app,"menu41_native_almanac")&&Button(app,book->mPlantButton,book))
+                {bookStage=1;s.captured=false;s.drawAtAction=app->mDrawCount;}
+                return true;
+            }
+            if(bookStage==1)
+            {
+                if(book->mOpenPage!=ALMANAC_PAGE_PLANTS||!AllPortraitPages377(app,book,true))return true;
+                if(Button(app,book->mIndexButton,book))bookStage=2;
+                return true;
+            }
+            if(bookStage==2)
+            {
+                if(Button(app,book->mZombieButton,book))
+                {bookStage=3;s.captured=false;s.drawAtAction=app->mDrawCount;}
+                return true;
+            }
+            if(bookStage==3)
+            {
+                if(book->mOpenPage!=ALMANAC_PAGE_ZOMBIES||!AllPortraitPages377(app,book,false))return true;
+                bookStage=4;s.captured=false;
+            }
+            if(Button(app,book->mCloseButton,book))advance();return true;
+        }
         if(Capture(app,"menu41_native_almanac")&&Button(app,book->mCloseButton,book))advance();return true;
     }
     if(!SourceMenu41Mode(app,LawnFusion::ContentMode::Fusion))return true;

@@ -1,0 +1,236 @@
+{
+  "anchors": {},
+  "applyRootMotion": false,
+  "clips": {},
+  "colliders": [],
+  "controller": {
+    "layers": [],
+    "serializedController": "",
+    "states": []
+  },
+  "deferredComponents": [],
+  "extraSpriteGuids": {},
+  "ignoredBindings": [],
+  "nodes": [
+    {
+      "active": true,
+      "name": "FloatingFumeShroompreview",
+      "parent": -1,
+      "path": "",
+      "position": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "rotation": {
+        "w": 1.0,
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "scale": {
+        "x": 0.3950691,
+        "y": 0.3950691,
+        "z": 0.3950691
+      },
+      "tag": "Preview"
+    }
+  ],
+  "nonRenderingComponents": [],
+  "omittedInactiveNodes": [],
+  "rendererFeatures": [
+    "spriteMaskV1",
+    "spriteSkinV1"
+  ],
+  "root": 0,
+  "schema": 1,
+  "sourceHierarchy": null,
+  "sourceMasks": [],
+  "sourcePrefab": "Resources/Plants/FumeShroom/FloatingFumeShroom/FloatingFumeShroompreview.prefab",
+  "sourceSkins": [],
+  "sources": [
+    {
+      "path": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom.asset",
+      "sha256": "7e8b4c92760980814b6faf82564425901f8ec41e53bb8bec49aed6ae3ca5fbe9"
+    },
+    {
+      "path": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom.asset.meta",
+      "sha256": "653a8f0aa11af00032a5c4dece0e20b4f64561cd248e5ea581f8fcc3aacc44a5"
+    },
+    {
+      "path": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom_0.png",
+      "sha256": "378927916995da87b1c44981fb70c4f82d39a278ef99f2dfcd5ab02458f34278"
+    },
+    {
+      "path": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom_0.png.meta",
+      "sha256": "78ac6362368b58c9274fda3d81dd16f9a7a88734cdf80ab825e33b840341aa7b"
+    },
+    {
+      "path": "Resources/Plants/FumeShroom/FloatingFumeShroom/FloatingFumeShroompreview.prefab",
+      "sha256": "6e33eb81e0cebd06408d5e173c878d59f210f2f3526a4f23c407dd08443abe35"
+    }
+  ],
+  "spritePrefix": null,
+  "spriteVariants": {
+    "e0453f42f378d90478278ef0c0f326cf": {
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 512.0,
+        "width": 512.0
+      },
+      "mesh": {
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 1.1175870895385742e-08,
+            "v": -5.443990236386753e-08,
+            "x": -2.559999942779541,
+            "y": 2.5838782787323,
+            "z": 0.0
+          },
+          {
+            "u": 0.9999999888241291,
+            "v": -5.443990236386753e-08,
+            "x": 2.559999942779541,
+            "y": 2.5838782787323,
+            "z": 0.0
+          },
+          {
+            "u": 1.1175870895385742e-08,
+            "v": 1.0000000163406133,
+            "x": -2.559999942779541,
+            "y": -2.5361220836639404,
+            "z": 0.0
+          },
+          {
+            "u": 0.9999999888241291,
+            "v": 1.0000000163406133,
+            "x": 2.559999942779541,
+            "y": -2.5361220836639404,
+            "z": 0.0
+          }
+        ]
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 0.49533632
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: FloatingFumeShroom\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 512\n    height: 512\n  m_Offset: {x: 0, y: -2.3878021}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.49533632}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e407c00732df9e4da7e160cd48eda0f: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: cf052bd915e35b64c811b65782d98c9d, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 0ad723c0435e2540000000000ad72340435e2540000000000ad723c0d34f22c0000000000ad72340d34f22c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 512\n      height: 512\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 256, z: 100, w: 253.6122}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.85999995, y: 1.183878}\n    - {x: 1.02, y: 1.183878}\n    - {x: 1.11, y: 1.283878}\n    - {x: 1.15, y: 1.373878}\n    - {x: 1.15, y: 1.753878}\n    - {x: 1.0799999, y: 1.903878}\n    - {x: 1.03, y: 1.973878}\n    - {x: 0.87, y: 2.0138779}\n    - {x: 0.81, y: 1.933878}\n    - {x: 0.65999997, y: 2.113878}\n    - {x: 0.53, y: 2.203878}\n    - {x: 0.31, y: 2.313878}\n    - {x: 0.099999994, y: 2.373878}\n    - {x: -0.17999999, y: 2.373878}\n    - {x: -0.42, y: 2.313878}\n    - {x: -0.58, y: 2.233878}\n    - {x: -0.71, y: 2.323878}\n    - {x: -0.89, y: 2.323878}\n    - {x: -1.02, y: 2.293878}\n    - {x: -1.11, y: 2.243878}\n    - {x: -1.24, y: 2.083878}\n    - {x: -1.27, y: 1.983878}\n    - {x: -1.27, y: 1.8138779}\n    - {x: -1.26, y: 1.773878}\n    - {x: -1.1, y: 1.633878}\n    - {x: -0.90999997, y: 1.553878}\n    - {x: -0.94, y: 1.4438779}\n    - {x: -0.98999995, y: 1.423878}\n    - {x: -1.17, y: 1.3138779}\n    - {x: -1.2099999, y: 1.273878}\n    - {x: -1.25, y: 1.0638779}\n    - {x: -1.15, y: 0.873878}\n    - {x: -1.0699999, y: 0.803878}\n    - {x: -0.94, y: 0.723878}\n    - {x: -0.76, y: 0.693878}\n    - {x: -0.59999996, y: 0.703878}\n    - {x: -0.39, y: 0.683878}\n    - {x: -0.29, y: 0.633878}\n    - {x: -0.11, y: 0.603878}\n    - {x: 0.16, y: 0.603878}\n    - {x: 0.31, y: 0.643878}\n    - {x: 0.45, y: 0.733878}\n    - {x: 0.65999997, y: 0.883878}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sourceSprite": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom.asset",
+      "texture": "../../textures/378927916995da87b1c44981fb70c4f82d39a278ef99f2dfcd5ab02458f34278.png",
+      "textureRect": {
+        "height": 512.0,
+        "width": 512.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yTop": 0.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  },
+  "sprites": [
+    {
+      "color": {
+        "a": 1.0,
+        "b": 1.0,
+        "g": 1.0,
+        "r": 1.0
+      },
+      "enabled": true,
+      "flipX": false,
+      "flipY": false,
+      "guid": "e0453f42f378d90478278ef0c0f326cf",
+      "hasBoneMetadata": false,
+      "logicalSize": {
+        "height": 512.0,
+        "width": 512.0
+      },
+      "maskInteraction": 0,
+      "mesh": {
+        "indices": [
+          0,
+          1,
+          2,
+          2,
+          1,
+          3
+        ],
+        "uvSource": "serializedUvTransform",
+        "vertices": [
+          {
+            "u": 1.1175870895385742e-08,
+            "v": -5.443990236386753e-08,
+            "x": -2.559999942779541,
+            "y": 2.5838782787323,
+            "z": 0.0
+          },
+          {
+            "u": 0.9999999888241291,
+            "v": -5.443990236386753e-08,
+            "x": 2.559999942779541,
+            "y": 2.5838782787323,
+            "z": 0.0
+          },
+          {
+            "u": 1.1175870895385742e-08,
+            "v": 1.0000000163406133,
+            "x": -2.559999942779541,
+            "y": -2.5361220836639404,
+            "z": 0.0
+          },
+          {
+            "u": 0.9999999888241291,
+            "v": 1.0000000163406133,
+            "x": 2.559999942779541,
+            "y": -2.5361220836639404,
+            "z": 0.0
+          }
+        ]
+      },
+      "node": 0,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.49533632
+      },
+      "pixelsPerUnit": 100.0,
+      "serializedSprite": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!213 &21300000\nSprite:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_Name: FloatingFumeShroom\n  m_Rect:\n    serializedVersion: 2\n    x: 0\n    y: 0\n    width: 512\n    height: 512\n  m_Offset: {x: 0, y: -2.3878021}\n  m_Border: {x: 0, y: 0, z: 0, w: 0}\n  m_PixelsToUnits: 100\n  m_Pivot: {x: 0.5, y: 0.49533632}\n  m_Extrude: 1\n  m_IsPolygon: 0\n  m_AtlasName:\n  m_PackingTag:\n  m_RenderDataKey:\n    8e407c00732df9e4da7e160cd48eda0f: 21300000\n  m_AtlasTags: []\n  m_SpriteAtlas: {fileID: 0}\n  m_RD:\n    serializedVersion: 3\n    texture: {fileID: 2800000, guid: cf052bd915e35b64c811b65782d98c9d, type: 3}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes:\n    - serializedVersion: 2\n      firstByte: 0\n      indexCount: 6\n      topology: 0\n      baseVertex: 0\n      firstVertex: 0\n      vertexCount: 4\n      localAABB:\n        m_Center: {x: 0, y: 0, z: 0}\n        m_Extent: {x: 0, y: 0, z: 0}\n    m_IndexBuffer: 000001000200020001000300\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 4\n      m_Channels:\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 3\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 1\n        offset: 0\n        format: 0\n        dimension: 2\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      - stream: 0\n        offset: 0\n        format: 0\n        dimension: 0\n      m_DataSize: 80\n      _typelessdata: 0ad723c0435e2540000000000ad72340435e2540000000000ad723c0d34f22c0000000000ad72340d34f22c0000000000000000000000000000000000000000000000000000000000000000000000000\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 512\n      height: 512\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: -1, y: -1}\n    settingsRaw: 0\n    uvTransform: {x: 100, y: 256, z: 100, w: 253.6122}\n    downscaleMultiplier: 1\n  m_AtlasRD:\n    serializedVersion: 3\n    texture: {fileID: 0}\n    alphaTexture: {fileID: 0}\n    secondaryTextures: []\n    m_SubMeshes: []\n    m_IndexBuffer:\n    m_VertexData:\n      serializedVersion: 3\n      m_VertexCount: 0\n      m_Channels: []\n      m_DataSize: 0\n      _typelessdata:\n    m_Bindpose: []\n    textureRect:\n      serializedVersion: 2\n      x: 0\n      y: 0\n      width: 0\n      height: 0\n    textureRectOffset: {x: 0, y: 0}\n    atlasRectOffset: {x: 0, y: 0}\n    settingsRaw: 0\n    uvTransform: {x: 0, y: 0, z: 0, w: 0}\n    downscaleMultiplier: 0\n  m_PhysicsShape:\n  - - {x: 0.85999995, y: 1.183878}\n    - {x: 1.02, y: 1.183878}\n    - {x: 1.11, y: 1.283878}\n    - {x: 1.15, y: 1.373878}\n    - {x: 1.15, y: 1.753878}\n    - {x: 1.0799999, y: 1.903878}\n    - {x: 1.03, y: 1.973878}\n    - {x: 0.87, y: 2.0138779}\n    - {x: 0.81, y: 1.933878}\n    - {x: 0.65999997, y: 2.113878}\n    - {x: 0.53, y: 2.203878}\n    - {x: 0.31, y: 2.313878}\n    - {x: 0.099999994, y: 2.373878}\n    - {x: -0.17999999, y: 2.373878}\n    - {x: -0.42, y: 2.313878}\n    - {x: -0.58, y: 2.233878}\n    - {x: -0.71, y: 2.323878}\n    - {x: -0.89, y: 2.323878}\n    - {x: -1.02, y: 2.293878}\n    - {x: -1.11, y: 2.243878}\n    - {x: -1.24, y: 2.083878}\n    - {x: -1.27, y: 1.983878}\n    - {x: -1.27, y: 1.8138779}\n    - {x: -1.26, y: 1.773878}\n    - {x: -1.1, y: 1.633878}\n    - {x: -0.90999997, y: 1.553878}\n    - {x: -0.94, y: 1.4438779}\n    - {x: -0.98999995, y: 1.423878}\n    - {x: -1.17, y: 1.3138779}\n    - {x: -1.2099999, y: 1.273878}\n    - {x: -1.25, y: 1.0638779}\n    - {x: -1.15, y: 0.873878}\n    - {x: -1.0699999, y: 0.803878}\n    - {x: -0.94, y: 0.723878}\n    - {x: -0.76, y: 0.693878}\n    - {x: -0.59999996, y: 0.703878}\n    - {x: -0.39, y: 0.683878}\n    - {x: -0.29, y: 0.633878}\n    - {x: -0.11, y: 0.603878}\n    - {x: 0.16, y: 0.603878}\n    - {x: 0.31, y: 0.643878}\n    - {x: 0.45, y: 0.733878}\n    - {x: 0.65999997, y: 0.883878}\n  m_Bones: []\n  m_SpriteID:\n",
+      "sortingLayerId": -865901671,
+      "sortingOrder": 30000,
+      "sourceSprite": "Resources/plants/fumeshroom/floatingfumeshroom/FloatingFumeShroom.asset",
+      "texture": "../../textures/378927916995da87b1c44981fb70c4f82d39a278ef99f2dfcd5ab02458f34278.png",
+      "textureRect": {
+        "height": 512.0,
+        "width": 512.0,
+        "x": 0.0,
+        "y": 0.0,
+        "yTop": 0.0
+      },
+      "textureRectOffset": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  ],
+  "static": true,
+  "unitsPerNativePixel": 0.01,
+  "unusedSpriteBonesExplicitlyAllowed": false,
+  "validation": "Exported source data. Native rendering and source-runtime comparison are separate verification steps.",
+  "visualBounds": {
+    "maxX": 1.0113768733939648,
+    "maxY": 1.0208104660883188,
+    "minX": -1.0113768733939648,
+    "minY": -1.0019434690832376
+  }
+}

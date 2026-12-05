@@ -5,7 +5,7 @@ $ErrorActionPreference='Stop'
 $fusion=[IO.Path]::GetFullPath((Resolve-Path -LiteralPath $FusionRoot).Path).TrimEnd('\')
 $baked=[IO.Path]::GetFullPath((Resolve-Path -LiteralPath $BakedDirectory).Path).TrimEnd('\')
 $manifest=Get-Content -LiteralPath (Join-Path $baked 'manifest.json') -Raw -Encoding UTF8|ConvertFrom-Json
-if($manifest.schema-ne 1-or $manifest.bakeRevision-ne 1-or $manifest.portraitSize-ne 160-or !$manifest.complete-or $manifest.unavailable-ne 0){throw 'Native portrait export is incomplete'}
+if($manifest.schema-ne 1-or $manifest.bakeRevision-ne 2-or $manifest.portraitSize-ne 160-or !$manifest.complete-or $manifest.unavailable-ne 0){throw 'Native portrait export is incomplete'}
 $sourcePath=Join-Path $fusion 'almanac/portraits/manifest.json'
 $source=Get-Content -LiteralPath $sourcePath -Raw -Encoding UTF8|ConvertFrom-Json
 $plantCount=@($source.groups.plants.PSObject.Properties).Count
@@ -14,16 +14,50 @@ $total=$plantCount+$zombieCount
 $pageCount=[int][Math]::Ceiling($plantCount/40.0)+[int][Math]::Ceiling($zombieCount/25.0)
 if($manifest.ready-ne $total-or $manifest.counts.plants-ne $plantCount-or $manifest.counts.zombies-ne $zombieCount){throw 'Native portrait counts differ from complete primary catalog'}
 if((Get-FileHash -LiteralPath $sourcePath -Algorithm SHA256).Hash.ToLowerInvariant()-ne $manifest.sourceManifestSha256){throw 'Source portrait manifest hash changed'}
-function ContainedFile([string]$Root,[string]$Relative){
+function ContainedFile([string]$Root,[string]$Relative,[bool]$Asset=$false){
     if([IO.Path]::IsPathRooted($Relative)){throw 'Absolute baked/source manifest path rejected'}
     $path=[IO.Path]::GetFullPath((Join-Path $Root $Relative))
-    if(!$path.StartsWith(($Root+'\'),[StringComparison]::OrdinalIgnoreCase)-or !(Test-Path -LiteralPath $path -PathType Leaf)){throw ('Missing or escaping portrait input '+$Relative)}
+    if(!$path.StartsWith(($Root+'\'),[StringComparison]::OrdinalIgnoreCase)){throw ('Escaping portrait input '+$Relative)}
+    if($Asset -and !(Test-Path -LiteralPath $path -PathType Leaf)){
+        if($Relative.EndsWith('.json',[StringComparison]::OrdinalIgnoreCase)-and (Test-Path -LiteralPath ($path+'.gz') -PathType Leaf)){$path+='.gz'}
+        elseif($compact){
+            $poolName=$null
+            if($Relative-match '^pilot/[^/]+/textures/([^/]+\.png)$'){$poolName=$Matches[1]}
+            elseif($Relative-match '^almanac/portraits/textures/[^/]+\.png$'){
+                $alias=$compact.textureAliases.PSObject.Properties[$Relative]
+                if($alias){$poolName=[string]$alias.Value}
+            }
+            if($poolName -and [IO.Path]::GetFileName($poolName)-ceq $poolName -and $poolName -cin $compact.sharedTextureFiles){$path=Join-Path $Root ('shared-textures/'+$poolName)}
+        }
+    }
+    if(!(Test-Path -LiteralPath $path -PathType Leaf)){throw ('Missing portrait input '+$Relative)}
     return $path
 }
+$compact=$null
+$compactPath=Join-Path $fusion 'compact-assets.json'
+if(Test-Path -LiteralPath $compactPath -PathType Leaf){
+    $compact=Get-Content -LiteralPath $compactPath -Raw -Encoding UTF8|ConvertFrom-Json
+    if($compact.schema-ne 1){throw 'Unsupported compact asset schema'}
+}
+function SourceInputInfo([string]$Path){
+    # Native sourceInputs hashes and counts the decoded asset, even when its
+    # physical canonical filename ends in .gz.
+    if([IO.Path]::GetExtension($Path)-ne '.gz'){return @{bytes=(Get-Item -LiteralPath $Path).Length;sha256=(Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()}}
+    $stream=[IO.File]::OpenRead($Path)
+    $decoded=[IO.Compression.GZipStream]::new($stream,[IO.Compression.CompressionMode]::Decompress)
+    $sha=[Security.Cryptography.SHA256]::Create()
+    try{
+        $buffer=New-Object byte[] 65536;$length=0L
+        while(($read=$decoded.Read($buffer,0,$buffer.Length))-gt 0){[void]$sha.TransformBlock($buffer,0,$read,$buffer,0);$length+=$read}
+        [void]$sha.TransformFinalBlock($buffer,0,0)
+        return @{bytes=$length;sha256=([BitConverter]::ToString($sha.Hash)).Replace('-','').ToLowerInvariant()}
+    }
+    finally{$sha.Dispose();$decoded.Dispose();$stream.Dispose()}
+}
 foreach($item in $manifest.sourceInputs.PSObject.Properties){
-    $path=ContainedFile $fusion $item.Name
-    $bytes=(Get-Item -LiteralPath $path).Length
-    $sha=(Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash.ToLowerInvariant()
+    $path=ContainedFile $fusion $item.Name $true
+    $info=SourceInputInfo $path
+    $bytes=$info.bytes;$sha=$info.sha256
     if($item.Name.StartsWith('almanac/portraits/',[StringComparison]::Ordinal)-and $item.Name.EndsWith('.png',[StringComparison]::OrdinalIgnoreCase)){
         $relative=$item.Name.Substring('almanac/portraits/'.Length)
         $proof=$source.textures.PSObject.Properties[$relative]

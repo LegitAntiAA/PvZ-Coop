@@ -356,7 +356,7 @@ bool NativeTimedPeaProjectileCanHit(const Projectile* projectile, Zombie* zombie
 {
     if(const auto*d=GetNativeProjectileData(projectile);d&&d->sourceRevision41&&(d->sourceFromType41==1165||d->sourceFromType41==1168)&&d->sourceMovingWay41==16){const auto*s=GetNativeSourceZombieData(zombie);return IsNativeTimedPeaProjectile(projectile)&&s&&zombie->mBoard==projectile->mBoard&&!zombie->mDead&&!zombie->mMindControlled&&GeneratedKernel41GroundStatus(GetNativeFusionZombieStatus(zombie));}
     if (!IsNativeTimedPeaProjectile(projectile) || projectile->mNetGhost || !projectile->mApp || projectile->mApp->NetIsClient() ||
-        !zombie || zombie->mDead || zombie->IsDeadOrDying() || zombie->IsFlying() || !IsNativeFusionGroundZombie(zombie)) return false;
+        !zombie || zombie->mDead || zombie->mRow != projectile->mRow || zombie->IsDeadOrDying() || zombie->IsFlying() || !IsNativeFusionGroundZombie(zombie)) return false;
     // Supported source ground families. Native dead phases are rejected independently;
     // native IsDeadOrDying is not a conversion to the source status enum.
     return FusionStraightProjectileCanHit(GetNativeFusionZombieStatus(zombie),

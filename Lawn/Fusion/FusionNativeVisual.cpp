@@ -1733,6 +1733,10 @@ struct NativeVisuals::Impl
     std::set<uint8_t> fieldFrameFailures377;
     int chooserLevel377=0,chooserDifficulty377=0;
     uint32_t chooserCycle377=0;
+    uint32_t chooserClockLast377=0;
+    float chooserSeconds377=0;
+    std::array<uint32_t,2> chooserProofLast377{};
+    std::array<uint8_t,2> chooserProofCount377{};
     std::vector<uint16_t> chooserKinds377;
     size_t chooserNext377=0;
     std::unique_ptr<NativeZombieVisuals> chooserModels377;
@@ -2336,8 +2340,12 @@ std::unique_ptr<Sexy::MemoryImage> NativeVisuals::Impl::BakePortrait(
         Sexy::Graphics preview(image.get());
         preview.SetLinearBlend(true);
         const float fit = (std::min)((kPortraitSize-4)/(maxX-minX),(kPortraitSize-4)/(maxY-minY));
-        animation.Draw(&preview,kPortraitSize*.5f-fit*(minX+maxX)*.5f,
-            kPortraitSize*.5f+fit*(minY+maxY)*.5f,fit/100.0f,0.0f);
+        FusionAnimationDrawOptions options;
+        const auto& sprites=portrait.at("sprites");
+        if(animation.IsStatic()&&sprites.size()==1&&sprites[0].value("enabled",true)&&sprites[0].at("color").at("a")==0)
+            options.spriteAlphaOverride41=1;
+        animation.DrawPose(&preview,kPortraitSize*.5f-fit*(minX+maxX)*.5f,
+            kPortraitSize*.5f+fit*(minY+maxY)*.5f,fit/100.0f,animation.GetDefaultStateName(),0,nullptr,-1,1,&options);
     }
     // The independent raster owns its pixels. Drop temporary source atlases
     // before another portrait is decoded; live runtime references stay protected.
@@ -5563,8 +5571,14 @@ void NativeVisuals::UpdateChooserPreview(Board* board)
     if(!app->IsFusionSourceAdventure()||app->mGameScene!=SCENE_LEVEL_INTRO||!app->mSeedChooserScreen)
     {
         mImpl->chooserModels377.reset();mImpl->chooserKinds377.clear();mImpl->chooserCycle377=0;
+        mImpl->chooserClockLast377=0;mImpl->chooserSeconds377=0;
+        mImpl->chooserProofLast377={};mImpl->chooserProofCount377={};
         return;
     }
+    const uint32_t now=GetTickCount();
+    if(mImpl->chooserClockLast377&&!app->GetDialogCount())
+        mImpl->chooserSeconds377+=(std::min)(now-mImpl->chooserClockLast377,uint32_t(100))*.001f;
+    mImpl->chooserClockLast377=now;
     if(app->GetDialogCount())return;
     const auto& session=app->mSourceAdventure;
     if(!session.run.level||!session.run.cycle)return;
@@ -5605,11 +5619,23 @@ void NativeVisuals::DrawChooserPreview(Sexy::Graphics* graphics,Board* board) co
         if(yardWidth<=columns*8)return;
     }
     const int cellWidth=yardWidth/columns,cellHeight=450/rows;
-    const int width=source?(std::min)(110,cellWidth-8):(std::min)(110,cellWidth+12);
-    const int height=source?(std::min)(120,cellHeight-8):(std::min)(120,cellHeight+20);
+    const int width=(std::min)(140,cellWidth+16);
+    const int height=(std::min)(160,cellHeight+20);
     if(width<=0||height<=0)return;
     const bool roof=board->StageHasRoof();
-    const float seconds=board->mCutScene?board->mCutScene->mCutsceneTime*.01f:0;
+    // Cutscene time is milliseconds and stops when the chooser opens. This
+    // local presentation clock keeps previews at normal speed in both phases.
+    const float seconds=mImpl->chooserSeconds377;
+    if(board->mApp->IsFusionValidationFixture())
+    {
+        const unsigned phase=board->mCutScene&&board->mCutScene->mSeedChoosing?1:0;
+        const uint32_t now=GetTickCount();
+        if(mImpl->chooserProofCount377[phase]<2&&(!mImpl->chooserProofLast377[phase]||now-mImpl->chooserProofLast377[phase]>=500))
+        {
+            mImpl->chooserProofLast377[phase]=now;++mImpl->chooserProofCount377[phase];
+            LawnNet::NetTrace("SMOKE_CHOOSER_CLOCK phase=%s ms=%u seconds=%.6f cutsceneMs=%d models=%d preview=%dx%d",phase?"choosing":"pan",now,seconds,board->mCutScene?board->mCutScene->mCutsceneTime:0,count,width,height);
+        }
+    }
     for(int index=0;index<count;++index)
     {
         const int column=index%columns,row=index/columns;
